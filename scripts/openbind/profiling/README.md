@@ -1,4 +1,8 @@
-# Rebuild the H100 profiling reports
+# H100 profiling
+
+[Run paired training jobs and capture Nsight traces](RERUN.md) on the verified private Slurm stage.
+
+## Rebuild the H100 profiling reports offline
 
 From the repository root, use Python 3.12 with no extra dependencies for the offline analysis.
 
