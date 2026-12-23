@@ -1,5 +1,7 @@
 # CUPTI activity capture
 
+The build commands below require the private campaign files `cupti.cpp` and `cupti.py`. The public branch includes the [activity extractor](../analysis/cupti_extract.py) and [recorded results](../../../docs/research/profiling/h100-20261223/reports/cupti.md).
+
 Compile and smoke-test on an allocated GPU worker with the pinned runtime activated and a new private output directory. Keep these files on the private stage. The library uses the [NVIDIA CUPTI 13.0 Activity API](https://docs.nvidia.com/cupti/13.0.0/api/group__CUPTI__ACTIVITY__API.html). It checks the installed API version against its headers. CUDA 13.0 uses Kernel10, Memcpy6 and Memset4 records.
 
 ```bash

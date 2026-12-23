@@ -12,6 +12,27 @@ from scripts.openbind.profiling import rerun
 
 
 class ExperimentTest(unittest.TestCase):
+    def test_missing_campaign_helpers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            copyfile(rerun.HERE / "launch.sh", root / "launch.sh")
+            for mode, helper in [
+                ("cupti", "cupti.py"),
+                ("perf", "host_perf.py"),
+                ("case", "capture.py"),
+            ]:
+                with self.subTest(mode=mode):
+                    result = subprocess.run(
+                        ["bash", str(root / "launch.sh"), "native", "384", mode, "dry"],
+                        env={"C": tmp, "PATH": os.defpath},
+                        text=True,
+                        capture_output=True,
+                    )
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn(helper, result.stderr)
+                    self.assertIn("No job submitted", result.stderr)
+
     def test_changed_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

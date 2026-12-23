@@ -131,7 +131,7 @@ Contiguous, clone and copy are nested. Adding their inclusive times would triple
 
 PyTorch reported no populated key-average stacks. The Chrome trace recorded {stacks["attention"]["python"]:,} attention and {stacks["multiply"]["python"]:,} multiplication Python events. Representative frames include `isolate.py → call → _cueq_triangle_attn → triangle_attention` and the `_cueq_triangle_mult` adapter. Frame presence does not assign each copy to a Python line.
 
-Set REPLAY_TOOLS to the staged profiling directory and submit `sbatch scripts/openbind/profiling/torch_detail.sbatch "$CASE"` for K02. Rebuild with `python3 scripts/openbind/reports/context_report.py`. [Operators and timings](../exports/details/T02.json) · [Frames](../exports/context.json) · [Full-step trace](T01.md)""",
+The original K02 capture used the private campaign checkout with REPLAY_TOOLS set to its staged profiling directory. The command was `sbatch scripts/openbind/profiling/torch_detail.sbatch "$CASE"` for that capture. Rebuild with `python3 scripts/openbind/reports/context_report.py`. [Operators and timings](../exports/details/T02.json) · [Frames](../exports/context.json) · [Full-step trace](T01.md)""",
     )
 
 
@@ -233,7 +233,7 @@ The primary stream carries the most kernel launches. Event ordering alone cannot
 
 [Measurements](../exports/context.json) · [Event matches](../exports/events.jsonl) · [Utilization and HBM](utilization.md) · [PyTorch shapes and stacks](../results/T02.md)
 
-On the worker run `context_stats.py "$C" "$TORCH_DETAIL"` and `edges.py "$C"` under the profiling directory. Rebuild with `python3 scripts/openbind/reports/context_report.py`.""",
+The original worker used the private `context_stats.py` helper. With the archived campaign directory, extract stream dependencies using `python3 scripts/openbind/analysis/edges.py "$C"`. Rebuild with `python3 scripts/openbind/reports/context_report.py`.""",
     )
 
 

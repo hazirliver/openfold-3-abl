@@ -10,6 +10,17 @@ mode=${3:-off}
 node=${4:?node}
 [[ $arm =~ ^(native|cueq|triton)$ && $crop =~ ^(384|640|768)$ ]]
 [[ $mode =~ ^(off|markers|torch|nsys|memory|host|cupti|perf|case|paired|prefill)$ ]]
+# Some historical modes require additional files from the private campaign.
+case "$mode" in
+    perf) helper=host_perf.py ;;
+    case) helper=capture.py ;;
+    cupti) helper=cupti.py ;;
+    *) helper= ;;
+esac
+if [[ -n $helper && ! -s "$tools/$helper" ]]; then
+    echo "Mode $mode requires the private campaign helper $helper. No job submitted." >&2
+    exit 2
+fi
 export C STAGE RUNTIME PARENT MODE=$mode ARM=$arm
 key=$arm-$crop-$mode
 export STOP=${STOP:-400} FIRST=${FIRST:-232} LAST=${LAST:-238} DETAIL_RANK=${DETAIL_RANK:-0}
