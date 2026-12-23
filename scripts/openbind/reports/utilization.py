@@ -102,7 +102,7 @@ We saved rank 0 inputs, output and incoming gradient on update 236 in {CAPTURES[
 
 This is a one-call diagnostic. Capture, CUDA fences and kernel replay distort elapsed time. The 70% flag is a screening convention. A faster matched implementation must still reduce end-to-end time. See [counter scope](../reports/utilization.md) and [all launches](../exports/details/{k}.json).
 
-Run `sbatch scripts/openbind/profiling/replay.sbatch "$ATTEMPT" attention multiply norm` after the corresponding capture. Rebuild the note with `python3 scripts/openbind/profiling/utilization.py`.
+Run `sbatch scripts/openbind/counters/replay.sbatch "$ATTEMPT" attention multiply norm` after the corresponding capture. Rebuild the note with `python3 scripts/openbind/reports/utilization.py`.
 """)
     return top
 
@@ -244,7 +244,7 @@ The CSV flags readings of at least 70% as high to screen for further tests. A fl
 
 [All launch counters](../exports/counters.csv) · [Coverage](../exports/utilization.json) · [Replay study](ncu.md) · [Timeline methodology](nsys.md) · [NVIDIA profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html)
 
-Run `python3 scripts/openbind/profiling/coverage_sql.py "$RANK_DIR"` on the worker for each SQLite window. Rebuild with `python3 scripts/openbind/profiling/utilization.py`. Each saved coverage row contains the symbol hash, six dimensions, launch count and summed nanoseconds.
+Run `python3 scripts/openbind/analysis/coverage_sql.py "$RANK_DIR"` on the worker for each SQLite window. Rebuild with `python3 scripts/openbind/reports/utilization.py`. Each saved coverage row contains the symbol hash, six dimensions, launch count and summed nanoseconds.
 """
     )
     (ROOT / "reports/utilization.md").write_text(text)

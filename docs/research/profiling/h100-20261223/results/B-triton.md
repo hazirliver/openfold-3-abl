@@ -10,4 +10,4 @@ Does the difference persist within a placement? [B2](B2.md) took 1270.846 s, ver
 
 Differences by recycle count from zero to three were -5.85, -0.14, +9.52, +28.99 s over 49, 48, 43 and 40 updates. Only the endpoints synchronize devices. Cadence can move across update boundaries. This single pair is exploratory. Crop hashes match.
 
-Rebuild with `python3 scripts/openbind/profiling/panel.py`. [Paired data](../exports/comparisons.json) · [All restarts](../reports/controls.md)
+Rebuild with `python3 scripts/openbind/reports/panel.py`. [Paired data](../exports/comparisons.json) · [All restarts](../reports/controls.md)

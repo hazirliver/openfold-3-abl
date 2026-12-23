@@ -2,6 +2,8 @@
 
 Use a full checkout of the profiling branch with Python 3.12, Git, Bash and SSH access to the existing verified Soperator stage. The stage supplies the runtime, data, audits and checkpoint. Set `OF3_HOST` to your SSH destination and `OF3_STAGE` to the absolute private directory containing `pilot.env`. Keep both out of Git.
 
+[Original S02 result](../../../docs/research/profiling/h100-20261223/results/S02.md) · [Other runs](../../../docs/research/profiling/h100-20261223/RUNS.md) · [How the launcher works](README.md)
+
 ## Try S02
 
 S02 runs the native triangle operations on eight H100s. Each GPU processes one sample per update with a crop of up to 384 molecular tokens. An update is one optimizer step. All jobs resume the same verified checkpoint after step 200.
@@ -24,6 +26,14 @@ The default baseline is the study revision `3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74
 3. **Compare.** Slurm runs the jobs sequentially on one requested node, then runs CPU analysis. A failed job stops dependent jobs. The analysis checks workload, runtime, checkpoint and rank placement within each pair. Investigate loss differences separately before accepting an optimization.
 
 Use `--pairs 0` for two traces only, or `--pairs 3` for three timing pairs in alternating order plus two traces. One timing pair is exploratory. To choose a specific node use `--node NAME`. Other cases use the same workflow. S01 switches to cuEq, S03 to Triton. S04 and S05 use cuEq with crops of 640 and 768 tokens. S06 uses cuEq at 384 and analyzes steps 320–323. S07 uses cuEq at 384 and traces rank 1.
+
+## Which batch script runs?
+
+[launch.sh](launch.sh) adapts [pilot.sbatch](../pilot.sbatch) for each job. The [rank script](rank.sh) runs the Nsight command. To read the exact script Slurm received, run this inside the printed experiment directory on the cluster.
+
+```bash
+cat "$(tail -1 candidate/plan/S02)/job"
+```
 
 ## Inspect results
 

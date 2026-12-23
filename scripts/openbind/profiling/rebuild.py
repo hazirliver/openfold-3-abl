@@ -9,13 +9,14 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree
 
-from plots import ROOT
+ROOT = Path(__file__).resolve().parents[3] / "docs/research/profiling/h100-20261223"
 
 HERE = Path(__file__).resolve().parent
 
 
 def run(name, *args):
-    subprocess.run([sys.executable, str(HERE / (name + ".py")), *args], check=True)
+    folder = HERE if name == "nsys_panel" else HERE.parent / "reports"
+    subprocess.run([sys.executable, str(folder / (name + ".py")), *args], check=True)
 
 
 def verify():

@@ -26,4 +26,4 @@ The source attribution includes only the top 20 sites, making grouped totals low
 
 An exact chunking test would preserve masks, reductions, loss weights and gradients. Repeat the same step and then the complete window, rejecting any result with changed objective or unacceptable numerical drift. No chunking or training change was made.
 
-See [clean measurements](controls.md), [bandwidth counters](ncu.md) and [GPU utilization](utilization.md). Rebuild with `python3 scripts/openbind/profiling/memory_report.py`. Private snapshots remain on the cluster.
+See [clean measurements](controls.md), [bandwidth counters](ncu.md) and [GPU utilization](utilization.md). Rebuild with `python3 scripts/openbind/reports/memory_report.py`. Private snapshots remain on the cluster.

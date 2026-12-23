@@ -91,7 +91,7 @@ Updates 233–237 differed by {overhead:+.1f}% in wall time from clean {control}
 
 [Metrics](../exports/panel/{code}.json) · [Allocator summary](../exports/details/{code}.json) · [All snapshots](../reports/memory.md)
 
-Reproduce with `FIRST={start} LAST={stop} STOP={x["stop"]} DETAIL_RANK={x["rank"]} bash scripts/openbind/profiling/launch.sh cueq {width} memory "$NODE"`. Run `python3 scripts/openbind/profiling/memory_report.py` to rebuild.
+Reproduce with `FIRST={start} LAST={stop} STOP={x["stop"]} DETAIL_RANK={x["rank"]} bash scripts/openbind/profiling/launch.sh cueq {width} memory "$NODE"`. Run `python3 scripts/openbind/reports/memory_report.py` to rebuild.
 """
         (ROOT / "results" / f"{code}.md").write_text(note)
         sections.append(
@@ -145,7 +145,7 @@ The source attribution includes only the top 20 sites, making grouped totals low
 
 An exact chunking test would preserve masks, reductions, loss weights and gradients. Repeat the same step and then the complete window, rejecting any result with changed objective or unacceptable numerical drift. No chunking or training change was made.
 
-See [clean measurements](controls.md), [bandwidth counters](ncu.md) and [GPU utilization](utilization.md). Rebuild with `python3 scripts/openbind/profiling/memory_report.py`. Private snapshots remain on the cluster.
+See [clean measurements](controls.md), [bandwidth counters](ncu.md) and [GPU utilization](utilization.md). Rebuild with `python3 scripts/openbind/reports/memory_report.py`. Private snapshots remain on the cluster.
 """
     )
     (ROOT / "reports/memory.md").write_text(body)

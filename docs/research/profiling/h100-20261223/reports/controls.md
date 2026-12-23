@@ -52,4 +52,4 @@ The four strata contain 49, 48, 43 and 40 observations per run. Subtract each ra
 
 [Machine-readable comparisons](../exports/comparisons.json) · [Nsight attribution](nsys.md) · [Input timeline](input.md)
 
-Run `python3 scripts/openbind/profiling/panel.py` from the checkout to regenerate this report and individual notes.
+Run `python3 scripts/openbind/reports/panel.py` from the checkout to regenerate this report and individual notes.

@@ -65,4 +65,4 @@ Each example below selects the longest launch by ordinary isolated time for its 
 
 ## Reproduce
 
-Run `python3 scripts/openbind/profiling/check_headlines.py --check` from the checkout. Omit `--check` to regenerate this page. This independent calculation uses only saved exports. It does not reopen raw GPU traces, checkpoints or job logs. See the [separate rank and loader checks](second-reader.md).
+Run `python3 scripts/openbind/reports/check_headlines.py --check` from the checkout. Omit `--check` to regenerate this page. This independent calculation uses only saved exports. It does not reopen raw GPU traces, checkpoints or job logs. See the [separate rank and loader checks](second-reader.md).

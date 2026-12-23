@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from details import millis
-from simulate import simulate
+from scripts.openbind.reports.simulate import simulate
 from timeline import one, read, union
 
 

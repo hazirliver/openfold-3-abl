@@ -64,4 +64,4 @@ Rank 0 sampled visible devices every two seconds from process launch, including 
 
 [Measurements](../exports/context.json) · [Event matches](../exports/events.jsonl) · [Utilization and HBM](utilization.md) · [PyTorch shapes and stacks](../results/T02.md)
 
-On the worker run `context_stats.py "$C" "$TORCH_DETAIL"` and `edges.py "$C"` under the profiling directory. Rebuild with `python3 scripts/openbind/profiling/context_report.py`.
+On the worker run `context_stats.py "$C" "$TORCH_DETAIL"` and `edges.py "$C"` under the profiling directory. Rebuild with `python3 scripts/openbind/reports/context_report.py`.

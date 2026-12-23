@@ -1,4 +1,18 @@
-> **H100 profiling study** · [Start here](docs/research/profiling/h100-20261223/README.md) · [Run catalogue](docs/research/profiling/h100-20261223/RUNS.md) · [GPU profiles](docs/research/profiling/h100-20261223/gpu.md) · [Visual briefing](docs/research/profiling/h100-20261223/visuals/H100-profiling.pdf) · [Offline HTML and flamegraphs](docs/research/profiling/h100-20261223/visuals/H100-offline.zip) · [Run a code comparison](scripts/openbind/profiling/RERUN.md)
+# OpenFold3 training on eight H100s
+
+[**Read the illustrated findings**](docs/research/profiling/h100-20261223/README.md) · [**Run a code comparison**](scripts/openbind/profiling/RERUN.md) · [**Browse all 51 experiments**](docs/research/profiling/h100-20261223/RUNS.md)
+
+| What do you need? | Open |
+|---|---|
+| GPU activity and idle time | [Flamegraphs and timelines](docs/research/profiling/h100-20261223/gpu.md) · [PDF](docs/research/profiling/h100-20261223/visuals/H100-profiling.pdf) · [Offline explorer](docs/research/profiling/h100-20261223/visuals/H100-offline.zip) |
+| Speed, GPU memory and bandwidth | [Training speed](docs/research/profiling/h100-20261223/reports/controls.md) · [Memory use](docs/research/profiling/h100-20261223/reports/memory.md) · [Hardware counters](docs/research/profiling/h100-20261223/reports/ncu.md) |
+| A specific trace | [Nsight filenames](docs/research/profiling/h100-20261223/RUNS.md#seven-recordings-in-the-private-nsys-folder) · [S02 native, 384 tokens](docs/research/profiling/h100-20261223/results/S02.md) |
+| What Slurm runs | [Batch template](scripts/openbind/pilot.sbatch) · [Submission script](scripts/openbind/profiling/launch.sh) · [Nsight command](scripts/openbind/profiling/rank.sh) |
+| Data and code | [Report index](docs/research/profiling/h100-20261223/index.md) · [Measurements](docs/research/profiling/h100-20261223/exports/) · [Code directory](scripts/openbind/) |
+
+Raw traces and checkpoints stay in private storage. The reports and offline explorer are public.
+
+---
 
 # OpenFold3-preview
 

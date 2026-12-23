@@ -1,6 +1,6 @@
 # H100 report index
 
-[Run catalogue](RUNS.md) · [Illustrated guide](README.md) · [GPU profiles](gpu.md) · [Detailed synthesis](methods.md) · [Run index](run-index.csv) · [Counter CSV](exports/counters.csv) · [Allocation accounting](exports/resources.json) · [Reproduction guide](../../../../scripts/openbind/profiling/README.md)
+[Run catalogue](RUNS.md) · [Illustrated guide](README.md) · [GPU profiles](gpu.md) · [Detailed synthesis](methods.md) · [Run index](run-index.csv) · [Counter CSV](exports/counters.csv) · [Allocation accounting](exports/resources.json) · [Reproduction guide](../../../../scripts/openbind/reports/README.md)
 
 ## Reports
 

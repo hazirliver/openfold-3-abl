@@ -27,7 +27,7 @@ ok=0
 for kind in "${@:2}"; do
     input="$1/rank-0/$kind.pt"
     test -s "$input" || { echo "Missing $kind"; continue; }
-    cmd=(python "${REPLAY_TOOLS:-$C/src/scripts/openbind/profiling}/isolate.py" "$input")
+    cmd=(python "${REPLAY_TOOLS:-$C/src/scripts/openbind/counters}/isolate.py" "$input")
     "${cmd[@]}" > "$kind.check" 2>&1 || { tail -8 "$kind.check"; continue; }
     nsys profile -t cuda,nvtx --sample=none --cpuctxsw=none -c cudaProfilerApi --capture-range-end=stop --export=sqlite -o "$kind" "${cmd[@]}" > "$kind.nsys.log" 2>&1 || continue
     ncu --profile-from-start off --replay-mode kernel --cache-control all --clock-control none --metrics "$metrics" -c 120 -o "$kind" "${cmd[@]}" > "$kind.ncu.log" 2>&1 || continue

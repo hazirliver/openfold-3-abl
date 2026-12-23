@@ -130,7 +130,7 @@ What did this stock path cost? Eight H100s resumed the full step-200 checkpoint,
 - Configuration to rank launch took about {config:.0f} s, rank execution {ranks:.0f} s, and summary plus CPU checkpoint verification {verify:.0f} s. The first update took {r["first_update_seconds"]:.2f} s. The rank process includes startup, shutdown and checkpoint writing. No separate timer isolated checkpoint I/O.
 - All 1,600 crop checks passed and observed losses and gradients were finite. A single restart cannot quantify variance or establish accuracy.
 
-Run `bash scripts/openbind/profiling/launch.sh {name} {width} off "$NODE"` with the private campaign prepared. Rebuild using `python3 scripts/openbind/profiling/panel.py`. [Window and per-update data](../exports/panel/{code}.json) · [Paired comparisons](../reports/controls.md)""",
+Run `bash scripts/openbind/profiling/launch.sh {name} {width} off "$NODE"` with the private campaign prepared. Rebuild using `python3 scripts/openbind/reports/panel.py`. [Window and per-update data](../exports/panel/{code}.json) · [Paired comparisons](../reports/controls.md)""",
         )
     paired = "| Pair | Numerator / denominator | Δ s | Δ ms/update | Ratio | Δ s by recycle 0 / 1 / 2 / 3 |\n|---|---|---:|---:|---:|---|\n"
     for code, r in pairs.items():
@@ -168,7 +168,7 @@ Does the difference persist within a placement? [{b}]({b}.md) took {arms[b]["tim
 
 Differences by recycle count from zero to three were {", ".join(f"{v:+.2f}" for v in by)} s over 49, 48, 43 and 40 updates. Only the endpoints synchronize devices. Cadence can move across update boundaries. This single pair is exploratory. {"Crop hashes match." if arms[a]["crop"] == arms[b]["crop"] else "The crop width and valid-token work changed."}
 
-Rebuild with `python3 scripts/openbind/profiling/panel.py`. [Paired data](../exports/comparisons.json) · [All restarts](../reports/controls.md)""",
+Rebuild with `python3 scripts/openbind/reports/panel.py`. [Paired data](../exports/comparisons.json) · [All restarts](../reports/controls.md)""",
         )
     bar(
         "controls",
@@ -244,7 +244,7 @@ The four strata contain 49, 48, 43 and 40 observations per run. Subtract each ra
 
 [Machine-readable comparisons](../exports/comparisons.json) · [Nsight attribution](nsys.md) · [Input timeline](input.md)
 
-Run `python3 scripts/openbind/profiling/panel.py` from the checkout to regenerate this report and individual notes.
+Run `python3 scripts/openbind/reports/panel.py` from the checkout to regenerate this report and individual notes.
 """
     )
     (ROOT / "reports/controls.md").write_text(body)

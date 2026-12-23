@@ -84,7 +84,7 @@ We joined the [S06 loader dimensions](../exports/dims.json) to [M01 timing](../e
 
 MSA rows are the pre-collation tensor dimension. Source depth before selection and the number of distinct sequences are unknown. Counts of distinct chain IDs can include padding. All observed template tensors have four slots. The masks needed to distinguish filled slots were absent from this export. At 244 the atom count on rank 2 more than doubled from 640 to 768. The atom-pair grid would grow by {(14388 / 6826) ** 2:.2f}× if dense. This helps explain [L03](../results/L03.md) and [L04](../results/L04.md), although the two crops reach their run maxima at different times.
 
-Run `samples.py` with S01, S04, S05 and S06 attempt directories on a worker. Rebuild with `python3 scripts/openbind/profiling/context_report.py`. [Input study](input.md) · [Memory](memory.md)""",
+Run `samples.py` with S01, S04, S05 and S06 attempt directories on a worker. Rebuild with `python3 scripts/openbind/reports/context_report.py`. [Input study](input.md) · [Memory](memory.md)""",
     )
 
 
@@ -131,7 +131,7 @@ Contiguous, clone and copy are nested. Adding their inclusive times would triple
 
 PyTorch reported no populated key-average stacks. The Chrome trace recorded {stacks["attention"]["python"]:,} attention and {stacks["multiply"]["python"]:,} multiplication Python events. Representative frames include `isolate.py → call → _cueq_triangle_attn → triangle_attention` and the `_cueq_triangle_mult` adapter. Frame presence does not assign each copy to a Python line.
 
-Set REPLAY_TOOLS to the staged profiling directory and submit `sbatch scripts/openbind/profiling/torch_detail.sbatch "$CASE"` for K02. Rebuild with `python3 scripts/openbind/profiling/context_report.py`. [Operators and timings](../exports/details/T02.json) · [Frames](../exports/context.json) · [Full-step trace](T01.md)""",
+Set REPLAY_TOOLS to the staged profiling directory and submit `sbatch scripts/openbind/profiling/torch_detail.sbatch "$CASE"` for K02. Rebuild with `python3 scripts/openbind/reports/context_report.py`. [Operators and timings](../exports/details/T02.json) · [Frames](../exports/context.json) · [Full-step trace](T01.md)""",
     )
 
 
@@ -233,7 +233,7 @@ The primary stream carries the most kernel launches. Event ordering alone cannot
 
 [Measurements](../exports/context.json) · [Event matches](../exports/events.jsonl) · [Utilization and HBM](utilization.md) · [PyTorch shapes and stacks](../results/T02.md)
 
-On the worker run `context_stats.py "$C" "$TORCH_DETAIL"` and `edges.py "$C"` under the profiling directory. Rebuild with `python3 scripts/openbind/profiling/context_report.py`.""",
+On the worker run `context_stats.py "$C" "$TORCH_DETAIL"` and `edges.py "$C"` under the profiling directory. Rebuild with `python3 scripts/openbind/reports/context_report.py`.""",
     )
 
 

@@ -65,7 +65,7 @@ activity across the same boundaries to separate them.
 
 ## Reproduce
 
-Run `python3 scripts/openbind/profiling/second_reader.py --check` in the checkout.
+Run `python3 scripts/openbind/reports/second_reader.py --check` in the checkout.
 All six endpoints reconcile to the JSON within 0.5 microseconds of CSV rounding.
 The preceding sections use historical exports only. It does not independently verify the
 original checkpoint or rank logs.

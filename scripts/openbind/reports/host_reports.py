@@ -393,7 +393,7 @@ def build():
         "H01": "Loader CPU and scheduling",
         "P01": "Linux perf process samples",
     }
-    rebuild = "\n\n## Rebuild from saved exports\n\nRun `python3 scripts/openbind/profiling/host_reports.py` at the repository root. The generator reads the linked JSON exports and requires only Python’s standard library."
+    rebuild = "\n\n## Rebuild from saved exports\n\nRun `python3 scripts/openbind/reports/host_reports.py` at the repository root. The generator reads the linked JSON exports and requires only Python’s standard library."
     for code, body in notes.items():
         save(f"results/{code}.md", f"# {code} · {titles[code]}\n\n{body}" + rebuild)
     for name, title, codes in [

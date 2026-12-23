@@ -24,4 +24,4 @@ We joined the [S06 loader dimensions](../exports/dims.json) to [M01 timing](../e
 
 MSA rows are the pre-collation tensor dimension. Source depth before selection and the number of distinct sequences are unknown. Counts of distinct chain IDs can include padding. All observed template tensors have four slots. The masks needed to distinguish filled slots were absent from this export. At 244 the atom count on rank 2 more than doubled from 640 to 768. The atom-pair grid would grow by 4.44× if dense. This helps explain [L03](../results/L03.md) and [L04](../results/L04.md), although the two crops reach their run maxima at different times.
 
-Run `samples.py` with S01, S04, S05 and S06 attempt directories on a worker. Rebuild with `python3 scripts/openbind/profiling/context_report.py`. [Input study](input.md) · [Memory](memory.md)
+Run `samples.py` with S01, S04, S05 and S06 attempt directories on a worker. Rebuild with `python3 scripts/openbind/reports/context_report.py`. [Input study](input.md) · [Memory](memory.md)

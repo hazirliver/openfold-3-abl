@@ -37,7 +37,7 @@ Start at `openfold3/core/data/framework/single_datasets/base_of3.py:260`. Replay
 
 [M01 rank ranges](../exports/panel/M01-timeline.json) · [A1 control](../exports/first/A1.json) · [Model table](../exports/model.json) · [Communication](communication.md)
 
-Run `python3 scripts/openbind/profiling/input_report.py` at the repository root to rebuild these numbers and figures from the linked exports. For the queue model alone run `python3 scripts/openbind/profiling/simulate.py docs/research/profiling/h100-20261223/exports/panel/M01-timeline.json`.
+Run `python3 scripts/openbind/reports/input_report.py` at the repository root to rebuild these numbers and figures from the linked exports. For the queue model alone run `python3 scripts/openbind/reports/simulate.py docs/research/profiling/h100-20261223/exports/panel/M01-timeline.json`.
 
 ## Paired ready-batch test
 

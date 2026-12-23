@@ -232,6 +232,8 @@ Save RUNS.html and open it in a browser. Search by ID, filename, profiler or tok
 
 Native is the standard model implementation. Triton changes triangle attention. NVIDIA cuEquivariance (cuEq) also changes triangle multiplication. Each training update combines eight examples and changes the weights once. Numbering continues from checkpoint 200. After 20 warm-ups, 236 and 237 are the 16th and 17th timed updates.
 
+[Repeat a run with your code](../../../../scripts/openbind/profiling/RERUN.md) · [See the Slurm template](../../../../scripts/openbind/pilot.sbatch)
+
 ### Seven recordings in the private nsys/ folder
 
 {table(items)}

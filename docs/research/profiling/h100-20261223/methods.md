@@ -58,6 +58,6 @@ The first two observations measure input wait overlapping that worker phase on t
 
 Require three alternating matched restarts with synchronized endpoints and all preparation costs for each decision. No optimization or model change was included here.
 
-[Report and result index](index.md) · [Independent check](independent.md) · [Run index](run-index.csv) · [Evidence and failures](reports/evidence.md) · [Rebuild](../../../../scripts/openbind/profiling/README.md)
+[Report and result index](index.md) · [Independent check](independent.md) · [Run index](run-index.csv) · [Evidence and failures](reports/evidence.md) · [Rebuild](../../../../scripts/openbind/reports/README.md)
 
 The study used 105.16 H100-hours. [A second worker](exports/archive.json) verified 4,513 regular files (112.10 GiB) and 19 symbolic links with no mismatches. Raw traces and tensor captures remain private.

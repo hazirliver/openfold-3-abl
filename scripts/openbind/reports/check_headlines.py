@@ -368,7 +368,7 @@ def main():
     check_comparisons(comparisons, stats)
     footer = """## Reproduce
 
-Run `python3 scripts/openbind/profiling/check_headlines.py --check` from the checkout. Omit `--check` to regenerate this page. This independent calculation uses only saved exports. It does not reopen raw GPU traces, checkpoints or job logs. See the [separate rank and loader checks](second-reader.md)."""
+Run `python3 scripts/openbind/reports/check_headlines.py --check` from the checkout. Omit `--check` to regenerate this page. This independent calculation uses only saved exports. It does not reopen raw GPU traces, checkpoints or job logs. See the [separate rank and loader checks](second-reader.md)."""
     text = (
         "\n\n".join(
             (clean_text(comparisons, stats, ratios), ready_result, gpu_result, footer)

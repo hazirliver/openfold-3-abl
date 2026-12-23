@@ -35,7 +35,7 @@ Use a dedicated process and one capture per rank. Initialize `Capture(out,librar
 
 ```bash
 python3 scripts/openbind/profiling/cupti_test.py
-python3 scripts/openbind/profiling/cupti_extract.py "$out" > "$out/summary.json"
+python3 scripts/openbind/analysis/cupti_extract.py "$out" > "$out/summary.json"
 ```
 
 Read `complete` as a check of raw buffer byte count, status and timestamp validity. Check joined and tagged coverage separately against K + C + M. Compare per-step counts only for the same rank, update, marker coverage and capture boundaries. The extractor joins an activity to a runtime or driver invocation by correlation ID, using the extra runtime ID for copies. It preserves stream counts by device, context and stream. API records do not themselves identify the stream or context. Latencies measure GPU start minus API **entry** in nanoseconds, including API call time and queued dependencies. Never add runtime and driver distributions or use them as exposed wall time. The smoke test expects a kernel, one device-to-host copy of at least 1 MiB, correlation coverage and at least one external phase tag.

@@ -50,7 +50,7 @@ The difference of **{1000 * (a - b) / 24:,.0f} ms/update** is a diagnostic contr
 
 The largest per-rank absolute loss difference was {test["max_loss_delta"]:.5f} at rank 1, step 235. Rank-mean absolute differences averaged 0.00094 before queue fill and 0.00242 over 221–244. The same R01 comparison with clean A1 reached a maximum of 0.10510 over 221–244. Restart noise is present. Crop, recycle, learning-rate and finite gradient checks do not prove bitwise feature identity or accuracy.
 
-Rebuild with `python3 scripts/openbind/profiling/replay_report.py`. Run each mode in a new attempt on the same node, waiting for the first check to pass.
+Rebuild with `python3 scripts/openbind/reports/replay_report.py`. Run each mode in a new attempt on the same node, waiting for the first check to pass.
 
 ```bash
 STOP=244 bash scripts/openbind/profiling/launch.sh cueq 384 paired "$NODE"

@@ -1,6 +1,6 @@
 # What slows down OpenFold3 training on eight H100s?
 
-[Which run should I open?](RUNS.md) · [Search all 51 experiments](visuals/RUNS.html)
+[Which run should I open?](RUNS.md) · [Search all 51 experiments](visuals/RUNS.html) · [Run your own comparison](../../../../scripts/openbind/profiling/RERUN.md) · [Slurm template](../../../../scripts/openbind/pilot.sbatch)
 
 OpenFold3 learns to predict the 3D structure of molecular complexes. We timed training on OpenBind-0 to find out whether to spend engineering time on data preparation or GPU code.
 
@@ -71,4 +71,4 @@ In the offline report, choose **GPU profiles**, then compare **cuEq 384** agains
 
 Extract the [offline ZIP](visuals/H100-offline.zip) and open **H100-profiling.html**. Search CPU and GPU call paths, compare traces or filter 269 GPU launches. The CPU profiles cover one trainer and its loader over updates 232–238. Wider frames account for more CPU samples. Repeated and unresolved frames reflect the limits of the recorded stacks.
 
-[Standard flamegraphs and Speedscope files](results/P01.md) · [Detailed synthesis](methods.md) · [Report index](index.md) · [Independent checks](independent.md) · [Rebuild](../../../../scripts/openbind/profiling/README.md)
+[Standard flamegraphs and Speedscope files](results/P01.md) · [Detailed synthesis](methods.md) · [Report index](index.md) · [Independent checks](independent.md) · [Rebuild](../../../../scripts/openbind/reports/README.md)

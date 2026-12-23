@@ -45,4 +45,4 @@ The CSV flags readings of at least 70% as high to screen for further tests. A fl
 
 [All launch counters](../exports/counters.csv) · [Coverage](../exports/utilization.json) · [Replay study](ncu.md) · [Timeline methodology](nsys.md) · [NVIDIA profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html)
 
-Run `python3 scripts/openbind/profiling/coverage_sql.py "$RANK_DIR"` on the worker for each SQLite window. Rebuild with `python3 scripts/openbind/profiling/utilization.py`. Each saved coverage row contains the symbol hash, six dimensions, launch count and summed nanoseconds.
+Run `python3 scripts/openbind/analysis/coverage_sql.py "$RANK_DIR"` on the worker for each SQLite window. Rebuild with `python3 scripts/openbind/reports/utilization.py`. Each saved coverage row contains the symbol hash, six dimensions, launch count and summed nanoseconds.

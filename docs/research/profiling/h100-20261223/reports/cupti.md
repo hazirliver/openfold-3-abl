@@ -60,4 +60,4 @@ Evidence **U01** · [window and dispatch](../exports/first/U01.json) · [rank ti
 
 ## Rebuild from saved exports
 
-Run `python3 scripts/openbind/profiling/host_reports.py` at the repository root. The generator reads the linked JSON exports and requires only Python’s standard library.
+Run `python3 scripts/openbind/reports/host_reports.py` at the repository root. The generator reads the linked JSON exports and requires only Python’s standard library.

@@ -36,4 +36,4 @@ Comparisons are limited to S01–S05. Changing token limits can change which ato
 
 The Nsight exports join device activities to CUDA calls by process and correlation ID, then use nested model markers open on the submitting thread. Durations are clipped to each observed update. The PyTorch export joins kernels to runtime calls and retains enclosing CPU scopes at submission. Of 3.495 seconds of kernel work, 15.4% lacked an enclosing operator or model range. Symbol templates are removed. Frame names can group multiple implementations. These are aggregate profiles with relative launch examples. Raw traces stay private.
 
-[Timeline methodology](reports/nsys.md) · [PyTorch limitations](reports/torch.md) · [Rebuild and checks](../../../../scripts/openbind/profiling/README.md)
+[Timeline methodology](reports/nsys.md) · [PyTorch limitations](reports/torch.md) · [Rebuild and checks](../../../../scripts/openbind/reports/README.md)

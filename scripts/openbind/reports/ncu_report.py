@@ -24,8 +24,8 @@ LOCAL = (
 )
 BYTES = "dram__bytes.sum"
 L2 = "lts__t_bytes.sum"
-TOOLS = "../../../../../scripts/openbind/profiling"
-REBUILD = "Run `python3 scripts/openbind/profiling/ncu_report.py` at the repository root to rebuild from the linked JSON files without a GPU."
+TOOLS = "../../../../../scripts/openbind/counters"
+REBUILD = "Run `python3 scripts/openbind/reports/ncu_report.py` at the repository root to rebuild from the linked JSON files without a GPU."
 OPS = ("forward", "backward")
 
 
@@ -274,8 +274,8 @@ Traffic uses decimal MB. Long scoreboard measures issue stalls per active warp. 
 On the private stage, select the archived case directory and matching live trace by evidence ID. Use an isolated GPU allocation for replay and a CPU allocation for extraction. Set the replay directory after the submitted job completes. Use a fresh path for the summary.
 
 ```bash
-sbatch scripts/openbind/profiling/replay.sbatch "$CASE" {" ".join(data)}
-srun -N1 -n1 -c2 --mem=8G -p main --mpi=none python3 scripts/openbind/profiling/counters.py "$REPLAY" "$LIVE_SQLITE" {" ".join(data)} > "$NEW_EXPORT"
+sbatch scripts/openbind/counters/replay.sbatch "$CASE" {" ".join(data)}
+srun -N1 -n1 -c2 --mem=8G -p main --mpi=none python3 scripts/openbind/counters/counters.py "$REPLAY" "$LIVE_SQLITE" {" ".join(data)} > "$NEW_EXPORT"
 ```
 
 Evidence [{code} counters and geometry](../exports/details/{code}.json) · [Comparison](../reports/ncu.md)

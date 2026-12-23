@@ -164,7 +164,7 @@ All matched controls used the same ordered GPU identities within each group, as 
 
 The [run index](../run-index.csv) uses the timed bounds for clean controls, detailed marker bounds for diagnostics and original call steps for isolated replays. It covers GPU allocations and named supporting jobs. The [resource export](../exports/resources.json) retains allocation and rank-step totals. [The ledger](../ledger.csv) is chronological. The early C01 planning alias became A1. Private job IDs, node labels and paths are excluded. Use the public ID with the private artifacts-final mapping and jobs registry. Raw artifacts are not distributed with this report. The final checksum receipt is stored with the portable results after verification. No independent backup or retention guarantee was established. A quota utility was unavailable.
 
-See the [reproduction guide](../../../../../scripts/openbind/profiling/README.md). Every individual report identifies its window or links the source replay. Relative times use monotonic clocks within one node. The panel directory includes the shared timelines and ready-batch measurements. The first directory keeps distinct initial exports used by the independent check.
+See the [reproduction guide](../../../../../scripts/openbind/reports/README.md). Every individual report identifies its window or links the source replay. Relative times use monotonic clocks within one node. The panel directory includes the shared timelines and ready-batch measurements. The first directory keeps distinct initial exports used by the independent check.
 """
     (ROOT / "reports/evidence.md").write_text(body)
 
@@ -173,7 +173,7 @@ def build_index():
     lines = [
         "# H100 report index",
         "",
-        "[Run catalogue](RUNS.md) · [Illustrated guide](README.md) · [GPU profiles](gpu.md) · [Detailed synthesis](methods.md) · [Run index](run-index.csv) · [Counter CSV](exports/counters.csv) · [Allocation accounting](exports/resources.json) · [Reproduction guide](../../../../scripts/openbind/profiling/README.md)",
+        "[Run catalogue](RUNS.md) · [Illustrated guide](README.md) · [GPU profiles](gpu.md) · [Detailed synthesis](methods.md) · [Run index](run-index.csv) · [Counter CSV](exports/counters.csv) · [Allocation accounting](exports/resources.json) · [Reproduction guide](../../../../scripts/openbind/reports/README.md)",
         "",
         "## Reports",
         "",
@@ -303,7 +303,7 @@ The first two observations measure input wait overlapping that worker phase on t
 
 Require three alternating matched restarts with synchronized endpoints and all preparation costs for each decision. No optimization or model change was included here.
 
-[Report and result index](index.md) · [Independent check](independent.md) · [Run index](run-index.csv) · [Evidence and failures](reports/evidence.md) · [Rebuild](../../../../scripts/openbind/profiling/README.md)
+[Report and result index](index.md) · [Independent check](independent.md) · [Run index](run-index.csv) · [Evidence and failures](reports/evidence.md) · [Rebuild](../../../../scripts/openbind/reports/README.md)
 
 The study used {total:.2f} H100-hours. [A second worker](exports/archive.json) verified {archive_summary} with no mismatches. Raw traces and tensor captures remain private.
 """

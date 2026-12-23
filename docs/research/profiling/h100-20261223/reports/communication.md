@@ -45,4 +45,4 @@ The marker window took 2.6% less time than a separate uninstrumented control. Th
 
 [M01 timeline](../exports/panel/M01-timeline.json) · [S01 API and device intervals](../exports/S01.json) · [Independent check](../second-reader.md) · [Input analysis](input.md)
 
-Run `python3 scripts/openbind/profiling/input_report.py` at the repository root to rebuild these numbers and figures from the linked exports.
+Run `python3 scripts/openbind/reports/input_report.py` at the repository root to rebuild these numbers and figures from the linked exports.
