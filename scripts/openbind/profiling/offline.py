@@ -44,6 +44,11 @@ def build():
     target.parent.mkdir(exist_ok=True)
     target.write_text(template.replace("/*DATA*/", payload))
     with ZipFile(target.with_name("H100-offline.zip"), "w") as archive:
+        archive.writestr(
+            ZipInfo("RUNS.html"),
+            (ROOT / "visuals/RUNS.html").read_bytes(),
+            ZIP_DEFLATED,
+        )
         for folder in ("visuals", "figures"):
             for path in sorted((ROOT / folder).glob("P01-*")):
                 archive.writestr(ZipInfo(path.name), path.read_bytes(), ZIP_DEFLATED)

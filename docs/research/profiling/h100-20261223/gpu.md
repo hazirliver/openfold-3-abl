@@ -1,5 +1,7 @@
 # GPU flamegraphs and timelines
 
+[Which run should I open?](RUNS.md) · [Search all 51 experiments](visuals/RUNS.html)
+
 **[Download the interactive report](visuals/H100-offline.zip)** · [Standard flamegraphs, folded stacks and Speedscope files](visuals/GPU-flamegraphs.zip) · [Experiment guide](README.md)
 
 Unzip the interactive report, open **H100-profiling.html** in a browser and select **GPU profiles**. Everything works offline. The separate standard bundle contains one SVG per capture. Open an SVG in a browser to zoom and search, or load its JSON in Speedscope using the left-heavy view.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>OpenFold3 · Run catalogue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#173447;font:16px/1.48 system-ui,sans-serif}main,header>div{max-width:1060px;margin:auto;padding:24px}header{background:#102f45;color:white;border-top:5px solid #19ae97}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}h2{font-size:19px}small{font-weight:700;color:#047564;letter-spacing:.06em}header small{color:#8fefdf}button,select,input{font:inherit;padding:8px 11px;border:1px solid #b0c6cc;border-radius:6px;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover,button.active{background:#116158;color:white}nav,.tools,.row{display:flex;flex-wrap:wrap;gap:8px}.tools{margin:16px 0 10px}input{flex:1;min-width:180px}.layout{display:grid;grid-template-columns:minmax(260px,36%) minmax(0,1fr);gap:16px}#list{max-height:530px;overflow:auto;padding:3px}#list button{text-align:left;display:block;width:100%;margin-bottom:6px;font-size:15px}#list strong{display:inline-block;min-width:46px}#list span{display:block;font-size:13px;opacity:.84}article,details{background:white;border:1px solid #d4e0e5;border-radius:10px;padding:18px;overflow-wrap:anywhere}article h2{font-size:23px}code{display:block;user-select:all;background:#e8f5f2;color:#045e55;border-radius:6px;padding:9px;margin:6px 0;font-size:14px;overflow-wrap:anywhere}.row{margin:10px 0 14px}.row b{font-size:14px;background:#edf2f6;padding:5px 9px;border-radius:6px}#note{border-left:3px solid #d08a29;padding-left:10px;font-size:14px}#count,footer{font-size:14px;color:#536977}a{color:#006b85}details{margin:16px 0}summary{font-weight:700;cursor:pointer}li{margin:6px 0}@media(max-width:690px){.layout{display:flex;flex-direction:column}#list{max-height:180px}main,header>div{padding:14px}button{font-size:14px}}
+</style>
+<header><div><small>OPENFOLD3 &nbsp; / &nbsp; OPENBIND-0 &nbsp; / &nbsp; EIGHT H100s</small><h1>Which run should I open?</h1>
+<p>Start with S01. It follows one GPU through five training updates. Use the buttons below to see related runs.</p>
+</div></header>
+<main>
+<nav><button data-group="S01 S02 S03">Compare GPU code</button><button data-group="S01 S04 S05">Compare crop sizes</button><button data-group="S01 S06 S07 M01 H01">Find input stalls</button><button data-group="K02 N02 T02">Follow a kernel</button><button data-group="">All 51 runs</button></nav>
+<div class="tools"><input id="q" type="search" aria-label="Search the catalogue" placeholder="Search S04, 768, attention, rank 1…"><select id="folder" aria-label="Profiler or experiment"><option value="">All profilers and controls</option></select></div>
+<p id="count" aria-live="polite"></p>
+<div class="layout"><div id="list"></div><article id="detail" aria-live="polite"></article></div>
+<details open><summary>How to read the folders</summary>
+<p><b>S01-cueq-384</b> means Nsight Systems capture 01, the cuEquivariance implementation and a limit of 384 molecular tokens per GPU. A token can be an amino acid residue or a ligand atom. Each rank is one training process on one GPU.</p>
+<ul><li><b>.nsys-rep</b> opens in Nsight Systems. The matching <b>.sqlite</b> file supports SQL queries.</li>
+<li><b>S01-cueq-384/</b> contains capture settings and per-rank logs. <b>S01-run/</b> contains application metrics from the very same run. An inner trailing number identifies the scheduler job.</li>
+<li><b>exports/</b> contains summaries. <b>isolated-replays/</b> contains individual operations. <b>smoke/</b> and <b>preflight/</b> contain setup checks.</li>
+<li>Update numbers continue after checkpoint 200. After 20 warm-ups, updates 236 and 237 are timed updates 16 and 17. The catalogue shows the analyzed window, which may be shorter than the recording.</li></ul></details>
+<footer>All paths start at the private study archive. The catalogue works offline. Report links open sanitized results on GitHub.</footer>
+</main>
+<script>
+const runs=/*ROWS*/;
+const $=id=>document.getElementById(id),sel=$('folder'),q=$('q'),list=$('list'),detail=$('detail');
+const url='https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/';
+let group='',current='S01';
+for(const r of runs)if(![...sel.options].some(o=>o.value===r.folder))sel.add(new Option(r.tool,r.folder));
+function render(){
+ const query=q.value.trim().toLowerCase(),rankFilter=query.match(/\brank +([0-9]+)\b/); const words=query.replace(/\brank +[0-9]+\b/,'').split(/\s+/);
+ const rows=runs.filter(r=>(!rankFilter||r.rank===rankFilter[1])&&(!group||group.split(' ').includes(r.id))&&(!sel.value||sel.value===r.folder)&&words.every(w=>[r.id,r.tool,r.backend,r.crop,'rank '+r.rank,r.window,r.why,...r.paths].join(' ').toLowerCase().includes(w)));
+ $('count').textContent=rows.length+' of 51 runs';
+ list.replaceChildren();detail.replaceChildren();list.scrollTop=0;
+ for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',!!group&&b.dataset.group===group);
+ if(!rows.length){detail.textContent='No matches. Select All 51 runs to clear the filters.';return}
+ for(const r of rows){
+  const b=document.createElement('button');
+  b.innerHTML='<strong>'+r.id+'</strong>'+r.backend+' · '+r.crop+' tokens<span>'+r.tool+' · '+r.window+'</span>';
+  b.onclick=()=>openRun(r);b.id='run-'+r.id;list.append(b)
+ }
+ openRun(rows.find(r=>r.id===current)||rows[0]);
+}
+function openRun(r){
+ current=r.id;
+ for(const b of list.children)b.classList.toggle('active',b.id==='run-'+r.id);
+ const rank=r.rank==='all'?'All ranks':r.rank==='CPU'?'CPU replay':r.rank.startsWith('source')?'Captured on rank '+r.rank.slice(7):'Rank '+r.rank;
+ const nsys=r.folder==='nsys';
+ detail.innerHTML='<small>'+r.tool+'</small><h2>'+r.id+' · '+r.backend+' · '+r.crop+' tokens</h2><div class="row"><b>Updates '+r.window+'</b><b>'+rank+'</b></div><p>'+r.why+'</p><strong>'+(nsys?'Open the first file in Nsight Systems':'Archive files')+'</strong>'+r.paths.map(s=>'<code>'+s+'</code>').join('')+
+ (nsys?'<p>Logs in <b>nsys/'+r.id+'-'+r.backend.toLowerCase()+'-'+r.crop+'/</b><br>Training metrics in <b>nsys/'+r.id+'-run/</b></p>':'')+
+ (r.id==='S01'?'<p id="note"><!--NOTE--></p>':'')+
+ '<a rel="noreferrer" target="_blank" href="'+url+r.report+'">Read the '+r.id+' report ↗</a>';
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{group=b.dataset.group;q.value='';sel.value='';current=group.split(' ')[0]||'S01';render()};
+sel.onchange=()=>{group='';q.value='';current='';render()};
+q.oninput=()=>{group='';current='';render()};
+render();
+</script></html>

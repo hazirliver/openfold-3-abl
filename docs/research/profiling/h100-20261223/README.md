@@ -1,5 +1,7 @@
 # What slows down OpenFold3 training on eight H100s?
 
+[Which run should I open?](RUNS.md) · [Search all 51 experiments](visuals/RUNS.html)
+
 OpenFold3 learns to predict the 3D structure of molecular complexes. We timed training on OpenBind-0 to find out whether to spend engineering time on data preparation or GPU code.
 
 **At smaller inputs, test faster CPU preparation first. At larger inputs, investigate the GPU work that computes attention gradients.** We measured speed and memory use. Whether a larger input improves prediction quality is a separate question.

@@ -1,0 +1,745 @@
+[
+  {
+    "id": "S01",
+    "folder": "nsys",
+    "tool": "Nsight Systems",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "233–237",
+    "why": "Start here. Compare the slow and fast neighboring updates 236 and 237.",
+    "paths": [
+      "nsys/S01-cueq-384.nsys-rep",
+      "nsys/S01-cueq-384.sqlite"
+    ],
+    "report": "results/S01.md"
+  },
+  {
+    "id": "S02",
+    "folder": "nsys",
+    "tool": "Nsight Systems",
+    "backend": "Native",
+    "crop": "384",
+    "rank": "0",
+    "window": "233–237",
+    "why": "Compare stock OpenFold3 with S01 at the same crop size.",
+    "paths": [
+      "nsys/S02-native-384.nsys-rep",
+      "nsys/S02-native-384.sqlite"
+    ],
+    "report": "results/S02.md"
+  },
+  {
+    "id": "S03",
+    "folder": "nsys",
+    "tool": "Nsight Systems",
+    "backend": "Triton",
+    "crop": "384",
+    "rank": "0",
+    "window": "233–237",
+    "why": "Compare Triton attention with native (S02) and cuEq (S01).",
+    "paths": [
+      "nsys/S03-triton-384.nsys-rep",
+      "nsys/S03-triton-384.sqlite"
+    ],
+    "report": "results/S03.md"
+  },
+  {
+    "id": "S04",
+    "folder": "nsys",
+    "tool": "Nsight Systems",
+    "backend": "cuEq",
+    "crop": "640",
+    "rank": "0",
+    "window": "233–237",
+    "why": "Compare the middle crop size with S01 and S05.",
+    "paths": [
+      "nsys/S04-cueq-640.nsys-rep",
+      "nsys/S04-cueq-640.sqlite"
+    ],
+    "report": "results/S04.md"
+  },
+  {
+    "id": "S05",
+    "folder": "nsys",
+    "tool": "Nsight Systems",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "0",
+    "window": "233–237",
+    "why": "Inspect the largest crop. Compare with S04 for the cost of moving from 640 to 768.",
+    "paths": [
+      "nsys/S05-cueq-768.nsys-rep",
+      "nsys/S05-cueq-768.sqlite"
+    ],
+    "report": "results/S05.md"
+  },
+  {
+    "id": "S06",
+    "folder": "nsys",
+    "tool": "Nsight Systems",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "320–323",
+    "why": "Check whether the same input stalls recur later in training. Compare with S01.",
+    "paths": [
+      "nsys/S06-cueq-384-later.nsys-rep",
+      "nsys/S06-cueq-384-later.sqlite"
+    ],
+    "report": "results/S06.md"
+  },
+  {
+    "id": "S07",
+    "folder": "nsys",
+    "tool": "Nsight Systems",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "1",
+    "window": "233–237",
+    "why": "Follow a second GPU process. This is a separate restart, so clocks cannot be aligned with S01.",
+    "paths": [
+      "nsys/S07-cueq-384-rank1.nsys-rep",
+      "nsys/S07-cueq-384-rank1.sqlite"
+    ],
+    "report": "results/S07.md"
+  },
+  {
+    "id": "N01",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure attention, multiplication with inputs from K01.",
+    "paths": [
+      "ncu/N01/attention.ncu-rep",
+      "ncu/N01/multiply.ncu-rep"
+    ],
+    "report": "results/N01.md"
+  },
+  {
+    "id": "N02",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure attention, multiplication with inputs from K02.",
+    "paths": [
+      "ncu/N02/attention.ncu-rep",
+      "ncu/N02/multiply.ncu-rep"
+    ],
+    "report": "results/N02.md"
+  },
+  {
+    "id": "N03",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure normalization with inputs from K03. Smaller tensor. Use case 04 for a square pair grid.",
+    "paths": [
+      "ncu/N03/norm.ncu-rep"
+    ],
+    "report": "results/N03.md"
+  },
+  {
+    "id": "N04",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure normalization with inputs from K04.",
+    "paths": [
+      "ncu/N04/norm.ncu-rep"
+    ],
+    "report": "results/N04.md"
+  },
+  {
+    "id": "N05",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure normalization with inputs from K05.",
+    "paths": [
+      "ncu/N05/norm.ncu-rep"
+    ],
+    "report": "results/N05.md"
+  },
+  {
+    "id": "N06",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "cuEq",
+    "crop": "640",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure attention, multiplication, normalization with inputs from K06.",
+    "paths": [
+      "ncu/N06/attention.ncu-rep",
+      "ncu/N06/multiply.ncu-rep",
+      "ncu/N06/norm.ncu-rep"
+    ],
+    "report": "results/N06.md"
+  },
+  {
+    "id": "N07",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "Native",
+    "crop": "384",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure attention, multiplication, normalization with inputs from K07.",
+    "paths": [
+      "ncu/N07/attention.ncu-rep",
+      "ncu/N07/multiply.ncu-rep",
+      "ncu/N07/norm.ncu-rep"
+    ],
+    "report": "results/N07.md"
+  },
+  {
+    "id": "N08",
+    "folder": "ncu",
+    "tool": "Nsight Compute",
+    "backend": "Triton",
+    "crop": "384",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Measure attention, multiplication, normalization with inputs from K08.",
+    "paths": [
+      "ncu/N08/attention.ncu-rep",
+      "ncu/N08/multiply.ncu-rep",
+      "ncu/N08/norm.ncu-rep"
+    ],
+    "report": "results/N08.md"
+  },
+  {
+    "id": "K01",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "236",
+    "why": "Save attention, multiplication inputs for N01.",
+    "paths": [
+      "kernel-inputs/K01-cueq-384/rank-0/attention.pt",
+      "kernel-inputs/K01-cueq-384/rank-0/multiply.pt"
+    ],
+    "report": "results/K01.md"
+  },
+  {
+    "id": "K02",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "0",
+    "window": "236",
+    "why": "Save attention, multiplication inputs for N02.",
+    "paths": [
+      "kernel-inputs/K02-cueq-768/rank-0/attention.pt",
+      "kernel-inputs/K02-cueq-768/rank-0/multiply.pt"
+    ],
+    "report": "results/K02.md"
+  },
+  {
+    "id": "K03",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "236",
+    "why": "Save normalization inputs for N03. Smaller tensor. Use case 04 for a square pair grid.",
+    "paths": [
+      "kernel-inputs/K03-cueq-384/rank-0/norm.pt"
+    ],
+    "report": "results/K03.md"
+  },
+  {
+    "id": "K04",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "236",
+    "why": "Save normalization inputs for N04.",
+    "paths": [
+      "kernel-inputs/K04-cueq-384/rank-0/norm.pt"
+    ],
+    "report": "results/K04.md"
+  },
+  {
+    "id": "K05",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "0",
+    "window": "236",
+    "why": "Save normalization inputs for N05.",
+    "paths": [
+      "kernel-inputs/K05-cueq-768/rank-0/norm.pt"
+    ],
+    "report": "results/K05.md"
+  },
+  {
+    "id": "K06",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "cuEq",
+    "crop": "640",
+    "rank": "0",
+    "window": "236",
+    "why": "Save attention, multiplication, normalization inputs for N06.",
+    "paths": [
+      "kernel-inputs/K06-cueq-640/rank-0/attention.pt",
+      "kernel-inputs/K06-cueq-640/rank-0/multiply.pt",
+      "kernel-inputs/K06-cueq-640/rank-0/norm.pt"
+    ],
+    "report": "results/K06.md"
+  },
+  {
+    "id": "K07",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "Native",
+    "crop": "384",
+    "rank": "0",
+    "window": "236",
+    "why": "Save attention, multiplication, normalization inputs for N07.",
+    "paths": [
+      "kernel-inputs/K07-native-384/rank-0/attention.pt",
+      "kernel-inputs/K07-native-384/rank-0/multiply.pt",
+      "kernel-inputs/K07-native-384/rank-0/norm.pt"
+    ],
+    "report": "results/K07.md"
+  },
+  {
+    "id": "K08",
+    "folder": "kernel-inputs",
+    "tool": "Kernel inputs",
+    "backend": "Triton",
+    "crop": "384",
+    "rank": "0",
+    "window": "236",
+    "why": "Save attention, multiplication, normalization inputs for N08.",
+    "paths": [
+      "kernel-inputs/K08-triton-384/rank-0/attention.pt",
+      "kernel-inputs/K08-triton-384/rank-0/multiply.pt",
+      "kernel-inputs/K08-triton-384/rank-0/norm.pt"
+    ],
+    "report": "results/K08.md"
+  },
+  {
+    "id": "T01",
+    "folder": "pytorch",
+    "tool": "PyTorch Profiler",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "236",
+    "why": "Training operators and CUDA kernels at the slow update.",
+    "paths": [
+      "pytorch/T01-cueq-384/rank-0/trace.json"
+    ],
+    "report": "results/T01.md"
+  },
+  {
+    "id": "T02",
+    "folder": "pytorch",
+    "tool": "PyTorch Profiler",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "source 0",
+    "window": "236 replay",
+    "why": "Replay the two K02 calls to examine tensor shapes and Python stacks.",
+    "paths": [
+      "pytorch/T02-isolated/attention.chrome.json",
+      "pytorch/T02-isolated/multiply.chrome.json"
+    ],
+    "report": "results/T02.md"
+  },
+  {
+    "id": "U01",
+    "folder": "cupti",
+    "tool": "CUDA activity",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "236–237",
+    "why": "Cross-check CUDA submissions, memory copies and kernel counts against S01.",
+    "paths": [
+      "cupti/U01-cueq-384/rank-0/activity/summary.json",
+      "cupti/U01-cueq-384/rank-0/activity/activity.tsv"
+    ],
+    "report": "results/U01.md"
+  },
+  {
+    "id": "L01",
+    "folder": "memory",
+    "tool": "GPU memory",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "0",
+    "window": "235–237",
+    "why": "Inspect allocator history around the neighboring updates.",
+    "paths": [
+      "memory/L01-cueq-768/rank-0/snapshot.pickle"
+    ],
+    "report": "results/L01.md"
+  },
+  {
+    "id": "L02",
+    "folder": "memory",
+    "tool": "GPU memory",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "235–237",
+    "why": "Inspect allocator history around the neighboring updates.",
+    "paths": [
+      "memory/L02-cueq-384/rank-0/snapshot.pickle"
+    ],
+    "report": "results/L02.md"
+  },
+  {
+    "id": "L03",
+    "folder": "memory",
+    "tool": "GPU memory",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "2",
+    "window": "244",
+    "why": "Compare rank 2 peak allocations at 640 and 768 tokens using L03 and L04.",
+    "paths": [
+      "memory/L03-cueq-768/rank-2/snapshot.pickle"
+    ],
+    "report": "results/L03.md"
+  },
+  {
+    "id": "L04",
+    "folder": "memory",
+    "tool": "GPU memory",
+    "backend": "cuEq",
+    "crop": "640",
+    "rank": "2",
+    "window": "244",
+    "why": "Compare rank 2 peak allocations at 640 and 768 tokens using L03 and L04.",
+    "paths": [
+      "memory/L04-cueq-640/rank-2/snapshot.pickle"
+    ],
+    "report": "results/L04.md"
+  },
+  {
+    "id": "P01",
+    "folder": "perf",
+    "tool": "Linux perf",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "232–238",
+    "why": "Compare CPU call stacks for the loader and trainer.",
+    "paths": [
+      "perf/P01-cueq-384/rank-0/worker.data",
+      "perf/P01-cueq-384/rank-0/trainer.data"
+    ],
+    "report": "results/P01.md"
+  },
+  {
+    "id": "I01",
+    "folder": "cprofile",
+    "tool": "Python cProfile",
+    "backend": "CPU",
+    "crop": "384",
+    "rank": "CPU",
+    "window": "236, 237, 242",
+    "why": "Inspect Python functions that prepare three inputs on the CPU.",
+    "paths": [
+      "cprofile/I01/236.pstats",
+      "cprofile/I01/237.pstats",
+      "cprofile/I01/242.pstats"
+    ],
+    "report": "results/I01.md"
+  },
+  {
+    "id": "H01",
+    "folder": "host-timing",
+    "tool": "CPU timing",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "0",
+    "window": "232–238",
+    "why": "Compare CPU time spent preparing data with time the trainer spent waiting.",
+    "paths": [
+      "host-timing/H01-cueq-384/rank-0/loader.jsonl",
+      "host-timing/H01-cueq-384/rank-0/trainer.jsonl"
+    ],
+    "report": "results/H01.md"
+  },
+  {
+    "id": "M01",
+    "folder": "markers",
+    "tool": "All-rank timeline",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Find the last process to reach gradient exchange in each update.",
+    "paths": [
+      "markers/exports/panel/M01-timeline.json"
+    ],
+    "report": "results/M01.md"
+  },
+  {
+    "id": "R01",
+    "folder": "input-replay",
+    "tool": "Batch delivery",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–244",
+    "why": "Regular batch delivery. Use as the baseline for R02.",
+    "paths": [
+      "input-replay/exports/panel/R01.json"
+    ],
+    "report": "results/R01-R02.md"
+  },
+  {
+    "id": "R02",
+    "folder": "input-replay",
+    "tool": "Batch delivery",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–244",
+    "why": "Batches prepared in advance. Include the preparation cost when comparing with R01.",
+    "paths": [
+      "input-replay/exports/panel/R02.json"
+    ],
+    "report": "results/R01-R02.md"
+  },
+  {
+    "id": "A1",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement A, launch 1. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/A1.json"
+    ],
+    "report": "results/A1.md"
+  },
+  {
+    "id": "A2",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "Native",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement A, launch 2. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/A2.json"
+    ],
+    "report": "results/A2.md"
+  },
+  {
+    "id": "A3",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "Triton",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement A, launch 3. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/A3.json"
+    ],
+    "report": "results/A3.md"
+  },
+  {
+    "id": "B1",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "Native",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement B, launch 1. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/B1.json"
+    ],
+    "report": "results/B1.md"
+  },
+  {
+    "id": "B2",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "Triton",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement B, launch 2. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/B2.json"
+    ],
+    "report": "results/B2.md"
+  },
+  {
+    "id": "B3",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement B, launch 3. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/B3.json"
+    ],
+    "report": "results/B3.md"
+  },
+  {
+    "id": "C1",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "Triton",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement C, launch 1. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/C1.json"
+    ],
+    "report": "results/C1.md"
+  },
+  {
+    "id": "C2",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement C, launch 2. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/C2.json"
+    ],
+    "report": "results/C2.md"
+  },
+  {
+    "id": "C3",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "Native",
+    "crop": "384",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement C, launch 3. Compare implementations at 384 tokens.",
+    "paths": [
+      "controls/exports/panel/C3.json"
+    ],
+    "report": "results/C3.md"
+  },
+  {
+    "id": "D1",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "640",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement D, launch 1. Compare crop limits with cuEq.",
+    "paths": [
+      "controls/exports/panel/D1.json"
+    ],
+    "report": "results/D1.md"
+  },
+  {
+    "id": "D2",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement D, launch 2. Compare crop limits with cuEq.",
+    "paths": [
+      "controls/exports/panel/D2.json"
+    ],
+    "report": "results/D2.md"
+  },
+  {
+    "id": "E1",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement E, launch 1. Compare crop limits with cuEq.",
+    "paths": [
+      "controls/exports/panel/E1.json"
+    ],
+    "report": "results/E1.md"
+  },
+  {
+    "id": "E2",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "640",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement E, launch 2. Compare crop limits with cuEq.",
+    "paths": [
+      "controls/exports/panel/E2.json"
+    ],
+    "report": "results/E2.md"
+  },
+  {
+    "id": "F1",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "640",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement F, launch 1. Compare crop limits with cuEq.",
+    "paths": [
+      "controls/exports/panel/F1.json"
+    ],
+    "report": "results/F1.md"
+  },
+  {
+    "id": "F2",
+    "folder": "controls",
+    "tool": "Clean training timings",
+    "backend": "cuEq",
+    "crop": "768",
+    "rank": "all",
+    "window": "221–400",
+    "why": "Placement F, launch 2. Compare crop limits with cuEq.",
+    "paths": [
+      "controls/exports/panel/F2.json"
+    ],
+    "report": "results/F2.md"
+  }
+]

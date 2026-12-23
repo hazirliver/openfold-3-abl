@@ -68,6 +68,7 @@ if __name__ == "__main__":
     run("second_reader", "--check")
     run("check_headlines", "--check")
     run("synthesis")
+    run("catalogue")
     run("stacks")
     for folder in ("reports", "results"):
         for path in (ROOT / folder).glob("*.md"):
