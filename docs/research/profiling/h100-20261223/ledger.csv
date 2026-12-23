@@ -1,0 +1,43 @@
+id,state,allocated_gpu_hours,detail
+local,verified,0,Upstream HEAD matches and historical exports present
+history,running,0,Reconcile pilot timing with summary and compare adjacent windows
+controls,planned,0,Three rounds estimated at 82 H100-hours excluding diagnostics
+trace,planned,0,Check worker permissions then validate one cuEq 384 window before expanding
+panel,verified,0,Worker regenerated exact pilot report including CPU audits and matched parent and runtime
+smoke1,partial,,Torch memory and ncu passed. Unsupported NCCL flag and missing cupti Python module
+smoke2,verified,,Nsight SQLite parsed with CUDA NVTX OSRT
+C01,running,,Clean 384 cuEq
+M01,running,,384 all-rank markers
+history,verified,0,Second reader checked all three questions
+features,verified,0,Full checksum pass
+smoke3,verified,,Standalone CUPTI and private perf validated
+S01,partial,,Captured 233-237. Postcheck failed on relative audit path
+S01-recheck,verified,0,352 samples passed from campaign with correct audit location
+I01,verified,0,Restored CPU loader through 242 with cProfile on three draws
+U01,verified,,Standalone activity with zero drops on updates 236 and 237
+H01,verified,,Process scheduler statistics through 244
+T01,verified,,Trace and four operator tables retained. Rendering distorted 237
+perf1,failed,0,Initial binary missing dependencies
+perf2,verified,0,Process samples and PMU counters usable after staging libraries
+P01,verified,,Trainer and worker stacks decoded without reported loss
+S02-S07,verified,,Six matching windows validated including rank 1 and the later interval
+L01-L02,partial,,Early snapshots missed the large allocation
+early-read,failed,0,Counter file was still being produced
+R01-R02,verified,,Ready batches and baseline same placement through update 244
+K01-K08,verified,,Rank 0 case capture through 244
+N01-N08,verified,,Isolated counters parsed from eight replay jobs
+peak-error,failed,0,Initial reconstruction disagreed on rounded sizes
+L03-L04,verified,,Targeted capture at 244 checked using address history
+dims-error,failed,0,Early marker capture lacked sample dimensions
+dims,verified,0,Compared audited S01 and S06 loader dimensions
+T02,verified,,Shape and Python frame pass on 768 isolated calls
+events,partial,0,All rank 0 waits joined. Rank 1 device mismatch retained
+controls,running,,Ten controls complete. Final five still in flight
+controls,verified,,All 15 Slurm jobs completed after stock verification and audit
+panel,running,0,Check metrics and ordered placement across all arms
+panel,verified,0,Matched all nine ordered device pairs and 15 clean controls
+accounting,failed,0,Initial resource export expected final filenames for partial metrics
+accounting-retry,verified,0,Read partial metrics and reconciled ordered identities
+independent,verified,0,Second reader confirmed all ratios and GPU coverage
+archive,planned,0,Verify hashes on a second worker after sealing
+archive,verified,0,Second worker independently read 4513 files and 19 symlinks with zero mismatches

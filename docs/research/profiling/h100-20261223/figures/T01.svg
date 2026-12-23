@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="296" viewBox="0 0 960 296" role="img">
+<title>T01 · Rank 0 self CUDA time by ATen operator, ms</title>
+<rect width="960" height="296" fill="#f7fafb"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#152f43">
+<text x="20" y="33" font-size="19" font-weight="bold">T01 · Rank 0 self CUDA time by ATen operator, ms</text>
+<text x="20" y="70" font-size="15">aten::copy_</text><rect x="253" y="52" width="535.00" height="24" rx="2" fill="#137a77"/><text x="935" y="70" text-anchor="end" font-size="15">659.348</text>
+<text x="20" y="110" font-size="15">aten::mm</text><rect x="253" y="92" width="333.00" height="24" rx="2" fill="#43659b"/><text x="935" y="110" text-anchor="end" font-size="15">410.403</text>
+<text x="20" y="150" font-size="15">aten::mul</text><rect x="253" y="132" width="331.13" height="24" rx="2" fill="#137a77"/><text x="935" y="150" text-anchor="end" font-size="15">408.099</text>
+<text x="20" y="190" font-size="15">aten::native_layer_norm</text><rect x="253" y="172" width="314.85" height="24" rx="2" fill="#43659b"/><text x="935" y="190" text-anchor="end" font-size="15">388.026</text>
+<text x="20" y="230" font-size="15">aten::add</text><rect x="253" y="212" width="134.34" height="24" rx="2" fill="#137a77"/><text x="935" y="230" text-anchor="end" font-size="15">165.569</text>
+<text x="20" y="270" font-size="15">aten::add_</text><rect x="253" y="252" width="93.70" height="24" rx="2" fill="#43659b"/><text x="935" y="270" text-anchor="end" font-size="15">115.473</text>
+</g></svg>

@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="425" viewBox="0 0 960 425" role="img">
+<title>P01 · Rank 0 trainer · 2,176 sampled stacks</title>
+<rect width="960" height="425" fill="#f7fafb"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#152f43">
+<text x="20" y="33" font-size="19" font-weight="bold">P01 · Rank 0 trainer · 2,176 sampled stacks</text>
+<text x="20" y="59" font-size="14">Roots below · Width counts samples · Consecutive repeats folded · First 14 frames</text>
+<rect x="20.00" y="353" width="718.45" height="20" fill="#d4dce1"><title>unresolved · 1700 samples</title></rect>
+<text x="23.00" y="368" font-family="monospace" font-size="12">unresolved</text>
+<rect x="20.00" y="332" width="207.71" height="20" fill="#f6d599"><title>cudaStreamSynchronize · 492 samples</title></rect>
+<text x="23.00" y="347" font-family="monospace" font-size="12">cudaStreamSynchronize</text>
+<rect x="20.00" y="311" width="207.71" height="20" fill="#d4dce1"><title>unresolved · 492 samples</title></rect>
+<text x="23.00" y="326" font-family="monospace" font-size="12">unresolved</text>
+<rect x="20.00" y="290" width="207.71" height="20" fill="#f2a371"><title>cuStreamSynchronize · 492 samples</title></rect>
+<text x="23.00" y="305" font-family="monospace" font-size="12">cuStreamSynchronize</text>
+<rect x="20.00" y="269" width="207.71" height="20" fill="#d4dce1"><title>unresolved · 492 samples</title></rect>
+<text x="23.00" y="284" font-family="monospace" font-size="12">unresolved</text>
+<rect x="228.01" y="332" width="95.67" height="20" fill="#f6d599"><title>void · 227 samples</title></rect>
+<text x="231.01" y="347" font-family="monospace" font-size="12">void</text>
+<rect x="228.01" y="311" width="70.73" height="20" fill="#fac16c"><title>cudaLaunchKernel · 168 samples</title></rect>
+<text x="231.01" y="326" font-family="monospace" font-size="12">cudaLau…</text>
+<rect x="228.01" y="290" width="70.73" height="20" fill="#d4dce1"><title>unresolved · 168 samples</title></rect>
+<text x="231.01" y="305" font-family="monospace" font-size="12">unresol…</text>
+<rect x="228.01" y="269" width="66.92" height="20" fill="#f6d599"><title>cuLaunchKernel · 159 samples</title></rect>
+<text x="231.01" y="284" font-family="monospace" font-size="12">cuLaunc…</text>
+<rect x="228.01" y="248" width="66.92" height="20" fill="#d4dce1"><title>unresolved · 159 samples</title></rect>
+<text x="231.01" y="263" font-family="monospace" font-size="12">unresol…</text>
+<rect x="228.01" y="227" width="9.42" height="20" fill="#f2a371"><title>__sched_yield · 23 samples</title></rect>
+<rect x="228.01" y="206" width="9.00" height="20" fill="#f6d599"><title>entry_SYSCALL_64_after_hwframe · 22 samples</title></rect>
+<rect x="228.01" y="185" width="9.00" height="20" fill="#fac16c"><title>do_syscall_64 · 22 samples</title></rect>
+<rect x="228.01" y="164" width="7.73" height="20" fill="#f2a371"><title>x64_sys_call · 19 samples</title></rect>
+<rect x="228.01" y="143" width="7.73" height="20" fill="#f6d599"><title>__x64_sys_sched_yield · 19 samples</title></rect>
+<rect x="228.01" y="122" width="7.73" height="20" fill="#fac16c"><title>do_sched_yield · 19 samples</title></rect>
+<rect x="228.01" y="101" width="7.31" height="20" fill="#f2a371"><title>schedule · 18 samples</title></rect>
+<rect x="228.01" y="80" width="7.31" height="20" fill="#f6d599"><title>__schedule · 18 samples</title></rect>
+<rect x="299.04" y="311" width="4.35" height="20" fill="#fac16c"><title>cublasGemmStridedBatchedEx · 11 samples</title></rect>
+<rect x="299.04" y="290" width="4.35" height="20" fill="#d4dce1"><title>unresolved · 11 samples</title></rect>
+<rect x="299.04" y="269" width="3.93" height="20" fill="#f6d599"><title>cublasLtTSTMatmul · 10 samples</title></rect>
+<rect x="299.04" y="248" width="3.93" height="20" fill="#d4dce1"><title>unresolved · 10 samples</title></rect>
+<rect x="299.04" y="227" width="1.39" height="20" fill="#f2a371"><title>cuLaunchKernelEx · 4 samples</title></rect>
+<rect x="299.04" y="206" width="1.39" height="20" fill="#d4dce1"><title>unresolved · 4 samples</title></rect>
+<rect x="300.74" y="227" width="0.97" height="20" fill="#f2a371"><title>sprintf · 3 samples</title></rect>
+<rect x="300.74" y="206" width="0.97" height="20" fill="#f6d599"><title>__vsprintf_internal · 3 samples</title></rect>
+<rect x="300.74" y="185" width="0.97" height="20" fill="#fac16c"><title>__printf_buffer · 3 samples</title></rect>
+<rect x="300.74" y="164" width="0.97" height="20" fill="#f2a371"><title>printf_positional · 3 samples</title></rect>
+<rect x="300.74" y="143" width="0.97" height="20" fill="#f6d599"><title>__libc_scratch_buffer_grow_preserve · 3 samples</title></rect>
+<rect x="300.74" y="122" width="0.97" height="20" fill="#fac16c"><title>malloc · 3 samples</title></rect>
+<rect x="300.74" y="101" width="0.97" height="20" fill="#f2a371"><title>_int_malloc · 3 samples</title></rect>
+<rect x="300.74" y="80" width="0.97" height="20" fill="#f6d599"><title>malloc_consolidate · 3 samples</title></rect>
+<rect x="303.69" y="311" width="3.93" height="20" fill="#d4dce1"><title>unresolved · 10 samples</title></rect>
+<rect x="307.92" y="311" width="1.81" height="20" fill="#fac16c"><title>cudaMemsetAsync · 5 samples</title></rect>
+<rect x="307.92" y="290" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="307.92" y="269" width="1.81" height="20" fill="#f6d599"><title>cuMemsetD8Async · 5 samples</title></rect>
+<rect x="307.92" y="248" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="310.04" y="311" width="1.39" height="20" fill="#fac16c"><title>cudaStreamSynchronize · 4 samples</title></rect>
+<rect x="310.04" y="290" width="1.39" height="20" fill="#d4dce1"><title>unresolved · 4 samples</title></rect>
+<rect x="310.04" y="269" width="1.39" height="20" fill="#f6d599"><title>cuStreamSynchronize · 4 samples</title></rect>
+<rect x="310.04" y="248" width="1.39" height="20" fill="#d4dce1"><title>unresolved · 4 samples</title></rect>
+<rect x="311.73" y="311" width="0.97" height="20" fill="#fac16c"><title>cudaError · 3 samples</title></rect>
+<rect x="311.73" y="290" width="0.97" height="20" fill="#f2a371"><title>cudaLaunchKernel · 3 samples</title></rect>
+<rect x="311.73" y="269" width="0.97" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="311.73" y="248" width="0.97" height="20" fill="#fac16c"><title>cuLaunchKernel · 3 samples</title></rect>
+<rect x="311.73" y="227" width="0.97" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="323.99" y="332" width="80.45" height="20" fill="#f6d599"><title>pybind11::object · 191 samples</title></rect>
+<text x="326.99" y="347" font-family="monospace" font-size="12">pybind11…</text>
+<rect x="323.99" y="311" width="78.76" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 187 samples</title></rect>
+<text x="326.99" y="326" font-family="monospace" font-size="12">_PyEval_…</text>
+<rect x="323.99" y="290" width="31.83" height="20" fill="#f2a371"><title>_PyObject_MakeTpCall · 76 samples</title></rect>
+<rect x="323.99" y="269" width="27.18" height="20" fill="#f6d599"><title>type_call · 65 samples</title></rect>
+<rect x="323.99" y="248" width="25.07" height="20" fill="#fac16c"><title>slot_tp_init · 60 samples</title></rect>
+<rect x="323.99" y="227" width="25.07" height="20" fill="#f2a371"><title>_PyObject_Call_Prepend · 60 samples</title></rect>
+<rect x="323.99" y="206" width="19.57" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 47 samples</title></rect>
+<rect x="323.99" y="185" width="16.61" height="20" fill="#fac16c"><title>_PyObject_MakeTpCall · 40 samples</title></rect>
+<rect x="323.99" y="164" width="9.85" height="20" fill="#f2a371"><title>type_call · 24 samples</title></rect>
+<rect x="323.99" y="143" width="9.85" height="20" fill="#f6d599"><title>odict_init · 24 samples</title></rect>
+<rect x="323.99" y="122" width="9.85" height="20" fill="#fac16c"><title>mutablemapping_update · 24 samples</title></rect>
+<rect x="323.99" y="101" width="9.85" height="20" fill="#f2a371"><title>mutablemapping_update_arg · 24 samples</title></rect>
+<rect x="323.99" y="80" width="9.85" height="20" fill="#f6d599"><title>mutablemapping_add_pairs · 24 samples</title></rect>
+<rect x="334.14" y="164" width="6.04" height="20" fill="#f2a371"><title>slot_tp_call · 15 samples</title></rect>
+<rect x="334.14" y="143" width="6.04" height="20" fill="#f6d599"><title>_PyObject_Call_Prepend · 15 samples</title></rect>
+<rect x="334.14" y="122" width="4.77" height="20" fill="#fac16c"><title>_PyEval_Vector · 12 samples</title></rect>
+<rect x="334.14" y="101" width="4.77" height="20" fill="#f2a371"><title>_PyThreadState_PushFrame · 12 samples</title></rect>
+<rect x="334.14" y="80" width="4.35" height="20" fill="#f6d599"><title>_PyMem_ArenaAlloc · 11 samples</title></rect>
+<rect x="339.21" y="122" width="0.97" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 3 samples</title></rect>
+<rect x="340.90" y="185" width="1.39" height="20" fill="#fac16c"><title>__munmap · 4 samples</title></rect>
+<rect x="340.90" y="164" width="0.97" height="20" fill="#f2a371"><title>entry_SYSCALL_64_after_hwframe · 3 samples</title></rect>
+<rect x="340.90" y="143" width="0.97" height="20" fill="#f6d599"><title>do_syscall_64 · 3 samples</title></rect>
+<rect x="340.90" y="122" width="0.97" height="20" fill="#fac16c"><title>x64_sys_call · 3 samples</title></rect>
+<rect x="340.90" y="101" width="0.97" height="20" fill="#f2a371"><title>__x64_sys_munmap · 3 samples</title></rect>
+<rect x="340.90" y="80" width="0.97" height="20" fill="#f6d599"><title>__vm_munmap · 3 samples</title></rect>
+<rect x="343.86" y="206" width="3.93" height="20" fill="#f6d599"><title>_PyEval_Vector · 10 samples</title></rect>
+<rect x="343.86" y="185" width="3.51" height="20" fill="#fac16c"><title>_PyThreadState_PushFrame · 9 samples</title></rect>
+<rect x="343.86" y="164" width="3.08" height="20" fill="#f2a371"><title>_PyMem_ArenaAlloc · 8 samples</title></rect>
+<rect x="343.86" y="143" width="3.08" height="20" fill="#f6d599"><title>__mmap · 8 samples</title></rect>
+<rect x="343.86" y="122" width="3.08" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 8 samples</title></rect>
+<rect x="343.86" y="101" width="3.08" height="20" fill="#f2a371"><title>do_syscall_64 · 8 samples</title></rect>
+<rect x="343.86" y="80" width="3.08" height="20" fill="#f6d599"><title>x64_sys_call · 8 samples</title></rect>
+<rect x="349.36" y="248" width="0.97" height="20" fill="#fac16c"><title>slot_tp_new · 3 samples</title></rect>
+<rect x="349.36" y="227" width="0.97" height="20" fill="#f2a371"><title>_PyObject_Call_Prepend · 3 samples</title></rect>
+<rect x="351.47" y="269" width="2.66" height="20" fill="#f6d599"><title>slot_tp_call · 7 samples</title></rect>
+<rect x="351.47" y="248" width="2.66" height="20" fill="#fac16c"><title>_PyObject_Call_Prepend · 7 samples</title></rect>
+<rect x="351.47" y="227" width="2.24" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 6 samples</title></rect>
+<rect x="356.12" y="290" width="13.23" height="20" fill="#f2a371"><title>PyObject_Call · 32 samples</title></rect>
+<rect x="356.12" y="269" width="13.23" height="20" fill="#f6d599"><title>method_vectorcall · 32 samples</title></rect>
+<rect x="356.12" y="248" width="11.54" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 28 samples</title></rect>
+<rect x="356.12" y="227" width="3.08" height="20" fill="#f2a371"><title>PyObject_Call · 8 samples</title></rect>
+<rect x="356.12" y="206" width="3.08" height="20" fill="#f6d599"><title>slot_tp_call · 8 samples</title></rect>
+<rect x="356.12" y="185" width="3.08" height="20" fill="#fac16c"><title>_PyObject_Call_Prepend · 8 samples</title></rect>
+<rect x="356.12" y="164" width="3.08" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 8 samples</title></rect>
+<rect x="356.12" y="143" width="2.24" height="20" fill="#f6d599"><title>_PyEvalFramePushAndInit · 6 samples</title></rect>
+<rect x="356.12" y="122" width="2.24" height="20" fill="#fac16c"><title>_PyThreadState_PushFrame · 6 samples</title></rect>
+<rect x="356.12" y="101" width="1.39" height="20" fill="#f2a371"><title>_PyMem_ArenaAlloc · 4 samples</title></rect>
+<rect x="356.12" y="80" width="1.39" height="20" fill="#f6d599"><title>__mmap · 4 samples</title></rect>
+<rect x="359.50" y="227" width="0.97" height="20" fill="#f2a371"><title>_PyEvalFrameClearAndPop · 3 samples</title></rect>
+<rect x="359.50" y="206" width="0.97" height="20" fill="#f6d599"><title>_PyFrame_ClearExceptCode · 3 samples</title></rect>
+<rect x="360.77" y="227" width="0.97" height="20" fill="#f2a371"><title>_PyObject_MakeTpCall · 3 samples</title></rect>
+<rect x="360.77" y="206" width="0.97" height="20" fill="#f6d599"><title>slot_tp_call · 3 samples</title></rect>
+<rect x="360.77" y="185" width="0.97" height="20" fill="#fac16c"><title>_PyObject_Call_Prepend · 3 samples</title></rect>
+<rect x="360.77" y="164" width="0.97" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 3 samples</title></rect>
+<rect x="367.96" y="248" width="0.97" height="20" fill="#fac16c"><title>_PyEval_Vector · 3 samples</title></rect>
+<rect x="369.65" y="290" width="6.89" height="20" fill="#f2a371"><title>method_vectorcall · 17 samples</title></rect>
+<rect x="369.65" y="269" width="6.89" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 17 samples</title></rect>
+<rect x="369.65" y="248" width="4.77" height="20" fill="#fac16c"><title>PyObject_Call · 12 samples</title></rect>
+<rect x="369.65" y="227" width="4.77" height="20" fill="#f2a371"><title>cfunction_call · 12 samples</title></rect>
+<rect x="369.65" y="206" width="4.77" height="20" fill="#d4dce1"><title>unresolved · 12 samples</title></rect>
+<rect x="369.65" y="185" width="3.93" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 10 samples</title></rect>
+<rect x="374.72" y="248" width="0.97" height="20" fill="#fac16c"><title>PySequence_Tuple · 3 samples</title></rect>
+<rect x="376.84" y="290" width="6.04" height="20" fill="#f2a371"><title>_PyEvalFramePushAndInit · 15 samples</title></rect>
+<rect x="376.84" y="269" width="4.77" height="20" fill="#f6d599"><title>_PyThreadState_PushFrame · 12 samples</title></rect>
+<rect x="376.84" y="248" width="4.35" height="20" fill="#fac16c"><title>_PyMem_ArenaAlloc · 11 samples</title></rect>
+<rect x="376.84" y="227" width="4.35" height="20" fill="#f2a371"><title>__mmap · 11 samples</title></rect>
+<rect x="376.84" y="206" width="4.35" height="20" fill="#f6d599"><title>entry_SYSCALL_64_after_hwframe · 11 samples</title></rect>
+<rect x="376.84" y="185" width="4.35" height="20" fill="#fac16c"><title>do_syscall_64 · 11 samples</title></rect>
+<rect x="376.84" y="164" width="4.35" height="20" fill="#f2a371"><title>x64_sys_call · 11 samples</title></rect>
+<rect x="376.84" y="143" width="4.35" height="20" fill="#f6d599"><title>__x64_sys_mmap · 11 samples</title></rect>
+<rect x="376.84" y="122" width="4.35" height="20" fill="#fac16c"><title>ksys_mmap_pgoff · 11 samples</title></rect>
+<rect x="376.84" y="101" width="4.35" height="20" fill="#f2a371"><title>vm_mmap_pgoff · 11 samples</title></rect>
+<rect x="376.84" y="80" width="4.35" height="20" fill="#f6d599"><title>do_mmap · 11 samples</title></rect>
+<rect x="381.91" y="269" width="0.97" height="20" fill="#f6d599"><title>initialize_locals · 3 samples</title></rect>
+<rect x="383.18" y="290" width="1.81" height="20" fill="#f2a371"><title>PyObject_Vectorcall · 5 samples</title></rect>
+<rect x="383.18" y="269" width="0.97" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="385.29" y="290" width="0.97" height="20" fill="#f2a371"><title>_PyObject_GetMethod · 3 samples</title></rect>
+<rect x="386.56" y="290" width="0.97" height="20" fill="#f2a371"><title>_PyEvalFrameClearAndPop · 3 samples</title></rect>
+<rect x="386.56" y="269" width="0.97" height="20" fill="#f6d599"><title>_PyFrame_ClearExceptCode · 3 samples</title></rect>
+<rect x="387.83" y="290" width="0.97" height="20" fill="#f2a371"><title>PyObject_GetAttr · 3 samples</title></rect>
+<rect x="404.74" y="332" width="52.13" height="20" fill="#f6d599"><title>PyObject_CallFunctionObjArgs · 124 samples</title></rect>
+<text x="407.74" y="347" font-family="monospace" font-size="12">PyObj…</text>
+<rect x="404.74" y="311" width="51.70" height="20" fill="#fac16c"><title>object_vacall · 123 samples</title></rect>
+<text x="407.74" y="326" font-family="monospace" font-size="12">objec…</text>
+<rect x="404.74" y="290" width="50.44" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 120 samples</title></rect>
+<text x="407.74" y="305" font-family="monospace" font-size="12">_PyE…</text>
+<rect x="404.74" y="269" width="20.84" height="20" fill="#f6d599"><title>PyObject_Call · 50 samples</title></rect>
+<rect x="404.74" y="248" width="20.42" height="20" fill="#fac16c"><title>partial_call · 49 samples</title></rect>
+<rect x="404.74" y="227" width="20.42" height="20" fill="#f2a371"><title>PyObject_Call · 49 samples</title></rect>
+<rect x="404.74" y="206" width="19.57" height="20" fill="#f6d599"><title>slot_tp_call · 47 samples</title></rect>
+<rect x="404.74" y="185" width="19.57" height="20" fill="#fac16c"><title>_PyObject_Call_Prepend · 47 samples</title></rect>
+<rect x="404.74" y="164" width="19.57" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 47 samples</title></rect>
+<rect x="404.74" y="143" width="19.57" height="20" fill="#f6d599"><title>PyObject_Call · 47 samples</title></rect>
+<rect x="404.74" y="122" width="19.57" height="20" fill="#fac16c"><title>method_vectorcall · 47 samples</title></rect>
+<rect x="404.74" y="101" width="19.57" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 47 samples</title></rect>
+<rect x="404.74" y="80" width="19.15" height="20" fill="#f6d599"><title>PyObject_Call · 46 samples</title></rect>
+<rect x="425.88" y="269" width="7.73" height="20" fill="#f6d599"><title>_Py_HandlePending · 19 samples</title></rect>
+<rect x="425.88" y="248" width="7.73" height="20" fill="#fac16c"><title>_Py_RunGC · 19 samples</title></rect>
+<rect x="425.88" y="227" width="7.73" height="20" fill="#f2a371"><title>gc_collect_main · 19 samples</title></rect>
+<rect x="425.88" y="206" width="0.97" height="20" fill="#f6d599"><title>visit_decref · 3 samples</title></rect>
+<rect x="433.92" y="269" width="3.08" height="20" fill="#f6d599"><title>method_vectorcall · 8 samples</title></rect>
+<rect x="433.92" y="248" width="3.08" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 8 samples</title></rect>
+<rect x="433.92" y="227" width="0.97" height="20" fill="#f2a371"><title>_PyObject_MakeTpCall · 3 samples</title></rect>
+<rect x="433.92" y="206" width="0.97" height="20" fill="#f6d599"><title>type_call · 3 samples</title></rect>
+<rect x="435.18" y="227" width="0.97" height="20" fill="#f2a371"><title>builtin_next · 3 samples</title></rect>
+<rect x="435.18" y="206" width="0.97" height="20" fill="#f6d599"><title>gen_iternext · 3 samples</title></rect>
+<rect x="435.18" y="185" width="0.97" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 3 samples</title></rect>
+<rect x="437.30" y="269" width="2.24" height="20" fill="#f6d599"><title>_PyObject_MakeTpCall · 6 samples</title></rect>
+<rect x="437.30" y="248" width="1.81" height="20" fill="#fac16c"><title>type_call · 5 samples</title></rect>
+<rect x="437.30" y="227" width="0.97" height="20" fill="#f2a371"><title>slot_tp_init · 3 samples</title></rect>
+<rect x="437.30" y="206" width="0.97" height="20" fill="#f6d599"><title>_PyObject_Call_Prepend · 3 samples</title></rect>
+<rect x="439.83" y="269" width="0.97" height="20" fill="#f6d599"><title>PyObject_RichCompare · 3 samples</title></rect>
+<rect x="439.83" y="248" width="0.97" height="20" fill="#fac16c"><title>dict_richcompare · 3 samples</title></rect>
+<rect x="441.10" y="269" width="0.97" height="20" fill="#f6d599"><title>PyObject_Vectorcall · 3 samples</title></rect>
+<rect x="442.37" y="269" width="0.97" height="20" fill="#f6d599"><title>_PyDict_FromItems · 3 samples</title></rect>
+<rect x="442.37" y="248" width="0.97" height="20" fill="#fac16c"><title>insert_to_emptydict · 3 samples</title></rect>
+<rect x="457.17" y="332" width="15.34" height="20" fill="#f6d599"><title>operator · 37 samples</title></rect>
+<rect x="457.17" y="311" width="13.23" height="20" fill="#fac16c"><title>malloc · 32 samples</title></rect>
+<rect x="457.17" y="290" width="8.58" height="20" fill="#f2a371"><title>_int_malloc · 21 samples</title></rect>
+<rect x="457.17" y="269" width="3.93" height="20" fill="#f6d599"><title>unlink_chunk.isra.0 · 10 samples</title></rect>
+<rect x="472.81" y="332" width="10.69" height="20" fill="#f6d599"><title>cudaMemcpyAsync · 26 samples</title></rect>
+<rect x="472.81" y="311" width="10.69" height="20" fill="#d4dce1"><title>unresolved · 26 samples</title></rect>
+<rect x="472.81" y="290" width="5.62" height="20" fill="#f2a371"><title>cuMemcpyDtoDAsync_v2 · 14 samples</title></rect>
+<rect x="472.81" y="269" width="5.62" height="20" fill="#d4dce1"><title>unresolved · 14 samples</title></rect>
+<rect x="478.73" y="290" width="2.66" height="20" fill="#f2a371"><title>cuMemcpyDtoHAsync_v2 · 7 samples</title></rect>
+<rect x="478.73" y="269" width="2.66" height="20" fill="#d4dce1"><title>unresolved · 7 samples</title></rect>
+<rect x="481.69" y="290" width="1.39" height="20" fill="#f2a371"><title>cuMemcpyHtoDAsync_v2 · 4 samples</title></rect>
+<rect x="481.69" y="269" width="1.39" height="20" fill="#d4dce1"><title>unresolved · 4 samples</title></rect>
+<rect x="483.81" y="332" width="10.27" height="20" fill="#f6d599"><title>cudaGetDevice · 25 samples</title></rect>
+<rect x="483.81" y="311" width="9.85" height="20" fill="#d4dce1"><title>unresolved · 24 samples</title></rect>
+<rect x="483.81" y="290" width="3.08" height="20" fill="#f2a371"><title>cuCtxGetDevice · 8 samples</title></rect>
+<rect x="483.81" y="269" width="2.66" height="20" fill="#d4dce1"><title>unresolved · 7 samples</title></rect>
+<rect x="494.37" y="332" width="4.77" height="20" fill="#f6d599"><title>_int_free · 12 samples</title></rect>
+<rect x="494.37" y="311" width="0.97" height="20" fill="#fac16c"><title>_int_free_merge_chunk · 3 samples</title></rect>
+<rect x="499.45" y="332" width="4.77" height="20" fill="#f6d599"><title>bool · 12 samples</title></rect>
+<rect x="499.45" y="311" width="3.51" height="20" fill="#fac16c"><title>cublasLtMatmul · 9 samples</title></rect>
+<rect x="499.45" y="290" width="3.51" height="20" fill="#d4dce1"><title>unresolved · 9 samples</title></rect>
+<rect x="504.52" y="332" width="3.51" height="20" fill="#f6d599"><title>PyObject_IsInstance · 9 samples</title></rect>
+<rect x="504.52" y="311" width="0.97" height="20" fill="#fac16c"><title>PyObject_CallOneArg · 3 samples</title></rect>
+<rect x="508.33" y="332" width="3.08" height="20" fill="#f6d599"><title>cuDevicePrimaryCtxGetState · 8 samples</title></rect>
+<rect x="508.33" y="311" width="2.66" height="20" fill="#d4dce1"><title>unresolved · 7 samples</title></rect>
+<rect x="511.71" y="332" width="2.24" height="20" fill="#f6d599"><title>at::Tensor · 6 samples</title></rect>
+<rect x="511.71" y="311" width="0.97" height="20" fill="#fac16c"><title>operator · 3 samples</title></rect>
+<rect x="511.71" y="290" width="0.97" height="20" fill="#f2a371"><title>malloc · 3 samples</title></rect>
+<rect x="514.25" y="332" width="1.81" height="20" fill="#f6d599"><title>PyEval_SaveThread · 5 samples</title></rect>
+<rect x="514.25" y="311" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="516.36" y="332" width="1.81" height="20" fill="#f6d599"><title>PyEval_AcquireThread · 5 samples</title></rect>
+<rect x="516.36" y="311" width="1.39" height="20" fill="#fac16c"><title>take_gil · 4 samples</title></rect>
+<rect x="516.36" y="290" width="1.39" height="20" fill="#d4dce1"><title>unresolved · 4 samples</title></rect>
+<rect x="518.47" y="332" width="1.81" height="20" fill="#f6d599"><title>asm_sysvec_apic_timer_interrupt · 5 samples</title></rect>
+<rect x="518.47" y="311" width="1.81" height="20" fill="#fac16c"><title>sysvec_apic_timer_interrupt · 5 samples</title></rect>
+<rect x="518.47" y="290" width="1.81" height="20" fill="#f2a371"><title>irq_exit_rcu · 5 samples</title></rect>
+<rect x="518.47" y="269" width="1.81" height="20" fill="#f6d599"><title>__irq_exit_rcu · 5 samples</title></rect>
+<rect x="518.47" y="248" width="1.81" height="20" fill="#fac16c"><title>handle_softirqs · 5 samples</title></rect>
+<rect x="520.59" y="332" width="1.81" height="20" fill="#f6d599"><title>cuLaunchKernelEx · 5 samples</title></rect>
+<rect x="520.59" y="311" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="522.70" y="332" width="1.81" height="20" fill="#f6d599"><title>__tls_get_addr · 5 samples</title></rect>
+<rect x="524.82" y="332" width="1.39" height="20" fill="#f6d599"><title>PyNumber_Index · 4 samples</title></rect>
+<rect x="524.82" y="311" width="1.39" height="20" fill="#fac16c"><title>PyErr_Format · 4 samples</title></rect>
+<rect x="524.82" y="290" width="0.97" height="20" fill="#f2a371"><title>PyUnicode_FromFormatV · 3 samples</title></rect>
+<rect x="526.51" y="332" width="1.39" height="20" fill="#f6d599"><title>PyObject_CallMethod · 4 samples</title></rect>
+<rect x="526.51" y="311" width="0.97" height="20" fill="#fac16c"><title>method_vectorcall · 3 samples</title></rect>
+<rect x="526.51" y="290" width="0.97" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 3 samples</title></rect>
+<rect x="528.20" y="332" width="1.39" height="20" fill="#f6d599"><title>_PyObject_GenericGetAttrWithDict · 4 samples</title></rect>
+<rect x="529.89" y="332" width="1.39" height="20" fill="#f6d599"><title>PyObject_CallOneArg · 4 samples</title></rect>
+<rect x="529.89" y="311" width="1.39" height="20" fill="#fac16c"><title>_PyObject_MakeTpCall · 4 samples</title></rect>
+<rect x="529.89" y="290" width="1.39" height="20" fill="#f2a371"><title>slot_tp_call · 4 samples</title></rect>
+<rect x="529.89" y="269" width="0.97" height="20" fill="#f6d599"><title>_PyObject_Call_Prepend · 3 samples</title></rect>
+<rect x="531.58" y="332" width="0.97" height="20" fill="#f6d599"><title>PyImport_ImportModule · 3 samples</title></rect>
+<rect x="531.58" y="311" width="0.97" height="20" fill="#fac16c"><title>PyImport_Import · 3 samples</title></rect>
+<rect x="531.58" y="290" width="0.97" height="20" fill="#f2a371"><title>PyObject_CallFunction · 3 samples</title></rect>
+<rect x="531.58" y="269" width="0.97" height="20" fill="#f6d599"><title>cfunction_vectorcall_FASTCALL_KEYWORDS · 3 samples</title></rect>
+<rect x="532.85" y="332" width="0.97" height="20" fill="#f6d599"><title>PyType_GenericAlloc · 3 samples</title></rect>
+<rect x="532.85" y="311" width="0.97" height="20" fill="#fac16c"><title>PyObject_Malloc · 3 samples</title></rect>
+<rect x="534.12" y="332" width="0.97" height="20" fill="#f6d599"><title>PyEval_RestoreThread · 3 samples</title></rect>
+<rect x="534.12" y="311" width="0.97" height="20" fill="#fac16c"><title>take_gil · 3 samples</title></rect>
+<rect x="535.39" y="332" width="0.97" height="20" fill="#f6d599"><title>method_vectorcall · 3 samples</title></rect>
+<rect x="535.39" y="311" width="0.97" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 3 samples</title></rect>
+<rect x="536.65" y="332" width="0.97" height="20" fill="#f6d599"><title>cudaLaunchKernel · 3 samples</title></rect>
+<rect x="738.75" y="353" width="123.58" height="20" fill="#f2a371"><title>_start · 293 samples</title></rect>
+<text x="741.75" y="368" font-family="monospace" font-size="12">_start</text>
+<rect x="738.75" y="332" width="123.58" height="20" fill="#d4dce1"><title>unresolved · 293 samples</title></rect>
+<text x="741.75" y="347" font-family="monospace" font-size="12">unresolved</text>
+<rect x="738.75" y="311" width="123.58" height="20" fill="#fac16c"><title>__libc_start_call_main · 293 samples</title></rect>
+<text x="741.75" y="326" font-family="monospace" font-size="12">__libc_start_c…</text>
+<rect x="738.75" y="290" width="123.58" height="20" fill="#f2a371"><title>Py_BytesMain · 293 samples</title></rect>
+<text x="741.75" y="305" font-family="monospace" font-size="12">Py_BytesMain</text>
+<rect x="738.75" y="269" width="123.58" height="20" fill="#f6d599"><title>Py_RunMain · 293 samples</title></rect>
+<text x="741.75" y="284" font-family="monospace" font-size="12">Py_RunMain</text>
+<rect x="738.75" y="248" width="123.58" height="20" fill="#fac16c"><title>_PyRun_AnyFileObject · 293 samples</title></rect>
+<text x="741.75" y="263" font-family="monospace" font-size="12">_PyRun_AnyFile…</text>
+<rect x="738.75" y="227" width="123.58" height="20" fill="#f2a371"><title>_PyRun_SimpleFileObject · 293 samples</title></rect>
+<text x="741.75" y="242" font-family="monospace" font-size="12">_PyRun_SimpleF…</text>
+<rect x="738.75" y="206" width="123.58" height="20" fill="#f6d599"><title>pyrun_file · 293 samples</title></rect>
+<text x="741.75" y="221" font-family="monospace" font-size="12">pyrun_file</text>
+<rect x="738.75" y="185" width="123.58" height="20" fill="#fac16c"><title>run_mod · 293 samples</title></rect>
+<text x="741.75" y="200" font-family="monospace" font-size="12">run_mod</text>
+<rect x="738.75" y="164" width="123.58" height="20" fill="#f2a371"><title>PyEval_EvalCode · 293 samples</title></rect>
+<text x="741.75" y="179" font-family="monospace" font-size="12">PyEval_EvalCode</text>
+<rect x="738.75" y="143" width="123.58" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 293 samples</title></rect>
+<text x="741.75" y="158" font-family="monospace" font-size="12">_PyEval_EvalFr…</text>
+<rect x="738.75" y="122" width="123.58" height="20" fill="#fac16c"><title>PyObject_Call · 293 samples</title></rect>
+<text x="741.75" y="137" font-family="monospace" font-size="12">PyObject_Call</text>
+<rect x="738.75" y="101" width="123.58" height="20" fill="#f2a371"><title>method_vectorcall · 293 samples</title></rect>
+<text x="741.75" y="116" font-family="monospace" font-size="12">method_vectorc…</text>
+<rect x="738.75" y="80" width="123.58" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 293 samples</title></rect>
+<text x="741.75" y="95" font-family="monospace" font-size="12">_PyEval_EvalFr…</text>
+<rect x="862.63" y="353" width="69.04" height="20" fill="#f2a371"><title>void · 164 samples</title></rect>
+<text x="865.63" y="368" font-family="monospace" font-size="12">void</text>
+<rect x="862.63" y="332" width="34.37" height="20" fill="#f6d599"><title>cublasGemmEx · 82 samples</title></rect>
+<rect x="862.63" y="311" width="34.37" height="20" fill="#d4dce1"><title>unresolved · 82 samples</title></rect>
+<rect x="862.63" y="290" width="26.34" height="20" fill="#f2a371"><title>cublasLtTSTMatmul · 63 samples</title></rect>
+<rect x="862.63" y="269" width="26.34" height="20" fill="#d4dce1"><title>unresolved · 63 samples</title></rect>
+<rect x="862.63" y="248" width="9.85" height="20" fill="#fac16c"><title>cuLaunchKernelEx · 24 samples</title></rect>
+<rect x="862.63" y="227" width="9.85" height="20" fill="#d4dce1"><title>unresolved · 24 samples</title></rect>
+<rect x="862.63" y="206" width="1.81" height="20" fill="#f6d599"><title>__sched_yield · 5 samples</title></rect>
+<rect x="862.63" y="185" width="1.39" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 4 samples</title></rect>
+<rect x="862.63" y="164" width="1.39" height="20" fill="#f2a371"><title>do_syscall_64 · 4 samples</title></rect>
+<rect x="862.63" y="143" width="1.39" height="20" fill="#f6d599"><title>x64_sys_call · 4 samples</title></rect>
+<rect x="862.63" y="122" width="1.39" height="20" fill="#fac16c"><title>__x64_sys_sched_yield · 4 samples</title></rect>
+<rect x="862.63" y="101" width="1.39" height="20" fill="#f2a371"><title>do_sched_yield · 4 samples</title></rect>
+<rect x="862.63" y="80" width="1.39" height="20" fill="#f6d599"><title>schedule · 4 samples</title></rect>
+<rect x="872.78" y="248" width="4.77" height="20" fill="#fac16c"><title>cuMemsetD8Async · 12 samples</title></rect>
+<rect x="872.78" y="227" width="4.77" height="20" fill="#d4dce1"><title>unresolved · 12 samples</title></rect>
+<rect x="877.85" y="248" width="2.66" height="20" fill="#fac16c"><title>sprintf · 7 samples</title></rect>
+<rect x="877.85" y="227" width="2.66" height="20" fill="#f2a371"><title>__vsprintf_internal · 7 samples</title></rect>
+<rect x="877.85" y="206" width="2.66" height="20" fill="#f6d599"><title>__printf_buffer · 7 samples</title></rect>
+<rect x="877.85" y="185" width="1.81" height="20" fill="#fac16c"><title>printf_positional · 5 samples</title></rect>
+<rect x="877.85" y="164" width="0.97" height="20" fill="#f2a371"><title>__libc_scratch_buffer_grow_preserve · 3 samples</title></rect>
+<rect x="877.85" y="143" width="0.97" height="20" fill="#f6d599"><title>malloc · 3 samples</title></rect>
+<rect x="877.85" y="122" width="0.97" height="20" fill="#fac16c"><title>_int_malloc · 3 samples</title></rect>
+<rect x="880.81" y="248" width="1.81" height="20" fill="#fac16c"><title>cuLaunchKernel · 5 samples</title></rect>
+<rect x="880.81" y="227" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="882.92" y="248" width="0.97" height="20" fill="#fac16c"><title>cuKernelSetAttribute · 3 samples</title></rect>
+<rect x="882.92" y="227" width="0.97" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="889.26" y="290" width="6.46" height="20" fill="#f2a371"><title>cublasLtTSTMatmulAlgoGetHeuristic · 16 samples</title></rect>
+<rect x="889.26" y="269" width="6.46" height="20" fill="#d4dce1"><title>unresolved · 16 samples</title></rect>
+<rect x="889.26" y="248" width="0.97" height="20" fill="#fac16c"><title>__memmove_avx512_unaligned_erms · 3 samples</title></rect>
+<rect x="897.30" y="332" width="16.61" height="20" fill="#f6d599"><title>cublasSgemm_v2 · 40 samples</title></rect>
+<rect x="897.30" y="311" width="16.61" height="20" fill="#d4dce1"><title>unresolved · 40 samples</title></rect>
+<rect x="897.30" y="290" width="14.07" height="20" fill="#f2a371"><title>cublasLtSSSMatmul · 34 samples</title></rect>
+<rect x="897.30" y="269" width="14.07" height="20" fill="#d4dce1"><title>unresolved · 34 samples</title></rect>
+<rect x="897.30" y="248" width="2.66" height="20" fill="#fac16c"><title>cuLaunchKernelEx · 7 samples</title></rect>
+<rect x="897.30" y="227" width="2.66" height="20" fill="#d4dce1"><title>unresolved · 7 samples</title></rect>
+<rect x="900.26" y="248" width="1.81" height="20" fill="#fac16c"><title>cuMemsetD8Async · 5 samples</title></rect>
+<rect x="900.26" y="227" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="902.37" y="248" width="0.97" height="20" fill="#fac16c"><title>cuLaunchKernel · 3 samples</title></rect>
+<rect x="902.37" y="227" width="0.97" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="911.67" y="290" width="1.81" height="20" fill="#f2a371"><title>cublasLtSSSMatmulAlgoGetHeuristic · 5 samples</title></rect>
+<rect x="911.67" y="269" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="914.21" y="332" width="12.81" height="20" fill="#f6d599"><title>cudaLaunchKernel · 31 samples</title></rect>
+<rect x="914.21" y="311" width="12.81" height="20" fill="#d4dce1"><title>unresolved · 31 samples</title></rect>
+<rect x="914.21" y="290" width="12.81" height="20" fill="#f2a371"><title>cuLaunchKernel · 31 samples</title></rect>
+<rect x="914.21" y="269" width="12.81" height="20" fill="#d4dce1"><title>unresolved · 31 samples</title></rect>
+<rect x="927.32" y="332" width="2.24" height="20" fill="#f6d599"><title>cublasSgemmStridedBatched · 6 samples</title></rect>
+<rect x="927.32" y="311" width="2.24" height="20" fill="#d4dce1"><title>unresolved · 6 samples</title></rect>
+<rect x="927.32" y="290" width="1.81" height="20" fill="#f2a371"><title>cublasLtSSSMatmul · 5 samples</title></rect>
+<rect x="927.32" y="269" width="1.81" height="20" fill="#d4dce1"><title>unresolved · 5 samples</title></rect>
+<rect x="927.32" y="248" width="0.97" height="20" fill="#fac16c"><title>cuLaunchKernel · 3 samples</title></rect>
+<rect x="927.32" y="227" width="0.97" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="931.97" y="353" width="1.39" height="20" fill="#f2a371"><title>__memmove_avx512_unaligned_erms · 4 samples</title></rect>
+<text x="20" y="403" font-size="14">Gray marks unresolved symbols. Frames narrower than 1 pixel are hidden. Open the SVG for tooltips.</text>
+</g></svg>

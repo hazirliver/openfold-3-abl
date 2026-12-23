@@ -1,0 +1,11 @@
+# B-native · B1 minus B3
+
+The paired wall-time difference was +771.6 ms per update over 180 updates on the same eight GPUs.
+
+![Matched wall times](../figures/B-native.svg)
+
+Does the difference persist within a placement? [B1](B1.md) took 1377.212 s, versus 1238.316 s for [B3](B3.md). Their ratio was 1.1122. Both used fresh restarts, the same step-200 parent and updates 221–400 after 20 warmups. No new instrumentation ran. The second character of each run ID gives launch order.
+
+Differences by recycle count from zero to three were +8.23, +15.53, +47.71, +67.42 s over 49, 48, 43 and 40 updates. Only the endpoints synchronize devices. Cadence can move across update boundaries. This single pair is exploratory. Crop hashes match.
+
+Rebuild with `python3 scripts/openbind/profiling/panel.py`. [Paired data](../exports/comparisons.json) · [All restarts](../reports/controls.md)

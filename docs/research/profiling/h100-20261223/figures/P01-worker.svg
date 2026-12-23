@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="425" viewBox="0 0 960 425" role="img">
+<title>P01 · Rank 0 worker · 1,320 sampled stacks</title>
+<rect width="960" height="425" fill="#f7fafb"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#152f43">
+<text x="20" y="33" font-size="19" font-weight="bold">P01 · Rank 0 worker · 1,320 sampled stacks</text>
+<text x="20" y="59" font-size="14">Roots below · Width counts samples · Consecutive repeats folded · First 14 frames</text>
+<rect x="20.00" y="353" width="398.37" height="20" fill="#d4dce1"><title>unresolved · 572 samples</title></rect>
+<text x="23.00" y="368" font-family="monospace" font-size="12">unresolved</text>
+<rect x="20.00" y="332" width="162.79" height="20" fill="#f6d599"><title>__memmove_avx512_unaligned_erms · 234 samples</title></rect>
+<text x="23.00" y="347" font-family="monospace" font-size="12">__memmove_avx512_una…</text>
+<rect x="20.00" y="311" width="81.94" height="20" fill="#fac16c"><title>asm_exc_page_fault · 118 samples</title></rect>
+<text x="23.00" y="326" font-family="monospace" font-size="12">asm_exc_p…</text>
+<rect x="20.00" y="290" width="81.94" height="20" fill="#f2a371"><title>exc_page_fault · 118 samples</title></rect>
+<text x="23.00" y="305" font-family="monospace" font-size="12">exc_page_…</text>
+<rect x="20.00" y="269" width="81.94" height="20" fill="#f6d599"><title>do_user_addr_fault · 118 samples</title></rect>
+<text x="23.00" y="284" font-family="monospace" font-size="12">do_user_a…</text>
+<rect x="20.00" y="248" width="80.55" height="20" fill="#fac16c"><title>handle_mm_fault · 116 samples</title></rect>
+<text x="23.00" y="263" font-family="monospace" font-size="12">handle_m…</text>
+<rect x="20.00" y="227" width="80.55" height="20" fill="#f2a371"><title>__handle_mm_fault · 116 samples</title></rect>
+<text x="23.00" y="242" font-family="monospace" font-size="12">__handle…</text>
+<rect x="20.00" y="206" width="77.06" height="20" fill="#f6d599"><title>do_huge_pmd_anonymous_page · 111 samples</title></rect>
+<text x="23.00" y="221" font-family="monospace" font-size="12">do_huge_…</text>
+<rect x="20.00" y="185" width="54.76" height="20" fill="#fac16c"><title>vma_alloc_folio_noprof · 79 samples</title></rect>
+<text x="23.00" y="200" font-family="monospace" font-size="12">vma_a…</text>
+<rect x="20.00" y="164" width="54.76" height="20" fill="#f2a371"><title>folio_alloc_mpol_noprof · 79 samples</title></rect>
+<text x="23.00" y="179" font-family="monospace" font-size="12">folio…</text>
+<rect x="20.00" y="143" width="54.76" height="20" fill="#f6d599"><title>alloc_pages_mpol_noprof · 79 samples</title></rect>
+<text x="23.00" y="158" font-family="monospace" font-size="12">alloc…</text>
+<rect x="20.00" y="122" width="54.76" height="20" fill="#fac16c"><title>__alloc_pages_noprof · 79 samples</title></rect>
+<text x="23.00" y="137" font-family="monospace" font-size="12">__all…</text>
+<rect x="20.00" y="101" width="54.76" height="20" fill="#f2a371"><title>get_page_from_freelist · 79 samples</title></rect>
+<text x="23.00" y="116" font-family="monospace" font-size="12">get_p…</text>
+<rect x="20.00" y="80" width="50.58" height="20" fill="#f6d599"><title>clear_page_erms · 73 samples</title></rect>
+<text x="23.00" y="95" font-family="monospace" font-size="12">clea…</text>
+<rect x="70.88" y="80" width="2.49" height="20" fill="#f6d599"><title>post_alloc_hook · 4 samples</title></rect>
+<rect x="73.67" y="80" width="1.09" height="20" fill="#f6d599"><title>prep_compound_page · 2 samples</title></rect>
+<rect x="75.06" y="185" width="22.00" height="20" fill="#fac16c"><title>__do_huge_pmd_anonymous_page · 32 samples</title></rect>
+<rect x="75.06" y="164" width="19.91" height="20" fill="#f2a371"><title>clear_page_erms · 29 samples</title></rect>
+<rect x="95.27" y="164" width="1.09" height="20" fill="#f2a371"><title>folio_zero_user · 2 samples</title></rect>
+<rect x="97.36" y="206" width="3.18" height="20" fill="#f6d599"><title>handle_pte_fault · 5 samples</title></rect>
+<rect x="97.36" y="185" width="3.18" height="20" fill="#fac16c"><title>do_anonymous_page · 5 samples</title></rect>
+<rect x="97.36" y="164" width="1.79" height="20" fill="#f2a371"><title>alloc_anon_folio · 3 samples</title></rect>
+<rect x="97.36" y="143" width="1.79" height="20" fill="#f6d599"><title>__mem_cgroup_charge · 3 samples</title></rect>
+<rect x="97.36" y="122" width="1.79" height="20" fill="#fac16c"><title>mem_cgroup_commit_charge · 3 samples</title></rect>
+<rect x="183.09" y="332" width="20.61" height="20" fill="#f6d599"><title>int · 30 samples</title></rect>
+<rect x="204.00" y="332" width="19.22" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 28 samples</title></rect>
+<rect x="204.00" y="311" width="10.85" height="20" fill="#fac16c"><title>_Py_HandlePending · 16 samples</title></rect>
+<rect x="204.00" y="290" width="10.85" height="20" fill="#f2a371"><title>_Py_RunGC · 16 samples</title></rect>
+<rect x="204.00" y="269" width="10.85" height="20" fill="#f6d599"><title>gc_collect_main · 16 samples</title></rect>
+<rect x="204.00" y="248" width="1.79" height="20" fill="#fac16c"><title>visit_decref · 3 samples</title></rect>
+<rect x="215.15" y="311" width="8.06" height="20" fill="#fac16c"><title>PyObject_Vectorcall · 12 samples</title></rect>
+<rect x="215.15" y="290" width="8.06" height="20" fill="#f2a371"><title>method_vectorcall_FASTCALL_KEYWORDS · 12 samples</title></rect>
+<rect x="215.15" y="269" width="7.37" height="20" fill="#f6d599"><title>_sre_SRE_Pattern_split · 11 samples</title></rect>
+<rect x="215.15" y="248" width="2.49" height="20" fill="#fac16c"><title>PyMem_Free · 4 samples</title></rect>
+<rect x="215.15" y="227" width="1.79" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="215.15" y="206" width="1.79" height="20" fill="#f6d599"><title>_int_free · 3 samples</title></rect>
+<rect x="217.94" y="248" width="1.09" height="20" fill="#fac16c"><title>PyUnicode_Substring · 2 samples</title></rect>
+<rect x="219.33" y="248" width="1.09" height="20" fill="#fac16c"><title>PyList_New · 2 samples</title></rect>
+<rect x="219.33" y="227" width="1.09" height="20" fill="#f2a371"><title>_PyObject_GC_New · 2 samples</title></rect>
+<rect x="219.33" y="206" width="1.09" height="20" fill="#f6d599"><title>PyObject_Malloc · 2 samples</title></rect>
+<rect x="223.52" y="332" width="13.64" height="20" fill="#f6d599"><title>arr_bincount · 20 samples</title></rect>
+<rect x="237.45" y="332" width="12.94" height="20" fill="#f6d599"><title>void · 19 samples</title></rect>
+<rect x="237.45" y="311" width="3.88" height="20" fill="#fac16c"><title>asm_exc_page_fault · 6 samples</title></rect>
+<rect x="237.45" y="290" width="3.88" height="20" fill="#f2a371"><title>exc_page_fault · 6 samples</title></rect>
+<rect x="237.45" y="269" width="3.88" height="20" fill="#f6d599"><title>do_user_addr_fault · 6 samples</title></rect>
+<rect x="237.45" y="248" width="1.09" height="20" fill="#fac16c"><title>handle_mm_fault · 2 samples</title></rect>
+<rect x="237.45" y="227" width="1.09" height="20" fill="#f2a371"><title>__handle_mm_fault · 2 samples</title></rect>
+<rect x="250.70" y="332" width="11.55" height="20" fill="#f6d599"><title>_aligned_cast_long_to_double · 17 samples</title></rect>
+<rect x="262.55" y="332" width="10.85" height="20" fill="#f6d599"><title>LONG_multiply_X86_V3 · 16 samples</title></rect>
+<rect x="262.55" y="311" width="8.06" height="20" fill="#fac16c"><title>asm_exc_page_fault · 12 samples</title></rect>
+<rect x="262.55" y="290" width="8.06" height="20" fill="#f2a371"><title>exc_page_fault · 12 samples</title></rect>
+<rect x="262.55" y="269" width="8.06" height="20" fill="#f6d599"><title>do_user_addr_fault · 12 samples</title></rect>
+<rect x="262.55" y="248" width="8.06" height="20" fill="#fac16c"><title>handle_mm_fault · 12 samples</title></rect>
+<rect x="262.55" y="227" width="8.06" height="20" fill="#f2a371"><title>__handle_mm_fault · 12 samples</title></rect>
+<rect x="262.55" y="206" width="8.06" height="20" fill="#f6d599"><title>do_huge_pmd_anonymous_page · 12 samples</title></rect>
+<rect x="262.55" y="185" width="4.58" height="20" fill="#fac16c"><title>vma_alloc_folio_noprof · 7 samples</title></rect>
+<rect x="262.55" y="164" width="4.58" height="20" fill="#f2a371"><title>folio_alloc_mpol_noprof · 7 samples</title></rect>
+<rect x="262.55" y="143" width="4.58" height="20" fill="#f6d599"><title>alloc_pages_mpol_noprof · 7 samples</title></rect>
+<rect x="262.55" y="122" width="4.58" height="20" fill="#fac16c"><title>__alloc_pages_noprof · 7 samples</title></rect>
+<rect x="262.55" y="101" width="4.58" height="20" fill="#f2a371"><title>get_page_from_freelist · 7 samples</title></rect>
+<rect x="262.55" y="80" width="4.58" height="20" fill="#f6d599"><title>clear_page_erms · 7 samples</title></rect>
+<rect x="267.42" y="185" width="3.18" height="20" fill="#fac16c"><title>__do_huge_pmd_anonymous_page · 5 samples</title></rect>
+<rect x="267.42" y="164" width="3.18" height="20" fill="#f2a371"><title>clear_page_erms · 5 samples</title></rect>
+<rect x="273.70" y="332" width="10.15" height="20" fill="#f6d599"><title>__memcmp_evex_movbe · 15 samples</title></rect>
+<rect x="284.15" y="332" width="8.06" height="20" fill="#f6d599"><title>_aligned_contig_to_strided_size4 · 12 samples</title></rect>
+<rect x="292.52" y="332" width="7.37" height="20" fill="#f6d599"><title>_aligned_cast_short_to_double · 11 samples</title></rect>
+<rect x="300.18" y="332" width="7.37" height="20" fill="#f6d599"><title>_aligned_strided_to_contig_size8_srcstride0 · 11 samples</title></rect>
+<rect x="300.18" y="311" width="3.18" height="20" fill="#fac16c"><title>asm_exc_page_fault · 5 samples</title></rect>
+<rect x="300.18" y="290" width="3.18" height="20" fill="#f2a371"><title>exc_page_fault · 5 samples</title></rect>
+<rect x="300.18" y="269" width="3.18" height="20" fill="#f6d599"><title>do_user_addr_fault · 5 samples</title></rect>
+<rect x="300.18" y="248" width="3.18" height="20" fill="#fac16c"><title>handle_mm_fault · 5 samples</title></rect>
+<rect x="300.18" y="227" width="3.18" height="20" fill="#f2a371"><title>__handle_mm_fault · 5 samples</title></rect>
+<rect x="300.18" y="206" width="3.18" height="20" fill="#f6d599"><title>do_huge_pmd_anonymous_page · 5 samples</title></rect>
+<rect x="300.18" y="185" width="3.18" height="20" fill="#fac16c"><title>vma_alloc_folio_noprof · 5 samples</title></rect>
+<rect x="300.18" y="164" width="3.18" height="20" fill="#f2a371"><title>folio_alloc_mpol_noprof · 5 samples</title></rect>
+<rect x="300.18" y="143" width="3.18" height="20" fill="#f6d599"><title>alloc_pages_mpol_noprof · 5 samples</title></rect>
+<rect x="300.18" y="122" width="3.18" height="20" fill="#fac16c"><title>__alloc_pages_noprof · 5 samples</title></rect>
+<rect x="300.18" y="101" width="3.18" height="20" fill="#f2a371"><title>get_page_from_freelist · 5 samples</title></rect>
+<rect x="300.18" y="80" width="2.49" height="20" fill="#f6d599"><title>clear_page_erms · 4 samples</title></rect>
+<rect x="307.85" y="332" width="4.58" height="20" fill="#f6d599"><title>generic_wrapped_legacy_loop · 7 samples</title></rect>
+<rect x="307.85" y="311" width="2.49" height="20" fill="#fac16c"><title>DOUBLE_multiply_X86_V3 · 4 samples</title></rect>
+<rect x="310.64" y="311" width="1.79" height="20" fill="#fac16c"><title>DOUBLE_add_X86_V3 · 3 samples</title></rect>
+<rect x="312.73" y="332" width="3.88" height="20" fill="#f6d599"><title>count_nonzero_int · 6 samples</title></rect>
+<rect x="316.91" y="332" width="3.18" height="20" fill="#f6d599"><title>operator · 5 samples</title></rect>
+<rect x="316.91" y="311" width="3.18" height="20" fill="#fac16c"><title>malloc · 5 samples</title></rect>
+<rect x="316.91" y="290" width="1.09" height="20" fill="#f2a371"><title>_int_malloc · 2 samples</title></rect>
+<rect x="320.39" y="332" width="3.18" height="20" fill="#f6d599"><title>_aligned_strided_to_contig_size8 · 5 samples</title></rect>
+<rect x="323.88" y="332" width="2.49" height="20" fill="#f6d599"><title>simd_binary_scalar2_less_equal_u32 · 4 samples</title></rect>
+<rect x="326.67" y="332" width="2.49" height="20" fill="#f6d599"><title>LONG_add_X86_V3 · 4 samples</title></rect>
+<rect x="329.45" y="332" width="2.49" height="20" fill="#f6d599"><title>_int_free · 4 samples</title></rect>
+<rect x="329.45" y="311" width="1.09" height="20" fill="#fac16c"><title>systrim.constprop.0 · 2 samples</title></rect>
+<rect x="329.45" y="290" width="1.09" height="20" fill="#d4dce1"><title>unresolved · 2 samples</title></rect>
+<rect x="329.45" y="269" width="1.09" height="20" fill="#f6d599"><title>__brk · 2 samples</title></rect>
+<rect x="329.45" y="248" width="1.09" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 2 samples</title></rect>
+<rect x="329.45" y="227" width="1.09" height="20" fill="#f2a371"><title>do_syscall_64 · 2 samples</title></rect>
+<rect x="329.45" y="206" width="1.09" height="20" fill="#f6d599"><title>x64_sys_call · 2 samples</title></rect>
+<rect x="329.45" y="185" width="1.09" height="20" fill="#fac16c"><title>__x64_sys_brk · 2 samples</title></rect>
+<rect x="329.45" y="164" width="1.09" height="20" fill="#f2a371"><title>__do_sys_brk · 2 samples</title></rect>
+<rect x="329.45" y="143" width="1.09" height="20" fill="#f6d599"><title>do_vmi_align_munmap · 2 samples</title></rect>
+<rect x="329.45" y="122" width="1.09" height="20" fill="#fac16c"><title>unmap_region · 2 samples</title></rect>
+<rect x="329.45" y="101" width="1.09" height="20" fill="#f2a371"><title>unmap_vmas · 2 samples</title></rect>
+<rect x="329.45" y="80" width="1.09" height="20" fill="#f6d599"><title>unmap_single_vma · 2 samples</title></rect>
+<rect x="332.24" y="332" width="2.49" height="20" fill="#f6d599"><title>PyArray_Scalar · 4 samples</title></rect>
+<rect x="332.24" y="311" width="1.79" height="20" fill="#fac16c"><title>_Py_BuildValue_SizeT · 3 samples</title></rect>
+<rect x="332.24" y="290" width="1.09" height="20" fill="#f2a371"><title>va_build_value · 2 samples</title></rect>
+<rect x="332.24" y="269" width="1.09" height="20" fill="#f6d599"><title>do_mktuple · 2 samples</title></rect>
+<rect x="335.03" y="332" width="2.49" height="20" fill="#f6d599"><title>PyArray_IterNew · 4 samples</title></rect>
+<rect x="335.03" y="311" width="2.49" height="20" fill="#fac16c"><title>malloc · 4 samples</title></rect>
+<rect x="335.03" y="290" width="2.49" height="20" fill="#f2a371"><title>_int_malloc · 4 samples</title></rect>
+<rect x="335.03" y="269" width="1.79" height="20" fill="#f6d599"><title>malloc_consolidate · 3 samples</title></rect>
+<rect x="337.82" y="332" width="2.49" height="20" fill="#f6d599"><title>array__unique_hash · 4 samples</title></rect>
+<rect x="337.82" y="311" width="1.79" height="20" fill="#fac16c"><title>npy_fnv1a · 3 samples</title></rect>
+<rect x="340.61" y="332" width="2.49" height="20" fill="#f6d599"><title>simd_binary_scalar1_less_equal_u32 · 4 samples</title></rect>
+<rect x="343.39" y="332" width="2.49" height="20" fill="#f6d599"><title>npy_quicksort_impl · 4 samples</title></rect>
+<rect x="346.18" y="332" width="1.79" height="20" fill="#f6d599"><title>_any_to_object_auxdata_clone · 3 samples</title></rect>
+<rect x="346.18" y="311" width="1.09" height="20" fill="#fac16c"><title>_strided_to_strided_any_to_object · 2 samples</title></rect>
+<rect x="348.27" y="332" width="1.79" height="20" fill="#f6d599"><title>mapiter_trivial_get · 3 samples</title></rect>
+<rect x="350.36" y="332" width="1.79" height="20" fill="#f6d599"><title>prepare_index_noarray · 3 samples</title></rect>
+<rect x="352.45" y="332" width="1.79" height="20" fill="#f6d599"><title>_aligned_strided_to_contig_size4 · 3 samples</title></rect>
+<rect x="354.55" y="332" width="1.09" height="20" fill="#f6d599"><title>mapiter_get · 2 samples</title></rect>
+<rect x="355.94" y="332" width="1.09" height="20" fill="#f6d599"><title>__munmap · 2 samples</title></rect>
+<rect x="355.94" y="311" width="1.09" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 2 samples</title></rect>
+<rect x="355.94" y="290" width="1.09" height="20" fill="#f2a371"><title>do_syscall_64 · 2 samples</title></rect>
+<rect x="355.94" y="269" width="1.09" height="20" fill="#f6d599"><title>x64_sys_call · 2 samples</title></rect>
+<rect x="355.94" y="248" width="1.09" height="20" fill="#fac16c"><title>__x64_sys_munmap · 2 samples</title></rect>
+<rect x="355.94" y="227" width="1.09" height="20" fill="#f2a371"><title>__vm_munmap · 2 samples</title></rect>
+<rect x="355.94" y="206" width="1.09" height="20" fill="#f6d599"><title>do_vmi_munmap · 2 samples</title></rect>
+<rect x="355.94" y="185" width="1.09" height="20" fill="#fac16c"><title>do_vmi_align_munmap · 2 samples</title></rect>
+<rect x="355.94" y="164" width="1.09" height="20" fill="#f2a371"><title>unmap_region · 2 samples</title></rect>
+<rect x="355.94" y="143" width="1.09" height="20" fill="#f6d599"><title>unmap_vmas · 2 samples</title></rect>
+<rect x="355.94" y="122" width="1.09" height="20" fill="#fac16c"><title>unmap_single_vma · 2 samples</title></rect>
+<rect x="355.94" y="101" width="1.09" height="20" fill="#f2a371"><title>unmap_page_range · 2 samples</title></rect>
+<rect x="355.94" y="80" width="1.09" height="20" fill="#f6d599"><title>zap_pud_range.isra.0 · 2 samples</title></rect>
+<rect x="357.33" y="332" width="1.09" height="20" fill="#f6d599"><title>_get_cast_safety_from_castingimpl · 2 samples</title></rect>
+<rect x="358.73" y="332" width="1.09" height="20" fill="#f6d599"><title>posix_fallocate64 · 2 samples</title></rect>
+<rect x="358.73" y="311" width="1.09" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 2 samples</title></rect>
+<rect x="358.73" y="290" width="1.09" height="20" fill="#f2a371"><title>do_syscall_64 · 2 samples</title></rect>
+<rect x="358.73" y="269" width="1.09" height="20" fill="#f6d599"><title>x64_sys_call · 2 samples</title></rect>
+<rect x="358.73" y="248" width="1.09" height="20" fill="#fac16c"><title>__x64_sys_fallocate · 2 samples</title></rect>
+<rect x="358.73" y="227" width="1.09" height="20" fill="#f2a371"><title>vfs_fallocate · 2 samples</title></rect>
+<rect x="358.73" y="206" width="1.09" height="20" fill="#f6d599"><title>shmem_fallocate · 2 samples</title></rect>
+<rect x="358.73" y="185" width="1.09" height="20" fill="#fac16c"><title>shmem_get_folio_gfp · 2 samples</title></rect>
+<rect x="358.73" y="164" width="1.09" height="20" fill="#f2a371"><title>shmem_alloc_and_add_folio · 2 samples</title></rect>
+<rect x="358.73" y="143" width="1.09" height="20" fill="#f6d599"><title>__mem_cgroup_charge · 2 samples</title></rect>
+<rect x="360.12" y="332" width="1.09" height="20" fill="#f6d599"><title>rust::structure::bonds::BondList::index_with_int_array · 2 samples</title></rect>
+<rect x="361.52" y="332" width="1.09" height="20" fill="#f6d599"><title>PyArray_AssignFromCache_Recursive · 2 samples</title></rect>
+<rect x="362.91" y="332" width="1.09" height="20" fill="#f6d599"><title>PyEval_AcquireThread · 2 samples</title></rect>
+<rect x="362.91" y="311" width="1.09" height="20" fill="#fac16c"><title>take_gil · 2 samples</title></rect>
+<rect x="362.91" y="290" width="1.09" height="20" fill="#d4dce1"><title>unresolved · 2 samples</title></rect>
+<rect x="364.30" y="332" width="1.09" height="20" fill="#f6d599"><title>_aligned_strided_to_contig_size4_srcstride0 · 2 samples</title></rect>
+<rect x="365.70" y="332" width="1.09" height="20" fill="#f6d599"><title>OBJECT_compare · 2 samples</title></rect>
+<rect x="365.70" y="311" width="1.09" height="20" fill="#fac16c"><title>PyObject_RichCompareBool · 2 samples</title></rect>
+<rect x="418.67" y="353" width="369.79" height="20" fill="#f2a371"><title>_start · 531 samples</title></rect>
+<text x="421.67" y="368" font-family="monospace" font-size="12">_start</text>
+<rect x="418.67" y="332" width="369.79" height="20" fill="#d4dce1"><title>unresolved · 531 samples</title></rect>
+<text x="421.67" y="347" font-family="monospace" font-size="12">unresolved</text>
+<rect x="418.67" y="311" width="369.79" height="20" fill="#fac16c"><title>__libc_start_call_main · 531 samples</title></rect>
+<text x="421.67" y="326" font-family="monospace" font-size="12">__libc_start_call_main</text>
+<rect x="418.67" y="290" width="369.79" height="20" fill="#f2a371"><title>Py_BytesMain · 531 samples</title></rect>
+<text x="421.67" y="305" font-family="monospace" font-size="12">Py_BytesMain</text>
+<rect x="418.67" y="269" width="369.79" height="20" fill="#f6d599"><title>Py_RunMain · 531 samples</title></rect>
+<text x="421.67" y="284" font-family="monospace" font-size="12">Py_RunMain</text>
+<rect x="418.67" y="248" width="369.79" height="20" fill="#fac16c"><title>PyRun_SimpleStringFlags · 531 samples</title></rect>
+<text x="421.67" y="263" font-family="monospace" font-size="12">PyRun_SimpleStringFlags</text>
+<rect x="418.67" y="227" width="369.79" height="20" fill="#f2a371"><title>PyRun_StringFlags · 531 samples</title></rect>
+<text x="421.67" y="242" font-family="monospace" font-size="12">PyRun_StringFlags</text>
+<rect x="418.67" y="206" width="369.79" height="20" fill="#f6d599"><title>PyEval_EvalCode · 531 samples</title></rect>
+<text x="421.67" y="221" font-family="monospace" font-size="12">PyEval_EvalCode</text>
+<rect x="418.67" y="185" width="369.09" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 530 samples</title></rect>
+<text x="421.67" y="200" font-family="monospace" font-size="12">_PyEval_EvalFrameDefault</text>
+<rect x="418.67" y="164" width="317.52" height="20" fill="#f2a371"><title>_PyObject_MakeTpCall · 456 samples</title></rect>
+<text x="421.67" y="179" font-family="monospace" font-size="12">_PyObject_MakeTpCall</text>
+<rect x="418.67" y="143" width="298.00" height="20" fill="#f6d599"><title>slot_tp_call · 428 samples</title></rect>
+<text x="421.67" y="158" font-family="monospace" font-size="12">slot_tp_call</text>
+<rect x="418.67" y="122" width="298.00" height="20" fill="#fac16c"><title>_PyObject_Call_Prepend · 428 samples</title></rect>
+<text x="421.67" y="137" font-family="monospace" font-size="12">_PyObject_Call_Prepend</text>
+<rect x="418.67" y="101" width="298.00" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 428 samples</title></rect>
+<text x="421.67" y="116" font-family="monospace" font-size="12">_PyEval_EvalFrameDefault</text>
+<rect x="418.67" y="80" width="295.22" height="20" fill="#f6d599"><title>_PyObject_MakeTpCall · 424 samples</title></rect>
+<text x="421.67" y="95" font-family="monospace" font-size="12">_PyObject_MakeTpCall</text>
+<rect x="714.18" y="80" width="1.09" height="20" fill="#f6d599"><title>dict_dealloc · 2 samples</title></rect>
+<rect x="715.58" y="80" width="1.09" height="20" fill="#f6d599"><title>asm_exc_page_fault · 2 samples</title></rect>
+<rect x="716.97" y="143" width="7.37" height="20" fill="#f6d599"><title>type_call · 11 samples</title></rect>
+<rect x="716.97" y="122" width="6.67" height="20" fill="#fac16c"><title>slot_tp_init · 10 samples</title></rect>
+<rect x="716.97" y="101" width="6.67" height="20" fill="#f2a371"><title>_PyObject_Call_Prepend · 10 samples</title></rect>
+<rect x="716.97" y="80" width="5.97" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 9 samples</title></rect>
+<rect x="724.64" y="143" width="6.67" height="20" fill="#f6d599"><title>cfunction_call · 10 samples</title></rect>
+<rect x="724.64" y="122" width="5.28" height="20" fill="#fac16c"><title>thread_PyThread_start_new_thread · 8 samples</title></rect>
+<rect x="724.64" y="101" width="5.28" height="20" fill="#f2a371"><title>PyThread_start_new_thread · 8 samples</title></rect>
+<rect x="724.64" y="80" width="5.28" height="20" fill="#d4dce1"><title>unresolved · 8 samples</title></rect>
+<rect x="731.61" y="143" width="3.88" height="20" fill="#f6d599"><title>bounded_lru_cache_wrapper · 6 samples</title></rect>
+<rect x="731.61" y="122" width="3.88" height="20" fill="#fac16c"><title>tuplehash · 6 samples</title></rect>
+<rect x="731.61" y="101" width="3.88" height="20" fill="#f2a371"><title>slot_tp_hash · 6 samples</title></rect>
+<rect x="731.61" y="80" width="3.88" height="20" fill="#f6d599"><title>PyObject_CallOneArg · 6 samples</title></rect>
+<rect x="736.48" y="164" width="20.61" height="20" fill="#f2a371"><title>PyObject_Vectorcall · 30 samples</title></rect>
+<rect x="736.48" y="143" width="13.64" height="20" fill="#f6d599"><title>method_vectorcall_VARARGS_KEYWORDS · 20 samples</title></rect>
+<rect x="736.48" y="122" width="12.94" height="20" fill="#fac16c"><title>lock_PyThread_acquire_lock · 19 samples</title></rect>
+<rect x="736.48" y="101" width="11.55" height="20" fill="#f2a371"><title>PyThread_acquire_lock_timed · 17 samples</title></rect>
+<rect x="736.48" y="80" width="8.06" height="20" fill="#f6d599"><title>__new_sem_wait_slow64.constprop.0 · 12 samples</title></rect>
+<rect x="744.85" y="80" width="3.18" height="20" fill="#f6d599"><title>__new_sem_wait_slow64 · 5 samples</title></rect>
+<rect x="750.42" y="143" width="6.67" height="20" fill="#f6d599"><title>method_vectorcall_FASTCALL_KEYWORDS_METHOD · 10 samples</title></rect>
+<rect x="750.42" y="122" width="6.67" height="20" fill="#fac16c"><title>zlib_Decompress_decompress · 10 samples</title></rect>
+<rect x="750.42" y="101" width="5.28" height="20" fill="#f2a371"><title>inflate · 8 samples</title></rect>
+<rect x="750.42" y="80" width="4.58" height="20" fill="#d4dce1"><title>unresolved · 7 samples</title></rect>
+<rect x="757.39" y="164" width="3.18" height="20" fill="#f2a371"><title>PyObject_GetAttr · 5 samples</title></rect>
+<rect x="757.39" y="143" width="1.79" height="20" fill="#f6d599"><title>_Py_slot_tp_getattr_hook · 3 samples</title></rect>
+<rect x="757.39" y="122" width="1.79" height="20" fill="#fac16c"><title>PyObject_Vectorcall · 3 samples</title></rect>
+<rect x="757.39" y="101" width="1.79" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 3 samples</title></rect>
+<rect x="759.48" y="143" width="1.09" height="20" fill="#f6d599"><title>_PyObject_GenericGetAttrWithDict · 2 samples</title></rect>
+<rect x="760.88" y="164" width="3.18" height="20" fill="#f2a371"><title>builtin_compile · 5 samples</title></rect>
+<rect x="760.88" y="143" width="3.18" height="20" fill="#f6d599"><title>Py_CompileStringObject · 5 samples</title></rect>
+<rect x="760.88" y="122" width="1.79" height="20" fill="#fac16c"><title>PyAST_mod2obj · 3 samples</title></rect>
+<rect x="760.88" y="101" width="1.79" height="20" fill="#f2a371"><title>ast2obj_expr · 3 samples</title></rect>
+<rect x="760.88" y="80" width="1.79" height="20" fill="#f6d599"><title>ast2obj_list · 3 samples</title></rect>
+<rect x="762.97" y="122" width="1.09" height="20" fill="#fac16c"><title>_PyPegen_run_parser_from_string · 2 samples</title></rect>
+<rect x="762.97" y="101" width="1.09" height="20" fill="#f2a371"><title>_PyPegen_parse · 2 samples</title></rect>
+<rect x="762.97" y="80" width="1.09" height="20" fill="#f6d599"><title>expressions_rule · 2 samples</title></rect>
+<rect x="764.36" y="164" width="2.49" height="20" fill="#f2a371"><title>_PyEvalFrameClearAndPop · 4 samples</title></rect>
+<rect x="764.36" y="143" width="2.49" height="20" fill="#f6d599"><title>_PyFrame_ClearExceptCode · 4 samples</title></rect>
+<rect x="764.36" y="122" width="1.09" height="20" fill="#fac16c"><title>subtype_dealloc · 2 samples</title></rect>
+<rect x="767.15" y="164" width="1.79" height="20" fill="#d4dce1"><title>unresolved · 3 samples</title></rect>
+<rect x="769.24" y="164" width="1.09" height="20" fill="#f2a371"><title>zlib_crc32 · 2 samples</title></rect>
+<rect x="769.24" y="143" width="1.09" height="20" fill="#f6d599"><title>crc32_z · 2 samples</title></rect>
+<rect x="770.64" y="164" width="1.09" height="20" fill="#f2a371"><title>PyObject_Call · 2 samples</title></rect>
+<rect x="770.64" y="143" width="1.09" height="20" fill="#f6d599"><title>cfunction_vectorcall_FASTCALL_KEYWORDS · 2 samples</title></rect>
+<rect x="770.64" y="122" width="1.09" height="20" fill="#fac16c"><title>_pickle_load · 2 samples</title></rect>
+<rect x="770.64" y="101" width="1.09" height="20" fill="#f2a371"><title>load · 2 samples</title></rect>
+<rect x="788.76" y="353" width="37.34" height="20" fill="#f2a371"><title>_PyEval_EvalFrameDefault · 54 samples</title></rect>
+<text x="791.76" y="368" font-family="monospace" font-size="12">_Py…</text>
+<rect x="788.76" y="332" width="37.34" height="20" fill="#f6d599"><title>_PyObject_MakeTpCall · 54 samples</title></rect>
+<text x="791.76" y="347" font-family="monospace" font-size="12">_Py…</text>
+<rect x="788.76" y="311" width="37.34" height="20" fill="#fac16c"><title>slot_tp_call · 54 samples</title></rect>
+<text x="791.76" y="326" font-family="monospace" font-size="12">slo…</text>
+<rect x="788.76" y="290" width="37.34" height="20" fill="#f2a371"><title>_PyObject_Call_Prepend · 54 samples</title></rect>
+<text x="791.76" y="305" font-family="monospace" font-size="12">_Py…</text>
+<rect x="788.76" y="269" width="37.34" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 54 samples</title></rect>
+<text x="791.76" y="284" font-family="monospace" font-size="12">_Py…</text>
+<rect x="788.76" y="248" width="37.34" height="20" fill="#fac16c"><title>_PyObject_MakeTpCall · 54 samples</title></rect>
+<text x="791.76" y="263" font-family="monospace" font-size="12">_Py…</text>
+<rect x="788.76" y="227" width="37.34" height="20" fill="#f2a371"><title>slot_tp_call · 54 samples</title></rect>
+<text x="791.76" y="242" font-family="monospace" font-size="12">slo…</text>
+<rect x="788.76" y="206" width="37.34" height="20" fill="#f6d599"><title>_PyObject_Call_Prepend · 54 samples</title></rect>
+<text x="791.76" y="221" font-family="monospace" font-size="12">_Py…</text>
+<rect x="788.76" y="185" width="37.34" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 54 samples</title></rect>
+<text x="791.76" y="200" font-family="monospace" font-size="12">_Py…</text>
+<rect x="788.76" y="164" width="37.34" height="20" fill="#f2a371"><title>PyObject_Call · 54 samples</title></rect>
+<text x="791.76" y="179" font-family="monospace" font-size="12">PyO…</text>
+<rect x="788.76" y="143" width="37.34" height="20" fill="#f6d599"><title>cfunction_vectorcall_FASTCALL_KEYWORDS · 54 samples</title></rect>
+<text x="791.76" y="158" font-family="monospace" font-size="12">cfu…</text>
+<rect x="788.76" y="122" width="37.34" height="20" fill="#fac16c"><title>_pickle_load · 54 samples</title></rect>
+<text x="791.76" y="137" font-family="monospace" font-size="12">_pi…</text>
+<rect x="788.76" y="101" width="37.34" height="20" fill="#f2a371"><title>load · 54 samples</title></rect>
+<text x="791.76" y="116" font-family="monospace" font-size="12">load</text>
+<rect x="788.76" y="80" width="37.34" height="20" fill="#f6d599"><title>load_counted_binbytes · 54 samples</title></rect>
+<text x="791.76" y="95" font-family="monospace" font-size="12">loa…</text>
+<rect x="826.39" y="353" width="23.40" height="20" fill="#f2a371"><title>__memmove_avx512_unaligned_erms · 34 samples</title></rect>
+<rect x="826.39" y="332" width="8.76" height="20" fill="#f6d599"><title>asm_exc_page_fault · 13 samples</title></rect>
+<rect x="826.39" y="311" width="8.76" height="20" fill="#fac16c"><title>exc_page_fault · 13 samples</title></rect>
+<rect x="826.39" y="290" width="8.76" height="20" fill="#f2a371"><title>do_user_addr_fault · 13 samples</title></rect>
+<rect x="826.39" y="269" width="7.37" height="20" fill="#f6d599"><title>handle_mm_fault · 11 samples</title></rect>
+<rect x="826.39" y="248" width="7.37" height="20" fill="#fac16c"><title>__handle_mm_fault · 11 samples</title></rect>
+<rect x="826.39" y="227" width="7.37" height="20" fill="#f2a371"><title>do_huge_pmd_anonymous_page · 11 samples</title></rect>
+<rect x="826.39" y="206" width="5.28" height="20" fill="#f6d599"><title>vma_alloc_folio_noprof · 8 samples</title></rect>
+<rect x="826.39" y="185" width="5.28" height="20" fill="#fac16c"><title>folio_alloc_mpol_noprof · 8 samples</title></rect>
+<rect x="826.39" y="164" width="5.28" height="20" fill="#f2a371"><title>alloc_pages_mpol_noprof · 8 samples</title></rect>
+<rect x="826.39" y="143" width="5.28" height="20" fill="#f6d599"><title>__alloc_pages_noprof · 8 samples</title></rect>
+<rect x="826.39" y="122" width="5.28" height="20" fill="#fac16c"><title>get_page_from_freelist · 8 samples</title></rect>
+<rect x="826.39" y="101" width="5.28" height="20" fill="#f2a371"><title>clear_page_erms · 8 samples</title></rect>
+<rect x="831.97" y="206" width="1.79" height="20" fill="#f6d599"><title>__do_huge_pmd_anonymous_page · 3 samples</title></rect>
+<rect x="831.97" y="185" width="1.79" height="20" fill="#fac16c"><title>clear_page_erms · 3 samples</title></rect>
+<rect x="850.09" y="353" width="20.61" height="20" fill="#f2a371"><title>clone3 · 30 samples</title></rect>
+<rect x="850.09" y="332" width="20.61" height="20" fill="#f6d599"><title>start_thread · 30 samples</title></rect>
+<rect x="850.09" y="311" width="20.61" height="20" fill="#fac16c"><title>pythread_wrapper · 30 samples</title></rect>
+<rect x="850.09" y="290" width="20.61" height="20" fill="#f2a371"><title>thread_run · 30 samples</title></rect>
+<rect x="850.09" y="269" width="20.61" height="20" fill="#f6d599"><title>method_vectorcall · 30 samples</title></rect>
+<rect x="850.09" y="248" width="20.61" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 30 samples</title></rect>
+<rect x="850.09" y="227" width="17.82" height="20" fill="#f2a371"><title>method_vectorcall · 26 samples</title></rect>
+<rect x="850.09" y="206" width="17.12" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 25 samples</title></rect>
+<rect x="850.09" y="185" width="8.06" height="20" fill="#fac16c"><title>os_read · 12 samples</title></rect>
+<rect x="850.09" y="164" width="8.06" height="20" fill="#f2a371"><title>_Py_read · 12 samples</title></rect>
+<rect x="850.09" y="143" width="7.37" height="20" fill="#f6d599"><title>read · 11 samples</title></rect>
+<rect x="850.09" y="122" width="7.37" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 11 samples</title></rect>
+<rect x="850.09" y="101" width="7.37" height="20" fill="#f2a371"><title>do_syscall_64 · 11 samples</title></rect>
+<rect x="850.09" y="80" width="7.37" height="20" fill="#f6d599"><title>x64_sys_call · 11 samples</title></rect>
+<rect x="858.45" y="185" width="3.18" height="20" fill="#fac16c"><title>PyObject_Vectorcall · 5 samples</title></rect>
+<rect x="858.45" y="164" width="1.09" height="20" fill="#f2a371"><title>method_vectorcall_NOARGS · 2 samples</title></rect>
+<rect x="858.45" y="143" width="1.09" height="20" fill="#f6d599"><title>sock_accept · 2 samples</title></rect>
+<rect x="858.45" y="122" width="1.09" height="20" fill="#fac16c"><title>sock_call_ex · 2 samples</title></rect>
+<rect x="858.45" y="101" width="1.09" height="20" fill="#f2a371"><title>sock_accept_impl · 2 samples</title></rect>
+<rect x="858.45" y="80" width="1.09" height="20" fill="#f6d599"><title>accept4 · 2 samples</title></rect>
+<rect x="859.85" y="164" width="1.09" height="20" fill="#f2a371"><title>method_vectorcall · 2 samples</title></rect>
+<rect x="859.85" y="143" width="1.09" height="20" fill="#f6d599"><title>_PyEval_EvalFrameDefault · 2 samples</title></rect>
+<rect x="861.94" y="185" width="1.09" height="20" fill="#fac16c"><title>os_write · 2 samples</title></rect>
+<rect x="861.94" y="164" width="1.09" height="20" fill="#f2a371"><title>_Py_write · 2 samples</title></rect>
+<rect x="861.94" y="143" width="1.09" height="20" fill="#f6d599"><title>__GI___libc_write · 2 samples</title></rect>
+<rect x="861.94" y="122" width="1.09" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 2 samples</title></rect>
+<rect x="861.94" y="101" width="1.09" height="20" fill="#f2a371"><title>do_syscall_64 · 2 samples</title></rect>
+<rect x="861.94" y="80" width="1.09" height="20" fill="#f6d599"><title>x64_sys_call · 2 samples</title></rect>
+<rect x="868.21" y="227" width="2.49" height="20" fill="#f2a371"><title>PyObject_Vectorcall · 4 samples</title></rect>
+<rect x="868.21" y="206" width="2.49" height="20" fill="#f6d599"><title>method_vectorcall_FASTCALL_KEYWORDS_METHOD · 4 samples</title></rect>
+<rect x="868.21" y="185" width="2.49" height="20" fill="#fac16c"><title>_pickle_Pickler_dump · 4 samples</title></rect>
+<rect x="868.21" y="164" width="2.49" height="20" fill="#f2a371"><title>dump · 4 samples</title></rect>
+<rect x="868.21" y="143" width="2.49" height="20" fill="#f6d599"><title>save · 4 samples</title></rect>
+<rect x="868.21" y="122" width="1.79" height="20" fill="#fac16c"><title>save_reduce · 3 samples</title></rect>
+<rect x="868.21" y="101" width="1.79" height="20" fill="#f2a371"><title>save · 3 samples</title></rect>
+<rect x="868.21" y="80" width="1.79" height="20" fill="#f6d599"><title>save_reduce · 3 samples</title></rect>
+<rect x="871.00" y="353" width="12.94" height="20" fill="#f2a371"><title>mapiter_get · 19 samples</title></rect>
+<rect x="871.00" y="332" width="1.09" height="20" fill="#f6d599"><title>asm_exc_page_fault · 2 samples</title></rect>
+<rect x="871.00" y="311" width="1.09" height="20" fill="#fac16c"><title>exc_page_fault · 2 samples</title></rect>
+<rect x="871.00" y="290" width="1.09" height="20" fill="#f2a371"><title>do_user_addr_fault · 2 samples</title></rect>
+<rect x="871.00" y="269" width="1.09" height="20" fill="#f6d599"><title>handle_mm_fault · 2 samples</title></rect>
+<rect x="871.00" y="248" width="1.09" height="20" fill="#fac16c"><title>__handle_mm_fault · 2 samples</title></rect>
+<rect x="871.00" y="227" width="1.09" height="20" fill="#f2a371"><title>do_huge_pmd_anonymous_page · 2 samples</title></rect>
+<rect x="871.00" y="206" width="1.09" height="20" fill="#f6d599"><title>vma_alloc_folio_noprof · 2 samples</title></rect>
+<rect x="871.00" y="185" width="1.09" height="20" fill="#fac16c"><title>folio_alloc_mpol_noprof · 2 samples</title></rect>
+<rect x="871.00" y="164" width="1.09" height="20" fill="#f2a371"><title>alloc_pages_mpol_noprof · 2 samples</title></rect>
+<rect x="871.00" y="143" width="1.09" height="20" fill="#f6d599"><title>__alloc_pages_noprof · 2 samples</title></rect>
+<rect x="871.00" y="122" width="1.09" height="20" fill="#fac16c"><title>get_page_from_freelist · 2 samples</title></rect>
+<rect x="871.00" y="101" width="1.09" height="20" fill="#f2a371"><title>clear_page_erms · 2 samples</title></rect>
+<rect x="884.24" y="353" width="11.55" height="20" fill="#f2a371"><title>__memset_avx512_unaligned_erms · 17 samples</title></rect>
+<rect x="896.09" y="353" width="5.97" height="20" fill="#f2a371"><title>dispatcher_vectorcall · 9 samples</title></rect>
+<rect x="896.09" y="332" width="5.97" height="20" fill="#f6d599"><title>PyObject_Vectorcall · 9 samples</title></rect>
+<rect x="896.09" y="311" width="5.28" height="20" fill="#fac16c"><title>_PyEval_EvalFrameDefault · 8 samples</title></rect>
+<rect x="902.36" y="353" width="5.28" height="20" fill="#f2a371"><title>_aligned_contig_cast_long_to_double · 8 samples</title></rect>
+<rect x="907.94" y="353" width="3.88" height="20" fill="#f2a371"><title>npyiter_prepare_operands · 6 samples</title></rect>
+<rect x="907.94" y="332" width="3.88" height="20" fill="#f6d599"><title>void · 6 samples</title></rect>
+<rect x="912.12" y="353" width="3.18" height="20" fill="#f2a371"><title>_aligned_cast_ubyte_to_long · 5 samples</title></rect>
+<rect x="915.61" y="353" width="1.79" height="20" fill="#f2a371"><title>array_dealloc · 3 samples</title></rect>
+<rect x="915.61" y="332" width="1.79" height="20" fill="#f6d599"><title>__munmap · 3 samples</title></rect>
+<rect x="915.61" y="311" width="1.79" height="20" fill="#fac16c"><title>entry_SYSCALL_64_after_hwframe · 3 samples</title></rect>
+<rect x="915.61" y="290" width="1.79" height="20" fill="#f2a371"><title>do_syscall_64 · 3 samples</title></rect>
+<rect x="915.61" y="269" width="1.79" height="20" fill="#f6d599"><title>x64_sys_call · 3 samples</title></rect>
+<rect x="915.61" y="248" width="1.79" height="20" fill="#fac16c"><title>__x64_sys_munmap · 3 samples</title></rect>
+<rect x="915.61" y="227" width="1.79" height="20" fill="#f2a371"><title>__vm_munmap · 3 samples</title></rect>
+<rect x="915.61" y="206" width="1.79" height="20" fill="#f6d599"><title>do_vmi_munmap · 3 samples</title></rect>
+<rect x="915.61" y="185" width="1.79" height="20" fill="#fac16c"><title>do_vmi_align_munmap · 3 samples</title></rect>
+<rect x="915.61" y="164" width="1.79" height="20" fill="#f2a371"><title>unmap_region · 3 samples</title></rect>
+<rect x="915.61" y="143" width="1.79" height="20" fill="#f6d599"><title>tlb_finish_mmu · 3 samples</title></rect>
+<rect x="915.61" y="122" width="1.79" height="20" fill="#fac16c"><title>__tlb_batch_free_encoded_pages · 3 samples</title></rect>
+<rect x="915.61" y="101" width="1.79" height="20" fill="#f2a371"><title>free_pages_and_swap_cache · 3 samples</title></rect>
+<rect x="915.61" y="80" width="1.79" height="20" fill="#f6d599"><title>folios_put_refs · 3 samples</title></rect>
+<rect x="917.70" y="353" width="1.79" height="20" fill="#f2a371"><title>clear_object_strided_loop · 3 samples</title></rect>
+<rect x="917.70" y="332" width="1.09" height="20" fill="#f6d599"><title>PyObject_GC_UnTrack · 2 samples</title></rect>
+<rect x="919.79" y="353" width="1.09" height="20" fill="#f2a371"><title>__memcmp_evex_movbe · 2 samples</title></rect>
+<rect x="921.18" y="353" width="1.09" height="20" fill="#f2a371"><title>_strided_to_strided_copy_references · 2 samples</title></rect>
+<rect x="922.58" y="353" width="1.09" height="20" fill="#f2a371"><title>prepare_index_noarray · 2 samples</title></rect>
+<rect x="923.97" y="353" width="1.09" height="20" fill="#f2a371"><title>PyArray_PrepareOneRawArrayIter · 2 samples</title></rect>
+<rect x="923.97" y="332" width="1.09" height="20" fill="#f6d599"><title>void · 2 samples</title></rect>
+<rect x="925.36" y="353" width="1.09" height="20" fill="#f2a371"><title>array_boolean_subscript · 2 samples</title></rect>
+<rect x="926.76" y="353" width="1.09" height="20" fill="#f2a371"><title>default_malloc · 2 samples</title></rect>
+<rect x="926.76" y="332" width="1.09" height="20" fill="#f6d599"><title>malloc · 2 samples</title></rect>
+<rect x="926.76" y="311" width="1.09" height="20" fill="#fac16c"><title>_int_malloc · 2 samples</title></rect>
+<rect x="928.15" y="353" width="1.09" height="20" fill="#f2a371"><title>_aligned_contig_cast_short_to_long · 2 samples</title></rect>
+<text x="20" y="403" font-size="14">Gray marks unresolved symbols. Frames narrower than 1 pixel are hidden. Open the SVG for tooltips.</text>
+</g></svg>

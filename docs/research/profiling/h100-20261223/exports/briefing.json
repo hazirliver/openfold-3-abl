@@ -1,0 +1,842 @@
+[
+  {
+    "key": "root",
+    "title": "Why update 236 took longer",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/README.md",
+    "lead": "Rank 0 ran out of ready input at update 236.",
+    "why": "Its loader was still preparing the multiple sequence alignment (MSA). At 237, the next batch was ready three seconds early. Both updates used two recycles.",
+    "charts": [
+      [
+        "Where the time went on rank 0",
+        "s",
+        2,
+        13,
+        [
+          [
+            "Update 236",
+            12.63,
+            2
+          ],
+          [
+            "Update 237",
+            5.12,
+            1
+          ]
+        ],
+        "The input wait fell from 7.59 s to 0.15 s. Other ranks waited for rank 0 at gradient reduction."
+      ],
+      [
+        "Training time per update",
+        "s",
+        2,
+        14,
+        [
+          [
+            "384 tokens",
+            6.92,
+            1
+          ],
+          [
+            "640 tokens",
+            10.03,
+            0
+          ],
+          [
+            "768 tokens",
+            12.97,
+            3
+          ]
+        ],
+        "The pilot’s 640 and 768 tie disappeared. On matched GPUs, 768 took 29.3% longer. At 384, cuEq delivered 11.6% more throughput than native and 2.9% more than Triton."
+      ]
+    ],
+    "next": "Test faster MSA preparation first. A 20% cut could save 0.65 s per update at 384. Next, test structure preparation. For a 768-only workload, start with attention backward. These savings are projections.",
+    "source": "Eight H100s · 15 clean restarts · 180 timed updates each. Crop times are medians. The timeline uses a separate marked run.",
+    "links": []
+  },
+  {
+    "key": "input",
+    "title": "What ready batches reveal",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/input.md",
+    "lead": "Moving data preparation off the clock made training look faster.",
+    "why": "In one matched 24-update experiment, we handed the trainer ready batches from the same loader in the same order.",
+    "charts": [
+      [
+        "Time for 24 updates",
+        "s",
+        1,
+        220,
+        [
+          [
+            "Normal loading",
+            163.51,
+            0
+          ],
+          [
+            "Ready batches",
+            108.1,
+            1
+          ],
+          [
+            "Including prep",
+            213.1,
+            2
+          ]
+        ],
+        "The timer saved 55 s, but filling the queue cost 105 s. The full experiment took 50 s longer."
+      ],
+      [
+        "If each phase took 20% less time",
+        "ms",
+        0,
+        700,
+        [
+          [
+            "MSA features",
+            651,
+            1
+          ],
+          [
+            "Structure",
+            329,
+            0
+          ],
+          [
+            "Backward",
+            114,
+            3
+          ]
+        ],
+        "Projected savings per update, one change at a time. The queue model tracks when the last rank reaches gradient reduction."
+      ]
+    ],
+    "next": "Test indexed reads of the same MSA arrays. Include all preparation time and verify features, gradients and random state.",
+    "source": "M01 · 180 updates at 384 tokens. R01 and R02 · one paired diagnostic through 244.",
+    "links": [
+      [
+        "draws",
+        "Input sizes"
+      ],
+      [
+        "perf",
+        "Loader CPU"
+      ],
+      [
+        "communication",
+        "Rank timing"
+      ]
+    ]
+  },
+  {
+    "key": "draws",
+    "title": "Which inputs hold up training?",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/draws.md",
+    "lead": "The largest alignments accounted for 23% of draws and 56% of last arrivals.",
+    "why": "At 236 rank 0 had 16,384 alignment rows. At 237 it had 3,291. The same recycle count can hide very different loader costs.",
+    "charts": [
+      [
+        "Mean alignment preparation time",
+        "s",
+        2,
+        6,
+        [
+          [
+            "16,384 rows",
+            5.466,
+            2
+          ],
+          [
+            "Fewer rows",
+            0.92,
+            0
+          ]
+        ],
+        "Of the 197 largest draws, 31% finished last at the first reduction. That rate was 7% for the other 675 draws."
+      ]
+    ],
+    "next": "Start by measuring decoding on the largest inputs. The row count is a clue. Chain count, template content and cache state also vary.",
+    "source": "S06 dimensions matched to M01 timing · 872 draws at 384 tokens · 109 updates. S01 confirmed all 192 overlapping draw dimensions.",
+    "links": [
+      [
+        "input",
+        "Replay test"
+      ],
+      [
+        "perf",
+        "CPU samples"
+      ]
+    ]
+  },
+  {
+    "key": "perf",
+    "title": "The loader stayed on CPU",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/perf.md",
+    "lead": "At 236 the loader was busy while the trainer was blocked.",
+    "why": "The loader used 17.32 CPU seconds over 17.40 seconds of feature preparation. The trainer used only 0.07 CPU seconds during its 7.78-second wait.",
+    "charts": [
+      [
+        "Rank 0 at update 236",
+        "s",
+        2,
+        18,
+        [
+          [
+            "Loader wall",
+            17.397,
+            0
+          ],
+          [
+            "Loader CPU",
+            17.318,
+            1
+          ],
+          [
+            "Trainer wait",
+            7.782,
+            2
+          ]
+        ],
+        "The loader starts early. Its work and the trainer’s wait overlap. Adding them would count the same seconds twice."
+      ]
+    ],
+    "next": "Inspect deserialization and memory copies first. CPU replay spent 5.26 s loading arrays. Buffered reads make the physical storage cost uncertain.",
+    "source": "H01, P01 and I01 · separate 384-token runs. Linux perf recorded 1,320 loader stacks and zero reported lost samples.",
+    "links": [
+      [
+        "input",
+        "Input replay"
+      ],
+      [
+        "draws",
+        "Draw sizes"
+      ]
+    ]
+  },
+  {
+    "key": "communication",
+    "title": "Late arrivals delayed reduction",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/communication.md",
+    "lead": "The first rank spent almost all of its first reduction waiting for a peer.",
+    "why": "Across 180 updates, the first rank spent 2.658 s in that call. The time between first and last arrivals averaged 2.657 s.",
+    "charts": [
+      [
+        "Time between the first and last rank",
+        "s",
+        2,
+        11,
+        [
+          [
+            "236 · rank 0 last",
+            8.126,
+            2
+          ],
+          [
+            "237 · rank 0 last",
+            0.946,
+            0
+          ],
+          [
+            "242 · rank 2 last",
+            10.257,
+            2
+          ],
+          [
+            "320 · rank 6 last",
+            0.687,
+            0
+          ]
+        ],
+        "Which rank arrived last depended on the draw. At 236, rank 6 waited 8.13 s. Rank 0 entered last and spent just 0.40 ms in the same call."
+      ]
+    ],
+    "next": "Check when each rank arrives before tuning NCCL. Moving data preparation earlier reduced the arrival spread at 236 from 8.13 s to 0.79 s.",
+    "source": "M01 · all eight ranks · cuEq 384. R01 and R02 · same ordered GPUs.",
+    "links": [
+      [
+        "input",
+        "Ready-batch test"
+      ],
+      [
+        "system",
+        "Collectives"
+      ]
+    ]
+  },
+  {
+    "key": "system",
+    "title": "One delay, two GPU traces",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/system.md",
+    "lead": "The same delay can look like idle time on one GPU and communication on another.",
+    "why": "At 236, rank 0 had a 6.34 s gap in GPU activity. Rank 1 in a separate replay spent 5.54 s in NCCL with no other GPU work.",
+    "charts": [
+      [
+        "Rank 0’s longest CUDA launch gap",
+        "s",
+        2,
+        7,
+        [
+          [
+            "Update 236",
+            6.341,
+            2
+          ],
+          [
+            "Update 237",
+            0.323,
+            0
+          ]
+        ],
+        "The gradient all-reduce carried 1.47 GB of FP32 data per rank. The long launch gap happened before the gradients were ready."
+      ]
+    ],
+    "next": "All 29 rank 0 updates had 4,408 stream waits apiece. These express ordering. They do not tell us how much time was lost. Rank 1’s event records had a device-ID mismatch.",
+    "source": "S01, S07 and T01 · 384 tokens · logical payloads from PyTorch. Actual network traffic remains unknown.",
+    "links": [
+      [
+        "communication",
+        "Rank arrivals"
+      ],
+      [
+        "utilization",
+        "Utilization"
+      ]
+    ]
+  },
+  {
+    "key": "controls",
+    "title": "Where cuEq gained time",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/controls.md",
+    "lead": "cuEq was faster in every matched comparison at 384 tokens.",
+    "why": "Across three placements, throughput improved 11.63% over native and 2.94% over stock Triton at the median.",
+    "charts": [
+      [
+        "Time saved by cuEq per update",
+        "ms",
+        0,
+        900,
+        [
+          [
+            "vs native",
+            804.3,
+            1
+          ],
+          [
+            "vs Triton",
+            203.4,
+            0
+          ]
+        ],
+        "Median of paired time differences. Updates with two or three recycles accounted for 117 of 145 seconds saved against native on average."
+      ],
+      [
+        "Time per cuEq update",
+        "s",
+        2,
+        14,
+        [
+          [
+            "384 tokens",
+            6.915,
+            1
+          ],
+          [
+            "640 tokens",
+            10.03,
+            0
+          ],
+          [
+            "768 tokens",
+            12.966,
+            3
+          ]
+        ],
+        "On matched GPUs, 768 took 29.0–29.3% longer than 640. The historical near-tie did not repeat. Its original cause remains unknown."
+      ]
+    ],
+    "next": "The larger crop also carried more padding. At 768 the node processed 348 valid tokens/s, down from 399 at 640.",
+    "source": "A–F · 15 clean restarts from step 200. Timed 221–400 using the longest rank’s elapsed time. Crop bars show the median run.",
+    "links": [
+      [
+        "nsys",
+        "Kernel groups"
+      ],
+      [
+        "independent",
+        "Ratio checks"
+      ]
+    ]
+  },
+  {
+    "key": "nsys",
+    "title": "Attention and multiplication",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/nsys.md",
+    "lead": "cuEq reduced both attention and multiplication work.",
+    "why": "At 384 tokens, rank 0 recorded 2.17 fewer seconds of GPU work per update with cuEq than with native. Concurrent work and waiting ranks affect how much reaches the wall clock.",
+    "charts": [
+      [
+        "Attention work per update",
+        "ms",
+        0,
+        1900,
+        [
+          [
+            "Native",
+            1830.1,
+            3
+          ],
+          [
+            "Stock Triton",
+            791.7,
+            0
+          ],
+          [
+            "cuEq",
+            652.9,
+            1
+          ]
+        ],
+        "cuEq saved 1.18 s of attention work versus native. The gap to stock Triton was 0.14 s."
+      ],
+      [
+        "Multiplication work per update",
+        "ms",
+        0,
+        700,
+        [
+          [
+            "Native",
+            685.4,
+            3
+          ],
+          [
+            "Stock Triton",
+            680.9,
+            0
+          ],
+          [
+            "cuEq",
+            168.4,
+            1
+          ]
+        ],
+        "Stock Triton retained native training multiplication. Recomputed kernels already appear in these totals."
+      ]
+    ],
+    "next": "Use the clean timings for speed claims. Some autograd launches lack phase tags.",
+    "source": "S01–S03 · rank 0 · 233–237 · mean kernel work. Each trace ran separately.",
+    "links": [
+      [
+        "controls",
+        "Clean comparisons"
+      ],
+      [
+        "ncu",
+        "Hardware counters"
+      ]
+    ]
+  },
+  {
+    "key": "torch",
+    "title": "Copying tensors took time",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/torch.md",
+    "lead": "Copy operations accounted for the largest ATen self CUDA time.",
+    "why": "Many operations moved or converted data. A single PyTorch copy can launch a conversion kernel, so operator counts and CUDA copy counts differ.",
+    "charts": [
+      [
+        "Self CUDA time at update 236",
+        "ms",
+        0,
+        700,
+        [
+          [
+            "Copy",
+            659.35,
+            2
+          ],
+          [
+            "Matrix multiply",
+            410.4,
+            0
+          ],
+          [
+            "Multiply",
+            408.1,
+            0
+          ],
+          [
+            "Layer norm",
+            388,
+            3
+          ]
+        ],
+        "The 41,286 copy calls deserve closer inspection. This view excludes nested work. Custom kernels also contribute to the update."
+      ]
+    ],
+    "next": "Use the trace for attribution only. Exporting it delayed update 237. A separate 768-token replay found seven attention copies taking 1.49 ms together.",
+    "source": "T01 · rank 0, cuEq 384. T02 · one isolated attention call at 768.",
+    "links": [
+      [
+        "cases",
+        "Shape replay"
+      ],
+      [
+        "nsys",
+        "GPU timeline"
+      ]
+    ]
+  },
+  {
+    "key": "cupti",
+    "title": "Two traces, the same counts",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/cupti.md",
+    "lead": "Two captures agreed on every activity count.",
+    "why": "Standalone CUPTI and Nsight Systems each saw 343,918 kernels, 37,971 copies and 20,314 memsets. They share a source of GPU events.",
+    "charts": [
+      [
+        "How much work carried a phase tag?",
+        "%",
+        1,
+        100,
+        [
+          [
+            "Kernels",
+            71.5,
+            0
+          ],
+          [
+            "Copies",
+            51.7,
+            4
+          ],
+          [
+            "Copy bytes",
+            3.9,
+            2
+          ]
+        ],
+        "The captures agreed on 170.48 GB copied. Markers identified the phase for only 3.9% of those bytes. Most bytes moved within the GPU."
+      ]
+    ],
+    "next": "Trace the remaining autograd threads before assigning copy cost to a model component. CUDA copy bytes alone cannot measure HBM utilization.",
+    "source": "U01 and S01 · rank 0 · updates 236–237. Standalone CUPTI reported zero drops.",
+    "links": [
+      [
+        "torch",
+        "PyTorch operators"
+      ],
+      [
+        "utilization",
+        "GPU and HBM"
+      ]
+    ]
+  },
+  {
+    "key": "memory",
+    "title": "Why the memory peak rose",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/memory.md",
+    "lead": "At 768 tokens, peak allocation increased by 16.6 GiB per GPU over 640.",
+    "why": "On rank 2 at update 244, the input grew from 6,826 to 14,388 atoms. A dense grid of atom pairs would grow by 4.44 times.",
+    "charts": [
+      [
+        "Peak allocated memory per GPU",
+        "GiB",
+        1,
+        62,
+        [
+          [
+            "384 tokens",
+            24.2,
+            1
+          ],
+          [
+            "640 tokens",
+            43.15,
+            0
+          ],
+          [
+            "768 tokens",
+            59.74,
+            3
+          ]
+        ],
+        "At the 768 peak during backward, at least 22.36 GiB traced to smooth lDDT loss allocations. The residual-add site accounted for another 8.75 GiB."
+      ]
+    ],
+    "next": "Test loss chunking only with matching masks, reductions and gradients. The allocation peak tells us how much memory was live. Hardware counters tell us how fast it moved.",
+    "source": "L01–L04 · allocator histories and device samples. The 640 run reached its maximum before 244.",
+    "links": [
+      [
+        "draws",
+        "Atom counts"
+      ],
+      [
+        "ncu",
+        "Bandwidth"
+      ]
+    ]
+  },
+  {
+    "key": "utilization",
+    "title": "GPU activity and HBM bandwidth",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/utilization.md",
+    "lead": "A busy GPU can still spend time waiting for another rank.",
+    "why": "GPU busy time includes kernels, transfers, and collective waiting. The HBM plot measures the memory bandwidth of particular kernels on a separate GPU.",
+    "charts": [
+      [
+        "GPU busy time during training",
+        "%",
+        1,
+        100,
+        [
+          [
+            "cuEq 384",
+            41,
+            1
+          ],
+          [
+            "Triton 384",
+            51.3,
+            0
+          ],
+          [
+            "Native 384",
+            63.2,
+            3
+          ],
+          [
+            "cuEq 640",
+            77.2,
+            4
+          ],
+          [
+            "cuEq 768",
+            82.6,
+            2
+          ]
+        ],
+        "cuEq finished the 384 workload faster despite the lowest busy fraction. At 768 there was much less idle time."
+      ],
+      [
+        "HBM throughput at 768 tokens",
+        "%",
+        1,
+        100,
+        [
+          [
+            "Attention bwd",
+            3.77,
+            0
+          ],
+          [
+            "Multiply fwd",
+            75.79,
+            2
+          ],
+          [
+            "Norm gradient",
+            88.78,
+            3
+          ]
+        ],
+        "Low bandwidth and low occupancy point to scheduling or dependencies in attention. High bandwidth makes memory traffic worth testing in multiplication and normalization."
+      ]
+    ],
+    "next": "Only 38.5–50.8% of non-NCCL kernel work matched a replayed name and launch geometry. No live distributed kernel had direct HBM counters. A high reading alone cannot prove a bottleneck.",
+    "source": "S01–S05 · rank 0, updates 233–237. Coverage includes S06–S07. N01–N08 · 269 counter rows.",
+    "links": [
+      [
+        "ncu",
+        "Counters"
+      ],
+      [
+        "system",
+        "Stream activity"
+      ]
+    ]
+  },
+  {
+    "key": "ncu",
+    "title": "What limits attention backward?",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/ncu.md",
+    "lead": "The 768-token attention backward kernel used little HBM bandwidth.",
+    "why": "It reached 3.8% of sustained peak HBM throughput, 27.5% SM throughput and 12.5% occupancy. It used 189 registers per thread.",
+    "charts": [
+      [
+        "HBM throughput as a share of peak",
+        "%",
+        1,
+        100,
+        [
+          [
+            "Attention bwd",
+            3.77,
+            0
+          ],
+          [
+            "Gated multiply",
+            75.79,
+            2
+          ],
+          [
+            "Norm gradient",
+            88.78,
+            3
+          ]
+        ],
+        "A bandwidth limit looks more plausible for the forward gated multiplication and the normalization parameter gradient."
+      ],
+      [
+        "Attention backward per launch",
+        "ms",
+        2,
+        13,
+        [
+          [
+            "384 tokens",
+            1.683,
+            1
+          ],
+          [
+            "640 tokens",
+            7.356,
+            0
+          ],
+          [
+            "768 tokens",
+            12.724,
+            3
+          ]
+        ],
+        "One selected backward launch took 7.6 times as long at 768 as at 384. These are single-call timings, separate from counter collection."
+      ]
+    ],
+    "next": "Test register pressure and scheduling for attention. For the high-bandwidth kernels, test whether moving fewer bytes reduces time.",
+    "source": "N01, N02, N05 and N06 · captured calls at 236 · one H100. Counter replay used cache flushing.",
+    "links": [
+      [
+        "utilization",
+        "Coverage"
+      ],
+      [
+        "cases",
+        "Replay checks"
+      ]
+    ]
+  },
+  {
+    "key": "cases",
+    "title": "Inside one captured call",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/cases.md",
+    "lead": "A single attention kernel dominated the isolated backward call.",
+    "why": "We captured rank 0 arguments, masks, layout and the incoming gradient at update 236. All eight replay cases reproduced their forward output exactly before counter collection.",
+    "charts": [
+      [
+        "768-token attention backward",
+        "ms",
+        2,
+        15,
+        [
+          [
+            "All kernels",
+            14.079,
+            0
+          ],
+          [
+            "Largest kernel",
+            12.724,
+            3
+          ]
+        ],
+        "One cuDNN launch accounts for 90% of backward kernel work. The second bar is part of the first."
+      ]
+    ],
+    "next": "The complete training update includes many calls, other layers and synchronization. A faster isolated call still needs an eight-rank timing test.",
+    "source": "K01–K08 and N01–N08 · independent training captures and one-GPU replays. K02/N02 supply this comparison.",
+    "links": [
+      [
+        "ncu",
+        "Kernel limits"
+      ],
+      [
+        "torch",
+        "Shapes"
+      ]
+    ]
+  },
+  {
+    "key": "independent",
+    "title": "Independent checks",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/independent.md",
+    "lead": "A second reader reproduced all nine paired comparisons.",
+    "why": "The check used saved per-update measurements and independently calculated the clean timing ratios, the 24-update replay and the coverage of seven GPU traces.",
+    "charts": [
+      [
+        "cuEq throughput gains at 384 tokens",
+        "%",
+        2,
+        13,
+        [
+          [
+            "vs native",
+            11.63,
+            1
+          ],
+          [
+            "vs Triton",
+            2.94,
+            0
+          ]
+        ],
+        "The three gains over native ranged from 11.22% to 12.11%. Gains over stock Triton ranged from 2.63% to 4.09%."
+      ]
+    ],
+    "next": "All 269 isolated counter rows reconciled. One native attention launch, N07 ordinal 14, lacked a live geometry match. The reported example uses a different, matched launch.",
+    "source": "A–F, R01/R02, S01–S07 and N01–N08. Reproduce with check_headlines.py and second_reader.py in the profiling scripts.",
+    "links": [
+      [
+        "controls",
+        "Timing"
+      ],
+      [
+        "utilization",
+        "Counter coverage"
+      ]
+    ]
+  },
+  {
+    "key": "evidence",
+    "title": "What the study cost",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/evidence.md",
+    "lead": "The full study used 105.16 H100-hours.",
+    "why": "Fifteen controls accounted for roughly two thirds of allocated GPU time. Shorter captures, case replays and failed attempts account for the rest.",
+    "charts": [
+      [
+        "Allocated GPU time",
+        "h",
+        2,
+        70,
+        [
+          [
+            "Clean restarts",
+            67.48,
+            0
+          ],
+          [
+            "Diagnostics",
+            37.68,
+            4
+          ]
+        ],
+        "One distributed training allocation used eight H100s on one node. Isolated counters used one H100."
+      ]
+    ],
+    "next": "Every clean control restored the same full step-200 checkpoint and passed the CPU crop audit. The diagnostic runs ending early were checked separately.",
+    "source": "Slurm allocations · 23 December 2026. Queue time and CPU-only work are excluded.",
+    "links": [
+      [
+        "root",
+        "Study overview"
+      ]
+    ]
+  }
+]

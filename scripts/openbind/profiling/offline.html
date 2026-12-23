@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OpenFold3 · H100 profiling</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163349;background:#f1f5f6;font:16px/1.55 system-ui,sans-serif}
+main,header div{max-width:1090px;margin:auto;padding:22px}header{background:#113148;color:white;border-top:5px solid #29bc9f}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em}h2{font-size:24px;line-height:1.3}
+small,.sub{color:#536a7b;font-size:14px}header small{color:#88e4cf;font-weight:700;letter-spacing:.1em}
+nav,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:4px 12px;border:1px solid #68818f;border-radius:5px}
+a{color:#136a85}section{border:1px solid #dbe5e8;background:white;padding:24px;margin-bottom:20px;border-radius:12px}
+input,button,select{font:inherit;font-size:14px;border:1px solid #b3c7ce;border-radius:5px;background:#fff;color:inherit;padding:7px 10px;max-width:100%}button,select{cursor:pointer}button:hover,nav a:hover{background:#e3f6f0;color:#115542}
+.tools{margin:14px 0}strong{color:#007666}.focus{background:#eaf7f3;border-left:4px solid #078071;padding:14px;margin:14px 0}
+img{display:block;width:100%;max-width:980px;margin:10px auto}.scroll{overflow:auto;max-height:475px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px;border-bottom:1px solid #dfebef}th{position:sticky;top:0;background:#12374d;color:white}td:nth-child(3){max-width:260px;overflow-wrap:anywhere}
+#flame{position:relative;overflow:hidden}#flame button{position:absolute;font:12px monospace;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;border:1px solid #fff;border-radius:2px;color:#142f46}
+#flame button:hover,#flame button:focus{box-shadow:inset 0 0 0 2px #007666;z-index:1}
+#info{min-height:28px;overflow-wrap:anywhere}#path{overflow-wrap:anywhere}
+@media(max-width:620px){section{padding:12px}main{padding:10px}nav a{font-size:13px}input{width:100%}}
+</style></head>
+<body><header><div><small>OPENFOLD3 &nbsp; / &nbsp; 23 DEC 2026</small><h1>Training on eight H100s</h1>
+<nav><a href="#findings">Findings</a><a href="#cpu">CPU flamegraphs</a><a href="#gpu">GPU counters</a><a href="#plots">All figures</a></nav></div></header>
+<main><section id="findings">
+<select id="topic" aria-label="Select a finding"></select>
+<h2 id="lead" style="margin-top:18px"></h2><p id="why"></p><img id="chart" alt="">
+<p class="focus" id="next"></p><p class="sub" id="source"></p><a id="page" rel="noreferrer" target="_blank">Open report in GitHub ↗</a>
+</section>
+<section id="cpu"><h2>Where the CPU spent time</h2>
+<p>The loader spent 17.32 CPU seconds preparing features at update 236. The trainer used just 0.07 CPU seconds while it waited. The flamegraphs cover the wider capture.</p>
+<div class="tools"><select id="role" aria-label="Process"><option value="worker">Loader worker</option><option value="trainer">Trainer</option></select>
+<input id="search" type="search" placeholder="Highlight a function" aria-label="Highlight a function">
+<button id="back">Up one frame</button><button id="reset">Reset zoom</button></div>
+<p class="sub" id="path"></p><div id="info" aria-live="polite"></div>
+<div class="scroll" id="viewport"><div id="flame"></div></div>
+<small>P01 · Rank 0 · Updates 232–238 · 49 Hz perf samples. Roots below. Click a frame to zoom. Width represents samples, not elapsed time. Adjacent repeated frames are folded. Gray frames lack symbols.</small></section>
+<section id="gpu"><h2>Which kernels used HBM bandwidth?</h2>
+<p>At 768 tokens, attention backward reached <strong>3.8%</strong> of peak HBM throughput. Gated multiplication reached <strong>75.8%</strong>. Low occupancy makes scheduling worth testing for attention.</p>
+<img id="hbm" alt="HBM throughput for selected 768-token kernels">
+<p class="sub">N01–N08 · Isolated calls captured at update 236. Timings come from separate ordinary launches. A symbol and geometry match cannot prove the same bandwidth in training. Unmatched launches are marked *.</p>
+<div class="tools"><select id="case" aria-label="Case"><option value="">All cases</option></select><input type="search" id="filter" aria-label="Filter launches" placeholder="e.g. attention backward"><select id="sort" aria-label="Sort by"><option value="ordinary_us">Longest first</option><option value="HBM_pct">Highest HBM</option><option value="SM_pct">Highest SM</option></select><small id="count"></small></div>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Call</th><th>Kernel</th><th>µs</th><th>HBM %</th><th>SM %</th><th>Tensor %</th><th>Occupancy %</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="plots"><h2>Figure library</h2><div class="tools"><select id="figure" aria-label="Figure"></select><a id="save">Save SVG</a></div><img id="gallery" alt=""></section>
+<p class="sub">OpenBind-0 · Step-200 restart · Portable measurements only. No server required. GitHub links require network access.</p></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), svg=k=>'data:image/svg+xml;base64,'+data.figures[k];
+const plots=['ranks','prefill','depth','H01','arrival','launch','controls','S01','T01','U01','memory','utilization','ncu','N02','recycles','budget'];
+data.topics.forEach((d,i)=>$('topic').add(new Option(d.title,i)));
+function show(){
+ const i=+$('topic').value,d=data.topics[i];
+ for(const k of ['lead','why','next','source']) $(k).textContent=d[k];
+ $('page').href=d.url;$('chart').src=svg(plots[i]);$('chart').alt=d.title;
+}
+$('topic').onchange=show;show();
+$('hbm').src=svg('util-N02');
+for(const k of Object.keys(data.figures)){
+ const bytes=Uint8Array.from(atob(data.figures[k]),c=>c.charCodeAt(0));
+ const name=new DOMParser().parseFromString(new TextDecoder().decode(bytes),'image/svg+xml').querySelector('text');
+ $('figure').add(new Option(k+' · '+(name?.textContent||k),k));
+}
+function gallery(){
+ const k=$('figure').value;$('gallery').src=$('save').href=svg(k);$('save').download=k+'.svg';$('gallery').alt=k;
+}
+$('figure').onchange=gallery;$('figure').value='phases';gallery();
+let root,focus;
+function tree(){
+ const profile=data.profiles[$('role').value];
+ root={name:'All samples',n:0,kids:new Map()};
+ for(const [stack,n] of profile.stacks){
+  let a=root;a.n+=n;
+  for(const name of stack){
+   if(a.name===name)continue;
+   if(!a.kids.has(name))a.kids.set(name,{name,n:0,kids:new Map(),parent:a});
+   a=a.kids.get(name);a.n+=n;
+  }
+ }
+ focus=root;render();
+}
+function render(){
+ const box=$('flame'),needle=$('search').value.trim().toLowerCase();
+ const px=box.clientWidth;box.replaceChildren();let depth=0,trail=[];
+ for(let a=focus;a;a=a.parent)trail.unshift(a.name);
+ $('path').textContent=trail.join(' › ');$('back').disabled=focus===root;
+ function describe(a){return a.name+' · '+a.n.toLocaleString()+' samples · '+(100*a.n/root.n).toFixed(1)+'% of process'}
+ $('info').textContent=describe(focus);
+ function draw(a,x,level){
+  const width=100*a.n/focus.n;depth=Math.max(depth,level);
+  const b=document.createElement('button');b.title=describe(a);b.setAttribute('aria-label',b.title);
+  b.textContent=width*px>1900?a.name:'';
+  const color=needle&&a.name.toLowerCase().includes(needle)?'#6de3bc':a===focus?'#a6cfee':a.name==='unresolved'?'#dde4e8':'hsl('+(13+a.name.length*7%33)+' 86% 76%)';
+  Object.assign(b.style,{bottom:level*23+'px',left:x+'%',width:width+'%',height:'23px',background:color,padding:width*px<900?'0':'0 3px'});
+  b.onfocus=b.onmouseenter=()=>$('info').textContent=b.title;
+  b.onclick=()=>{focus=a;render()};box.append(b);
+  for(const c of [...a.kids.values()].sort((a,b)=>b.n-a.n)){draw(c,x,level+1);x+=100*c.n/focus.n}
+ }
+ draw(focus,0,0);box.style.height=(depth+1)*23+'px';$('viewport').scrollTop=box.offsetHeight;
+}
+$('back').onclick=()=>{focus=focus.parent||root;render()};$('reset').onclick=()=>{focus=root;$('search').value='';render()};
+$('role').onchange=tree;$('search').oninput=render;tree();
+for(const k of new Set(data.counters.map(r=>r.case)))$('case').add(new Option(k+' · '+data.counters.find(r=>r.case===k).path,k));
+function update(){
+ const q=$('filter').value.trim().toLowerCase(),sort=$('sort').value;
+ const rows=data.counters.filter(r=>(!$('case').value||r.case===$('case').value)&&[r.path,r.operation,r.direction,r.symbol].join(' ').toLowerCase().includes(q)).sort((a,b)=>+b[sort]-a[sort]);
+ $('count').textContent=rows.length+' / '+data.counters.length+' launches';$('rows').replaceChildren();
+ for(const r of rows){
+  const tr=$('rows').insertRow();
+  for(const val of [r.case+' #'+r.ordinal+(r.live_shape==='True'?'':' *'),r.operation+' '+r.direction,r.symbol,...['ordinary_us','HBM_pct','SM_pct','tensor_pct','occupancy_pct'].map(k=>r[k]?(+r[k]).toFixed(2):'—')])tr.insertCell().textContent=val;
+  tr.cells[4].style.background='linear-gradient(90deg,#b8eedc '+Number(r.HBM_pct)+'%,white 0)';
+ }
+}
+$('case').onchange=$('filter').oninput=$('sort').onchange=update;update();
+</script></body></html>

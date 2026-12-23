@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="785" viewBox="0 0 950 785" role="img">
+<title>H100 counter replay for the longest ordinary launch in each phase</title>
+<rect width="950" height="785" fill="#f7fafb"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#143248" font-size="14">
+<text x="20" y="32" font-size="20" font-weight="bold">H100 · Longest launch in each isolated phase</text>
+<text x="20" y="57">Bars show percent of sustained peak. Timing comes from a separate single invocation.</text>
+<text x="20" y="87">Case and phase</text><text x="320" y="87">HBM throughput</text><text x="574" y="87">Tensor pipe activity</text><text x="925" y="87" text-anchor="end">Launch µs</text>
+<text x="20" y="113">N01   Attention forward</text>
+<text x="20" y="130" font-size="12" fill="#536675">cuDNN SDPA · #6</text>
+<text x="925" y="120" text-anchor="end">375.136</text>
+<rect x="320" y="106" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="106" width="18.74" height="18" fill="#167c77"/>
+<text x="532" y="120" text-anchor="end">12.09</text>
+<rect x="574" y="106" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="106" width="18.62" height="18" fill="#495d9d"/>
+<text x="786" y="120" text-anchor="end">12.01</text>
+<text x="20" y="160">N01   Attention backward</text>
+<text x="20" y="177" font-size="12" fill="#536675">cuDNN FMHA · #19</text>
+<text x="925" y="167" text-anchor="end">1,682.878</text>
+<rect x="320" y="153" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="153" width="10.29" height="18" fill="#167c77"/>
+<text x="532" y="167" text-anchor="end">6.64</text>
+<rect x="574" y="153" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="153" width="12.73" height="18" fill="#495d9d"/>
+<text x="786" y="167" text-anchor="end">8.21</text>
+<text x="20" y="207">N01   Multiplication forward</text>
+<text x="20" y="224" font-size="12" fill="#536675">Gated dual GEMM · #3</text>
+<text x="925" y="214" text-anchor="end">83.039</text>
+<rect x="320" y="200" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="200" width="76.93" height="18" fill="#167c77"/>
+<text x="532" y="214" text-anchor="end">49.63</text>
+<rect x="574" y="200" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="200" width="39.49" height="18" fill="#495d9d"/>
+<text x="786" y="214" text-anchor="end">25.48</text>
+<text x="20" y="254">N01   Multiplication backward</text>
+<text x="20" y="271" font-size="12" fill="#536675">Batched copy · #25</text>
+<text x="925" y="261" text-anchor="end">170.623</text>
+<rect x="320" y="247" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="247" width="38.35" height="18" fill="#167c77"/>
+<text x="532" y="261" text-anchor="end">24.74</text>
+<rect x="574" y="247" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="247" width="0.05" height="18" fill="#495d9d"/>
+<text x="786" y="261" text-anchor="end">0.03</text>
+<text x="20" y="301">N02   Attention forward</text>
+<text x="20" y="318" font-size="12" fill="#536675">cuDNN SDPA · #6</text>
+<text x="925" y="308" text-anchor="end">2,846.422</text>
+<rect x="320" y="294" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="294" width="10.25" height="18" fill="#167c77"/>
+<text x="532" y="308" text-anchor="end">6.61</text>
+<rect x="574" y="294" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="294" width="19.48" height="18" fill="#495d9d"/>
+<text x="786" y="308" text-anchor="end">12.57</text>
+<text x="20" y="348">N02   Attention backward</text>
+<text x="20" y="365" font-size="12" fill="#536675">cuDNN FMHA · #19</text>
+<text x="925" y="355" text-anchor="end">12,723.987</text>
+<rect x="320" y="341" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="341" width="5.84" height="18" fill="#167c77"/>
+<text x="532" y="355" text-anchor="end">3.77</text>
+<rect x="574" y="341" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="341" width="13.14" height="18" fill="#495d9d"/>
+<text x="786" y="355" text-anchor="end">8.48</text>
+<text x="20" y="395">N02   Multiplication forward</text>
+<text x="20" y="412" font-size="12" fill="#536675">Gated dual GEMM · #3</text>
+<text x="925" y="402" text-anchor="end">357.438</text>
+<rect x="320" y="388" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="388" width="117.47" height="18" fill="#167c77"/>
+<text x="532" y="402" text-anchor="end">75.79</text>
+<rect x="574" y="388" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="388" width="35.49" height="18" fill="#495d9d"/>
+<text x="786" y="402" text-anchor="end">22.90</text>
+<text x="20" y="442">N02   Multiplication backward</text>
+<text x="20" y="459" font-size="12" fill="#536675">Batched copy · #25</text>
+<text x="925" y="449" text-anchor="end">666.078</text>
+<rect x="320" y="435" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="435" width="45.26" height="18" fill="#167c77"/>
+<text x="532" y="449" text-anchor="end">29.20</text>
+<rect x="574" y="435" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="435" width="0.02" height="18" fill="#495d9d"/>
+<text x="786" y="449" text-anchor="end">0.01</text>
+<text x="20" y="489">N03   Small norm forward</text>
+<text x="20" y="506" font-size="12" fill="#536675">Layer norm · #0</text>
+<text x="925" y="496" text-anchor="end">11.232</text>
+<rect x="320" y="482" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="482" width="11.45" height="18" fill="#167c77"/>
+<text x="532" y="496" text-anchor="end">7.39</text>
+<rect x="574" y="482" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="482" width="4.39" height="18" fill="#495d9d"/>
+<text x="786" y="496" text-anchor="end">2.83</text>
+<text x="20" y="536">N03   Small norm backward</text>
+<text x="20" y="553" font-size="12" fill="#536675">Input gradient · #1</text>
+<text x="925" y="543" text-anchor="end">6.464</text>
+<rect x="320" y="529" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="529" width="38.11" height="18" fill="#167c77"/>
+<text x="532" y="543" text-anchor="end">24.59</text>
+<rect x="574" y="529" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="529" width="5.24" height="18" fill="#495d9d"/>
+<text x="786" y="543" text-anchor="end">3.38</text>
+<text x="20" y="583">N04   Layer norm forward</text>
+<text x="20" y="600" font-size="12" fill="#536675">Layer norm · #0</text>
+<text x="925" y="590" text-anchor="end">223.327</text>
+<rect x="320" y="576" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="576" width="28.98" height="18" fill="#167c77"/>
+<text x="532" y="590" text-anchor="end">18.70</text>
+<rect x="574" y="576" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="576" width="6.01" height="18" fill="#495d9d"/>
+<text x="786" y="590" text-anchor="end">3.88</text>
+<text x="20" y="630">N04   Layer norm backward</text>
+<text x="20" y="647" font-size="12" fill="#536675">GammaBetaBackwardCUDAKerne · #1</text>
+<text x="925" y="637" text-anchor="end">58.912</text>
+<rect x="320" y="623" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="623" width="133.76" height="18" fill="#167c77"/>
+<text x="532" y="637" text-anchor="end">86.30</text>
+<rect x="574" y="623" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="623" width="0.09" height="18" fill="#495d9d"/>
+<text x="786" y="637" text-anchor="end">0.06</text>
+<text x="20" y="677">N05   Layer norm forward</text>
+<text x="20" y="694" font-size="12" fill="#536675">Layer norm · #0</text>
+<text x="925" y="684" text-anchor="end">893.277</text>
+<rect x="320" y="670" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="670" width="31.78" height="18" fill="#167c77"/>
+<text x="532" y="684" text-anchor="end">20.50</text>
+<rect x="574" y="670" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="670" width="6.08" height="18" fill="#495d9d"/>
+<text x="786" y="684" text-anchor="end">3.92</text>
+<text x="20" y="724">N05   Layer norm backward</text>
+<text x="20" y="741" font-size="12" fill="#536675">GammaBetaBackwardCUDAKerne · #1</text>
+<text x="925" y="731" text-anchor="end">212.735</text>
+<rect x="320" y="717" width="155" height="18" fill="#dee6e9"/>
+<rect x="320" y="717" width="137.61" height="18" fill="#167c77"/>
+<text x="532" y="731" text-anchor="end">88.78</text>
+<rect x="574" y="717" width="155" height="18" fill="#dee6e9"/>
+<rect x="574" y="717" width="0.11" height="18" fill="#495d9d"/>
+<text x="786" y="731" text-anchor="end">0.07</text>
+</g></svg>

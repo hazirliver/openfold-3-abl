@@ -1,0 +1,175 @@
+{
+  "parent": {
+    "checkpoint": "step-200"
+  },
+  "cueq-A": {
+    "complete": true,
+    "finite": true,
+    "world_size": 8,
+    "distinct_devices": 8,
+    "start_step": 200,
+    "end_step": 400,
+    "timed_updates": 180,
+    "audit_matches": 1600,
+    "timed_recycle_histogram": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "timed_seconds": 1244.18708419241,
+    "crops_per_second": 1.1573822122857755,
+    "peak_allocated_bytes": 25980908544,
+    "provenance": {
+      "source": "step-200"
+    }
+  },
+  "cueq-B": {
+    "complete": true,
+    "finite": true,
+    "world_size": 8,
+    "distinct_devices": 8,
+    "start_step": 200,
+    "end_step": 400,
+    "timed_updates": 180,
+    "audit_matches": 1600,
+    "timed_recycle_histogram": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "timed_seconds": 1223.0228809299879,
+    "crops_per_second": 1.1774105149243181,
+    "peak_allocated_bytes": 25980908544,
+    "provenance": {
+      "source": "step-200"
+    }
+  },
+  "native": {
+    "complete": true,
+    "finite": true,
+    "world_size": 8,
+    "distinct_devices": 8,
+    "start_step": 200,
+    "end_step": 400,
+    "timed_updates": 180,
+    "audit_matches": 1600,
+    "timed_recycle_histogram": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "timed_seconds": 1378.3693220508285,
+    "crops_per_second": 1.0447127464049137,
+    "peak_allocated_bytes": 25962034176,
+    "provenance": {
+      "source": "step-200"
+    },
+    "comparison": {
+      "reference": "cueq-B",
+      "same_rank_placement": true,
+      "lr_matches": true,
+      "input_matches": {
+        "pdb_id": true,
+        "tokens": true,
+        "crop_sha256": true,
+        "preferred_chain_or_interface": true,
+        "recycles": true
+      },
+      "provenance_matches": {
+        "source": true,
+        "data": true,
+        "runtime": true,
+        "instrumentation": true,
+        "dispatch_observed": true
+      }
+    }
+  },
+  "triton": {
+    "complete": true,
+    "finite": true,
+    "world_size": 8,
+    "distinct_devices": 8,
+    "start_step": 200,
+    "end_step": 400,
+    "timed_updates": 180,
+    "audit_matches": 1600,
+    "timed_recycle_histogram": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "timed_seconds": 1286.673895346932,
+    "crops_per_second": 1.119164696826095,
+    "peak_allocated_bytes": 25962034176,
+    "provenance": {
+      "source": "step-200"
+    },
+    "comparison": {
+      "reference": "cueq-A",
+      "same_rank_placement": true,
+      "lr_matches": true,
+      "input_matches": {
+        "pdb_id": true,
+        "tokens": true,
+        "crop_sha256": true,
+        "preferred_chain_or_interface": true,
+        "recycles": true
+      },
+      "provenance_matches": {
+        "source": true,
+        "data": true,
+        "runtime": true,
+        "instrumentation": true,
+        "dispatch_observed": true
+      }
+    }
+  },
+  "cueq-640": {
+    "complete": true,
+    "finite": true,
+    "world_size": 8,
+    "distinct_devices": 8,
+    "start_step": 200,
+    "end_step": 400,
+    "timed_updates": 180,
+    "audit_matches": 1600,
+    "timed_recycle_histogram": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "timed_seconds": 2332.587365014013,
+    "crops_per_second": 0.6173402212488402,
+    "peak_allocated_bytes": 46327222272,
+    "provenance": {
+      "source": "step-200"
+    }
+  },
+  "cueq-768": {
+    "complete": true,
+    "finite": true,
+    "world_size": 8,
+    "distinct_devices": 8,
+    "start_step": 200,
+    "end_step": 400,
+    "timed_updates": 180,
+    "audit_matches": 1600,
+    "timed_recycle_histogram": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "timed_seconds": 2333.2797028589994,
+    "crops_per_second": 0.6171570421821047,
+    "peak_allocated_bytes": 64148299776,
+    "provenance": {
+      "source": "step-200"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+id,state,outcome,seconds,gpus,gpu_hours,backend,crop,mode,first,last,stop,detail_rank,result
+A1,COMPLETED,verified,1616,8,3.591111,cueq,384,off,221,400,400,all,results/A1.md
+A2,COMPLETED,verified,1777,8,3.948889,native,384,off,221,400,400,all,results/A2.md
+A3,COMPLETED,verified,1673,8,3.717778,triton,384,off,221,400,400,all,results/A3.md
+B1,COMPLETED,verified,1756,8,3.902222,native,384,off,221,400,400,all,results/B1.md
+B2,COMPLETED,verified,1641,8,3.646667,triton,384,off,221,400,400,all,results/B2.md
+B3,COMPLETED,verified,1601,8,3.557778,cueq,384,off,221,400,400,all,results/B3.md
+C1,COMPLETED,verified,1663,8,3.695556,triton,384,off,221,400,400,all,results/C1.md
+C2,COMPLETED,verified,1608,8,3.573333,cueq,384,off,221,400,400,all,results/C2.md
+C3,COMPLETED,verified,1768,8,3.928889,native,384,off,221,400,400,all,results/C3.md
+D1,COMPLETED,verified,2250,8,5.000000,cueq,640,off,221,400,400,all,results/D1.md
+D2,COMPLETED,verified,2852,8,6.337778,cueq,768,off,221,400,400,all,results/D2.md
+E1,COMPLETED,verified,2842,8,6.315556,cueq,768,off,221,400,400,all,results/E1.md
+E2,COMPLETED,verified,2242,8,4.982222,cueq,640,off,221,400,400,all,results/E2.md
+F1,COMPLETED,verified,2241,8,4.980000,cueq,640,off,221,400,400,all,results/F1.md
+F2,COMPLETED,verified,2837,8,6.304444,cueq,768,off,221,400,400,all,results/F2.md
+H01,COMPLETED,partial-verified,466,8,1.035556,cueq,384,host,232,238,244,0,results/H01.md
+I01,COMPLETED,verified,217,0,0.000000,cpu,384,loader,201,242,,0,results/I01.md
+K01,COMPLETED,partial-verified,471,8,1.046667,cueq,384,case,236,236,244,0,results/K01.md
+K02,COMPLETED,partial-verified,756,8,1.680000,cueq,768,case,236,236,244,0,results/K02.md
+K03,COMPLETED,partial-verified,480,8,1.066667,cueq,384,case,236,236,244,0,results/K03.md
+K04,COMPLETED,partial-verified,480,8,1.066667,cueq,384,case,236,236,244,0,results/K04.md
+K05,COMPLETED,partial-verified,767,8,1.704444,cueq,768,case,236,236,244,0,results/K05.md
+K06,COMPLETED,partial-verified,609,8,1.353333,cueq,640,case,236,236,244,0,results/K06.md
+K07,COMPLETED,partial-verified,503,8,1.117778,native,384,case,236,236,244,0,results/K07.md
+K08,COMPLETED,partial-verified,493,8,1.095556,triton,384,case,236,236,244,0,results/K08.md
+L01,COMPLETED,partial-verified,756,8,1.680000,cueq,768,memory,235,237,244,0,results/L01.md
+L02,COMPLETED,partial-verified,478,8,1.062222,cueq,384,memory,235,237,244,0,results/L02.md
+L03,COMPLETED,partial-verified,787,8,1.748889,cueq,768,memory,244,244,246,2,results/L03.md
+L04,COMPLETED,partial-verified,639,8,1.420000,cueq,640,memory,244,244,246,2,results/L04.md
+M01,COMPLETED,verified,1583,8,3.517778,cueq,384,markers,232,238,400,0,results/M01.md
+N01,COMPLETED,verified,175,1,0.048611,cueq,384,isolated,236,236,,captured 0,results/N01.md
+N02,COMPLETED,verified,170,1,0.047222,cueq,768,isolated,236,236,,captured 0,results/N02.md
+N03,COMPLETED,verified,78,1,0.021667,cueq,384,isolated,236,236,,captured 0,results/N03.md
+N04,COMPLETED,verified,75,1,0.020833,cueq,384,isolated,236,236,,captured 0,results/N04.md
+N05,COMPLETED,verified,86,1,0.023889,cueq,768,isolated,236,236,,captured 0,results/N05.md
+N06,COMPLETED,verified,211,1,0.058611,cueq,640,isolated,236,236,,captured 0,results/N06.md
+N07,COMPLETED,verified,178,1,0.049444,native,384,isolated,236,236,,captured 0,results/N07.md
+N08,COMPLETED,verified,189,1,0.052500,triton,384,isolated,236,236,,captured 0,results/N08.md
+P01,COMPLETED,partial-verified,486,8,1.080000,cueq,384,perf,232,238,244,0,results/P01.md
+R01,COMPLETED,partial-verified,469,8,1.042222,cueq,384,paired,232,238,244,0,results/R01-R02.md
+R02,COMPLETED,partial-verified,511,8,1.135556,cueq,384,prefill,232,238,244,0,results/R01-R02.md
+S01,FAILED,partial-verified,545,8,1.211111,cueq,384,nsys,232,238,244,0,results/S01.md
+S02,COMPLETED,partial-verified,577,8,1.282222,native,384,nsys,232,238,244,0,results/S02.md
+S03,COMPLETED,partial-verified,556,8,1.235556,triton,384,nsys,232,238,244,0,results/S03.md
+S04,COMPLETED,partial-verified,698,8,1.551111,cueq,640,nsys,232,238,244,0,results/S04.md
+S05,COMPLETED,partial-verified,834,8,1.853333,cueq,768,nsys,232,238,244,0,results/S05.md
+S06,COMPLETED,partial-verified,1142,8,2.537778,cueq,384,nsys,319,324,331,0,results/S06.md
+S07,COMPLETED,partial-verified,544,8,1.208889,cueq,384,nsys,232,238,244,1,results/S07.md
+T01,COMPLETED,partial-verified,675,8,1.500000,cueq,384,torch,236,236,244,0,results/T01.md
+T02,COMPLETED,verified,65,1,0.018056,cueq,768,isolated,236,236,,captured 0,results/T02.md
+U01,COMPLETED,partial-verified,475,8,1.055556,cueq,384,cupti,236,237,244,0,results/U01.md
+baseline,COMPLETED,verified,219,0,0.000000,,,,,,,,reports/evidence.md
+context,COMPLETED,verified,28,0,0.000000,,,,,,,,reports/evidence.md
+dims,COMPLETED,verified,1,0,0.000000,,,,,,,,reports/evidence.md
+dims-error,FAILED,failed,0,0,0.000000,,,,,,,,reports/evidence.md
+dims-retry,COMPLETED,verified,1,0,0.000000,,,,,,,,reports/evidence.md
+early-read,FAILED,failed,1,0,0.000000,,,,,,,,reports/evidence.md
+edges,COMPLETED,verified,13,0,0.000000,,,,,,,,reports/evidence.md
+edges-first,COMPLETED,verified,14,0,0.000000,,,,,,,,reports/evidence.md
+panel,COMPLETED,verified,14,0,0.000000,,,,,,,,reports/evidence.md
+payload-summary,COMPLETED,verified,2,0,0.000000,,,,,,,,reports/evidence.md
+peak-error,FAILED,failed,3,0,0.000000,,,,,,,,reports/evidence.md
+peak-retry,COMPLETED,verified,2,0,0.000000,,,,,,,,reports/evidence.md
+perf1,FAILED,failed,1,0,0.000000,,,,,,,,reports/evidence.md
+perf2,COMPLETED,verified,3,0,0.000000,,,,,,,,reports/evidence.md
+prefix-retry,COMPLETED,verified,1,0,0.000000,,,,,,,,reports/evidence.md
+probes,COMPLETED,verified,4,0,0.000000,,,,,,,,reports/evidence.md
+smoke1,FAILED,failed,66,1,0.018333,,,,,,,,reports/evidence.md
+smoke2,COMPLETED,verified,80,1,0.022222,,,,,,,,reports/evidence.md
+smoke3,COMPLETED,verified,40,1,0.011111,,,,,,,,reports/evidence.md
+tools,COMPLETED,verified,4,1,0.001111,,,,,,,,reports/evidence.md

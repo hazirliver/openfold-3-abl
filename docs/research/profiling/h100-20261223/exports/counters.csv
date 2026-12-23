@@ -1,0 +1,270 @@
+case,path,operation,direction,ordinal,symbol,geometry,ordinary_us,SM_pct,tensor_pct,HBM_pct,occupancy_pct,long_scoreboard_pct,registers,HBM_bytes,L2_bytes,signal,live_shape
+N01,cuEq 384,attention,forward,0,vectorized_elementwise_kernel,144x1x1x128x1x1,1.728,1.26,0.0,3.03,6.67,50.67,32.0,302592.0,2128064.0,Unresolved,True
+N01,cuEq 384,attention,forward,1,unrolled_elementwise_kernel,1152x1x1x128x1x1,4.608,17.49,0.0,6.78,49.61,49.67,32.0,1211648.0,7143392.0,Unresolved,True
+N01,cuEq 384,attention,forward,2,elementwise_kernel,36864x1x1x128x1x1,55.807,69.42,3.65,34.35,88.12,61.69,18.0,62536704.0,116757728.0,Unresolved,True
+N01,cuEq 384,attention,forward,3,elementwise_kernel,36864x1x1x128x1x1,56.704,68.87,3.62,34.16,88.15,61.62,18.0,62677504.0,116693728.0,Unresolved,True
+N01,cuEq 384,attention,forward,4,elementwise_kernel,36864x1x1x128x1x1,56.0,69.49,3.65,34.63,88.18,61.56,18.0,63156480.0,116787936.0,Unresolved,True
+N01,cuEq 384,attention,forward,5,elementwise_kernel,2304x1x1x128x1x1,4.16,15.95,0.69,13.7,76.64,66.01,18.0,2372096.0,16176736.0,Unresolved,True
+N01,cuEq 384,attention,forward,6,cudnn_sm80_fprop_sdpa_fp16_64x64xD,6x4x384x128x1x1,375.136,48.69,12.01,12.09,18.41,9.8,166.0,152671488.0,1524200832.0,Unresolved,True
+N01,cuEq 384,attention,backward,7,vectorized_elementwise_kernel,576x1x1x128x1x1,1.504,3.77,0.0,0.04,21.52,0.0,16.0,4096.0,5113984.0,Unresolved,True
+N01,cuEq 384,attention,backward,8,vectorized_elementwise_kernel,576x1x1x128x1x1,1.6,4.01,0.0,0.04,21.26,0.0,16.0,4096.0,5128000.0,Unresolved,True
+N01,cuEq 384,attention,backward,9,unrolled_elementwise_kernel,1152x1x1x128x1x1,4.32,17.73,0.0,6.89,48.89,51.08,32.0,1211904.0,7155200.0,Unresolved,True
+N01,cuEq 384,attention,backward,10,elementwise_kernel,36864x1x1x128x1x1,56.224,68.9,3.62,34.36,88.11,61.6,18.0,63000576.0,116921920.0,Unresolved,True
+N01,cuEq 384,attention,backward,11,elementwise_kernel,36864x1x1x128x1x1,56.0,69.44,3.65,34.29,88.15,61.61,18.0,62265088.0,117199776.0,Unresolved,True
+N01,cuEq 384,attention,backward,12,elementwise_kernel,36864x1x1x128x1x1,56.416,69.47,3.65,34.12,88.25,61.6,18.0,62274304.0,116818272.0,Unresolved,True
+N01,cuEq 384,attention,backward,13,elementwise_kernel,36864x1x1x128x1x1,55.776,69.19,3.64,34.01,88.31,61.22,18.0,62095360.0,117074624.0,Unresolved,True
+N01,cuEq 384,attention,backward,14,elementwise_kernel,2304x1x1x128x1x1,4.16,16.35,0.7,14.06,76.53,63.66,18.0,2372096.0,16140192.0,Unresolved,True
+N01,cuEq 384,attention,backward,15,vectorized_elementwise_kernel,18432x1x1x128x1x1,12.128,13.1,0.0,33.27,16.45,0.0,16.0,14903040.0,59289440.0,Unresolved,True
+N01,cuEq 384,attention,backward,16,vectorized_elementwise_kernel,576x1x1x128x1x1,1.44,4.05,0.0,0.04,22.79,0.0,16.0,4096.0,5076320.0,Unresolved,True
+N01,cuEq 384,attention,backward,17,vectorized_elementwise_kernel,18432x1x1x128x1x1,23.808,9.8,0.0,67.23,85.16,0.0,16.0,53185024.0,115131808.0,Unresolved,True
+N01,cuEq 384,attention,backward,18,compute_dot_do_o,4x384x24x128x1x1,43.552,27.84,0.0,59.96,70.59,84.18,20.0,79216128.0,118537152.0,Unresolved,True
+N01,cuEq 384,attention,backward,19,cudnn_sm80_bprop_fmha_fp16_64x64xD,6x4x384x256x1x1,1682.878,27.96,8.21,6.64,12.47,4.9,189.0,374231296.0,4257443520.0,Unresolved,True
+N01,cuEq 384,attention,backward,20,convert_dq,4x384x12x128x1x1,38.688,17.31,0.39,81.26,81.81,85.84,18.0,97305088.0,174971648.0,High HBM,True
+N01,cuEq 384,attention,backward,21,vectorized_elementwise_kernel,576x1x1x128x1x1,3.488,3.04,0.0,19.09,21.38,70.25,32.0,2364416.0,6809440.0,Unresolved,True
+N01,cuEq 384,multiply,forward,0,layer_norm_transpose_forward_kernel,2304x1x1x256x1x1,31.744,50.42,0.11,54.04,45.87,24.58,64.0,58603008.0,148606336.0,Unresolved,True
+N01,cuEq 384,multiply,forward,1,vectorized_elementwise_kernel,32x1x1x128x1x1,1.6,0.25,0.0,1.47,5.9,59.14,32.0,136192.0,1728864.0,Unresolved,True
+N01,cuEq 384,multiply,forward,2,vectorized_elementwise_kernel,32x1x1x128x1x1,1.792,0.25,0.0,1.49,6.11,57.78,32.0,136192.0,1712096.0,Unresolved,True
+N01,cuEq 384,multiply,forward,3,fused_sigmoid_gated_dual_gemm_forward_kernel,2304x2x1x128x1x1,83.039,42.9,25.48,49.63,18.04,31.98,164.0,134221568.0,490818720.0,Unresolved,True
+N01,cuEq 384,multiply,forward,4,nvjet_tst_192x192_64x4_2x1_v_bz_coopB_TNN,2x66x1x384x1x1,39.072,38.66,38.66,75.4,14.58,52.15,168.0,97999104.0,195429696.0,High HBM,True
+N01,cuEq 384,multiply,forward,5,layer_norm_transpose_forward_kernel,2304x1x1x256x1x1,49.792,37.43,0.0,34.19,47.04,19.13,64.0,59154944.0,151439360.0,Unresolved,True
+N01,cuEq 384,multiply,forward,6,vectorized_elementwise_kernel,16x1x1x128x1x1,1.568,0.12,0.0,0.73,5.95,56.03,32.0,70656.0,1562720.0,Unresolved,True
+N01,cuEq 384,multiply,forward,7,vectorized_elementwise_kernel,16x1x1x128x1x1,1.472,0.12,0.0,0.74,5.78,56.71,32.0,70656.0,1562816.0,Unresolved,True
+N01,cuEq 384,multiply,forward,8,fused_sigmoid_gated_dual_gemm_forward_kernel,2304x1x1x128x1x1,56.128,38.13,19.82,60.33,17.88,31.95,159.0,102306816.0,299239552.0,Unresolved,True
+N01,cuEq 384,multiply,backward,9,fused_sigmoid_gated_dual_gemm_backward_pregemm_kernel,2304x1x1x256x1x1,75.231,35.8,13.62,70.47,23.91,31.25,121.0,174635776.0,382299296.0,High HBM,True
+N01,cuEq 384,multiply,backward,10,nvjet_tst_64x64_64x13_2x2_v_bz_splitK_NTT,4x20x1x384x1x1,32.096,16.75,16.75,78.28,14.05,75.66,168.0,78244608.0,118002112.0,High HBM,True
+N01,cuEq 384,multiply,backward,11,splitKreduce_kernel,4x8x1x32x16x1,2.304,1.87,0.02,8.5,24.3,61.18,32.0,1319168.0,3474272.0,Unresolved,True
+N01,cuEq 384,multiply,backward,12,nvjet_tst_64x64_64x13_2x2_v_bz_splitK_NTT,4x20x1x384x1x1,28.352,16.34,16.34,75.66,14.05,75.05,168.0,78223616.0,117649280.0,High HBM,True
+N01,cuEq 384,multiply,backward,13,splitKreduce_kernel,4x8x1x32x16x1,2.208,1.95,0.02,8.87,23.76,64.08,32.0,1319168.0,3472672.0,Unresolved,True
+N01,cuEq 384,multiply,backward,14,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,21.184,21.42,21.42,69.28,14.37,57.34,168.0,53805824.0,131440256.0,Unresolved,True
+N01,cuEq 384,multiply,backward,15,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,29.696,21.1,21.1,68.06,14.4,55.73,168.0,53532928.0,131511072.0,Unresolved,True
+N01,cuEq 384,multiply,backward,16,unrolled_elementwise_kernel,32x1x1x128x1x1,3.776,0.47,0.0,0.35,6.24,50.58,32.0,65024.0,1825760.0,Unresolved,True
+N01,cuEq 384,multiply,backward,17,unrolled_elementwise_kernel,32x1x1x128x1x1,3.52,0.47,0.0,0.35,6.24,50.39,32.0,65024.0,1821184.0,Unresolved,True
+N01,cuEq 384,multiply,backward,18,vectorized_elementwise_kernel,144x1x1x128x1x1,1.12,1.25,0.0,0.05,6.78,0.0,16.0,4096.0,2291296.0,Unresolved,True
+N01,cuEq 384,multiply,backward,19,vectorized_elementwise_kernel,144x1x1x128x1x1,1.024,1.3,0.0,0.05,6.75,0.0,16.0,4096.0,2305600.0,Unresolved,True
+N01,cuEq 384,multiply,backward,20,layer_norm_transpose_backward_kernel,2304x1x1x256x1x1,107.616,26.96,0.14,30.99,24.11,31.43,116.0,105660416.0,199054048.0,Unresolved,True
+N01,cuEq 384,multiply,backward,21,reduce_kernel,1x36x1x32x4x1,10.944,0.63,0.01,3.11,6.23,30.39,54.0,1258752.0,4163488.0,Unresolved,True
+N01,cuEq 384,multiply,backward,22,reduce_kernel,1x36x1x32x4x1,8.256,0.65,0.01,3.21,6.23,27.99,54.0,1258752.0,4103520.0,Unresolved,True
+N01,cuEq 384,multiply,backward,23,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN,2x66x1x384x1x1,38.848,38.62,38.62,76.01,14.58,56.58,168.0,98843392.0,206605856.0,High HBM,True
+N01,cuEq 384,multiply,backward,24,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,42.304,38.68,38.68,75.3,14.58,58.16,168.0,98207232.0,205474560.0,High HBM,True
+N01,cuEq 384,multiply,backward,25,CatArrayBatchedCopy,264x2x1x512x1x1,170.623,63.69,0.03,24.74,71.66,33.04,25.0,143944448.0,545299136.0,Unresolved,True
+N01,cuEq 384,multiply,backward,26,fused_sigmoid_gated_dual_gemm_backward_pregemm_kernel,2304x2x1x128x1x1,164.672,31.7,12.35,51.91,12.19,29.09,255.0,285932288.0,722146976.0,Unresolved,True
+N01,cuEq 384,multiply,backward,27,reduce_kernel,288x1x1x64x2x1,5.215,4.92,0.11,6.02,13.58,12.43,54.0,1251072.0,7199200.0,Unresolved,True
+N01,cuEq 384,multiply,backward,28,vectorized_elementwise_kernel,144x1x1x128x1x1,1.632,1.0,0.0,5.76,6.31,54.16,32.0,594944.0,2777664.0,Unresolved,True
+N01,cuEq 384,multiply,backward,29,nvjet_tst_64x64_64x13_2x1_v_bz_splitK_NTT,2x64x1x384x1x1,47.52,22.25,22.25,80.82,14.08,80.0,168.0,121295360.0,247785920.0,High HBM,True
+N01,cuEq 384,multiply,backward,30,splitKreduce_kernel,4x16x1x32x16x1,2.08,3.88,0.05,15.5,22.64,57.02,32.0,2105600.0,4694112.0,Unresolved,True
+N01,cuEq 384,multiply,backward,31,nvjet_tst_64x64_64x13_2x1_v_bz_splitK_NTT,2x64x1x384x1x1,40.832,22.46,22.46,81.77,14.08,79.94,168.0,121251584.0,246570816.0,High HBM,True
+N01,cuEq 384,multiply,backward,32,splitKreduce_kernel,4x16x1x32x16x1,2.08,3.86,0.05,15.48,23.53,57.75,32.0,2105600.0,4693024.0,Unresolved,True
+N01,cuEq 384,multiply,backward,33,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,35.072,26.18,26.18,77.36,14.5,74.71,168.0,98262016.0,202863936.0,High HBM,True
+N01,cuEq 384,multiply,backward,34,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,40.416,27.84,27.84,80.05,14.51,73.42,168.0,95738880.0,202990976.0,High HBM,True
+N01,cuEq 384,multiply,backward,35,vectorized_elementwise_kernel,18432x1x1x128x1x1,38.72,12.25,0.0,85.53,62.36,92.7,34.0,97450752.0,172810464.0,High HBM,True
+N01,cuEq 384,multiply,backward,36,vectorized_elementwise_kernel,18432x1x1x128x1x1,38.751,12.0,0.0,83.6,62.58,92.73,34.0,97348352.0,172542912.0,High HBM,True
+N01,cuEq 384,multiply,backward,37,unrolled_elementwise_kernel,64x1x1x128x1x1,3.968,0.98,0.0,0.55,6.24,47.49,32.0,97536.0,1981344.0,Unresolved,True
+N01,cuEq 384,multiply,backward,38,unrolled_elementwise_kernel,64x1x1x128x1x1,3.584,0.99,0.0,0.56,6.24,48.7,32.0,97792.0,1985824.0,Unresolved,True
+N01,cuEq 384,multiply,backward,39,vectorized_elementwise_kernel,144x1x1x128x1x1,1.248,1.27,0.0,0.05,6.74,0.0,16.0,4096.0,2334976.0,Unresolved,True
+N01,cuEq 384,multiply,backward,40,vectorized_elementwise_kernel,144x1x1x128x1x1,1.024,1.3,0.0,0.05,6.72,0.0,16.0,4096.0,2313088.0,Unresolved,True
+N01,cuEq 384,multiply,backward,41,layer_norm_transpose_backward_kernel,2304x1x1x256x1x1,92.416,25.7,0.24,35.82,24.05,32.25,100.0,106045696.0,188534976.0,Unresolved,True
+N01,cuEq 384,multiply,backward,42,reduce_kernel,1x36x1x32x4x1,10.976,0.64,0.01,3.15,6.23,30.77,54.0,1259008.0,4177536.0,Unresolved,True
+N01,cuEq 384,multiply,backward,43,reduce_kernel,1x36x1x32x4x1,8.0,0.64,0.01,3.17,6.22,29.4,54.0,1258752.0,4104736.0,Unresolved,True
+N02,cuEq 768,attention,forward,0,vectorized_elementwise_kernel,576x1x1x128x1x1,2.304,4.54,0.0,10.72,22.05,54.95,32.0,1187328.0,4142976.0,Unresolved,True
+N02,cuEq 768,attention,forward,1,unrolled_elementwise_kernel,4608x1x1x128x1x1,9.536,35.72,0.0,13.71,73.32,56.01,32.0,4751104.0,23563104.0,Unresolved,True
+N02,cuEq 768,attention,forward,2,elementwise_kernel,147456x1x1x128x1x1,217.055,71.58,3.77,40.97,89.06,64.88,18.0,289472512.0,460598432.0,High SM,True
+N02,cuEq 768,attention,forward,3,elementwise_kernel,147456x1x1x128x1x1,215.903,71.56,3.77,41.07,89.05,64.75,18.0,289402112.0,461563296.0,High SM,True
+N02,cuEq 768,attention,forward,4,elementwise_kernel,147456x1x1x128x1x1,217.023,71.67,3.77,41.03,89.04,64.7,18.0,289499904.0,463033184.0,High SM,True
+N02,cuEq 768,attention,forward,5,elementwise_kernel,9216x1x1x128x1x1,9.888,29.9,1.32,26.54,80.15,74.27,18.0,9613568.0,62496224.0,Unresolved,True
+N02,cuEq 768,attention,forward,6,cudnn_sm80_fprop_sdpa_fp16_64x64xD,12x4x768x128x1x1,2846.422,47.43,12.57,6.61,18.62,7.87,166.0,630492672.0,11549959936.0,Unresolved,True
+N02,cuEq 768,attention,backward,7,vectorized_elementwise_kernel,2304x1x1x128x1x1,3.808,7.38,0.0,0.03,51.7,0.0,16.0,4608.0,16210656.0,Unresolved,True
+N02,cuEq 768,attention,backward,8,vectorized_elementwise_kernel,2304x1x1x128x1x1,3.232,7.34,0.0,0.03,51.06,0.0,16.0,5120.0,16056864.0,Unresolved,True
+N02,cuEq 768,attention,backward,9,unrolled_elementwise_kernel,4608x1x1x128x1x1,11.04,34.79,0.0,13.52,73.06,56.38,32.0,4750848.0,23557568.0,Unresolved,True
+N02,cuEq 768,attention,backward,10,elementwise_kernel,147456x1x1x128x1x1,217.983,71.12,3.74,41.19,89.0,65.21,18.0,289942528.0,459676896.0,High SM,True
+N02,cuEq 768,attention,backward,11,elementwise_kernel,147456x1x1x128x1x1,216.095,71.37,3.76,41.23,89.01,65.01,18.0,289446144.0,460888384.0,High SM,True
+N02,cuEq 768,attention,backward,12,elementwise_kernel,147456x1x1x128x1x1,216.352,71.3,3.75,41.13,88.98,65.23,18.0,289253376.0,462090656.0,High SM,True
+N02,cuEq 768,attention,backward,13,elementwise_kernel,147456x1x1x128x1x1,216.671,71.38,3.76,41.17,89.04,65.08,18.0,289120000.0,461543904.0,High SM,True
+N02,cuEq 768,attention,backward,14,elementwise_kernel,9216x1x1x128x1x1,9.856,31.43,1.38,27.76,79.05,74.51,18.0,9498880.0,62624864.0,Unresolved,True
+N02,cuEq 768,attention,backward,15,vectorized_elementwise_kernel,73728x1x1x128x1x1,47.36,14.21,0.0,80.62,9.82,0.0,16.0,128822784.0,232294208.0,High HBM,True
+N02,cuEq 768,attention,backward,16,vectorized_elementwise_kernel,2304x1x1x128x1x1,3.616,7.31,0.0,0.05,50.86,0.0,16.0,8192.0,16263264.0,Unresolved,True
+N02,cuEq 768,attention,backward,17,vectorized_elementwise_kernel,73728x1x1x128x1x1,93.119,9.72,0.0,89.94,89.78,0.0,16.0,279629056.0,459980576.0,High HBM,True
+N02,cuEq 768,attention,backward,18,compute_dot_do_o,4x768x48x128x1x1,156.0,29.35,0.0,62.6,70.09,86.76,20.0,312812800.0,474480128.0,Unresolved,True
+N02,cuEq 768,attention,backward,19,cudnn_sm80_bprop_fmha_fp16_64x64xD,12x4x768x256x1x1,12723.987,27.54,8.48,3.77,12.49,4.78,189.0,1593496064.0,33871056224.0,Unresolved,True
+N02,cuEq 768,attention,backward,20,convert_dq,4x768x24x128x1x1,152.831,16.23,0.37,87.89,84.84,86.31,18.0,438688000.0,697341280.0,High HBM,True
+N02,cuEq 768,attention,backward,21,vectorized_elementwise_kernel,2304x1x1x128x1x1,6.592,5.24,0.0,43.9,59.52,84.96,32.0,9444864.0,22967904.0,Unresolved,True
+N02,cuEq 768,multiply,forward,0,layer_norm_transpose_forward_kernel,9216x1x1x256x1x1,117.984,56.71,0.12,73.23,47.77,26.65,64.0,289153792.0,636357408.0,High HBM,True
+N02,cuEq 768,multiply,forward,1,vectorized_elementwise_kernel,32x1x1x128x1x1,1.76,0.23,0.0,1.41,6.12,57.12,32.0,136192.0,1713664.0,Unresolved,True
+N02,cuEq 768,multiply,forward,2,vectorized_elementwise_kernel,32x1x1x128x1x1,1.568,0.24,0.0,1.43,5.88,60.77,32.0,136192.0,1725312.0,Unresolved,True
+N02,cuEq 768,multiply,forward,3,fused_sigmoid_gated_dual_gemm_forward_kernel,4608x4x1x256x1x1,357.438,43.17,22.9,75.79,24.01,29.86,107.0,899216384.0,1817605888.0,High HBM,True
+N02,cuEq 768,multiply,forward,4,nvjet_tst_192x192_64x4_2x1_v_bz_coopB_TNN,2x66x1x384x1x1,176.896,73.14,73.14,73.37,14.79,33.41,168.0,443099136.0,1254097376.0,Both high,True
+N02,cuEq 768,multiply,forward,5,layer_norm_transpose_forward_kernel,9216x1x1x256x1x1,186.815,41.31,0.0,45.72,48.69,19.03,64.0,288844032.0,640662656.0,Unresolved,True
+N02,cuEq 768,multiply,forward,6,vectorized_elementwise_kernel,16x1x1x128x1x1,1.76,0.12,0.0,0.74,5.9,52.89,32.0,70656.0,1580224.0,Unresolved,True
+N02,cuEq 768,multiply,forward,7,vectorized_elementwise_kernel,16x1x1x128x1x1,1.696,0.12,0.0,0.71,5.87,58.56,32.0,70912.0,1562624.0,Unresolved,True
+N02,cuEq 768,multiply,forward,8,fused_sigmoid_gated_dual_gemm_forward_kernel,9216x1x1x128x1x1,188.927,42.28,22.48,70.98,18.2,37.82,159.0,441988864.0,1211715136.0,High HBM,True
+N02,cuEq 768,multiply,backward,9,fused_sigmoid_gated_dual_gemm_backward_pregemm_kernel,9216x1x1x256x1x1,292.767,36.6,13.93,76.03,24.22,32.52,121.0,739917056.0,1599489888.0,High HBM,True
+N02,cuEq 768,multiply,backward,10,nvjet_tst_64x64_64x13_2x1_v_bz_splitK_NTT,2x66x1x384x1x1,118.719,17.94,17.94,90.46,14.07,86.91,168.0,345137920.0,553865792.0,High HBM,True
+N02,cuEq 768,multiply,backward,11,splitKreduce_kernel,4x8x1x32x16x1,3.712,1.9,0.02,11.09,23.3,70.03,32.0,2171392.0,4755744.0,Unresolved,True
+N02,cuEq 768,multiply,backward,12,nvjet_tst_64x64_64x13_2x1_v_bz_splitK_NTT,2x66x1x384x1x1,111.424,18.08,18.08,90.45,14.07,87.01,168.0,343135232.0,560687008.0,High HBM,True
+N02,cuEq 768,multiply,backward,13,splitKreduce_kernel,4x8x1x32x16x1,3.52,2.04,0.02,11.84,23.2,69.53,32.0,2171136.0,4742848.0,Unresolved,True
+N02,cuEq 768,multiply,backward,14,nvjet_tst_128x256_64x4_1x2_h_bz_coopA_NNN,2x66x1x384x1x1,101.408,19.72,19.72,81.55,14.75,57.38,168.0,280365568.0,496665984.0,High HBM,True
+N02,cuEq 768,multiply,backward,15,nvjet_tst_128x256_64x4_1x2_h_bz_coopA_NNN,2x66x1x384x1x1,106.783,19.66,19.66,81.12,14.74,57.36,168.0,280286464.0,496210432.0,High HBM,True
+N02,cuEq 768,multiply,backward,16,unrolled_elementwise_kernel,32x1x1x128x1x1,3.84,0.48,0.0,0.36,6.24,49.42,32.0,65024.0,1815392.0,Unresolved,True
+N02,cuEq 768,multiply,backward,17,unrolled_elementwise_kernel,32x1x1x128x1x1,3.616,0.49,0.0,0.37,6.24,51.76,32.0,65024.0,1822464.0,Unresolved,True
+N02,cuEq 768,multiply,backward,18,vectorized_elementwise_kernel,576x1x1x128x1x1,1.536,3.98,0.0,0.04,21.31,0.0,16.0,4096.0,5092288.0,Unresolved,True
+N02,cuEq 768,multiply,backward,19,vectorized_elementwise_kernel,576x1x1x128x1x1,1.408,4.01,0.0,0.04,21.2,0.0,16.0,4096.0,5096128.0,Unresolved,True
+N02,cuEq 768,multiply,backward,20,layer_norm_transpose_backward_kernel,9216x1x1x256x1x1,381.727,29.17,0.15,36.2,24.52,33.87,116.0,456222208.0,810664544.0,Unresolved,True
+N02,cuEq 768,multiply,backward,21,reduce_kernel,1x144x1x32x4x1,18.432,1.63,0.02,7.73,6.8,30.71,54.0,4797696.0,10168896.0,Unresolved,True
+N02,cuEq 768,multiply,backward,22,reduce_kernel,1x144x1x32x4x1,15.296,1.6,0.02,7.7,6.8,31.43,54.0,4896256.0,10252704.0,Unresolved,True
+N02,cuEq 768,multiply,backward,23,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NTN,2x66x1x384x1x1,191.264,69.84,69.84,68.92,14.79,40.12,168.0,443606784.0,1325522720.0,Unresolved,True
+N02,cuEq 768,multiply,backward,24,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,190.975,67.98,67.98,69.21,14.79,45.4,168.0,445439488.0,1331817600.0,Unresolved,True
+N02,cuEq 768,multiply,backward,25,CatArrayBatchedCopy,264x2x1x512x1x1,666.078,64.58,0.01,29.2,72.19,36.75,25.0,661371904.0,2413454336.0,Unresolved,True
+N02,cuEq 768,multiply,backward,26,fused_sigmoid_gated_dual_gemm_backward_pregemm_kernel,9216x2x1x128x1x1,626.653,33.15,12.92,57.68,12.26,30.36,255.0,1196913920.0,2921044128.0,Unresolved,True
+N02,cuEq 768,multiply,backward,27,reduce_kernel,1152x1x1x64x2x1,8.864,13.08,0.29,15.68,51.5,20.31,54.0,4790016.0,23424640.0,Unresolved,True
+N02,cuEq 768,multiply,backward,28,vectorized_elementwise_kernel,576x1x1x128x1x1,2.08,3.09,0.0,19.09,20.67,60.73,32.0,2364416.0,6808736.0,Unresolved,True
+N02,cuEq 768,multiply,backward,29,nvjet_tst_64x128_64x8_2x1_v_bz_splitK_NTN,2x66x1x384x1x1,165.984,25.59,25.59,91.89,14.06,87.01,168.0,495036928.0,812824928.0,High HBM,True
+N02,cuEq 768,multiply,backward,30,splitKreduce_kernel,4x16x1x32x16x1,3.648,3.94,0.03,22.94,23.54,70.98,32.0,4333824.0,8052576.0,Unresolved,True
+N02,cuEq 768,multiply,backward,31,nvjet_tst_64x128_64x8_2x1_v_bz_splitK_NTN,2x66x1x384x1x1,159.455,25.49,25.49,91.66,14.06,87.1,168.0,495785728.0,812449280.0,High HBM,True
+N02,cuEq 768,multiply,backward,32,splitKreduce_kernel,4x16x1x32x16x1,3.616,3.93,0.03,22.82,23.43,71.69,32.0,4333824.0,8052224.0,Unresolved,True
+N02,cuEq 768,multiply,backward,33,nvjet_tst_128x256_64x4_1x2_h_bz_coopA_NNN,2x66x1x384x1x1,149.823,27.53,27.53,86.73,14.78,59.9,168.0,435263744.0,762038912.0,High HBM,True
+N02,cuEq 768,multiply,backward,34,nvjet_tst_128x256_64x4_1x2_h_bz_coopA_NNN,2x66x1x384x1x1,156.672,27.23,27.23,86.28,14.78,60.03,168.0,435365376.0,763019744.0,High HBM,True
+N02,cuEq 768,multiply,backward,35,vectorized_elementwise_kernel,73728x1x1x128x1x1,146.879,11.77,0.0,91.79,63.96,94.62,34.0,437169152.0,686673792.0,High HBM,True
+N02,cuEq 768,multiply,backward,36,vectorized_elementwise_kernel,73728x1x1x128x1x1,148.672,11.81,0.0,91.62,63.79,94.61,34.0,437394688.0,685927968.0,High HBM,True
+N02,cuEq 768,multiply,backward,37,unrolled_elementwise_kernel,64x1x1x128x1x1,4.128,0.99,0.0,0.56,6.24,50.04,32.0,97792.0,1974496.0,Unresolved,True
+N02,cuEq 768,multiply,backward,38,unrolled_elementwise_kernel,64x1x1x128x1x1,3.584,0.98,0.0,0.55,6.24,50.51,32.0,97792.0,1975456.0,Unresolved,True
+N02,cuEq 768,multiply,backward,39,vectorized_elementwise_kernel,576x1x1x128x1x1,1.6,4.0,0.0,0.04,21.07,0.0,16.0,4096.0,5152448.0,Unresolved,True
+N02,cuEq 768,multiply,backward,40,vectorized_elementwise_kernel,576x1x1x128x1x1,1.408,4.02,0.0,0.04,21.24,0.0,16.0,4096.0,5110816.0,Unresolved,True
+N02,cuEq 768,multiply,backward,41,layer_norm_transpose_backward_kernel,9216x1x1x256x1x1,323.967,28.87,0.27,43.15,24.42,34.98,100.0,455973632.0,774116384.0,Unresolved,True
+N02,cuEq 768,multiply,backward,42,reduce_kernel,1x144x1x32x4x1,18.047,1.61,0.02,7.6,6.8,31.92,54.0,4797696.0,10108064.0,Unresolved,True
+N02,cuEq 768,multiply,backward,43,reduce_kernel,1x144x1x32x4x1,14.912,1.63,0.02,7.73,6.8,29.57,54.0,4797696.0,10125216.0,Unresolved,True
+N03,"cuEq 384, small norm",norm,forward,0,vectorized_layer_norm_kernel,6368x1x1x32x4x1,11.232,45.45,2.83,7.39,61.75,4.41,39.0,3285248.0,12361632.0,Unresolved,True
+N03,"cuEq 384, small norm",norm,backward,1,layer_norm_grad_input_kernel_vectorized,6368x1x1x128x1x1,6.464,45.06,3.38,24.59,79.34,8.46,32.0,6589696.0,16883392.0,Unresolved,True
+N04,"cuEq 384, pair norm",norm,forward,0,vectorized_layer_norm_kernel,147456x1x1x32x4x1,223.327,63.41,3.88,18.7,65.31,5.53,39.0,137039616.0,246951808.0,Unresolved,True
+N04,"cuEq 384, pair norm",norm,backward,1,GammaBetaBackwardCUDAKernelTemplate,4x4608x1x32x1x1,58.912,17.61,0.06,86.3,45.48,45.93,64.0,157886976.0,239793408.0,High HBM,True
+N04,"cuEq 384, pair norm",norm,backward,2,reduce_kernel,1x72x1x32x4x1,13.024,1.03,0.02,4.96,6.24,29.92,54.0,2440960.0,6084384.0,Unresolved,True
+N04,"cuEq 384, pair norm",norm,backward,3,reduce_kernel,1x72x1x32x4x1,9.984,1.0,0.01,4.82,6.24,28.67,54.0,2438400.0,6114432.0,Unresolved,True
+N05,"cuEq 768, pair norm",norm,forward,0,vectorized_layer_norm_kernel,589824x1x1x32x4x1,893.277,64.18,3.92,20.5,65.56,5.65,39.0,593272576.0,980048768.0,Unresolved,True
+N05,"cuEq 768, pair norm",norm,backward,1,GammaBetaBackwardCUDAKernelTemplate,4x8192x1x32x1x1,212.735,18.03,0.07,88.78,47.16,41.97,64.0,618783232.0,945768736.0,High HBM,True
+N05,"cuEq 768, pair norm",norm,backward,2,reduce_kernel,1x128x1x32x4x1,16.256,1.56,0.02,7.37,6.24,31.78,54.0,4273408.0,9252992.0,Unresolved,True
+N05,"cuEq 768, pair norm",norm,backward,3,reduce_kernel,1x128x1x32x4x1,13.408,1.55,0.02,7.36,6.24,29.36,54.0,4273920.0,9255616.0,Unresolved,True
+N06,cuEq 640,attention,forward,0,vectorized_elementwise_kernel,400x1x1x128x1x1,1.824,3.37,0.0,8.08,16.63,51.56,32.0,827136.0,3310272.0,Unresolved,True
+N06,cuEq 640,attention,forward,1,unrolled_elementwise_kernel,3200x1x1x128x1x1,7.264,31.71,0.0,12.33,70.83,54.17,32.0,3309056.0,16823936.0,Unresolved,True
+N06,cuEq 640,attention,forward,2,elementwise_kernel,102400x1x1x128x1x1,151.104,70.99,3.74,40.08,88.89,64.66,18.0,197032192.0,320211616.0,High SM,True
+N06,cuEq 640,attention,forward,3,elementwise_kernel,102400x1x1x128x1x1,150.08,70.9,3.73,39.99,88.96,64.42,18.0,196910848.0,321018592.0,High SM,True
+N06,cuEq 640,attention,forward,4,elementwise_kernel,102400x1x1x128x1x1,150.304,70.94,3.73,39.98,88.91,64.64,18.0,196601856.0,320538048.0,High SM,True
+N06,cuEq 640,attention,forward,5,elementwise_kernel,6400x1x1x128x1x1,7.392,26.89,1.18,23.63,75.74,70.41,18.0,6567424.0,43517952.0,Unresolved,True
+N06,cuEq 640,attention,forward,6,cudnn_sm80_fprop_sdpa_fp16_64x64xD,10x4x640x128x1x1,1624.605,48.32,12.62,7.98,18.58,9.01,166.0,435965184.0,6744589856.0,Unresolved,True
+N06,cuEq 640,attention,backward,7,vectorized_elementwise_kernel,1600x1x1x128x1x1,2.592,6.57,0.0,0.06,38.82,0.0,16.0,7680.0,11686304.0,Unresolved,True
+N06,cuEq 640,attention,backward,8,vectorized_elementwise_kernel,1600x1x1x128x1x1,2.464,6.44,0.0,0.03,39.06,0.0,16.0,4096.0,11773088.0,Unresolved,True
+N06,cuEq 640,attention,backward,9,unrolled_elementwise_kernel,3200x1x1x128x1x1,7.616,31.96,0.0,12.43,70.81,53.96,32.0,3309056.0,16887232.0,Unresolved,True
+N06,cuEq 640,attention,backward,10,elementwise_kernel,102400x1x1x128x1x1,151.968,70.9,3.73,40.1,88.93,64.6,18.0,196859648.0,320770464.0,High SM,True
+N06,cuEq 640,attention,backward,11,elementwise_kernel,102400x1x1x128x1x1,150.688,70.84,3.73,40.13,88.9,64.69,18.0,197241856.0,321169088.0,High SM,True
+N06,cuEq 640,attention,backward,12,elementwise_kernel,102400x1x1x128x1x1,150.304,70.99,3.74,40.15,88.86,64.58,18.0,197015296.0,321813920.0,High SM,True
+N06,cuEq 640,attention,backward,13,elementwise_kernel,102400x1x1x128x1x1,150.912,71.09,3.74,40.19,88.91,64.56,18.0,196843520.0,321484800.0,High SM,True
+N06,cuEq 640,attention,backward,14,elementwise_kernel,6400x1x1x128x1x1,7.2,27.36,1.2,24.02,75.66,70.71,18.0,6567680.0,43617600.0,Unresolved,True
+N06,cuEq 640,attention,backward,15,vectorized_elementwise_kernel,51200x1x1x128x1x1,31.839,14.1,0.0,73.55,10.55,0.0,16.0,82430208.0,161009824.0,High HBM,True
+N06,cuEq 640,attention,backward,16,vectorized_elementwise_kernel,1600x1x1x128x1x1,2.656,6.53,0.0,0.03,38.86,0.0,16.0,3840.0,11652608.0,Unresolved,True
+N06,cuEq 640,attention,backward,17,vectorized_elementwise_kernel,51200x1x1x128x1x1,64.672,9.73,0.0,86.78,89.02,0.0,16.0,187564800.0,318691776.0,High HBM,True
+N06,cuEq 640,attention,backward,18,compute_dot_do_o,4x640x40x128x1x1,109.6,29.19,0.0,62.49,69.94,86.34,20.0,218146816.0,328683200.0,Unresolved,True
+N06,cuEq 640,attention,backward,19,cudnn_sm80_bprop_fmha_fp16_64x64xD,10x4x640x256x1x1,7355.861,27.69,8.45,4.34,12.48,4.62,189.0,1068672768.0,19568664800.0,Unresolved,True
+N06,cuEq 640,attention,backward,20,convert_dq,4x640x20x128x1x1,106.784,16.22,0.37,86.75,83.37,83.68,18.0,300180480.0,480974912.0,High HBM,True
+N06,cuEq 640,attention,backward,21,vectorized_elementwise_kernel,1600x1x1x128x1x1,5.44,4.66,0.0,36.39,46.9,81.47,32.0,6558720.0,16365440.0,Unresolved,True
+N06,cuEq 640,multiply,forward,0,layer_norm_transpose_forward_kernel,6400x1x1x256x1x1,82.368,55.22,0.12,70.48,47.45,26.61,64.0,195395840.0,437101248.0,High HBM,True
+N06,cuEq 640,multiply,forward,1,vectorized_elementwise_kernel,32x1x1x128x1x1,1.632,0.22,0.0,1.31,5.94,55.96,32.0,136192.0,1706240.0,Unresolved,True
+N06,cuEq 640,multiply,forward,2,vectorized_elementwise_kernel,32x1x1x128x1x1,1.728,0.24,0.0,1.41,6.12,57.03,32.0,136192.0,1724096.0,Unresolved,True
+N06,cuEq 640,multiply,forward,3,fused_sigmoid_gated_dual_gemm_forward_kernel,3200x4x1x256x1x1,251.169,43.09,22.86,74.9,24.0,29.56,107.0,620897536.0,1261271520.0,High HBM,True
+N06,cuEq 640,multiply,forward,4,nvjet_tst_320x128_64x3_2x1_v_bz_coopB_TNT,2x66x1x384x1x1,123.296,62.38,62.38,74.09,14.75,42.39,168.0,301026304.0,827733920.0,High HBM,True
+N06,cuEq 640,multiply,forward,5,layer_norm_transpose_forward_kernel,6400x1x1x256x1x1,130.848,40.55,0.0,43.79,48.46,19.1,64.0,195303936.0,440679648.0,Unresolved,True
+N06,cuEq 640,multiply,forward,6,vectorized_elementwise_kernel,16x1x1x128x1x1,1.6,0.12,0.0,0.72,5.81,55.52,32.0,70656.0,1571136.0,Unresolved,True
+N06,cuEq 640,multiply,forward,7,vectorized_elementwise_kernel,16x1x1x128x1x1,1.44,0.12,0.0,0.72,5.63,55.09,32.0,70400.0,1568864.0,Unresolved,True
+N06,cuEq 640,multiply,forward,8,fused_sigmoid_gated_dual_gemm_forward_kernel,6400x1x1x128x1x1,134.432,41.79,22.22,69.18,18.08,37.69,159.0,303255040.0,838478496.0,Unresolved,True
+N06,cuEq 640,multiply,backward,9,fused_sigmoid_gated_dual_gemm_backward_pregemm_kernel,6400x1x1x256x1x1,203.873,36.88,14.04,75.23,24.16,31.89,121.0,509023744.0,1100507616.0,High HBM,True
+N06,cuEq 640,multiply,backward,10,nvjet_tst_64x64_64x13_2x1_v_bz_splitK_NTT,2x66x1x384x1x1,82.816,17.6,17.6,87.77,14.08,86.23,168.0,234100736.0,392395488.0,High HBM,True
+N06,cuEq 640,multiply,backward,11,splitKreduce_kernel,4x8x1x32x16x1,3.712,2.12,0.02,12.3,23.62,69.84,32.0,2171136.0,4754752.0,Unresolved,True
+N06,cuEq 640,multiply,backward,12,nvjet_tst_64x64_64x13_2x1_v_bz_splitK_NTT,2x66x1x384x1x1,77.408,17.89,17.89,89.04,14.07,86.27,168.0,234939648.0,383050688.0,High HBM,True
+N06,cuEq 640,multiply,backward,13,splitKreduce_kernel,4x8x1x32x16x1,3.456,2.11,0.02,12.27,23.6,69.81,32.0,2171136.0,4754144.0,Unresolved,True
+N06,cuEq 640,multiply,backward,14,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,67.04,20.35,20.35,82.3,14.67,53.6,168.0,188027136.0,360793280.0,High HBM,True
+N06,cuEq 640,multiply,backward,15,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,73.856,20.33,20.33,81.85,14.68,54.65,168.0,187750656.0,360448832.0,High HBM,True
+N06,cuEq 640,multiply,backward,16,unrolled_elementwise_kernel,32x1x1x128x1x1,3.936,0.49,0.0,0.37,6.24,51.0,32.0,65024.0,1827520.0,Unresolved,True
+N06,cuEq 640,multiply,backward,17,unrolled_elementwise_kernel,32x1x1x128x1x1,3.488,0.47,0.0,0.36,6.24,52.16,32.0,65024.0,1824704.0,Unresolved,True
+N06,cuEq 640,multiply,backward,18,vectorized_elementwise_kernel,400x1x1x128x1x1,1.376,3.28,0.0,0.05,16.2,0.0,16.0,4096.0,3907264.0,Unresolved,True
+N06,cuEq 640,multiply,backward,19,vectorized_elementwise_kernel,400x1x1x128x1x1,1.28,3.22,0.0,0.05,15.96,0.0,16.0,4096.0,4011648.0,Unresolved,True
+N06,cuEq 640,multiply,backward,20,layer_norm_transpose_backward_kernel,6400x1x1x256x1x1,269.888,28.81,0.15,35.37,24.45,33.36,116.0,313348608.0,562915584.0,Unresolved,True
+N06,cuEq 640,multiply,backward,21,reduce_kernel,1x100x1x32x4x1,14.784,1.32,0.02,6.27,6.24,30.02,54.0,3358720.0,7652704.0,Unresolved,True
+N06,cuEq 640,multiply,backward,22,reduce_kernel,1x100x1x32x4x1,11.68,1.33,0.02,6.36,6.24,30.48,54.0,3355904.0,7694240.0,Unresolved,True
+N06,cuEq 640,multiply,backward,23,nvjet_tst_320x128_64x3_2x1_v_bz_coopB_NTT,2x66x1x384x1x1,119.904,63.56,63.56,75.19,14.76,38.57,168.0,301427712.0,822045344.0,High HBM,True
+N06,cuEq 640,multiply,backward,24,nvjet_tst_320x128_64x3_2x1_v_bz_coopB_NNT,2x66x1x384x1x1,120.96,63.25,63.25,74.17,14.75,38.9,168.0,301497600.0,813918016.0,High HBM,True
+N06,cuEq 640,multiply,backward,25,CatArrayBatchedCopy,264x2x1x512x1x1,482.369,61.83,0.01,27.41,72.73,36.3,25.0,450411264.0,1819988576.0,Unresolved,True
+N06,cuEq 640,multiply,backward,26,fused_sigmoid_gated_dual_gemm_backward_pregemm_kernel,6400x2x1x128x1x1,435.232,33.04,12.88,56.91,12.25,29.88,255.0,825582592.0,2023471008.0,Unresolved,True
+N06,cuEq 640,multiply,backward,27,reduce_kernel,800x1x1x64x2x1,7.424,10.59,0.23,12.71,36.0,21.89,54.0,3347712.0,16860160.0,Unresolved,True
+N06,cuEq 640,multiply,backward,28,vectorized_elementwise_kernel,400x1x1x128x1x1,1.888,2.46,0.0,14.43,15.46,64.86,32.0,1643520.0,5156480.0,Unresolved,True
+N06,cuEq 640,multiply,backward,29,nvjet_tst_64x128_64x8_2x1_v_bz_splitK_NTN,2x66x1x384x1x1,116.993,25.45,25.45,90.22,14.06,86.51,168.0,339855872.0,552241728.0,High HBM,True
+N06,cuEq 640,multiply,backward,30,splitKreduce_kernel,4x16x1x32x16x1,3.744,3.88,0.03,22.61,23.39,71.6,32.0,4333824.0,8057280.0,Unresolved,True
+N06,cuEq 640,multiply,backward,31,nvjet_tst_64x128_64x8_2x1_v_bz_splitK_NTN,2x66x1x384x1x1,110.72,25.58,25.58,90.71,14.06,86.62,168.0,339309312.0,554616736.0,High HBM,True
+N06,cuEq 640,multiply,backward,32,splitKreduce_kernel,4x16x1x32x16x1,3.552,3.96,0.04,23.1,23.34,68.42,32.0,4333824.0,8036448.0,Unresolved,True
+N06,cuEq 640,multiply,backward,33,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,100.96,28.02,28.02,86.93,14.73,79.72,168.0,297240832.0,559417184.0,High HBM,True
+N06,cuEq 640,multiply,backward,34,nvjet_tst_128x160_64x5_1x2_h_bz_NNT,2x66x1x384x1x1,106.144,27.58,27.58,86.1,14.73,79.18,168.0,297152768.0,559227424.0,High HBM,True
+N06,cuEq 640,multiply,backward,35,vectorized_elementwise_kernel,51200x1x1x128x1x1,103.232,11.75,0.0,90.31,63.69,94.24,34.0,298491136.0,475112480.0,High HBM,True
+N06,cuEq 640,multiply,backward,36,vectorized_elementwise_kernel,51200x1x1x128x1x1,103.232,11.8,0.0,90.73,63.71,94.37,34.0,299650560.0,477774272.0,High HBM,True
+N06,cuEq 640,multiply,backward,37,unrolled_elementwise_kernel,64x1x1x128x1x1,4.096,1.0,0.0,0.56,6.24,49.55,32.0,97536.0,1962304.0,Unresolved,True
+N06,cuEq 640,multiply,backward,38,unrolled_elementwise_kernel,64x1x1x128x1x1,3.616,1.01,0.0,0.57,6.24,51.72,32.0,97536.0,1972032.0,Unresolved,True
+N06,cuEq 640,multiply,backward,39,vectorized_elementwise_kernel,400x1x1x128x1x1,1.376,3.24,0.0,0.05,16.04,0.0,16.0,4096.0,3965152.0,Unresolved,True
+N06,cuEq 640,multiply,backward,40,vectorized_elementwise_kernel,400x1x1x128x1x1,1.28,3.28,0.0,0.05,16.02,0.0,16.0,4096.0,3909184.0,Unresolved,True
+N06,cuEq 640,multiply,backward,41,layer_norm_transpose_backward_kernel,6400x1x1x256x1x1,229.12,28.09,0.26,41.63,24.36,34.28,100.0,313346304.0,535526624.0,Unresolved,True
+N06,cuEq 640,multiply,backward,42,reduce_kernel,1x100x1x32x4x1,14.88,1.32,0.02,6.28,6.24,29.74,54.0,3355904.0,7691808.0,Unresolved,True
+N06,cuEq 640,multiply,backward,43,reduce_kernel,1x100x1x32x4x1,12.544,1.33,0.02,6.32,6.24,30.65,54.0,3355904.0,7691904.0,Unresolved,True
+N06,cuEq 640,norm,forward,0,vectorized_layer_norm_kernel,409600x1x1x32x4x1,618.687,63.92,3.91,20.3,65.53,5.68,39.0,406991616.0,680857056.0,Unresolved,True
+N06,cuEq 640,norm,backward,1,GammaBetaBackwardCUDAKernelTemplate,4x8192x1x32x1x1,149.696,17.93,0.07,87.99,47.04,42.9,64.0,432314880.0,659020352.0,High HBM,True
+N06,cuEq 640,norm,backward,2,reduce_kernel,1x128x1x32x4x1,16.48,1.53,0.02,7.28,6.24,29.97,54.0,4273664.0,9255648.0,Unresolved,True
+N06,cuEq 640,norm,backward,3,reduce_kernel,1x128x1x32x4x1,13.056,1.5,0.02,7.14,6.24,28.48,54.0,4273664.0,9260736.0,Unresolved,True
+N07,Native 384,attention,forward,0,elementwise_kernel,36864x1x1x128x1x1,55.233,68.9,3.62,34.4,88.28,61.35,18.0,62506240.0,116419296.0,Unresolved,True
+N07,Native 384,attention,forward,1,elementwise_kernel,36864x1x1x128x1x1,140.704,21.87,1.2,13.67,92.83,89.05,18.0,64333312.0,636292448.0,Unresolved,True
+N07,Native 384,attention,forward,2,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,195.105,15.09,15.09,77.21,14.75,61.97,168.0,508072960.0,936095424.0,High HBM,True
+N07,Native 384,attention,forward,3,elementwise_kernel,442368x1x1x128x1x1,728.388,66.85,5.67,37.16,93.87,75.34,18.0,886287360.0,1401497472.0,Unresolved,True
+N07,Native 384,attention,forward,4,elementwise_kernel,442368x1x1x128x1x1,769.828,63.01,5.34,35.04,93.47,77.67,18.0,887454720.0,2951623744.0,Unresolved,True
+N07,Native 384,attention,forward,5,softmax_warp_forward,147456x1x1x32x4x1,390.466,84.56,0.3,69.07,90.2,23.61,32.0,890676224.0,1370707264.0,High SM,True
+N07,Native 384,attention,forward,6,elementwise_kernel,36864x1x1x128x1x1,56.064,69.16,3.64,34.62,88.16,61.75,18.0,62799360.0,116655072.0,Unresolved,True
+N07,Native 384,attention,forward,7,nvjet_tst_32x192_64x7_1x2_h_bz_NNN,2x66x1x384x1x1,177.889,8.39,8.39,89.35,14.8,90.18,168.0,526879744.0,801014656.0,High HBM,True
+N07,Native 384,attention,backward,8,elementwise_kernel,36864x1x1x128x1x1,54.976,69.34,3.65,34.49,88.14,61.73,18.0,62413568.0,117018688.0,Unresolved,True
+N07,Native 384,attention,backward,9,nvjet_tst_32x192_64x7_1x2_h_bz_NTN,2x66x1x384x1x1,176.481,8.45,8.45,89.85,14.8,90.07,168.0,526540032.0,799386208.0,High HBM,True
+N07,Native 384,attention,backward,10,nvjet_tst_192x192_64x4_1x2_h_bz_coopB_TNN,2x66x1x384x1x1,194.177,15.22,15.22,77.7,14.73,62.97,168.0,508036096.0,942200576.0,High HBM,True
+N07,Native 384,attention,backward,11,vectorized_elementwise_kernel,221184x1x1x128x1x1,440.13,11.27,0.0,92.46,63.84,94.92,40.0,1342885632.0,2080621952.0,High HBM,True
+N07,Native 384,attention,backward,12,softmax_warp_backward,147456x1x1x32x4x1,451.394,30.6,0.25,89.92,49.89,78.83,55.0,1348691200.0,2042859584.0,High HBM,True
+N07,Native 384,attention,backward,13,vectorized_elementwise_kernel,221184x1x1x128x1x1,137.889,14.67,0.0,93.08,59.69,0.0,16.0,430437632.0,692972480.0,High HBM,True
+N07,Native 384,attention,backward,14,reduce_kernel,4608x1x1x32x4x1,158.209,20.81,0.05,89.66,53.99,89.08,54.0,456695296.0,695314784.0,High HBM,False
+N07,Native 384,attention,backward,15,nvjet_tst_192x32_64x7_2x1_v_bz_NTT,2x66x1x384x1x1,180.321,8.51,8.51,89.74,14.8,89.09,168.0,526329088.0,798604896.0,High HBM,True
+N07,Native 384,attention,backward,16,nvjet_tst_32x192_64x7_1x2_h_bz_TNN,2x66x1x384x1x1,175.073,8.43,8.43,89.54,14.8,90.31,168.0,526473728.0,805156736.0,High HBM,True
+N07,Native 384,multiply,forward,0,elementwise_kernel,36864x1x1x128x1x1,153.248,19.9,1.09,14.16,94.45,90.08,18.0,73403648.0,696591232.0,Unresolved,True
+N07,Native 384,multiply,forward,1,elementwise_kernel,36864x1x1x128x1x1,155.328,15.62,0.73,14.01,94.34,91.22,18.0,72202496.0,693728704.0,Unresolved,True
+N07,Native 384,multiply,forward,2,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,39.296,38.53,38.53,75.69,14.61,58.22,168.0,98036224.0,205766336.0,High HBM,True
+N07,Native 384,multiply,backward,3,elementwise_kernel,36864x1x1x128x1x1,153.696,15.62,0.73,14.07,94.3,91.09,18.0,72521472.0,696457632.0,Unresolved,True
+N07,Native 384,multiply,backward,4,elementwise_kernel,36864x1x1x128x1x1,155.104,20.0,1.1,13.93,94.85,90.18,18.0,71857920.0,694602048.0,Unresolved,True
+N07,Native 384,multiply,backward,5,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,39.232,38.39,38.39,75.52,14.59,58.85,168.0,98348544.0,206581216.0,High HBM,True
+N07,Native 384,multiply,backward,6,elementwise_kernel,36864x1x1x128x1x1,154.144,15.59,0.73,14.31,94.2,91.16,18.0,73970944.0,696790368.0,Unresolved,True
+N07,Native 384,multiply,backward,7,elementwise_kernel,36864x1x1x128x1x1,153.408,15.63,0.73,13.98,94.1,90.88,18.0,72059392.0,694953280.0,Unresolved,True
+N07,Native 384,multiply,backward,8,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,38.88,37.69,37.69,74.5,14.6,58.41,168.0,98261248.0,208578912.0,High HBM,True
+N07,Native 384,norm,forward,0,vectorized_layer_norm_kernel,147456x1x1x32x4x1,223.616,63.33,3.87,18.77,65.28,5.57,39.0,136693248.0,247209152.0,Unresolved,True
+N07,Native 384,norm,backward,1,GammaBetaBackwardCUDAKernelTemplate,4x4608x1x32x1x1,58.817,17.13,0.06,84.7,45.54,45.74,64.0,157862144.0,239945024.0,High HBM,True
+N07,Native 384,norm,backward,2,reduce_kernel,1x72x1x32x4x1,12.544,1.03,0.01,4.98,6.23,29.52,54.0,2438400.0,6163712.0,Unresolved,True
+N07,Native 384,norm,backward,3,reduce_kernel,1x72x1x32x4x1,9.792,1.02,0.01,4.95,6.24,29.93,54.0,2438912.0,6150048.0,Unresolved,True
+N08,Triton 384,attention,forward,0,elementwise_kernel,36864x1x1x128x1x1,55.584,69.29,3.64,34.42,88.16,61.92,18.0,62238976.0,115902688.0,Unresolved,True
+N08,Triton 384,attention,forward,1,elementwise_kernel,36864x1x1x128x1x1,56.479,69.29,3.64,34.49,88.14,61.67,18.0,62515200.0,115492576.0,Unresolved,True
+N08,Triton 384,attention,forward,2,elementwise_kernel,36864x1x1x128x1x1,55.775,68.84,3.62,34.29,88.14,61.57,18.0,62575104.0,115955392.0,Unresolved,True
+N08,Triton 384,attention,forward,3,_attn_fwd,6x1536x1x128x1x1,1206.451,19.37,2.43,3.66,36.85,67.69,80.0,149011712.0,2040512864.0,Unresolved,True
+N08,Triton 384,attention,forward,4,elementwise_kernel,36864x1x1x128x1x1,54.784,68.22,3.59,33.39,86.22,61.5,18.0,61317888.0,115786048.0,Unresolved,True
+N08,Triton 384,attention,backward,5,vectorized_elementwise_kernel,18432x1x1x128x1x1,12.223,12.96,0.0,32.95,16.02,0.0,16.0,14768384.0,59106688.0,Unresolved,True
+N08,Triton 384,attention,backward,6,vectorized_elementwise_kernel,576x1x1x128x1x1,1.696,3.96,0.0,0.04,21.43,0.0,16.0,4096.0,5141248.0,Unresolved,True
+N08,Triton 384,attention,backward,7,_attn_bwd_preprocess,24x1536x1x128x1x1,42.335,44.76,0.0,84.89,89.26,71.63,22.0,104015104.0,175532928.0,High HBM,True
+N08,Triton 384,attention,backward,8,_attn_bwd_dk_dv,3x1536x1x128x1x1,390.46,46.92,15.42,17.16,12.23,20.14,248.0,223285760.0,1790426624.0,Unresolved,True
+N08,Triton 384,attention,backward,9,vectorized_elementwise_kernel,18432x1x1x128x1x1,22.432,9.84,0.0,67.66,85.41,0.0,16.0,52893184.0,114882176.0,Unresolved,True
+N08,Triton 384,attention,backward,10,_attn_bwd_dbias_dq,3x6x4x256x1x1,1083.636,19.27,4.32,8.12,12.5,14.85,230.0,300206080.0,1197102848.0,Unresolved,True
+N08,Triton 384,attention,backward,11,vectorized_elementwise_kernel,18432x1x1x128x1x1,36.832,6.79,0.0,85.28,83.01,91.29,32.0,96654848.0,172705216.0,High HBM,True
+N08,Triton 384,attention,backward,12,elementwise_kernel,36864x1x1x128x1x1,56.191,68.76,3.62,33.8,86.24,61.96,18.0,61748736.0,115993824.0,Unresolved,True
+N08,Triton 384,attention,backward,13,vectorized_elementwise_kernel,576x1x1x128x1x1,2.656,2.85,0.0,18.08,20.88,68.6,32.0,2364416.0,6812736.0,Unresolved,True
+N08,Triton 384,multiply,forward,0,elementwise_kernel,36864x1x1x128x1x1,152.927,19.94,1.1,14.23,94.47,90.01,18.0,73346304.0,694235904.0,Unresolved,True
+N08,Triton 384,multiply,forward,1,elementwise_kernel,36864x1x1x128x1x1,154.046,15.48,0.73,13.89,94.11,91.21,18.0,71666688.0,693303872.0,Unresolved,True
+N08,Triton 384,multiply,forward,2,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,39.872,37.74,37.74,73.9,14.6,58.32,168.0,98136832.0,208056544.0,High HBM,True
+N08,Triton 384,multiply,backward,3,elementwise_kernel,36864x1x1x128x1x1,153.407,15.52,0.73,14.02,94.23,91.15,18.0,72183040.0,694649376.0,Unresolved,True
+N08,Triton 384,multiply,backward,4,elementwise_kernel,36864x1x1x128x1x1,153.631,19.96,1.1,13.88,94.51,90.19,18.0,71377664.0,692423712.0,Unresolved,True
+N08,Triton 384,multiply,backward,5,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,39.071,38.15,38.15,75.32,14.58,58.85,168.0,98350080.0,207244928.0,High HBM,True
+N08,Triton 384,multiply,backward,6,elementwise_kernel,36864x1x1x128x1x1,153.567,15.52,0.73,14.32,94.03,91.07,18.0,73735424.0,695281184.0,Unresolved,True
+N08,Triton 384,multiply,backward,7,elementwise_kernel,36864x1x1x128x1x1,153.759,15.53,0.73,14.0,94.35,91.32,18.0,72090112.0,694179776.0,Unresolved,True
+N08,Triton 384,multiply,backward,8,nvjet_tst_192x192_64x3_2x1_v_bz_coopB_NNN,2x66x1x384x1x1,39.168,38.43,38.43,75.12,14.59,58.25,168.0,97924096.0,207119712.0,High HBM,True
+N08,Triton 384,norm,forward,0,vectorized_layer_norm_kernel,147456x1x1x32x4x1,223.454,63.35,3.87,18.67,65.32,5.56,39.0,136847360.0,247023616.0,Unresolved,True
+N08,Triton 384,norm,backward,1,GammaBetaBackwardCUDAKernelTemplate,4x4608x1x32x1x1,58.752,17.29,0.06,84.87,45.3,46.11,64.0,157880832.0,239841760.0,High HBM,True
+N08,Triton 384,norm,backward,2,reduce_kernel,1x72x1x32x4x1,12.512,1.05,0.02,5.06,6.23,28.95,54.0,2438400.0,6090976.0,Unresolved,True
+N08,Triton 384,norm,backward,3,reduce_kernel,1x72x1x32x4x1,9.76,1.02,0.01,4.92,6.24,32.05,54.0,2438400.0,6106016.0,Unresolved,True

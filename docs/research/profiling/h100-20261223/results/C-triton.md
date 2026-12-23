@@ -1,0 +1,11 @@
+# C-triton · C1 minus C2
+
+The paired wall-time difference was +203.4 ms per update over 180 updates on the same eight GPUs.
+
+![Matched wall times](../figures/C-triton.svg)
+
+Does the difference persist within a placement? [C1](C1.md) took 1281.303 s, versus 1244.694 s for [C2](C2.md). Their ratio was 1.0294. Both used fresh restarts, the same step-200 parent and updates 221–400 after 20 warmups. No new instrumentation ran. The second character of each run ID gives launch order.
+
+Differences by recycle count from zero to three were +3.19, -5.51, +13.95, +24.98 s over 49, 48, 43 and 40 updates. Only the endpoints synchronize devices. Cadence can move across update boundaries. This single pair is exploratory. Crop hashes match.
+
+Rebuild with `python3 scripts/openbind/profiling/panel.py`. [Paired data](../exports/comparisons.json) · [All restarts](../reports/controls.md)
