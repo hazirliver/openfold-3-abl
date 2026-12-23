@@ -1,0 +1,58 @@
+[
+  {
+    "file": "01-experiment.png",
+    "title": "What makes a training update slow?",
+    "context": "OpenFold3 learns to predict 3D molecular structures. Each GPU gets one cropped example. All eight combine their gradients to change the model weights once. That is one update.",
+    "caption": "We timed 15 restarts. First we changed the GPU code at a fixed input size. Then we kept the code fixed and changed the input size. Separate profiling runs help explain the differences.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/controls.md"
+  },
+  {
+    "file": "02-speed.png",
+    "title": "Faster GPU code helps most on repeated passes",
+    "context": "Each crop holds up to 384 molecular units called tokens, such as amino acid residues or ligand atoms. A recycle feeds a prediction back through the model for one extra pass within the same update.",
+    "caption": "Native is the default. Triton changes triangle attention. cuEq also changes triangle multiplication. Across all 180 updates, cuEq delivered 11.6% more updates/s than native and 2.9% more than Triton.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/controls.md"
+  },
+  {
+    "file": "03-crops.png",
+    "title": "Larger crops cost more. How much more gets through?",
+    "context": "A 768-token crop gives each GPU twice the space of a 384-token crop. Short examples leave padding. We count only real tokens when measuring how much molecular input the eight GPUs process per second.",
+    "caption": "640 and 384 processed about 398 real tokens/s. Moving from 640 to 768 took 29.3% longer per update and delivered 13% fewer real tokens/s. These timings say nothing about prediction quality.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/controls.md"
+  },
+  {
+    "file": "04-waits.png",
+    "title": "The slowest input moves between GPUs",
+    "context": "One CPU loader feeds each GPU process, called a rank. Read down a column to compare eight ranks in one update. Dark cells mark long waits for input. The line above shows how long that update took.",
+    "caption": "In 117 of 180 updates, the rank with the longest input wait also arrived last to combine gradients. The dotted line separates two adjacent updates with very different waits. Let\u2019s zoom in.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/results/M01.md"
+  },
+  {
+    "file": "05-neighbors.png",
+    "title": "Why did two neighboring updates take 12.63 and 5.12 s?",
+    "context": "The pilot flagged a slow update beside a fast one. We replayed them with timing markers. Both ran two extra passes on different examples. Their numbers count from the start of training, including the checkpoint.",
+    "caption": "Rank 0 waited 7.59 s while its loader prepared inputs, mostly processing an alignment of related sequences. Peers waited at gradient exchange. Next time the batch was ready early and rank 0 waited just 0.15 s.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/results/M01.md"
+  },
+  {
+    "file": "06-activity.png",
+    "title": "A busier GPU can mean slower training",
+    "context": "The left panel holds crop size at 384. The right holds the GPU code fixed. Each point covers the same five updates on rank 0 in a separate profiling run. Higher means the GPU was active more often.",
+    "caption": "Native kept the GPU busy longer than cuEq while completing fewer updates per second. Larger crops also raised activity. Use full training runs to judge speed and short traces to explain where time went.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/utilization.md"
+  },
+  {
+    "file": "07-kernels.png",
+    "title": "Doubling crop size makes attention nearly 7\u00d7 as costly",
+    "context": "The model updates relationships between pairs of tokens using a third token. Two operations do this work. Forward computes predictions and backward computes gradients. We replayed each operation separately.",
+    "caption": "From 384 to 768 tokens, attention backward grew from 2.04 to 14.08 ms. Multiplication backward grew from 1.12 to 4.15 ms. Attention backward is the first GPU operation to investigate at 768.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/ncu.md"
+  },
+  {
+    "file": "08-pressure.png",
+    "title": "Which kernels put pressure on memory bandwidth?",
+    "context": "A kernel is one GPU function. For each operation we selected the longest kernel by ordinary runtime. The heatmap shows separate replay measurements. Darker cells indicate higher utilization.",
+    "caption": "Multiplication forward used 75.8% of peak memory bandwidth. Attention backward used 3.8% with low occupancy. Check scheduling next. Low memory traffic alone cannot establish a compute bottleneck.",
+    "url": "https://github.com/hazirliver/openfold-3-abl/blob/profiling/h100-20261223/docs/research/profiling/h100-20261223/reports/utilization.md"
+  }
+]

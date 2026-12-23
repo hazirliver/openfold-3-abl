@@ -1,5 +1,7 @@
 # From training calls to hardware counters
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 Eight separate stock training continuations yielded cases with exact forward replay. The first normalization capture selected a smaller tensor, so we repeated capture with a square pair grid. Both results are preserved.
 
 | Capture | Path | Replayed calls | Clean control | Window Δ | Replay |

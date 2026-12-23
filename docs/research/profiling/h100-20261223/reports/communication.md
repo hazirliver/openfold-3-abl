@@ -1,5 +1,7 @@
 # Communication · Separate late arrival from collective execution
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 The first rank spent **2,658.2 ms** on average inside the first reduction, almost exactly the **2,657.1 ms** spread in host arrivals.
 
 ## Where did ranks wait?

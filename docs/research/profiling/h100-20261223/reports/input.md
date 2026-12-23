@@ -1,5 +1,7 @@
 # Input · When prefetch fell behind
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 Cutting multiple sequence alignment (MSA) preparation time by 20% in a queue model advances the last rank’s entry to the first reduction by **650.9 ms per update** over the window. The hardware speedup remains unmeasured.
 
 ## What limited the slow updates?

@@ -1,5 +1,7 @@
 # Nsight Systems · where the GPU waited
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 In [S01](../results/S01.md), update 236 took 6.56 s longer than 237. Rank 0 waited for input with no recorded GPU activity for **6.34 s** versus 0.08 s. NCCL ran alone for 10.9 and 7.5 ms. The long wait precedes compute on this rank. Identifying the first late worker requires all ranks’ timestamps.
 
 ![Rank 0 busy time and gaps in cuEq 384](../figures/S01.svg)

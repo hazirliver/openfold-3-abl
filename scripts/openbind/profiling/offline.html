@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; frame-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>OpenFold3 · H100 profiling</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#163349;background:#f1f5f6;font:16px/1.55 system-ui,sans-serif}
@@ -14,26 +14,27 @@ input,button,select{font:inherit;font-size:14px;border:1px solid #b3c7ce;border-
 .tools{margin:14px 0}strong{color:#007666}.focus{background:#eaf7f3;border-left:4px solid #078071;padding:14px;margin:14px 0}
 img{display:block;width:100%;max-width:980px;margin:10px auto}.scroll{overflow:auto;max-height:475px}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px;border-bottom:1px solid #dfebef}th{position:sticky;top:0;background:#12374d;color:white}td:nth-child(3){max-width:260px;overflow-wrap:anywhere}
-#flame{position:relative;overflow:hidden}#flame button{position:absolute;font:12px monospace;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;border:1px solid #fff;border-radius:2px;color:#142f46}
-#flame button:hover,#flame button:focus{box-shadow:inset 0 0 0 2px #007666;z-index:1}
-#info{min-height:28px;overflow-wrap:anywhere}#path{overflow-wrap:anywhere}
+iframe{display:block;border:0;width:1200px}pre,summary{overflow-wrap:anywhere;white-space:pre-wrap}summary{cursor:pointer;padding:6px}details{border-bottom:1px solid #ddd}
+#paths{max-height:390px;overflow:auto}#viewport{border:1px solid #ccc}#guide img{margin:0;min-width:760px}.wide{overflow:auto}.wide img{max-width:100%}
 @media(max-width:620px){section{padding:12px}main{padding:10px}nav a{font-size:13px}input{width:100%}}
 </style></head>
 <body><header><div><small>OPENFOLD3 &nbsp; / &nbsp; 23 DEC 2026</small><h1>Training on eight H100s</h1>
 <nav><a href="#findings">Findings</a><a href="#cpu">CPU flamegraphs</a><a href="#gpu">GPU counters</a><a href="#plots">All figures</a></nav></div></header>
 <main><section id="findings">
+<h2>What slows down training?</h2><p>We compared GPU implementations and molecular input sizes on OpenBind-0. At 384 tokens, test faster CPU input preparation first. At 768, investigate the GPU work that computes attention gradients.</p>
+<p>A crop is part of one molecular example. A token represents a unit such as an amino acid residue or ligand atom. The crop limit applies to each GPU. The batch stays at eight examples.</p>
+<div id="guide"></div></section><section><h2>Technical notes</h2><p>Updates 236 and 237 are timed examples 16 and 17 after warm-up. Both used two extra model passes. The pilot flagged them because one was slow and the next was fast.</p>
 <select id="topic" aria-label="Select a finding"></select>
 <h2 id="lead" style="margin-top:18px"></h2><p id="why"></p><img id="chart" alt="">
 <p class="focus" id="next"></p><p class="sub" id="source"></p><a id="page" rel="noreferrer" target="_blank">Open report in GitHub ↗</a>
 </section>
 <section id="cpu"><h2>Where the CPU spent time</h2>
-<p>The loader spent 17.32 CPU seconds preparing features at update 236. The trainer used just 0.07 CPU seconds while it waited. The flamegraphs cover the wider capture.</p>
-<div class="tools"><select id="role" aria-label="Process"><option value="worker">Loader worker</option><option value="trainer">Trainer</option></select>
-<input id="search" type="search" placeholder="Highlight a function" aria-label="Highlight a function">
-<button id="back">Up one frame</button><button id="reset">Reset zoom</button></div>
-<p class="sub" id="path"></p><div id="info" aria-live="polite"></div>
-<div class="scroll" id="viewport"><div id="flame"></div></div>
-<small>P01 · Rank 0 · Updates 232–238 · 49 Hz perf samples. Roots below. Click a frame to zoom. Width represents samples, not elapsed time. Adjacent repeated frames are folded. Gray frames lack symbols.</small></section>
+<p>The CPU loader prepares data. The trainer submits work to the GPU. Linux perf sampled both processes on rank 0 at 49 Hz over updates 232–238. Width counts samples. Read from the bottom up to follow calls. Horizontal order groups callers.</p>
+<div class="tools"><select id="role" aria-label="Process"><option value="worker">Loader worker</option><option value="trainer">Trainer</option></select><button id="reset">Reset zoom</button><button id="top">Top</button><button id="bottom">Roots</button></div>
+<p>Click a frame to zoom. Scroll up for deeper frames. The ZIP also contains standalone Brendan Gregg flamegraphs, folded stacks and Speedscope profiles.</p>
+<div class="scroll" id="viewport"><iframe sandbox="allow-scripts" id="flame" title="CPU flamegraph"></iframe></div>
+<h3>Complete exported call paths</h3><p>Search any frame, then expand a result. Recorded paths reach 127 frames. The capture and sanitization can shorten names or leave symbols unresolved. Repeats can reflect incomplete stack unwinding.</p>
+<div class="tools"><input id="search" type="search" placeholder="Find a function" aria-label="Find a function"><span id="matches"></span></div><div id="paths"></div></section>
 <section id="gpu"><h2>Which kernels used HBM bandwidth?</h2>
 <p>At 768 tokens, attention backward reached <strong>3.8%</strong> of peak HBM throughput. Gated multiplication reached <strong>75.8%</strong>. Low occupancy makes scheduling worth testing for attention.</p>
 <img id="hbm" alt="HBM throughput for selected 768-token kernels">
@@ -45,6 +46,12 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 <script>
 const data=/*DATA*/;
 const $=id=>document.getElementById(id), svg=k=>'data:image/svg+xml;base64,'+data.figures[k];
+for(const d of data.guide){
+ const box=document.createElement('div'),img=new Image(),a=document.createElement('a');
+ box.className='wide';img.src='data:image/png;base64,'+d.src;img.alt=d.title+'. '+d.context+' '+d.caption;box.append(img);
+ a.textContent='Open evidence on GitHub ↗';a.href=d.url;a.target='_blank';a.rel='noreferrer';
+ $('guide').append(box,a);
+}
 const plots=['ranks','prefill','depth','H01','arrival','launch','controls','S01','T01','U01','memory','utilization','ncu','N02','recycles','budget'];
 data.topics.forEach((d,i)=>$('topic').add(new Option(d.title,i)));
 function show(){
@@ -63,41 +70,36 @@ function gallery(){
  const k=$('figure').value;$('gallery').src=$('save').href=svg(k);$('save').download=k+'.svg';$('gallery').alt=k;
 }
 $('figure').onchange=gallery;$('figure').value='phases';gallery();
-let root,focus;
-function tree(){
- const profile=data.profiles[$('role').value];
- root={name:'All samples',n:0,kids:new Map()};
- for(const [stack,n] of profile.stacks){
-  let a=root;a.n+=n;
-  for(const name of stack){
-   if(a.name===name)continue;
-   if(!a.kids.has(name))a.kids.set(name,{name,n:0,kids:new Map(),parent:a});
-   a=a.kids.get(name);a.n+=n;
-  }
+function paths(){
+ const p=data.profiles[$('role').value],q=$('search').value.toLowerCase().trim();
+ const rows=p.stacks.filter(([stack])=>stack.some(n=>n.toLowerCase().includes(q))).sort((a,b)=>b[1]-a[1]);
+ $('matches').textContent=rows.length+' paths · '+rows.reduce((s,r)=>s+r[1],0)+' of '+p.samples+' samples';
+ const box=$('paths');box.replaceChildren();
+ for(const [stack,n] of rows){
+   const row=document.createElement('details'),label=document.createElement('summary'),pre=document.createElement('pre');
+   label.textContent=n+' samples · '+stack.length+' frames · '+stack.at(-1);
+   pre.textContent=stack.map((name,i)=>String(i+1).padStart(3)+'  '+name).join('\n');
+   row.append(label,pre);box.append(row);
  }
- focus=root;render();
+ box.scrollTop=0;
 }
-function render(){
- const box=$('flame'),needle=$('search').value.trim().toLowerCase();
- const px=box.clientWidth;box.replaceChildren();let depth=0,trail=[];
- for(let a=focus;a;a=a.parent)trail.unshift(a.name);
- $('path').textContent=trail.join(' › ');$('back').disabled=focus===root;
- function describe(a){return a.name+' · '+a.n.toLocaleString()+' samples · '+(100*a.n/root.n).toFixed(1)+'% of process'}
- $('info').textContent=describe(focus);
- function draw(a,x,level){
-  const width=100*a.n/focus.n;depth=Math.max(depth,level);
-  const b=document.createElement('button');b.title=describe(a);b.setAttribute('aria-label',b.title);
-  b.textContent=width*px>1900?a.name:'';
-  const color=needle&&a.name.toLowerCase().includes(needle)?'#6de3bc':a===focus?'#a6cfee':a.name==='unresolved'?'#dde4e8':'hsl('+(13+a.name.length*7%33)+' 86% 76%)';
-  Object.assign(b.style,{bottom:level*23+'px',left:x+'%',width:width+'%',height:'23px',background:color,padding:width*px<900?'0':'0 3px'});
-  b.onfocus=b.onmouseenter=()=>$('info').textContent=b.title;
-  b.onclick=()=>{focus=a;render()};box.append(b);
-  for(const c of [...a.kids.values()].sort((a,b)=>b.n-a.n)){draw(c,x,level+1);x+=100*c.n/focus.n}
- }
- draw(focus,0,0);box.style.height=(depth+1)*23+'px';$('viewport').scrollTop=box.offsetHeight;
+function graph(){
+ const el=$('flame'),code=atob(data.figures['P01-'+$('role').value]);
+ el.height=code.match(/height="(\d+)"/)[1];
+ // A sandboxed document cannot change browser history or use modal dialogs.
+ el.srcdoc='<style>body{margin:0}</style>'+code.slice(code.indexOf('<svg')).replace(/history\.replaceState[^;]+;/g,'').replace(/var term = prompt\([^;]+;/,'var term=null;parent.postMessage("find-frame","*");').replace('"use strict";','"use strict";window.addEventListener("message",function(e){if(e.source===parent && e.data){if(searching)search_prompt();search(e.data)}});');
+ $('viewport').scrollTop=el.height;
+ paths();
 }
-$('back').onclick=()=>{focus=focus.parent||root;render()};$('reset').onclick=()=>{focus=root;$('search').value='';render()};
-$('role').onchange=tree;$('search').oninput=render;tree();
+window.addEventListener("message",e=>{
+ if(e.source!==$('flame').contentWindow||e.data!=='find-frame')return;
+ const term=prompt("Find a function (regular expression)");
+ if(term){try{new RegExp(term);e.source.postMessage(term,'*')}catch{alert('Invalid expression')}}
+});
+$('top').onclick=()=>$('viewport').scrollTop=0;
+$('bottom').onclick=()=>$('viewport').scrollTop=$('flame').height;
+$('reset').onclick=graph;$('role').onchange=()=>{$('search').value='';graph()};
+$('search').oninput=paths;graph();
 for(const k of new Set(data.counters.map(r=>r.case)))$('case').add(new Option(k+' · '+data.counters.find(r=>r.case===k).path,k));
 function update(){
  const q=$('filter').value.trim().toLowerCase(),sort=$('sort').value;

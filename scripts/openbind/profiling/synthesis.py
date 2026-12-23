@@ -173,7 +173,7 @@ def build_index():
     lines = [
         "# H100 report index",
         "",
-        "[Synthesis](README.md) · [Run index](run-index.csv) · [Counter CSV](exports/counters.csv) · [Allocation accounting](exports/resources.json) · [Reproduction guide](../../../../scripts/openbind/profiling/README.md)",
+        "[Illustrated guide](README.md) · [Detailed synthesis](methods.md) · [Run index](run-index.csv) · [Counter CSV](exports/counters.csv) · [Allocation accounting](exports/resources.json) · [Reproduction guide](../../../../scripts/openbind/profiling/README.md)",
         "",
         "## Reports",
         "",
@@ -247,11 +247,13 @@ def main():
         observed.append(
             f"| {c} | {r['seconds_per_update']:.3f} | {r['crops_per_second']:.3f} | {r['tokens_per_second']:.1f} | {r['p50_max_rank_seconds']:.2f} / {r['p95_max_rank_seconds']:.2f} | {r['peak']:.2f} | {100 * (1 - sum(r['valid']) / (1440 * c)):.1f}% |"
         )
-    text = f"""# Why OpenFold3 waited at update 236 on eight H100s
+    text = f"""# Detailed findings and methods
+
+[Start with the illustrated guide](README.md) · Updates 236 and 237 are the 16th and 17th timed batches after warm-up.
 
 Rank 0 waited **7.59 seconds for input at update 236 and 0.15 seconds at 237** in the marked 384-token rerun. Both used two recycles. The loader was still preparing the multiple sequence alignment (MSA) at 236. At 237 it had finished collation more than three seconds early. **Test faster MSA preparation first.** A 20% cut in service time projects 651 ms per update, about 10% of elapsed time. That saving remains unmeasured.
 
-[Download interactive ZIP](visuals/H100-offline.zip) · [Visual briefing](visuals/H100-profiling.pdf) · [Download 16 PNGs](visuals/H100-plots.zip) · [Report index](index.md)
+[Download interactive ZIP](visuals/H100-offline.zip) · [Visual briefing](visuals/H100-profiling.pdf) · [Download the guide figures](visuals/H100-plots.zip) · [Report index](index.md)
 
 Extract the ZIP and open **H100-profiling.html** in a browser to search the CPU flamegraphs, filter 269 kernel measurements and explore all 76 figures offline. [HTML source](visuals/H100-profiling.html) · [Counter CSV](exports/counters.csv)
 
@@ -305,7 +307,7 @@ Require three alternating matched restarts with synchronized endpoints and all p
 
 The study used {total:.2f} H100-hours. [A second worker](exports/archive.json) verified {archive_summary} with no mismatches. Raw traces and tensor captures remain private.
 """
-    (ROOT / "README.md").write_text(text)
+    (ROOT / "methods.md").write_text(text)
 
 
 if __name__ == "__main__":

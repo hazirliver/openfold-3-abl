@@ -1,5 +1,7 @@
 # CUPTI and Nsight Systems on H100
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 [U01 · CUPTI launch reconciliation](../results/U01.md)
 
 ## U01 · CUPTI launch reconciliation

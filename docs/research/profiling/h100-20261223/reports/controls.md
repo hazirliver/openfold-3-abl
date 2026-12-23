@@ -1,5 +1,7 @@
 # Clean controls on eight H100s
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 - **cuEq vs native throughput** changed by +11.63% at the median, with individual pairs spanning +11.22% to +12.11%.
 - **cuEq vs triton throughput** changed by +2.94% at the median, with individual pairs spanning +2.63% to +4.09%.
 - **768 vs 640 elapsed time** changed by +29.29% at the median, with individual pairs spanning +28.97% to +29.29%.

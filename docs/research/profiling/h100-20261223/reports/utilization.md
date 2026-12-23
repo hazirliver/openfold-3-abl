@@ -1,5 +1,7 @@
 # GPU activity and HBM utilization
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 The 768-token cuEq trace leaves less GPU idle time than 384. At 768, the selected attention backward kernel reaches just 3.8% of sustained peak HBM throughput, while a forward gated multiplication launch reaches 75.8%.
 
 ![Activity by capture](../figures/utilization.svg)

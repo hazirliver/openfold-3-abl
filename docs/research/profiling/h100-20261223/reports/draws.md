@@ -1,5 +1,7 @@
 # How input dimensions changed the work
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 The largest alignment tensors accounted for 197 of 872 draws and 61 of 109 last arrivals at the first gradient reduction.
 
 ![Service time by alignment size](../figures/depth.svg)

@@ -1,5 +1,7 @@
 # C-triton · C1 minus C2
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 The paired wall-time difference was +203.4 ms per update over 180 updates on the same eight GPUs.
 
 ![Matched wall times](../figures/C-triton.svg)

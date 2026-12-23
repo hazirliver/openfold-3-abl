@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Offline campaign build and consistency checks."""
 
 import csv
@@ -67,5 +68,12 @@ if __name__ == "__main__":
     run("second_reader", "--check")
     run("check_headlines", "--check")
     run("synthesis")
+    run("stacks")
+    for folder in ("reports", "results"):
+        for path in (ROOT / folder).glob("*.md"):
+            title, body = path.read_text().split("\n", 1)
+            intro = "> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up."
+            if intro not in body:
+                path.write_text(title + "\n\n" + intro + "\n" + body)
     run("offline")
     verify()

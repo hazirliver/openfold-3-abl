@@ -48,66 +48,6 @@ def bars(code, title, rows):
     save(f"figures/{code}.svg", svg(title, y + 44, "\n".join(body)))
 
 
-def flame(role, d):
-    # Frame-pointer unwinding sometimes repeats a frame many times. Consecutive
-    # repeats are folded for display only. Widths always use the original n.
-    count = Counter()
-    tree = {}
-    leaves = Counter()
-    for frames, n in d["stacks"]:
-        leaves[frames[-1]] += n
-        path = ()
-        node = tree
-        for name in frames:
-            if path and path[-1] == name:
-                continue
-            path = (*path, name)
-            count[path] += n
-            node = node.setdefault(name, {})
-    total = sum(leaves.values())
-    assert total == d["samples"]
-    width = 920 / total
-    depth = 14
-    body = [
-        '<text x="20" y="59" font-size="14">Roots below · Width counts samples · Consecutive repeats folded · First 14 frames</text>'
-    ]
-
-    def visit(node, path, x):
-        for name in sorted(node, key=lambda k: -count[(*path, k)]):
-            key = (*path, name)
-            n = count[key]
-            w = n * width
-            y = 80 + (depth - len(key)) * 21
-            color = (
-                "#d4dce1"
-                if name == "unresolved"
-                else ("#fac16c", "#f2a371", "#f6d599")[len(key) % 3]
-            )
-            if w >= 1:
-                body.append(
-                    f'<rect x="{x:.2f}" y="{y}" width="{w - 0.3:.2f}" height="20" fill="{color}"><title>{escape(name)} · {n} samples</title></rect>'
-                )
-                limit = int((w - 7) / 7.4)
-                if limit >= 4:
-                    text = name if len(name) <= limit else name[: limit - 1] + "…"
-                    body.append(
-                        f'<text x="{x + 3:.2f}" y="{y + 15}" font-family="monospace" font-size="12">{escape(text)}</text>'
-                    )
-                if len(key) < depth:
-                    visit(node[name], key, x)
-            x += w
-
-    visit(tree, (), 20)
-    body.append(
-        '<text x="20" y="403" font-size="14">Gray marks unresolved symbols. Frames narrower than 1 pixel are hidden. Open the SVG for tooltips.</text>'
-    )
-    save(
-        f"figures/P01-{role}.svg",
-        svg(f"P01 · Rank 0 {role} · {total:,} sampled stacks", 425, "\n".join(body)),
-    )
-    return leaves
-
-
 def read_arm(code):
     d = load("first/" + code)
     assert d["crop"] == 384 and d["backend"] == "cueq" and d["rank"] == 0
@@ -336,7 +276,9 @@ def perf():
     leaf = []
     for role in ("trainer", "worker"):
         data = d[role]
-        l = flame(role, data)
+        l = Counter()
+        for frames, count in data["stacks"]:
+            l[frames[-1]] += count
         n = data["samples"]
         top = ", ".join(
             f"`{k}` ({v:,})" for k, v in l.most_common(4) if k != "unresolved"
@@ -376,13 +318,13 @@ Linux perf attached separately to the rank 0 trainer and loader with inheritance
 |---|---:|---:|
 {chr(10).join(stats)}
 
-All exported counters reported 100% running time. The 49 Hz CPU clock samples used frame-pointer call graphs. Counts include only stacks parsed from the saved report. Symbol sanitization and incomplete unwinding reduce attribution. Open each figure for tooltips. Width counts samples and horizontal position groups callers.
+All exported counters reported 100% running time. The 49 Hz CPU clock samples used frame-pointer call graphs. Counts include only stacks parsed from the saved report. Symbol sanitization and incomplete unwinding reduce attribution. Extract the [offline viewer](../visuals/H100-offline.zip) and open the HTML to search every exported path. Or download the SVG and open locally to zoom. Width counts samples, height shows call depth. Left to right groups callers without time order. The export keeps repeated frames up to the recorded depth of 127. Names may be shortened to the first symbol token or marked unresolved. Repeats can reflect unwinding errors.
 
-![Trainer flame graph](../figures/P01-trainer.svg)
+**Trainer** · [Interactive SVG](../figures/P01-trainer.svg) · [Folded stacks](../visuals/P01-trainer.folded) · [Speedscope](../visuals/P01-trainer.speedscope.json)
 
 {leaf[0]}
 
-![Loader flame graph](../figures/P01-worker.svg)
+**Loader** · [Interactive SVG](../figures/P01-worker.svg) · [Folded stacks](../visuals/P01-worker.folded) · [Speedscope](../visuals/P01-worker.speedscope.json)
 
 {leaf[1]}
 

@@ -18,7 +18,13 @@ def build():
     }
     with (exports / "counters.csv").open() as f:
         counters = list(csv.DictReader(f))
+    guide = json.loads((exports / "guide.json").read_text())
+    for item in guide:
+        item["src"] = base64.b64encode(
+            (ROOT / "visuals" / item["file"]).read_bytes()
+        ).decode()
     data = {
+        "guide": guide,
         "figures": figures,
         "topics": json.loads((exports / "briefing.json").read_text()),
         "profiles": profiles,
@@ -30,6 +36,9 @@ def build():
     target.parent.mkdir(exist_ok=True)
     target.write_text(template.replace("/*DATA*/", payload))
     with ZipFile(target.with_name("H100-offline.zip"), "w") as archive:
+        for folder in ("visuals", "figures"):
+            for path in sorted((ROOT / folder).glob("P01-*")):
+                archive.writestr(ZipInfo(path.name), path.read_bytes(), ZIP_DEFLATED)
         archive.writestr(ZipInfo(target.name), target.read_bytes(), ZIP_DEFLATED)
 
 

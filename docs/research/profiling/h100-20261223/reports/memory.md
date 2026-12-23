@@ -1,5 +1,7 @@
 # Memory · Which tensors set the high-water mark?
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 Rank 2 reached 59.74 GiB during backward on update 244 at 768 tokens. Allocation stacks implicate the smooth lDDT loss and retained residuals. The peak does not by itself establish a bandwidth bottleneck.
 
 ![Reconstructed peak](../figures/memory.svg)

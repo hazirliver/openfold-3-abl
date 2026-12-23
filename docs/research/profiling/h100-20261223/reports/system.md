@@ -1,5 +1,7 @@
 # CUDA submissions, dependencies and device samples
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 The gradient buffer contained 1,473,175,152 bytes per rank on update 236. Rank 0 spent more than six seconds without CUDA submissions before it could use that buffer.
 
 ![Largest submission gaps](../figures/launch.svg)

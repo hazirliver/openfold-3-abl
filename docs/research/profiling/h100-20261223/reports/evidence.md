@@ -1,5 +1,7 @@
 # Evidence, resource use and recovery
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 The investigation used **105.16 H100-hours** including failed attempts, smoke checks and isolated replays. Clean controls accounted for 67.48. The initial estimate was 82 hours for controls. Partial diagnostics limited the additional cost to 37.68 hours. Each training allocation used one eight-GPU node. CPU-only work adds zero H100-hours.
 
 ![Allocation time](../figures/budget.svg)

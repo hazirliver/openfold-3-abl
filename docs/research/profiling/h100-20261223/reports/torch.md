@@ -1,5 +1,7 @@
 # PyTorch profiler on H100
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 [T01 · PyTorch operator attribution](../results/T01.md)
 
 ## T01 · PyTorch operator attribution

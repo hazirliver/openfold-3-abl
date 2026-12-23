@@ -1,5 +1,7 @@
 # Nsight Compute · Captured H100 calls at 384 and 768
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 One cuDNN triangle attention backward launch took **1,682.878 µs at 384** and **12,723.987 µs at 768**. Both reached about 12% occupancy. This is the clearest isolated kernel to investigate at the larger crop. It cannot explain the 384 input stall.
 
 ## How did the isolated calls scale?

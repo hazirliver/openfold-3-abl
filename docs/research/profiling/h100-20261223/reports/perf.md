@@ -1,5 +1,7 @@
 # CPU work and blocking on H100
 
+> [Illustrated guide](../README.md) · One update trains on eight examples. Crop size limits molecular tokens per GPU. Updates 236 and 237 are the 16th and 17th timed updates after warm-up.
+
 [H01 · Loader CPU and scheduling](../results/H01.md) · [P01 · Linux perf process samples](../results/P01.md)
 
 ## H01 · Loader CPU and scheduling
@@ -61,13 +63,13 @@ Linux perf attached separately to the rank 0 trainer and loader with inheritance
 | Parsed stacks | 2,176 | 1,320 |
 | Lost samples | 0 | 0 |
 
-All exported counters reported 100% running time. The 49 Hz CPU clock samples used frame-pointer call graphs. Counts include only stacks parsed from the saved report. Symbol sanitization and incomplete unwinding reduce attribution. Open each figure for tooltips. Width counts samples and horizontal position groups callers.
+All exported counters reported 100% running time. The 49 Hz CPU clock samples used frame-pointer call graphs. Counts include only stacks parsed from the saved report. Symbol sanitization and incomplete unwinding reduce attribution. Extract the [offline viewer](../visuals/H100-offline.zip) and open the HTML to search every exported path. Or download the SVG and open locally to zoom. Width counts samples, height shows call depth. Left to right groups callers without time order. The export keeps repeated frames up to the recorded depth of 127. Names may be shortened to the first symbol token or marked unresolved. Repeats can reflect unwinding errors.
 
-![Trainer flame graph](../figures/P01-trainer.svg)
+**Trainer** · [Interactive SVG](../figures/P01-trainer.svg) · [Folded stacks](../visuals/P01-trainer.folded) · [Speedscope](../visuals/P01-trainer.speedscope.json)
 
 **Trainer** had 1,393 unresolved leaves (64.0%). The leading named leaves were `_PyEval_EvalFrameDefault` (115), `gc_collect_main` (41), `perf_iterate_ctx` (30).
 
-![Loader flame graph](../figures/P01-worker.svg)
+**Loader** · [Interactive SVG](../figures/P01-worker.svg) · [Folded stacks](../visuals/P01-worker.folded) · [Speedscope](../visuals/P01-worker.speedscope.json)
 
 **Worker** had 198 unresolved leaves (15.0%). The leading named leaves were `__memmove_avx512_unaligned_erms` (185), `clear_page_erms` (135), `do_user_addr_fault` (101).
 
