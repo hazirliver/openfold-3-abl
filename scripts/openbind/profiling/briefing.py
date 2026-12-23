@@ -278,7 +278,7 @@ finish(
     "reports/controls.md",
 )
 
-t = read("first/M01-timeline.json")
+t = read("panel/M01-timeline.json")
 r = read("first/M01.json")
 steps = np.arange(221, 401)
 wait = np.array(

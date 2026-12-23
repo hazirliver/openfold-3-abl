@@ -359,7 +359,7 @@ def summary(root, reports, stats, costs):
             f"{reads / len(times):,.1f} | {v['sync_wall']:.1f} | {v['sync_gap']:.1f} | "
             f"{cov['attributed_records']:,}/{cov['device_records']:,} |"
         )
-    timeline_path = root / "exports/first/S01-timeline.json"
+    timeline_path = root / "exports/panel/S01-timeline.json"
     if timeline_path.exists() and "S01" in reports:
         timeline = json.loads(timeline_path.read_text())
         intro = timeline["233"]
@@ -370,7 +370,7 @@ def summary(root, reports, stats, costs):
         lines.extend(
             [
                 "",
-                f"The [S01 all-rank timeline](../exports/first/S01-timeline.json) "
+                f"The [S01 all-rank timeline](../exports/panel/S01-timeline.json) "
                 f"places rank {intro['late']} at the first reduction {delay:.1f} ms "
                 f"after rank 0 on update 233. Rank 0 recorded {nccl:.1f} ms of "
                 "NCCL without other GPU activity. This agreement is consistent "

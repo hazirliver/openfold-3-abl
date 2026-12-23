@@ -60,7 +60,7 @@ def span(pair):
 
 
 def rank(code, step):
-    t = load(f"first/{code}-timeline")[str(step)]["ranks"]
+    t = load(f"panel/{code}-timeline")[str(step)]["ranks"]
     assert [r["rank"] for r in t] == list(range(8))
     return t[0]
 
@@ -87,7 +87,7 @@ Peak allocation per GPU was {d["peak"]:.3f} GiB versus {ctrl["peak"]:.3f} GiB in
 def sources(code):
     data = [
         ("window and dispatch", f"first/{code}"),
-        ("rank timeline", f"first/{code}-timeline"),
+        ("rank timeline", f"panel/{code}-timeline"),
     ]
     if code != "H01":
         data.append(("collector export", f"details/{code}"))
@@ -219,7 +219,7 @@ These delays include API execution and queued work. They overlap and cannot be s
 def process():
     rows = read_arm("H01")["scheduler"]
     wall = {(x["step"], x["phase"]): x["wall_ms"] for x in rows}
-    capture = load("first/H01-timeline")
+    capture = load("panel/H01-timeline")
     assert len(wall) == 8
     bars(
         "H01",

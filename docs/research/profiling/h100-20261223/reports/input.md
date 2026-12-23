@@ -35,9 +35,9 @@ Holding queues fixed instead and removing all wait above 100 ms projects 1,989.3
 
 Start at `openfold3/core/data/framework/single_datasets/base_of3.py:260`. Replay identical ready batches and compare trainer waits, last reduction arrivals and full synchronized updates on matched GPUs. A large cut in worker service time with unchanged reduction entry and throughput would reject the projected benefit. Verify feature equality, random state and gradients before testing any persistent cache or data representation change.
 
-[M01 rank ranges](../exports/first/M01-timeline.json) · [A1 control](../exports/first/A1.json) · [Model table](../exports/model.json) · [Communication](communication.md)
+[M01 rank ranges](../exports/panel/M01-timeline.json) · [A1 control](../exports/first/A1.json) · [Model table](../exports/model.json) · [Communication](communication.md)
 
-Run `python3 scripts/openbind/profiling/input_report.py` at the repository root to rebuild these numbers and figures from the linked exports. For the queue model alone run `python3 scripts/openbind/profiling/simulate.py docs/research/profiling/h100-20261223/exports/first/M01-timeline.json`.
+Run `python3 scripts/openbind/profiling/input_report.py` at the repository root to rebuild these numbers and figures from the linked exports. For the queue model alone run `python3 scripts/openbind/profiling/simulate.py docs/research/profiling/h100-20261223/exports/panel/M01-timeline.json`.
 
 ## Paired ready-batch test
 

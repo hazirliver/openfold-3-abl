@@ -11,7 +11,7 @@ The largest alignment tensors accounted for 197 of 872 draws and 61 of 109 last 
 | 16,384 | 197 | 5,466.4 | 61 | 31.0% |
 | Below 16,384 | 675 | 920.0 | 48 | 7.1% |
 
-We joined the [S06 loader dimensions](../exports/dims.json) to [M01 timing](../exports/first/M01-timeline.json) by step and rank across 221–329. Both runs used the same audited 384-token replay on eight ranks. S01 reproduced the same exported dimensions and counts on all 192 overlapping draws through 244. M01 lacks its own shape log. We assume the replay preserved these dimensions. Worker service includes prefetched work, so it can exceed exposed wait. Variation in chain count, template content, cache state and preprocessing also matters. Observations within each update compete for last place and share resources.
+We joined the [S06 loader dimensions](../exports/dims.json) to [M01 timing](../exports/panel/M01-timeline.json) by step and rank across 221–329. Both runs used the same audited 384-token replay on eight ranks. S01 reproduced the same exported dimensions and counts on all 192 overlapping draws through 244. M01 lacks its own shape log. We assume the replay preserved these dimensions. Worker service includes prefetched work, so it can exceed exposed wait. Variation in chain count, template content, cache state and preprocessing also matters. Observations within each update compete for last place and share resources.
 
 | Capture | Step | Rank | Valid tokens | Atoms | Chain IDs | MSA rows |
 |---|---:|---:|---:|---:|---:|---:|

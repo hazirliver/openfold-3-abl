@@ -43,6 +43,6 @@ Check `openfold3/core/utils/grad_manager.py:183–240` with a matched replay of 
 
 The marker window took 2.6% less time than a separate uninstrumented control. The short Nsight window took 9.3% longer than its control. Placement and run variation confound both differences. Do not add waiting across ranks or combine overlapping API, GPU and host spans.
 
-[M01 timeline](../exports/first/M01-timeline.json) · [S01 API and device intervals](../exports/S01.json) · [Independent check](../second-reader.md) · [Input analysis](input.md)
+[M01 timeline](../exports/panel/M01-timeline.json) · [S01 API and device intervals](../exports/S01.json) · [Independent check](../second-reader.md) · [Input analysis](input.md)
 
 Run `python3 scripts/openbind/profiling/input_report.py` at the repository root to rebuild these numbers and figures from the linked exports.

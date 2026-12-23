@@ -17,9 +17,10 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 iframe{display:block;border:0;width:1200px}pre,summary{overflow-wrap:anywhere;white-space:pre-wrap}summary{cursor:pointer;padding:6px}details{border-bottom:1px solid #ddd}
 #paths{max-height:390px;overflow:auto}#viewport{border:1px solid #ccc}#guide img{margin:0;min-width:760px}.wide{overflow:auto}.wide img{max-width:100%}
 @media(max-width:620px){section{padding:12px}main{padding:10px}nav a{font-size:13px}input{width:100%}}
+#device{overflow-wrap:anywhere}#device canvas{display:block;cursor:crosshair}#gflame{cursor:pointer!important}#glist button{width:100%;text-align:left;overflow-wrap:anywhere;margin-bottom:5px}#device label{max-width:100%}#event{min-height:68px}#gdetail{min-height:78px}#device .wide{margin:12px 0}
 </style></head>
 <body><header><div><small>OPENFOLD3 &nbsp; / &nbsp; 23 DEC 2026</small><h1>Training on eight H100s</h1>
-<nav><a href="#findings">Findings</a><a href="#cpu">CPU flamegraphs</a><a href="#gpu">GPU counters</a><a href="#plots">All figures</a></nav></div></header>
+<nav><a href="#findings">Findings</a><a href="#device">GPU profiles</a><a href="#cpu">CPU flamegraphs</a><a href="#gpu">GPU counters</a><a href="#plots">All figures</a></nav></div></header>
 <main><section id="findings">
 <h2>What slows down training?</h2><p>We compared GPU implementations and molecular input sizes on OpenBind-0. At 384 tokens, test faster CPU input preparation first. At 768, investigate the GPU work that computes attention gradients.</p>
 <p>A crop is part of one molecular example. A token represents a unit such as an amino acid residue or ligand atom. The crop limit applies to each GPU. The batch stays at eight examples.</p>
@@ -28,6 +29,7 @@ iframe{display:block;border:0;width:1200px}pre,summary{overflow-wrap:anywhere;wh
 <h2 id="lead" style="margin-top:18px"></h2><p id="why"></p><img id="chart" alt="">
 <p class="focus" id="next"></p><p class="sub" id="source"></p><a id="page" rel="noreferrer" target="_blank">Open report in GitHub ↗</a>
 </section>
+<!--DEVICE-->
 <section id="cpu"><h2>Where the CPU spent time</h2>
 <p>The CPU loader prepares data. The trainer submits work to the GPU. Linux perf sampled both processes on rank 0 at 49 Hz over updates 232–238. Width counts samples. Read from the bottom up to follow calls. Horizontal order groups callers.</p>
 <div class="tools"><select id="role" aria-label="Process"><option value="worker">Loader worker</option><option value="trainer">Trainer</option></select><button id="reset">Reset zoom</button><button id="top">Top</button><button id="bottom">Roots</button></div>
@@ -112,4 +114,5 @@ function update(){
  }
 }
 $('case').onchange=$('filter').oninput=$('sort').onchange=update;update();
+/*GPU*/
 </script></body></html>

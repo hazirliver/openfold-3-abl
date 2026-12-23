@@ -110,9 +110,9 @@ creation includes feature work that can start several updates earlier.
 | U01 | 236 | 0 | 9,933.4 | 8,041.9 | 12,462.5 | 12,455.4 | 7,611.7 |
 | U01 | 237 | 0 | 1,638.3 | 103.6 | 161.8 | 156.5 | 0.0 |
 
-Timelines from [M01](exports/first/M01-timeline.json),
-[H01](exports/first/H01-timeline.json), [S01](exports/first/S01-timeline.json)
-and [U01](exports/first/U01-timeline.json) use separate restarts.
+Timelines from [M01](exports/panel/M01-timeline.json),
+[H01](exports/panel/H01-timeline.json), [S01](exports/panel/S01-timeline.json)
+and [U01](exports/panel/U01-timeline.json) use separate restarts.
 
 ### GPU cross-check
 

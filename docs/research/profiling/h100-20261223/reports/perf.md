@@ -35,7 +35,7 @@ Relative to the earliest preceding batch-end callback, rank 0 started producing 
 
 Rank 0 reached the first gradient reduction last at 236, 8.286 s after the earliest peer. At 237 rank 0 had finished collation 3.219 s before the boundary. Rank 7 was last and the spread was 0.793 s. A matched replay that supplies the same features on time should cut the 236 wait and narrow this spread. If the spread persists, look for later compute skew.
 
-Evidence **H01** · [window and dispatch](../exports/first/H01.json) · [rank timeline](../exports/first/H01-timeline.json) · [Separate on-CPU samples](../results/P01.md)
+Evidence **H01** · [window and dispatch](../exports/first/H01.json) · [rank timeline](../exports/panel/H01-timeline.json) · [Separate on-CPU samples](../results/P01.md)
 
 ## P01 · Linux perf process samples
 
@@ -75,7 +75,7 @@ All exported counters reported 100% running time. The 49 Hz CPU clock samples us
 
 The worker took 13.091 s to prepare multiple sequence alignment (MSA) features on 236. The trainer waited 8.422 s for that batch. Whole-window samples cannot assign the faults to one step or distinguish major from minor faults. Page faults and cache misses alone do not establish storage stalls. [H01](../results/H01.md) measures CPU time and scheduler waits separately. Test the memory-traffic explanation by replaying the same feature draw and comparing per-stage faults, bytes and CPU time.
 
-Evidence **P01** · [window and dispatch](../exports/first/P01.json) · [rank timeline](../exports/first/P01-timeline.json) · [collector export](../exports/details/P01.json)
+Evidence **P01** · [window and dispatch](../exports/first/P01.json) · [rank timeline](../exports/panel/P01-timeline.json) · [collector export](../exports/details/P01.json)
 
 ## Rebuild from saved exports
 

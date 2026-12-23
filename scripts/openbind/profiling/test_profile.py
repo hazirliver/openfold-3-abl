@@ -41,7 +41,7 @@ class ProfileTest(unittest.TestCase):
     def test_zero_change(self):
         path = (
             Path(__file__).resolve().parents[3]
-            / "docs/research/profiling/h100-20261223/exports/first/M01-timeline.json"
+            / "docs/research/profiling/h100-20261223/exports/panel/M01-timeline.json"
         )
         d = json.loads(path.read_text())
         self.assertEqual(simulate(d), 0)

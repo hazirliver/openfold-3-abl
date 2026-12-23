@@ -173,7 +173,7 @@ We select the last entrant to the first gradient reduction once per update. Its 
 
 Each row uses the longest rank’s elapsed time over that interval. Only 221–400 has synchronized GPU endpoints. M01 peaked at {m["peak"]:.3f} GiB allocated and {m["reserved"]:.3f} GiB reserved per GPU, versus {a["peak"]:.3f} and {a["reserved"]:.3f} in A1. One run per mode on different placements cannot isolate marker overhead. The outer `fetch_with_collate` marker increments its step too early. We excluded it and checked the inner `create_all_features` and `collate` sequence against each trainer handoff. The trace does not establish raw MSA depth or physical I/O latency.
 
-[M01 metrics](../exports/first/M01.json) · [M01 rank ranges](../exports/first/M01-timeline.json) · [A1 clean control](../exports/first/A1.json) · [Independent check](../second-reader.md) · [Input](../reports/input.md) · [Communication](../reports/communication.md)
+[M01 metrics](../exports/first/M01.json) · [M01 rank ranges](../exports/panel/M01-timeline.json) · [A1 clean control](../exports/first/A1.json) · [Independent check](../second-reader.md) · [Input](../reports/input.md) · [Communication](../reports/communication.md)
 
 {REBUILD} To repeat on an authorized worker placement, use `bash scripts/openbind/profiling/launch.sh cueq 384 markers "$NODE"` with the private campaign environment.
 """,
@@ -232,7 +232,7 @@ The isolated replay reproduced the contrast without GPU work. It does not measur
 
 The relevant call sites are `openfold3/core/data/io/sequence/msa.py:356` and `openfold3/core/data/pipelines/sample_processing/msa.py:620`. Test whether reducing decode work preserves ordered alignment arrays, masks, crops and random draws. A faster CPU call alone cannot establish a faster training update.
 
-[I01 measurements](../exports/I01.csv) · [M01 rank ranges](../exports/first/M01-timeline.json) · [Input report](../reports/input.md)
+[I01 measurements](../exports/I01.csv) · [M01 rank ranges](../exports/panel/M01-timeline.json) · [Input report](../reports/input.md)
 
 {REBUILD} The live replay command in the private campaign checkout is `sbatch scripts/openbind/profiling/replay_cpu.sbatch`. The private I01 archive retains per-step pstats and the ordered audit log.
 """,
@@ -306,9 +306,9 @@ Holding queues fixed instead and removing all wait above 100 ms projects {model[
 
 Start at `openfold3/core/data/framework/single_datasets/base_of3.py:260`. Replay identical ready batches and compare trainer waits, last reduction arrivals and full synchronized updates on matched GPUs. A large cut in worker service time with unchanged reduction entry and throughput would reject the projected benefit. Verify feature equality, random state and gradients before testing any persistent cache or data representation change.
 
-[M01 rank ranges](../exports/first/M01-timeline.json) · [A1 control](../exports/first/A1.json) · [Model table](../exports/model.json) · [Communication](communication.md)
+[M01 rank ranges](../exports/panel/M01-timeline.json) · [A1 control](../exports/first/A1.json) · [Model table](../exports/model.json) · [Communication](communication.md)
 
-{REBUILD} For the queue model alone run `python3 scripts/openbind/profiling/simulate.py docs/research/profiling/h100-20261223/exports/first/M01-timeline.json`.
+{REBUILD} For the queue model alone run `python3 scripts/openbind/profiling/simulate.py docs/research/profiling/h100-20261223/exports/panel/M01-timeline.json`.
 """,
     )
 
@@ -394,7 +394,7 @@ Check `openfold3/core/utils/grad_manager.py:183–240` with a matched replay of 
 
 The marker window took 2.6% less time than a separate uninstrumented control. The short Nsight window took 9.3% longer than its control. Placement and run variation confound both differences. Do not add waiting across ranks or combine overlapping API, GPU and host spans.
 
-[M01 timeline](../exports/first/M01-timeline.json) · [S01 API and device intervals](../exports/S01.json) · [Independent check](../second-reader.md) · [Input analysis](input.md)
+[M01 timeline](../exports/panel/M01-timeline.json) · [S01 API and device intervals](../exports/S01.json) · [Independent check](../second-reader.md) · [Input analysis](input.md)
 
 {REBUILD}
 """,
@@ -404,7 +404,7 @@ The marker window took 2.6% less time than a separate uninstrumented control. Th
 def main():
     for d in ("results", "reports", "figures"):
         (ROOT / d).mkdir(exist_ok=True)
-    t = load("first/M01-timeline")
+    t = load("panel/M01-timeline")
     m = load("first/M01")
     a = load("first/A1")
     chosen = [latest(e) for e in t.values()]

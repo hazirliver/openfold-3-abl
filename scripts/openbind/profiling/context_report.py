@@ -17,7 +17,7 @@ def write(path, body):
 
 def dimensions():
     s = load("dims")
-    t = load("first/M01-timeline")
+    t = load("panel/M01-timeline")
     assert all(a.items() <= b.items() for a, b in zip(s["S01"], s["S06"], strict=True))
     for code, rs in s.items():
         valid = load("panel/" + code)["valid"]
@@ -76,7 +76,7 @@ The largest alignment tensors accounted for 197 of 872 draws and 61 of 109 last 
 |---|---:|---:|---:|---:|
 {chr(10).join(rows)}
 
-We joined the [S06 loader dimensions](../exports/dims.json) to [M01 timing](../exports/first/M01-timeline.json) by step and rank across 221–329. Both runs used the same audited 384-token replay on eight ranks. S01 reproduced the same exported dimensions and counts on all 192 overlapping draws through 244. M01 lacks its own shape log. We assume the replay preserved these dimensions. Worker service includes prefetched work, so it can exceed exposed wait. Variation in chain count, template content, cache state and preprocessing also matters. Observations within each update compete for last place and share resources.
+We joined the [S06 loader dimensions](../exports/dims.json) to [M01 timing](../exports/panel/M01-timeline.json) by step and rank across 221–329. Both runs used the same audited 384-token replay on eight ranks. S01 reproduced the same exported dimensions and counts on all 192 overlapping draws through 244. M01 lacks its own shape log. We assume the replay preserved these dimensions. Worker service includes prefetched work, so it can exceed exposed wait. Variation in chain count, template content, cache state and preprocessing also matters. Observations within each update compete for last place and share resources.
 
 | Capture | Step | Rank | Valid tokens | Atoms | Chain IDs | MSA rows |
 |---|---:|---:|---:|---:|---:|---:|

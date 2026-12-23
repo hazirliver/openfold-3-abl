@@ -1,0 +1,22 @@
+<section id="device">
+<h2>Where did the GPU spend its time?</h2>
+<p>Start with cuEq at 384 tokens. Each update trains on eight examples. A trace follows one GPU. Compare the same five updates across implementations, or change the crop limit with cuEq.</p>
+<div class="tools"><label>Profile <select id="capture"></select></label><label id="stepLabel">Update <select id="gstep"></select></label>
+<label id="baselineLabel">Compare against <select id="baseline"></select></label></div>
+<p id="ginfo" class="focus"></p>
+<div id="timing">
+<h3>When was the GPU active?</h3>
+<p>Each lane uses the same clock. Darker means more time in that activity. Blank GPU time means no recorded activity. Communication can include waiting for other GPUs.</p>
+<div class="tools"><button id="closer">Zoom in</button><button id="wider">Zoom out</button><button id="whole">Full window</button><label>Move <input id="pan" type="range" min="0" max="1000" value="0"></label></div>
+<div class="wide"><canvas id="lanes" aria-label="GPU activity and host input waits in ten millisecond bins"></canvas></div>
+<p id="event" class="sub"></p><p class="sub">Hover or click to inspect a 10 ms interval. For the longest linked activity starting there, the viewer shows the CPU launch and GPU start on the same clock. Several activities can overlap.</p>
+</div>
+<h3 id="ftitle">GPU flamegraph</h3>
+<p id="fhow"></p>
+<div class="tools"><button id="groot">All frames</button><button id="gup">Up a level</button><input id="gsearch" placeholder="Find a frame or kernel" aria-label="Search GPU paths"><span id="gmatch"></span></div>
+<p class="sub">Read from the bottom up. Click a frame to zoom. Hover for the full path. Left-to-right order groups related calls. The timeline above shows their timing where available.</p>
+<div class="wide"><canvas id="gflame" aria-label="GPU device time by launch path"></canvas></div>
+<p id="gdetail" class="focus"></p>
+<details><summary>Browse matching paths by weight</summary><div class="scroll" id="glist"></div></details>
+<p id="glimit" class="sub"></p>
+</section>

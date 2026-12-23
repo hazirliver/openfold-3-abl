@@ -7,7 +7,7 @@ from plots import BLUE, ORANGE, ROOT, TEAL, bar
 
 
 def main():
-    p = ROOT / "exports/replaychecks"
+    p = ROOT / "exports/panel"
     ref, test = [json.loads((p / (k + ".json")).read_text()) for k in ("R01", "R02")]
     assert (
         test["matched"]
@@ -57,7 +57,7 @@ STOP=244 bash scripts/openbind/profiling/launch.sh cueq 384 paired "$NODE"
 STOP=244 bash scripts/openbind/profiling/launch.sh cueq 384 prefill "$NODE"
 ```
 
-[R01 metrics](../exports/replaychecks/R01.json) · [R02 metrics](../exports/replaychecks/R02.json) · [R01 phases](../exports/replaychecks/R01-timeline.json) · [R02 phases](../exports/replaychecks/R02-timeline.json) · [Input study](../reports/input.md)
+[R01 metrics](../exports/panel/R01.json) · [R02 metrics](../exports/panel/R02.json) · [R01 phases](../exports/panel/R01-timeline.json) · [R02 phases](../exports/panel/R02-timeline.json) · [Input study](../reports/input.md)
 """
     (ROOT / "results/R01-R02.md").write_text(body)
     path = ROOT / "reports/input.md"

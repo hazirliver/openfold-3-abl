@@ -77,7 +77,7 @@ NCCL alone counts the union of NCCL kernel intervals outside other device activi
 | [S06](../exports/S06.json) | 9.2 | 322 · 11.3 | 9.3 | 4,148.0 | 31.8 | 21.3 | 534,197/773,595 |
 | [S07](../exports/S07.json) | 1176.8 | 236 · 5,540.8 | 10.0 | 4,148.0 | 30.8 | 20.9 | 670,522/980,132 |
 
-The [S01 all-rank timeline](../exports/first/S01-timeline.json) places rank 3 at the first reduction 633.2 ms after rank 0 on update 233. Rank 0 recorded 640.9 ms of NCCL without other GPU activity. This agreement is consistent with waiting for a peer. On update 236 the last arrival was rank 0, with 8,370.5 ms between first and last arrivals. Profiling one rank can itself change that order.
+The [S01 all-rank timeline](../exports/panel/S01-timeline.json) places rank 3 at the first reduction 633.2 ms after rank 0 on update 233. Rank 0 recorded 640.9 ms of NCCL without other GPU activity. This agreement is consistent with waiting for a peer. On update 236 the last arrival was rank 0, with 8,370.5 ms between first and last arrivals. Profiling one rank can itself change that order.
 
 The read count is consistent with per-parameter participation checks and a global count in `openfold3/core/utils/grad_manager.py`. Sync in gap excludes concurrent GPU work but misses host dispatch between calls. It cannot establish savings from changing the branch.
 

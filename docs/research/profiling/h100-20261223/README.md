@@ -4,7 +4,7 @@ OpenFold3 learns to predict the 3D structure of molecular complexes. We timed tr
 
 **At smaller inputs, test faster CPU preparation first. At larger inputs, investigate the GPU work that computes attention gradients.** We measured speed and memory use. Whether a larger input improves prediction quality is a separate question.
 
-[Eight-page illustrated guide](visuals/H100-profiling.pdf) · [Download the offline explorer](visuals/H100-offline.zip) · [All eight images](visuals/H100-plots.zip) · [Technical reports](index.md)
+[GPU flamegraphs and timelines](gpu.md) · [Eight-page illustrated guide](visuals/H100-profiling.pdf) · [Download the offline explorer](visuals/H100-offline.zip) · [All eight images](visuals/H100-plots.zip) · [Technical reports](index.md)
 
 ## How to read the experiment
 
@@ -57,8 +57,16 @@ A kernel is one function running on the GPU. To examine the cost of larger input
 
 At 768, investigate attention backward scheduling first. Its longest kernel took 12.72 ms of the 14.08 ms call. Low bandwidth and low occupancy leave the limiting resource unresolved. The forward multiplication kernel is a stronger candidate for a bandwidth limit. [Counter coverage and limits](reports/utilization.md)
 
+## 5 · Which GPU calls changed?
+
+![GPU timeline showing compute, communication and CPU input waits across five captures](visuals/gpu-timeline.png)
+
+[Explore the GPU profiles](gpu.md) · [Download standard GPU flamegraphs](visuals/GPU-flamegraphs.zip)
+
+In the offline report, choose **GPU profiles**, then compare **cuEq 384** against **Native 384**. Blue marks less work and orange marks more. The separate PyTorch capture connects model ranges and operators to their kernels where the trace supports it.
+
 ## Explore the evidence
 
-Extract the [offline ZIP](visuals/H100-offline.zip) and open **H100-profiling.html**. Search CPU call paths or filter 269 GPU launches. The CPU profiles cover one trainer and its loader over updates 232–238. Wider frames account for more CPU samples. Repeated and unresolved frames reflect the limits of the recorded stacks.
+Extract the [offline ZIP](visuals/H100-offline.zip) and open **H100-profiling.html**. Search CPU and GPU call paths, compare traces or filter 269 GPU launches. The CPU profiles cover one trainer and its loader over updates 232–238. Wider frames account for more CPU samples. Repeated and unresolved frames reflect the limits of the recorded stacks.
 
 [Standard flamegraphs and Speedscope files](results/P01.md) · [Detailed synthesis](methods.md) · [Report index](index.md) · [Independent checks](independent.md) · [Rebuild](../../../../scripts/openbind/profiling/README.md)

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from gpu_views import NAMES, load_gpu, verify_gpu
 from plots import ROOT
 
 
@@ -23,7 +24,11 @@ def build():
         item["src"] = base64.b64encode(
             (ROOT / "visuals" / item["file"]).read_bytes()
         ).decode()
+    device = load_gpu()
+    verify_gpu(device)
     data = {
+        "device": device,
+        "deviceNames": NAMES,
         "guide": guide,
         "figures": figures,
         "topics": json.loads((exports / "briefing.json").read_text()),
@@ -31,6 +36,9 @@ def build():
         "counters": counters,
     }
     template = Path(__file__).with_name("offline.html").read_text()
+    template = template.replace(
+        "<!--DEVICE-->", Path(__file__).with_name("gpu.html").read_text()
+    ).replace("/*GPU*/", Path(__file__).with_name("gpu.js").read_text())
     payload = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
     target = ROOT / "visuals/H100-profiling.html"
     target.parent.mkdir(exist_ok=True)

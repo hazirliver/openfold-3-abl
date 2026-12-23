@@ -297,7 +297,7 @@ def fresh(base):
             f" {1440 / seconds:.3f} | {valid / seconds:.2f} |"
             f" {b - a:.3f} | {c - b:.3f} |"
         )
-    timelines = {n: read(f"first/{n}-timeline") for n in ("M01", "H01", "S01", "U01")}
+    timelines = {n: read(f"panel/{n}-timeline") for n in ("M01", "H01", "S01", "U01")}
     full = timelines["M01"]
     require(set(map(int, full)) == set(range(221, 401)), "Missing updates")
     records = []
@@ -370,9 +370,9 @@ creation includes feature work that can start several updates earlier.
 |---|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(evidence)}
 
-Timelines from [M01](exports/first/M01-timeline.json),
-[H01](exports/first/H01-timeline.json), [S01](exports/first/S01-timeline.json)
-and [U01](exports/first/U01-timeline.json) use separate restarts.
+Timelines from [M01](exports/panel/M01-timeline.json),
+[H01](exports/panel/H01-timeline.json), [S01](exports/panel/S01-timeline.json)
+and [U01](exports/panel/U01-timeline.json) use separate restarts.
 
 ### GPU cross-check
 

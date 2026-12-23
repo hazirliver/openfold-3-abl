@@ -1,4 +1,4 @@
-> **H100 profiling study** · [Start here](docs/research/profiling/h100-20261223/README.md) · [Visual briefing](docs/research/profiling/h100-20261223/visuals/H100-profiling.pdf) · [Offline HTML and flamegraphs](docs/research/profiling/h100-20261223/visuals/H100-offline.zip)
+> **H100 profiling study** · [Start here](docs/research/profiling/h100-20261223/README.md) · [GPU profiles](docs/research/profiling/h100-20261223/gpu.md) · [Visual briefing](docs/research/profiling/h100-20261223/visuals/H100-profiling.pdf) · [Offline HTML and flamegraphs](docs/research/profiling/h100-20261223/visuals/H100-offline.zip)
 
 # OpenFold3-preview
 
