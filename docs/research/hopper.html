@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFold3 on H100 · Training benchmarks, December 2026</title>
+<meta name="description" content="Measured training throughput, hardware activity, matched experiments and open quality questions from the OpenFold3 H100 study.">
+<style>
+:root {
+  --ink: #142e38;
+  --muted: #49616b;
+  --rule: #cbd8d9;
+  --sea: #00685d;
+  --tint: #e6f4ef;
+  --paper: #fbfcfa;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.frame { width: min(68rem, 91%); margin: auto }
+a {
+  color: var(--sea);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .19em;
+}
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid #b95206; outline-offset: 4px }
+.skip { position: absolute; left: -100vw; background: white; padding: .7rem }
+.skip:focus { top: 1rem; left: 1rem }
+header, footer, nav, .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+header, footer { padding: 1.25rem 0; font-size: .89rem }
+header { border-bottom: 1px solid var(--rule) }
+nav { justify-content: flex-start }
+header nav a { color: var(--ink); font-weight: 550 }
+.brand { display: flex; align-items: center; gap: .65rem; letter-spacing: -.02em }
+.tag, .eyebrow, .number {
+  font: 650 .77rem/1.4 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .085em;
+}
+.tag { color: #70430d; background: #ffedcd; border-radius: 4px; padding: .36rem .6rem }
+.eyebrow, .number { color: var(--sea) }
+.hero { padding: clamp(2.2rem, 5vw, 4rem) 0 2.25rem }
+h1, h2, h3, p, figure { margin: 0 }
+h1, h2, h3 { text-wrap: balance; line-height: 1.14; letter-spacing: -.035em }
+h1 { font-size: clamp(2.55rem, 6.6vw, 4.7rem); margin: .9rem 0 1rem; letter-spacing: -.055em }
+h2 { font-size: clamp(1.6rem, 3vw, 2.12rem) }
+h3 { font-size: 1.18rem; line-height: 1.32; letter-spacing: -.025em }
+.hero p { max-width: 52rem; font-size: clamp(1.08rem, 2.1vw, 1.4rem); color: var(--muted) }
+figure {
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: .65rem;
+  background: var(--tint);
+}
+figure h2 { font-size: 1.35rem }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem }
+figure .duo { margin: 1rem 0 1.35rem }
+.metric { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; margin-bottom: .4rem }
+.metric strong { color: var(--sea); font-size: 2.05rem; letter-spacing: -.04em }
+.bar { display: grid; grid-template-columns: 4.7rem 1fr 5.1rem; align-items: center; font-size: .88rem; gap: .5rem; margin-top: .32rem }
+.bar b { text-align: right; font-weight: 600 }
+.rail { height: .7rem; border-radius: 2px; background: #d2e6e1 }
+.rail i { display: block; height: 100%; background: #667f88; border-radius: inherit }
+.best .rail i { background: var(--sea) }
+figcaption, .note, footer { font-size: .9rem; color: var(--muted) }
+.block { margin-top: 2.75rem }
+.heading { display: flex; align-items: baseline; gap: .85rem; margin-bottom: 1rem }
+.number { flex: none }
+.scroll { overflow-x: auto; margin: .25rem 0 .85rem }
+table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap }
+th, td { padding: .75rem .78rem; border-bottom: 1px solid var(--rule) }
+th:first-child { text-align: left; padding-left: 0 }
+th:last-child, td:last-child { padding-right: 0 }
+thead { color: var(--muted); font-size: .85rem }
+tbody tr:hover { background: #eff6f3 }
+td b { color: var(--sea) }
+.findings { padding: 0; margin: 1.35rem 0 .75rem; list-style: none }
+.findings li {
+  display: grid;
+  grid-template-columns: 8.5rem 1.05fr 2fr;
+  align-items: baseline;
+  gap: .6rem 1.1rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--rule);
+}
+.gain { font-size: 1.58rem; font-weight: 650; color: var(--sea); letter-spacing: -.035em }
+.gain span { display: block; color: var(--muted); font-size: .81rem; font-weight: 500; letter-spacing: 0 }
+.findings p, .closing p { color: var(--muted) }
+.closing { padding: 1.9rem 0; border-block: 1px solid var(--rule) }
+.closing p + p { margin-top: .8rem }
+footer { padding-bottom: 2.3rem }
+@media (max-width: 50rem) {
+  .duo { grid-template-columns: 1fr; gap: 1.4rem }
+  .findings li { grid-template-columns: 7.4rem 1fr }
+  .findings li p { grid-column: 1 / -1 }
+  .gain { font-size: 1.4rem }
+  nav { gap: .5rem 1rem }
+}
+@media (max-width: 36rem) {
+  header nav { font-size: .84rem }
+  .bar { grid-template-columns: 4rem 1fr 4.7rem; font-size: .8rem }
+  .block { margin-top: 2rem }
+  .findings li { grid-template-columns: 1fr }
+  .gain span { display: inline; margin-left: .7rem }
+}
+@media print {
+  body { font-size: 10pt; background: white }
+  .frame { width: 100% }
+  .hero, .block, .closing { margin-top: 1rem; padding: .5rem 0 }
+  figure, tr, .findings li, .closing section { break-inside: avoid }
+  h1, h2, .heading { break-after: avoid }
+  .scroll { overflow: visible }
+  .rail { print-color-adjust: exact }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to measurements</a>
+<div class="frame">
+<header>
+  <strong class="brand">
+    <svg viewBox="0 0 38 24" width="38" height="24" aria-hidden="true" fill="#00685d">
+      <path d="M0 0h5v24H0zm8 0h5v24H8zm8 0h5v16h-5zm8 0h5v16h-5zm8 0h5v8h-5z"/>
+    </svg>
+    OpenFold3 Research
+  </strong>
+  <nav aria-label="Explore the campaign">
+    <a href="profiling/hopper-20261225/scorecard.html">Matched scorecard</a>
+    <a href="profiling/hopper-20261225/dashboard.html">Hopper dashboard</a>
+    <a href="hopper-plan.md">Run log</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="row">
+      <span class="eyebrow">Training benchmarks · 25–27 Dec 2026</span>
+      <span class="tag">Paused for review</span>
+    </div>
+    <h1>OpenFold3 on H100</h1>
+    <p>Eight GPUs crossed the four-second goal at 384 tokens. Across 43 matched comparisons,
+      the largest early gain at that crop size came from preparing inputs sooner. At 768 tokens,
+      fusing attention operations saved 403 milliseconds per update on two nodes.</p>
+  </div>
+
+  <figure aria-labelledby="historical">
+    <h2 id="historical">Historical speedups on eight GPUs</h2>
+    <div class="duo">
+      <div>
+        <div class="metric"><h3>384 tokens</h3><strong>2.06×</strong></div>
+        <div class="bar">
+          <a href="profiling/observability-20261225/1x8/comparison.md" aria-label="Native baseline at 384 tokens">Native</a>
+          <div aria-hidden="true" class="rail"><i style="width:100%"></i></div><b>8.0115 s</b>
+        </div>
+        <div class="bar best">
+          <a href="profiling/hopper-20261225/zip-index-384-retained.json" aria-label="Fastest run at 384 tokens on eight GPUs">Fastest</a>
+          <div aria-hidden="true" class="rail"><i style="width:48.47%"></i></div><b>3.883 s</b>
+        </div>
+      </div>
+      <div>
+        <div class="metric"><h3>768 tokens</h3><strong>3.34×</strong></div>
+        <div class="bar">
+          <a href="profiling/hopper-20261225/bias-sdpa-prefetch-8-1x8-768-analysis.md" aria-label="Native baseline at 768 tokens">Native</a>
+          <div aria-hidden="true" class="rail"><i style="width:100%"></i></div><b>30.5588 s</b>
+        </div>
+        <div class="bar best">
+          <a href="profiling/hopper-20261225/index-optimizer-768-pair.json" aria-label="Fastest run at 768 tokens on eight GPUs">Fastest</a>
+          <div aria-hidden="true" class="rail"><i style="width:29.94%"></i></div><b>9.149 s</b>
+        </div>
+      </div>
+    </div>
+    <figcaption>Each chart scales seconds per update to its own native PyTorch baseline. Multiple settings changed between runs.
+      Speedups describe the full configurations.</figcaption>
+  </figure>
+
+  <section class="block" id="results" aria-labelledby="fastest">
+    <div class="heading"><span class="number">01</span><h2 id="fastest">Fastest observed runs</h2></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Measurements by token count and GPU count">
+      <table aria-labelledby="fastest">
+        <thead><tr>
+          <th scope="col">Crop</th><th scope="col">H100s</th><th scope="col">s/update</th>
+          <th scope="col">Valid tokens/s</th><th scope="col">GPU active</th><th scope="col">W/GPU</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="profiling/hopper-20261225/zip-index-384-retained.json" aria-label="384 tokens, 8 H100s, run data">384 tokens</a></th>
+            <td>8</td><td>3.883</td><td><b>707.2</b></td><td>83.1%</td><td>383</td></tr>
+          <tr><th scope="row"><a href="profiling/hopper-20261225/zip16-wide-12-reverse.json" aria-label="384 tokens, 16 H100s, run data">384 tokens</a></th>
+            <td>16</td><td>4.260</td><td><b>1,290.1</b></td><td>79.3%</td><td>375</td></tr>
+          <tr><th scope="row"><a href="profiling/hopper-20261225/index-optimizer-768-pair.json" aria-label="768 tokens, 8 H100s, run data">768 tokens</a></th>
+            <td>8</td><td>9.149</td><td><b>492.4</b></td><td>92.8%</td><td>514</td></tr>
+          <tr><th scope="row"><a href="profiling/hopper-20261225/stack16-adds-768-pair.json" aria-label="768 tokens, 16 H100s, run data">768 tokens</a></th>
+            <td>16</td><td>9.702</td><td><b>922.9</b></td><td>91.4%</td><td>489</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Updates 221–400 include input waits. Each node has eight H100s. Going from one node to two doubled the global batch and changed the schedule.
+      <a href="profiling/hopper-20261225/power-activity.md">GPU activity</a> includes collective waits. Power readings average the board gauges at a 700 W limit.</p>
+  </section>
+
+  <section class="block" aria-labelledby="matched">
+    <div class="heading"><span class="number">02</span><h2 id="matched">What changed throughput?</h2></div>
+    <p>Each result compares a change against its own control. The gains overlap and cannot be added.</p>
+    <ul class="findings">
+      <li>
+        <div class="gain">+6.21%<span>384 tokens · 8 GPUs</span></div>
+        <h3><a href="profiling/observability-20261225/README.md">Compile triangle operations</a></h3>
+        <p>Applying <code>torch.compile</code> to two triangle operations improved throughput over native PyTorch. The same change gained 4.93% on two nodes.</p>
+      </li>
+      <li>
+        <div class="gain">+38.7%<span>384 tokens · 8 GPUs</span></div>
+        <h3><a href="profiling/hopper-20261225/prefetch-8-1x8-analysis.md">Prepare inputs earlier</a></h3>
+        <p>Increasing ordered prefetch depth from two to eight with cuEquivariance saved 2.00 seconds per update. The slowest updates benefited most.</p>
+      </li>
+      <li>
+        <div class="gain">+4.15%<span>768 tokens · 16 GPUs</span></div>
+        <h3><a href="profiling/hopper-20261225/stack16-adds-768-transfer.md">Fuse attention additions</a></h3>
+        <p>Combining two FP32 additions in diffusion attention saved 403 ms per update. Selection scores fell on all five evaluation seeds in this pair.</p>
+      </li>
+      <li>
+        <div class="gain">+2.80%<span>768 tokens · 8 GPUs</span></div>
+        <h3><a href="profiling/hopper-20261225/index-optimizer-seeds-768.md">Batch optimizer operations</a></h3>
+        <p>With indexing and fusion already enabled, batching improved all 24 timing blocks across two training seeds. Including startup, throughput rose 2.44%.</p>
+      </li>
+      <li>
+        <div class="gain">+2.82%<span>768 tokens · 8 GPUs</span></div>
+        <h3><a href="profiling/hopper-20261225/tpf-progress.md">Tune TurboPairFormer</a></h3>
+        <p>New attention and multiplication kernels beat the installed kernels with the standard optimizer. Compiling during setup preserved a 2.04% full-job gain across two seeds.</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="duo closing">
+    <section aria-labelledby="limits">
+      <div class="heading"><span class="number">03</span><h2 id="limits">What remains uncertain?</h2></div>
+      <p>An earlier <a href="profiling/hopper-20261225/stack-compile-768-phases-receiver.md">768-token profile</a>
+        put 49.6% of update time in backward and recomputation at 99% GPU activity.
+        Sampling took 7.6% and the diffusion training forward pass took 3.3%.</p>
+      <p>The <a href="hopper-review-20261228.md">checkpoint review</a> covered four targets.
+        Some quality changes reversed with different controls. Long-run quality remains open and production defaults are unchanged.</p>
+    </section>
+    <section aria-labelledby="decision">
+      <div class="heading"><span class="number">04</span><h2 id="decision">The next decision</h2></div>
+      <p>Can the new kernels improve the fastest 768-token configuration by at least 1% including startup?
+        The <a href="profiling/hopper-20261225/tpf-optimizer-768-prefix.json">initial replay</a> passed 6,240 gradient checks.
+        None of the 40 draws triggered clipping, and training used the installed kernels’ outputs.</p>
+      <p>Before timing the combination, extend replay to
+        <a href="profiling/hopper-20261225/tpf-overlap-seed43-768-clip.md">clipped draws</a>.
+        The <a href="profiling/hopper-20261225/tpf-overlap-768-transfer.md">combined gain remains an estimate</a>.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <span>Reviewed 28 December 2026</span>
+  <nav aria-label="Further reading">
+    <a href="profiling/dashboard.html">Original dashboard</a>
+    <a href="profiling/observability-20261225/1x8/comparison.html">One node</a>
+    <a href="profiling/observability-20261225/2x8/comparison.html">Two nodes</a>
+    <a href="../../scripts/openbind/profiling/RERUN.md">Rerun guide</a>
+  </nav>
+</footer>
+</div>
+</body>
+</html>

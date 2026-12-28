@@ -1,16 +1,20 @@
-# OpenFold3 training on eight H100s
+# OpenFold3 training on H100
 
-[**Read the illustrated findings**](docs/research/profiling/h100-20261223/README.md) · [**Run a code comparison**](scripts/openbind/profiling/RERUN.md) · [**Browse all 51 experiments**](docs/research/profiling/h100-20261223/RUNS.md)
+**[Read the campaign review](docs/research/hopper-review-20261228.md)** · [Results and figures](docs/research/) · [43 matched comparisons](docs/research/profiling/hopper-20261225/scorecard.html) · [Experiment guide](scripts/openbind/profiling/) · [Original 51-run study](docs/research/profiling/h100-20261223/)
 
-| What do you need? | Open |
+Eight H100s reached **3.883 seconds per update** at 384 tokens and **9.149 seconds** at 768. Preparing inputs earlier delivered the largest early gain at 384. At 768, fusing two additions in diffusion attention saved 403 ms per update on sixteen GPUs.
+
+![Eight H100s, seconds per training update. At 384 tokens, native took 8.0115 and the fastest run took 3.883. At 768 tokens, native took 30.5588 and the fastest run took 9.149.](docs/research/figures/hopper-throughput.svg)
+
+These [historical comparisons](docs/research/hopper-plan.md#progress-at-a-glance) span multiple changes. The [matched results](docs/research/#which-changes-held-up) isolate individual effects and include quality caveats. Training used one or two eight-GPU nodes. Production defaults remain unchanged.
+
+| Explore | Start here |
 |---|---|
-| GPU activity and idle time | [Flamegraphs and timelines](docs/research/profiling/h100-20261223/gpu.md) · [PDF](docs/research/profiling/h100-20261223/visuals/H100-profiling.pdf) · [Offline explorer](docs/research/profiling/h100-20261223/visuals/H100-offline.zip) |
-| Speed, GPU memory and bandwidth | [Training speed](docs/research/profiling/h100-20261223/reports/controls.md) · [Memory use](docs/research/profiling/h100-20261223/reports/memory.md) · [Hardware counters](docs/research/profiling/h100-20261223/reports/ncu.md) |
-| A specific trace | [Nsight filenames](docs/research/profiling/h100-20261223/RUNS.md#seven-recordings-in-the-private-nsys-folder) · [S02 native, 384 tokens](docs/research/profiling/h100-20261223/results/S02.md) |
-| What Slurm runs | [Batch template](scripts/openbind/pilot.sbatch) · [Submission script](scripts/openbind/profiling/launch.sh) · [Nsight command](scripts/openbind/profiling/rank.sh) |
-| Data and code | [Report index](docs/research/profiling/h100-20261223/index.md) · [Measurements](docs/research/profiling/h100-20261223/exports/) · [Code directory](scripts/openbind/) |
+| Throughput, utilization and watts | [One and two nodes](docs/research/hopper-review-20261228.md#what-changed) · [Work by phase](docs/research/profiling/hopper-20261225/stack-compile-768-phases-receiver.md) · [Power and activity](docs/research/profiling/hopper-20261225/power-activity.md) |
+| Kernel changes and replay | [TurboPairFormer](docs/research/profiling/hopper-20261225/tpf-progress.md) · [Diffusion attention](docs/research/profiling/hopper-20261225/stack16-adds-768-transfer.md) · [Run log](docs/research/hopper-plan.md) |
+| Trace analysis | [Flamegraphs and timelines](docs/research/profiling/h100-20261223/gpu.md) · [Kernel counters](docs/research/profiling/h100-20261223/reports/ncu.md) · [Run catalogue](docs/research/profiling/h100-20261223/RUNS.md) |
 
-Raw traces and checkpoints stay in private storage. The reports and offline explorer are public.
+Open [the offline overview](docs/research/hopper.html) from a local checkout to explore the dashboards. [Verify the saved results](scripts/openbind/profiling/#verify-the-scorecard) with Python on a CPU.
 
 ---
 

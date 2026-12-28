@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+  <title id="title">OpenFold3 time per training update on eight H100s</title>
+  <desc id="desc">At 384 tokens the historical native run took 8.0115 seconds and the fastest configuration took 3.883 seconds. At 768 tokens these were 30.5588 and 9.149 seconds. Each panel scales to its native baseline.</desc>
+  <style>
+    text {font-family:system-ui,sans-serif;fill:#153440;font-variant-numeric:tabular-nums}
+    .label {font-size:17px;fill:#48616a}
+    .value {font-size:19px;font-weight:600;text-anchor:end}
+    .crop {font-size:24px;font-weight:650}
+    .gain {font-size:28px;font-weight:750;text-anchor:end;fill:#00685d}
+  </style>
+  <rect width="1000" height="310" rx="18" fill="#f3f8f7"/>
+  <text x="34" y="37" font-size="16" letter-spacing="1.5" font-weight="650">SECONDS PER UPDATE  /  8 × H100</text>
+  <text x="966" y="37" class="label" text-anchor="end">Updates 221–400, including input waits</text>
+  <path d="M34 56H966M500 79V248M34 266H966" fill="none" stroke="#c0d4d2"/>
+  <g transform="translate(34 0)">
+    <text y="101" class="crop">384 tokens</text><text x="428" y="101" class="gain">2.06×</text>
+    <text y="143" class="label">Native PyTorch</text><text x="428" y="143" class="value">8.0115 s</text>
+    <rect y="154" width="428" height="20" rx="4" fill="#8299a4"/>
+    <text y="211" class="label">Fastest observed</text><text x="428" y="211" class="value">3.883 s</text>
+    <rect y="222" width="207.45" height="20" rx="4" fill="#00776a"/>
+  </g>
+  <g transform="translate(538 0)">
+    <text y="101" class="crop">768 tokens</text><text x="428" y="101" class="gain">3.34×</text>
+    <text y="143" class="label">Native PyTorch</text><text x="428" y="143" class="value">30.5588 s</text>
+    <rect y="154" width="428" height="20" rx="4" fill="#8299a4"/>
+    <text y="211" class="label">Fastest observed</text><text x="428" y="211" class="value">9.149 s</text>
+    <rect y="222" width="128.14" height="20" rx="4" fill="#00776a"/>
+  </g>
+  <text x="34" y="294" class="label">Each panel scales to its own native baseline. Several settings changed between runs.</text>
+</svg>
