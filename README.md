@@ -1,5 +1,7 @@
 # OpenFold3 training on H100
 
+**[Continue the H100 profiling work](docs/research/hopper-handoff.md)** with replay checks, the gradient investigation and the next performance experiments.
+
 **[December 28 results](docs/research/hopper-execution.md)** · [Interactive timings](docs/research/hopper-timing.html) · [Earlier campaign review](docs/research/hopper-review-20261228.md) · [43 matched comparisons](docs/research/profiling/hopper-20261225/scorecard.html) · [Experiment guide](scripts/openbind/profiling/) · [Original 51-run study](docs/research/profiling/h100-20261223/)
 
 Eight H100s reached **8.592 seconds per update at 768 tokens** in the [fastest experimental run](docs/research/hopper-execution.md#did-the-bf16-gate-transfer-to-training). Throughput rose 6.69% in steady training and 4.78% over the allocation against a matched installed-kernel control. The full combination has one timing seed. A gradient spike and [checkpoint quality results](docs/research/hopper-execution.md#checkpoint-regression-screen) warrant further testing. Production defaults remain unchanged.

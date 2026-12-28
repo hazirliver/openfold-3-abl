@@ -1,6 +1,6 @@
 # OpenFold3 training benchmarks
 
-**[Campaign review](hopper-review-20261228.md)** · [Optimization ladder](hopper-plan.md#ladder-status) · [Detailed log](hopper-plan.md#run-log) · [Runner and replay checks](../../scripts/openbind/profiling/)
+**[Next session](hopper-handoff.md)** · [Campaign review](hopper-review-20261228.md) · [Optimization ladder](hopper-plan.md#ladder-status) · [Detailed log](hopper-plan.md#run-log) · [Runner and replay checks](../../scripts/openbind/profiling/)
 
 The [December 28 experiments](hopper-execution.md) extend the first 43 matched comparisons with two-seed kernel timings, live graph and reduction trials, a fused gate and new [device timelines](hopper-timing.html). The fastest combination used one timing seed. Read the [numerical and quality checks](hopper-execution.md#checkpoint-regression-screen) before using the result.
 
