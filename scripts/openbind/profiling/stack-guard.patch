@@ -1,0 +1,19 @@
+--- a/openfold3/core/model/latent/base_blocks.py
++++ b/openfold3/core/model/latent/base_blocks.py
+@@ -20,6 +20,7 @@
+ the EvoformerStack, ExtraMSAStack, and MSAModule.
+ """
+ 
++import os
+ from abc import ABC, abstractmethod
+ from functools import cache
+ 
+@@ -361,7 +362,7 @@
+         else:
+             raise ValueError(f"Transition type {transition_type} is not available")
+ 
+-        if c_z == 128:
++        if c_z == 128 and os.getenv("OF3_TRIANGLE_BACKEND") == "turbo":
+             for layer in (self.tri_att_start, self.tri_att_end, self.pair_transition):
+                 layer.layer_norm = _PairLayerNorm(layer.layer_norm)
+ 

@@ -1,0 +1,58 @@
+--- a/scripts/openbind/profiling/pair_norm_grad.py
++++ b/scripts/openbind/profiling/pair_norm_grad.py
+@@ -14,16 +14,6 @@
+ 
+ 
+ @triton.jit
+-def _lane_quads(values, rows: tl.constexpr):
+-    # Leave exactly four consecutive channels with each lane. Splitting
+-    # the last dimension twice separates even and odd channels first.
+-    even, odd = tl.split(tl.reshape(values, (rows, 32, 2, 2)))
+-    a, c = tl.split(even)
+-    b, d = tl.split(odd)
+-    return a, b, c, d
+-
+-
+-@triton.jit
+ def _backward(
+     X,
+     DY,
+@@ -59,22 +49,14 @@
+         mean = tl.load(Mean + row)[:, None]
+         rstd = tl.load(Rstd + row)[:, None]
+         normalized = (x - mean) * rstd
+-        dw = tl.fma(dy, normalized, dw)
++        dw += dy * normalized
+         db += dy
+         weighted = dy * weight
+-        # Match the 128-channel vectorized CUDA FP32 input gradient in
+-        # torch 2.10. Each lane sums its four products in channel order
+-        # before the warp reduction. Different groupings can round a
+-        # sparse high-magnitude component to an adjacent BF16 value.
+-        a, b, c, d = _lane_quads(weighted, ROWS)
+-        sum_dy = tl.sum(((a + b) + c) + d, 1)
+-        p, q, r, s = _lane_quads(weighted * (x - mean), ROWS)
+-        scale = tl.broadcast_to(rstd, ROWS, 32)
+-        inner = tl.fma(q, scale, p * scale)
+-        inner = tl.fma(r, scale, inner)
+-        sum_dyx = tl.sum(tl.fma(s, scale, inner), 1)
+-        adjusted = tl.fma(128.0 * weight, dy, -normalized * sum_dyx[:, None])
+-        dx = (adjusted - sum_dy[:, None]) * (rstd * (1.0 / 128))
++        sum_dy = tl.sum(weighted, 1)
++        sum_dyx = tl.sum(weighted * normalized, 1)
++        dx = (weighted * 128.0 - sum_dy[:, None] - normalized * sum_dyx[:, None]) * (
++            rstd * (1.0 / 128)
++        )
+         tl.store(DX + row[:, None] * 128 + col[None, :], dx)
+ 
+     # Each group owns a unique slot. Only these sums cross warp boundaries.
+@@ -135,9 +117,6 @@
+             _GROUPS,
+             _ROWS,
+             num_warps=4,
+-        # Round the four weighted products before adding. Only the
+-        # explicitly named fma calls should contract.
+-        enable_fp_fusion=False,
+         )
+         _affine[(256 // _COLS,)](partial, dw, db, _GROUPS, _COLS, num_warps=8)
+         return (

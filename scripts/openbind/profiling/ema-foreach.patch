@@ -1,0 +1,57 @@
+--- a/openfold3/core/utils/exponential_moving_average.py
++++ b/openfold3/core/utils/exponential_moving_average.py
+@@ -75,15 +75,54 @@
+         return self
+ 
+     def _update_state_dict_(self, update, state_dict):
++        # EMA storage is cloned per key by init_params/load_state_dict. Keep
++        # updating each copy, even when multiple keys refer to a shared module.
++        targets, sources = [], []
++        size = 0
++
++        def flush():
++            nonlocal size
++            if targets:
++                # Preserve the three separately rounded operations in stock EMA.
++                diff = torch._foreach_sub(targets, sources)
++                torch._foreach_mul_(diff, 1 - self.decay)
++                torch._foreach_sub_(targets, diff)
++                targets.clear()
++                sources.clear()
++                size = 0
++
+         with torch.no_grad():
+             for k, v in update.items():
+                 stored = state_dict[k]
+                 if not isinstance(v, torch.Tensor):
++                    flush()
+                     self._update_state_dict_(v, stored)
++                elif (
++                    stored.dtype == v.dtype == torch.float32
++                    and stored.device == v.device
++                    and v.device.type in ("cuda", "cpu")
++                    and stored.is_contiguous()
++                    and v.is_contiguous()
++                    and stored.shape == v.shape
++                ):
++                    # Bound the additional temporary tensor storage to 32 MiB
++                    # or the size of one unusually large state entry.
++                    if targets and (
++                        len(targets) == 128
++                        or targets[0].device != stored.device
++                        or size + stored.nbytes > 32 * 1024**2
++                    ):
++                        flush()
++                    targets.append(stored)
++                    sources.append(v)
++                    size += stored.nbytes
+                 else:
++                    flush()
+                     diff = stored - v
+                     diff *= 1 - self.decay
+                     stored -= diff
++                    del diff
++            flush()
+ 
+     def update(self, model: torch.nn.Module) -> None:
+         """

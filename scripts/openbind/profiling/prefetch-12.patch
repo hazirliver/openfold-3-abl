@@ -1,0 +1,29 @@
+--- a/openfold3/core/data/framework/data_module.py
++++ b/openfold3/core/data/framework/data_module.py
+@@ -549,7 +549,11 @@
+             f"multiprocessing_context={multiprocessing_context}, "
+             f"rank={self.global_rank}."
+         )
+-        return DataLoader(
++        if mode == DatasetMode.train:
++            if num_workers != 1 or persistent_workers:
++                raise ValueError("Prefetch comparison requires one nonpersistent worker")
++            prefetch_factor = 12
++        loader = DataLoader(
+             dataset=self.datasets_by_mode[mode],
+             batch_size=self.batch_size,
+             sampler=sampler,
+@@ -561,6 +565,13 @@
+             prefetch_factor=prefetch_factor,
+             multiprocessing_context=multiprocessing_context,
+         )
++        if mode == DatasetMode.train:
++            print(
++                f"OF3_PREFETCH rank={self.global_rank} workers={loader.num_workers} "
++                f"depth={loader.prefetch_factor} persistent={loader.persistent_workers}",
++                flush=True,
++            )
++        return loader
+ 
+     def train_dataloader(self) -> DataLoader:
+         """Creates training dataloader.

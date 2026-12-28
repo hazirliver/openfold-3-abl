@@ -1,0 +1,292 @@
+--- a/prefetch_parity.py
++++ b/prefetch_parity.py
+@@ -18,7 +18,7 @@
+ 
+ DEPTHS = {"baseline": 2, "candidate": 4}
+ PACKING = ("pack-perms", "pack-readinto")
+-RANKS = 8
++RANKS = 16
+ STEPS = 200
+ PROFILE_STOP = 44
+ 
+@@ -189,8 +189,14 @@
+     # initializer of the experimental arm can opt into native decoding.
+     src = Path(os.environ["PAIR_ROOT"]) / ("candidate" if stream else side) / "src"
+     require(
+-        Path(data_module.__file__).resolve().is_relative_to(src.resolve()),
+-        "Wrong module",
++        stream
++        and profile is None
++        and int(os.environ["SLURM_LOCALID"]) == rank
++        and Path(data_module.__file__).resolve()
++        == src / "openfold3/core/data/framework/data_module.py"
++        and Path(sys.modules["audit_loader"].__file__).resolve()
++        == Path(__file__).resolve().with_name("audit_loader.py"),
++        "Wrong local rank, loader or audit source",
+     )
+     expected = (stage / os.environ["AUDIT_384"] / f"rank-{rank:05d}.jsonl").read_bytes()
+     rows = [json.loads(line) for line in expected.splitlines()]
+@@ -213,9 +219,13 @@
+     require(state["identity"] == identity, "Incompatible replay identity")
+     work = scratch / f"{side}-{rank}"
+     work.mkdir()
+-    loader = build_loader(stage, work, 384, rank)
+-    require(
+-        loader.prefetch_factor == DEPTHS[side]
++    loader = build_loader(stage, work, 384, rank, world=RANKS)
++    require(
++        loader.sampler.num_replicas == RANKS
++        and loader.sampler.rank == rank
++        and loader.sampler.seed == 42
++        and loader.sampler.epoch_len == RANKS * STEPS
++        and loader.prefetch_factor == DEPTHS[side] == 12
+         and loader.num_workers == 1
+         and not loader.persistent_workers
+         and getattr(loader, "in_order", True),
+@@ -433,6 +443,27 @@
+     DEPTHS["baseline"] = plan.get("shared_prefetch", plan.get("reference_prefetch", 2))
+     operation = sys.argv[1]
+     directory = Path(sys.argv[2])
++    require(
++        len(sys.argv) == 4
++        and operation == "zip-wide-12-full"
++        and DEPTHS == {"baseline": 12, "candidate": 12}
++        and all(
++            os.environ.get(k) == v
++            for k, v in {
++                "SLURM_NTASKS": "16",
++                "SLURM_CPUS_PER_TASK": "4",
++                "SLURM_JOB_NUM_NODES": "1",
++                "CUDA_VISIBLE_DEVICES": "",
++                "PARENT": "parent-native-384-8433",
++                "AUDIT_384": "audit-8431",
++                "OF3_AUDIT_RANKS": "16",
++                "RUNTIME": "8399",
++                "OF3_TRAIN_SEED": "42",
++                "PYTHONHASHSEED": "42",
++            }.items()
++        ),
++        "Wrong 16-rank CPU parity configuration",
++    )
+     if operation in STREAM_MODES:
+         import archive_cost
+         import zip_replay
+@@ -440,6 +471,20 @@
+         limits = stream_limits(operation, archive_cost)
+ 
+         check_profile_plan(plan, operation)
++        source = pair / "candidate/src/openfold3/core/data"
++        reader = source / "io/sequence/msa.py"
++        loader = source / "framework/data_module.py"
++        reader_sha = hashlib.sha256(reader.read_bytes()).hexdigest()
++        loader_sha = hashlib.sha256(loader.read_bytes()).hexdigest()
++        require(
++            range(RANKS) == zip_replay.RANKS
++            and reader_sha
++            == "0c10d003debbbba6133b6b265cb119961cd94563b925a6bd37acd9bb41ef6798"
++            and loader_sha
++            == "2586dec24194718e6a51efa42bff5d00a7dd680873e930cfa43bc7f4b17ababc"
++            and loader_sha == plan["loader_sha256"],
++            "Wrong bounded reader source",
++        )
+         side = sys.argv[3]
+         prefix = operation.endswith("-prefix")
+         if side == "compare":
+@@ -447,6 +492,21 @@
+             summary["limits_mib"] = limits
+             summary["stream"] = zip_replay.summarize(
+                 directory / "stream", PROFILE_STOP if prefix else STEPS
++            )
++            manifest = Path(__file__).resolve().with_name("sha256sums")
++            summary.update(
++                job=int(os.environ["SLURM_JOB_ID"]),
++                manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),
++                crop=384,
++                train_seed=42,
++                turbo_runtime=8399,
++                parent_job=8433,
++                audit_job=8431,
++                workers_per_rank=1,
++                nodes=1,
++                cpus_per_task=4,
++                loader_sha256=loader_sha,
++                reader_sha256=reader_sha,
+             )
+             print(json.dumps(summary, allow_nan=False))
+             if summary["different_batches"]:
+--- a/zip_replay.py
++++ b/zip_replay.py
+@@ -8,10 +8,11 @@
+ import json
+ from functools import wraps
+ from importlib import import_module
++from os import environ
+ from pathlib import Path
+ from time import perf_counter_ns, process_time_ns
+ 
+-RANKS = range(8)
++RANKS = range(16)
+ FIELDS = {
+     f"{arm}_{field}"
+     for arm in ("native", "fallback")
+@@ -30,7 +31,8 @@
+         worker_id == 0
+         and rank in RANKS
+         and side in ("baseline", "candidate")
+-        and stop in (44, 200)
++        and stop == 200
++        and rss_folder is None
+     )
+     original(worker_id)
+     if rss_folder is None:
+@@ -45,6 +47,13 @@
+     from openfold3.core.data.framework.single_datasets.base_of3 import BaseOF3Dataset
+ 
+     reader = import_module("openfold3.core.data.io.sequence.msa")
++    source = Path(environ["PAIR_ROOT"]) / "candidate/src"
++    require(
++        Path(reader.__file__).resolve()
++        == source / "openfold3/core/data/io/sequence/msa.py"
++        and Path(zip_stream.__file__).resolve()
++        == Path(__file__).resolve().with_name("zip_stream.py")
++    )
+     bounded = reader._BoundedArchive
+     method = BaseOF3Dataset.create_msa_features
+     require(zip_stream.stats() == ZERO)
+@@ -86,7 +95,7 @@
+ 
+ 
+ def summarize(folder, stop, *, candidate_folder=None):
+-    require(stop in (44, 200))
++    require(stop == 200 and candidate_folder is None)
+     points = sorted({20, 44, stop})
+     sides = ("baseline", "candidate")
+     folders = dict.fromkeys(sides, Path(folder))
+@@ -151,8 +160,10 @@
+                         for r in selected
+                     )
+                 )
++            volume = sorted(k for k in FIELDS if not k.endswith("_ns"))
+             windows.setdefault(f"{201 + lo}_{200 + hi}", {})[side] = dict(
+                 total=total,
++                volume_by_rank=[{k: r[k] for k in volume} for r in selected],
+                 elapsed_s_by_rank=[r["elapsed_ns"] / 1e9 for r in selected],
+                 cpu_s_by_rank=[r["cpu_ns"] / 1e9 for r in selected],
+             )
+--- a/prefetch_parity.sbatch
++++ b/prefetch_parity.sbatch
+@@ -1,13 +1,13 @@
+ #!/bin/bash
+ #SBATCH --partition=main
+ #SBATCH --nodes=1
+-#SBATCH --ntasks=8
+-#SBATCH --ntasks-per-node=8
++#SBATCH --ntasks=16
++#SBATCH --ntasks-per-node=16
+ #SBATCH --cpus-per-task=4
+-#SBATCH --mem=256G
+-#SBATCH --time=01:30:00
++#SBATCH --mem=512G
++#SBATCH --time=01:00:00
+ #SBATCH --no-requeue
+-#SBATCH --job-name=of3-prefetch-cpu
++#SBATCH --job-name=of3-zip16-cpu
+ #SBATCH --output=prefetch-parity-%j.log
+ # Submit from a private directory containing this script, prefetch_parity.py and
+ # audit_loader.py. Export the existing pilot variables and PAIR_ROOT first.
+@@ -15,16 +15,16 @@
+ umask 077
+ ulimit -n 65536
+ : "${STAGE:?}" "${RUNTIME:?}" "${PARENT:?}" "${AUDIT_384:?}" "${PAIR_ROOT:?}"
+-tools=$(realpath "${PARITY_DIR:-$SLURM_SUBMIT_DIR}")
++tools=$(realpath "$SLURM_SUBMIT_DIR")
+ pair=$(realpath "$PAIR_ROOT")
+-mode=${1:-parity}
+-[[ $mode == parity || $mode == worker-cost || $mode == archive-cost || $mode == zip-prefix || $mode == zip-full || $mode == zip-wide-prefix || $mode == zip-wide-full || $mode == zip-wide-12-full ]]
+-[[ $STAGE == /* && $RUNTIME =~ ^[0-9]+$ && $SLURM_NTASKS == 8 ]]
+-[[ $tools != "$pair" && $tools != "$pair/"* ]]
+-[[ -s $tools/prefetch_parity.py && -s $tools/audit_loader.py ]]
++mode=${1:?}
++[[ $mode == zip-wide-12-full && $# == 1 && $pair == "$tools/snapshot" ]]
++[[ $STAGE == /* && $RUNTIME == 8399 && $PARENT == parent-native-384-8433 ]]
++[[ $AUDIT_384 == audit-8431 && $SLURM_JOB_NUM_NODES:$SLURM_NTASKS:$SLURM_CPUS_PER_TASK == 1:16:4 ]]
++[[ -z ${SLURM_JOB_GPUS:-} && $SLURM_JOB_ID =~ ^[1-9][0-9]*$ ]]
++(cd "$tools" && sha256sum --quiet -c sha256sums)
+ result="$tools/parity-$SLURM_JOB_ID.json"
+-if [[ $mode == *-cost ]]; then result="$tools/cost-$SLURM_JOB_ID.json"; fi
+-[[ ! -e $result ]]
++[[ ! -e $result && ! -L $result ]]
+ base=$(mktemp -d /tmp/ob0-parity.XXXXXXXX)
+ phase=preflight
+ # shellcheck disable=SC2329
+@@ -42,13 +42,13 @@
+ exec > "$base/private.log" 2>&1
+ export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=42
+ export PYTHONUNBUFFERED=1 WANDB_MODE=disabled CUDA_VISIBLE_DEVICES=''
+-export OF3_TRAIN_SEED=42 OF3_AUDIT_RANKS=8 PAIR_ROOT="$pair"
++export OF3_TRAIN_SEED=42 OF3_AUDIT_RANKS=16 PAIR_ROOT="$pair"
+ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=2
+ export XDG_CACHE_HOME="$base/cache" TMPDIR="$base"
+-audit=$AUDIT_384
+-[[ $audit == /* ]] || audit=$STAGE/$audit
++audit=$STAGE/$AUDIT_384
+ cd "$STAGE"
+ sha256sum --quiet -c pilot.verified
++cmp "env/runtime-$RUNTIME.sha256" "runs/$PARENT/runtime-$RUNTIME.sha256"
+ for side in baseline candidate; do
+     (cd "$pair/$side/src" && sha256sum --quiet -c ../preflight/core ../preflight/helpers)
+ done
+@@ -59,45 +59,18 @@
+ export PATH="$base/venv/bin:$PATH"
+ python "$pair/baseline/src/scripts/openbind/check_audit.py" "$audit" \
+     --preflight "$STAGE/runs/$PARENT" --crop 384 --seed 42
+-if [[ $mode == *-cost ]]; then
+-    if [[ $mode == archive-cost ]]; then
+-        phase=archive-reference
+-        export PYTHONPATH="$pair/baseline/src:$tools"
+-        srun --mpi=none -N1 -n8 --ntasks-per-node=8 -c4 --kill-on-bad-exit=1 \
+-            python "$tools/prefetch_parity.py" archive-reference "$base"
+-    fi
+-    phase=$mode
+-    export PYTHONPATH="$pair/candidate/src:$tools"
+-    mkdir "$base/cost"
+-    srun --mpi=none -N1 -n8 --ntasks-per-node=8 -c4 --kill-on-bad-exit=1 \
+-        python "$tools/prefetch_parity.py" "$mode" "$base"
+-    phase="${mode%-cost}-summary"
+-    python "$tools/prefetch_parity.py" "$phase" "$base" > "$base/cost.json"
+-    test -s "$base/cost.json"
+-    cp "$base/cost.json" "$result"
+-    echo "Completed $mode profile" >&3
+-    exit 0
+-fi
+-if [[ $mode == zip-* ]]; then mkdir "$base/stream"; fi
++python "$pair/baseline/src/scripts/openbind/check_audit.py" "$audit" --parent "$STAGE/runs/$PARENT"
++mkdir "$base/stream"
++# Both CPU loaders use the identical bounded depth-12 reader.
++export PYTHONPATH="$pair/candidate/src:$tools"
+ for side in baseline candidate; do
+     phase=$side
+-    replay=("$side" "$base")
+-    if [[ $mode == zip-* ]]; then
+-        export PYTHONPATH="$pair/candidate/src:$tools"
+-        replay=("$mode" "$base" "$side")
+-    else
+-        export PYTHONPATH="$pair/$side/src:$tools"
+-    fi
+-    srun --mpi=none -N1 -n8 --ntasks-per-node=8 -c4 --kill-on-bad-exit=1 \
+-        python "$tools/prefetch_parity.py" "${replay[@]}"
++    srun --mpi=none -N1 -n16 --ntasks-per-node=16 -c4 --kill-on-bad-exit=1 \
++        env CUDA_VISIBLE_DEVICES="" python "$tools/prefetch_parity.py" "$mode" "$base" "$side"
+     echo "Completed $side CPU replay" >&3
+ done
+ phase=comparison
+-status=0
+-review=(compare "$base")
+-if [[ $mode == zip-* ]]; then review=("$mode" "$base" compare); fi
+-python "$tools/prefetch_parity.py" "${review[@]}" > "$base/summary.json" || status=$?
++python "$tools/prefetch_parity.py" "$mode" "$base" compare > "$base/summary.json"
+ test -s "$base/summary.json"
+ cp "$base/summary.json" "$result"
+-cat "$result" >&3
+-exit "$status"
++echo "Completed 16-rank CPU comparison" >&3

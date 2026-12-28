@@ -1,0 +1,48 @@
+--- a/openfold3/core/model/latent/pairformer.py
++++ b/openfold3/core/model/latent/pairformer.py
+@@ -460,6 +460,45 @@
+         if not torch.is_grad_enabled():
+             blocks_per_ckpt = None
+ 
++        if (
++            self.training
++            and blocks_per_ckpt == 1  # None above during no-grad recycles
++            and self.use_reentrant is False
++            and use_cueq_triangle_kernels
++            and not (use_deepspeed_evo_attention or use_triton_triangle_kernels)
++            and not (use_lma or inplace_safe)
++            and len(blocks) == 48
++            and s.shape[-2] == 384
++            and z.shape[-3:-1] == (384, 384)
++        ):
++            # Retain only the last 16 blocks' internal activations. They are
++            # consumed first on backward. Leave RNG preservation on for 0:32.
++            s, z = checkpoint_blocks(
++                blocks[:32],
++                args=(s, z),
++                blocks_per_ckpt=blocks_per_ckpt,
++                use_reentrant=self.use_reentrant,
++            )
++            s, z = checkpoint_blocks(
++                blocks[32:],
++                args=(s, z),
++                blocks_per_ckpt=None,
++                use_reentrant=self.use_reentrant,
++            )
++            if not getattr(self, "_of3_suffix_reported", False):
++                rank = (
++                    torch.distributed.get_rank()
++                    if torch.distributed.is_initialized()
++                    else 0
++                )
++                print(
++                    f"OF3_CKPT_SUFFIX rank={rank} tokens=384 blocks=48 "
++                    "checkpointed=32 retained=16",
++                    flush=True,
++                )
++                self._of3_suffix_reported = True
++            return s, z
++
+         s, z = checkpoint_blocks(
+             blocks,
+             args=(s, z),

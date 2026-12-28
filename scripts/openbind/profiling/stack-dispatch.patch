@@ -1,0 +1,16 @@
+--- a/scripts/openbind/dispatch.py
++++ b/scripts/openbind/dispatch.py
+@@ -59,6 +59,13 @@
+             self.chunk_rows = []
+         if trainer.is_global_zero:
+             self.stack = ExitStack()
++            # Observe both shared routes on every arm, including zeros on native.
++            module = "openfold3.core.model.latent.base_blocks"
++            norm = import_module(module)._PairLayerNorm
++            for name in ("_fused", "_grad"):
++                call = f"{module}:_PairLayerNorm.{name}"
++                self.counts[call] = 0
++                self._instrument(norm, name, call)
+             self.expected = []
+             key = os.environ.get("RUN_KEY", "")
+             if key.startswith("candidate-") or (

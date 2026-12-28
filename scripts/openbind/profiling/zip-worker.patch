@@ -1,0 +1,14 @@
+--- a/scripts/openbind/pilot_rank.py
++++ b/scripts/openbind/pilot_rank.py
+@@ -56,7 +56,10 @@
+     runner.callbacks.append(EpochReplay(runner.output_dir, runner.ckpt_path))
+     runner.setup()
+     print("FP32 matmul precision", torch.get_float32_matmul_precision())
+-    runner.run()
++    from scripts.openbind.profiling import zip_worker
++
++    with zip_worker.training(path):
++        runner.run()
+ 
+ 
+ if __name__ == "__main__":

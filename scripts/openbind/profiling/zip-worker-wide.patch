@@ -1,0 +1,19 @@
+--- a/zip_worker.py
++++ b/zip_worker.py
+@@ -52,6 +52,7 @@
+     ledger = (campaign / "plan" / key).read_text().splitlines()
+     _require(
+         plan.get("zip_stream") is True
++        and plan.get("experiment") == "zip-wide-12"
+         and plan.get("shared_graph_loop") is True
+         and plan.get("shared_readinto") is True
+         and plan.get("case") == "S01"
+@@ -102,7 +103,7 @@
+         loader = original(data)
+         _require(
+             loader.num_workers == loader.batch_size == 1
+-            and loader.prefetch_factor == 8
++            and loader.prefetch_factor == 12
+             and not loader.persistent_workers
+             and loader.in_order
+             and loader.multiprocessing_context.get_start_method() == "forkserver"

@@ -1,0 +1,38 @@
+--- a/scripts/openbind/dispatch.py
++++ b/scripts/openbind/dispatch.py
+@@ -49,10 +49,19 @@
+             self.start_step = trainer.global_step
+         self.chunk_observer = None
+         key = os.environ.get("RUN_KEY", "")
+-        if key.startswith("candidate-"):
++        arm, _, index = key.partition("-")
++        backend = "native" if arm == "native" else "turbo"
++        if (
++            arm not in ("native", "turbo", "candidate")
++            or index not in ("1", "2", "3")
++            or os.getenv("MODE") != "off"
++            or os.getenv("OF3_TRIANGLE_BACKEND") != backend
++        ):
++            raise RuntimeError("Expected clean stack-loop training")
++        if arm != "native":
+             from scripts.openbind.profiling import compile_chunk
+ 
+-            self.chunk_smoke = key == "candidate-smoke"
++            self.chunk_smoke = False
+             self.chunk_observer = compile_chunk.install(
+                 trainer.global_rank, smoke=self.chunk_smoke
+             )
+@@ -66,6 +75,13 @@
+                 call = f"{module}:_PairLayerNorm.{name}"
+                 self.counts[call] = 0
+                 self._instrument(norm, name, call)
++            # Candidate hooks come from expected_calls, including clipping.
++            if arm != "candidate":
++                module = "openfold3.core.loss.diffusion"
++                for name in ("_prepare_lddt_reuse", "_compiled_lddt_chunk"):
++                    call = f"{module}:{name}"
++                    self.counts[call] = 0
++                    self._instrument(import_module(module), name, call)
+             self.expected = []
+             key = os.environ.get("RUN_KEY", "")
+             if key.startswith("candidate-") or (

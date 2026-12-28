@@ -1,6 +1,6 @@
 # OpenBind training and profiling
 
-[Experiment walkthrough](profiling/RERUN.md) · [Published findings](../../docs/research/profiling/h100-20261223/) · [Run catalogue](../../docs/research/profiling/h100-20261223/RUNS.md)
+[Benchmark results](../../docs/research/) · [Runner index](profiling/) · [Experiment walkthrough](profiling/RERUN.md) · [Published findings](../../docs/research/profiling/h100-20261223/) · [Run catalogue](../../docs/research/profiling/h100-20261223/RUNS.md)
 
 | Directory | Use it to |
 |---|---|

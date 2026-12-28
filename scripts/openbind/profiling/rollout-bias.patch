@@ -1,0 +1,52 @@
+--- a/openfold3/core/model/structure/diffusion_module.py
++++ b/openfold3/core/model/structure/diffusion_module.py
+@@ -145,8 +145,8 @@
+ 
+         self.atom_attn_dec = AtomAttentionDecoder(**config.atom_attn_dec)
+ 
+-        # Inference-only, and it costs ``3.00U`` at production shapes, so it is
+-        # opt-in. See ``prepare_cache``.
++        # Inference keeps its configured choice. The training mini-rollout
++        # opts in per call without modifying this flag.
+         self.cache_pair_bias = config.diffusion_module.get("cache_pair_bias", False)
+ 
+     def prepare_cache(
+@@ -156,13 +156,15 @@
+         use_conditioning: bool,
+         chunk_size: int | None = None,
+         mask: torch.Tensor | None = None,
++        *,
++        cache_training_bias: bool = False,
+     ) -> DiffusionRolloutCache:
+         """t-independent tensors reused across denoising steps.
+ 
+         Pair conditioning and everything projected from it depend only on the
+         trunk pair representation. Add later caches here, not at the sampler.
+-        Only the sampler calls this. Training leaves ``cache`` empty and runs
+-        pair conditioning inside the step.
++        Only the sampler calls this. Its no-grad training mini-rollout requests
++        the per-block bias cache. Gradient-bearing diffusion omits this cache.
+ 
+         The atom encoder's pair term is always cached: it is ``0.15U`` and
+         removes the only per-step use of ``zij`` inside the atom stack.
+@@ -188,7 +190,7 @@
+                 batch=batch, zij_trunk=zij
+             ),
+         )
+-        if self.cache_pair_bias:
++        if self.cache_pair_bias or cache_training_bias:
+             # The token mask is fixed for the whole rollout, so folding its
+             # additive bias in here removes a per-block sum on every step.
+             cache.pair_bias = self.diffusion_transformer.prepare_pair_bias_cache(
+@@ -507,6 +509,11 @@
+             use_conditioning=use_conditioning,
+             chunk_size=chunk_size,
+             mask=batch["token_mask"],
++            cache_training_bias=(
++                self.training
++                and not torch.is_grad_enabled()
++                and use_high_precision_attention
++            ),
+         )
+         rollout_kwargs = {
+             "batch": batch,

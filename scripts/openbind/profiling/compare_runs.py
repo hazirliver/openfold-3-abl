@@ -134,7 +134,7 @@ def trace(d, plan, output):
     return values
 
 
-def clean_pair(a, b):
+def clean_pair(a, b, world=8):
     check = compare(b, a)
     require(
         check["speedup"] is not None and check["same_rank_placement"],
@@ -142,7 +142,7 @@ def clean_pair(a, b):
     )
     for r in (a, b):
         require(
-            r[0]["world_size"] == 8 and r[3] == list(range(221, 401)),
+            r[0]["world_size"] == world and r[3] == list(range(221, 401)),
             "Expected 180 timed updates per GPU",
         )
     return dict(
@@ -151,6 +151,28 @@ def clean_pair(a, b):
         throughput_pct=(check["speedup"] - 1) * 100,
         max_loss_delta=check["max_abs_mean_loss_delta"],
     )
+
+
+def clean_results(root, plan):
+    if "zip_stream" in plan or plan.get("experiment") in ("zip-stream", "zip-wide-12"):
+        from scripts.openbind.profiling.zip_compare import validate
+
+        return validate(root, plan)
+    if plan.get("shared_graph_loop"):
+        from scripts.openbind.profiling.graph_depth import validate
+
+        return validate(root, plan)
+    rows = []
+    for side, key, mode in plan["jobs"]:
+        if side != "baseline" or mode != "off":
+            continue
+        runs = []
+        for label in SIDES:
+            d = attempt(root, label, key)
+            require((d / "verified").exists(), "Missing full-run audit")
+            runs.append(load_run(run_path(d)))
+        rows.append(clean_pair(*runs))
+    return rows
 
 
 def main(root):
@@ -162,16 +184,7 @@ def main(root):
         f"Reference revision `{plan['reference']}`. Changed files: {len(plan['changes'])}. See plan.json for both sets of file digests.",
         "",
     ]
-    results = {"clean": []}
-    for side, key, mode in plan["jobs"]:
-        if side != "baseline" or mode != "off":
-            continue
-        runs = []
-        for label in SIDES:
-            d = attempt(root, label, key)
-            require((d / "verified").exists(), "Missing full-run audit")
-            runs.append(load_run(run_path(d)))
-        results["clean"].append(clean_pair(*runs))
+    results = {"clean": clean_results(root, plan)}
     if results["clean"]:
         delta = statistics.median(r["throughput_pct"] for r in results["clean"])
         lines.extend(
@@ -188,6 +201,37 @@ def main(root):
             )
     else:
         lines.append("Trace-only experiment. No clean speed estimate.")
+    if plan.get("shared_graph_loop"):
+        results["shared_graph_loop"] = True
+        if plan.get("zip_stream"):
+            results["zip_stream"] = True
+            if plan["experiment"] == "zip-wide-12":
+                results.update(
+                    experiment=plan["experiment"],
+                    zip_parity_sha256=plan["zip_parity_sha256"],
+                )
+                comparison = "Bounded reads vs wide native ZIP decoding at depth 12 with identical graph replay and optimizer work."
+            else:
+                comparison = "Bounded reads vs native ZIP decoding at depth 8 with identical graph replay and optimizer work."
+        else:
+            comparison = "Depth 8 vs 12 with identical bounded reads, graph replay and batched optimizer work. Clean timings only."
+        lines.extend(
+            [
+                "",
+                comparison,
+                "",
+            ]
+        )
+    else:
+        add_traces(root, plan, results, lines)
+    (root / "comparison.json").write_text(
+        json.dumps(results, indent=2, allow_nan=False) + "\n"
+    )
+    (root / "comparison.md").write_text("\n".join(lines))
+
+
+def add_traces(root, plan, results, lines):
+    code = plan["case"]
     paths = [attempt(root, side, code) for side in SIDES]
     a, b = [check_trace(d, plan) for d in paths]
     require(a[:2] == b[:2], "Trace inputs, runtime, placement or provenance differ")
@@ -227,10 +271,6 @@ def main(root):
             "",
         ]
     )
-    (root / "comparison.json").write_text(
-        json.dumps(results, indent=2, allow_nan=False) + "\n"
-    )
-    (root / "comparison.md").write_text("\n".join(lines))
 
 
 if __name__ == "__main__":

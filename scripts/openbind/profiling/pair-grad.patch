@@ -1,0 +1,22 @@
+--- a/openfold3/core/model/latent/base_blocks.py
++++ b/openfold3/core/model/latent/base_blocks.py
+@@ -236,14 +236,14 @@
+         self.weight = source.weight
+         self.bias = source.bias
+ 
+-    def _direct(self, x, weight, bias):
+-        from scripts.openbind.profiling.pair_norm_bf16 import pair_norm_bf16
+-
+-        return pair_norm_bf16(x, weight, bias, self.eps)
++    def _grad(self, x, weight, bias):
++        from scripts.openbind.profiling.pair_norm_grad import pair_norm_grad
++
++        return pair_norm_grad(x, weight, bias, self.eps)
+ 
+     def _fused(self, x, weight, bias):
+         if x.dtype == torch.bfloat16:
+-            return self._direct(x, weight, bias)
++            return self._grad(x, weight, bias)
+ 
+         from scripts.openbind.profiling.pair_norm import pair_norm
+ 

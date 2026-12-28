@@ -9,7 +9,20 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from nsys_extract import COPY, KIND, LAUNCH, MASK, TAG, TYPES, Ranges, group, select
+if __package__:
+    from scripts.openbind.profiling.nsys_extract import (
+        COPY,
+        KIND,
+        LAUNCH,
+        MASK,
+        TAG,
+        TYPES,
+        Ranges,
+        group,
+        select,
+    )
+else:
+    from nsys_extract import COPY, KIND, LAUNCH, MASK, TAG, TYPES, Ranges, group, select
 
 BIN = 10_000_000
 
@@ -47,7 +60,7 @@ def dump(path, obj):
     path.write_text(json.dumps(obj, separators=(",", ":")) + "\n")
 
 
-def nsys(file):
+def nsys(file, destination=None, expected_rank=None):
     db = sqlite3.connect(file.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
     names = dict(select(db, "StringIds", ["id", "value"]))
     marks = defaultdict(list)
@@ -59,19 +72,24 @@ def nsys(file):
         if not match or a is None or b is None or a >= b:
             continue
         step, rank, _, direction, phase = match.groups()
+        if expected_rank is not None and int(rank) != expected_rank:
+            raise ValueError("Unexpected rank")
         marks[tid].append((a, b, (direction, group(phase))))
         if phase == "ema":
             assert int(step) not in starts
             starts[int(step)] = a
     (pid,) = {tid & MASK for tid in marks}
     first, last = (233, 237) if 233 in starts else (320, 323)
-    case = {
-        "native-384": "S02",
-        "triton-384": "S03",
-        "cueq-640": "S04",
-        "cueq-768": "S05",
-        "cueq-384": "S07" if rank == "1" else "S06" if first == 320 else "S01",
-    }[file.parents[1].name.split("-nsys")[0]]
+    case = (
+        destination
+        or {
+            "native-384": "S02",
+            "triton-384": "S03",
+            "cueq-640": "S04",
+            "cueq-768": "S05",
+            "cueq-384": "S07" if rank == "1" else "S06" if first == 320 else "S01",
+        }[file.parents[1].name.split("-nsys")[0]]
+    )
     threads = {tid: Ranges(v) for tid, v in marks.items()}
     lo, hi = starts[first], starts[last + 1]
     links = {}
@@ -189,7 +207,8 @@ def nsys(file):
             "bins": bins,
             "stacks": [[k, v] for k, v in sorted(stacks.items())],
         }
-    dump(Path(case + ".json"), output)
+    db.close()
+    dump(destination or Path(case + ".json"), output)
     print(case, "complete", flush=True)
 
 

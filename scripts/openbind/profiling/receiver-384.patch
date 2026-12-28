@@ -1,0 +1,140 @@
+--- a/queue_thread.py
++++ b/queue_thread.py
+@@ -2,9 +2,8 @@
+ 
+ Wrap the trainer call in training_prefix(rank) and call probe.attach(trainer)
+ in on_fit_start. The training iterator exists by on_train_start. Read
+-probe.receipt() after 44 updates or pass count=200 for a full epoch. Only
+-the short prefix accepts an extra delivery to stop before update 245. That
+-delivery is checked and omitted. Sampling and refill stay with the loader.
++probe.receipt() after 200 updates. This snapshot supports only the 384-token
++loader at depth 12. Sampling and refill stay with the loader.
+ Negative ready_minus_request_ns indicates a batch ready ahead of demand.
+ """
+ 
+@@ -72,12 +71,12 @@
+ 
+ def validate(row, count):
+     """Check delivery evidence offline. No device, process or sample IDs."""
+-    require(type(count) is int and count in (44, 200))
++    require(type(count) is int and count == 200)
+     require(
+         type(row) is dict and row.keys() == {"batches", "prefetch", "threaded", "draws"}
+     )
+     require(type(row["batches"]) is int and row["batches"] == count)
+-    require(type(row["prefetch"]) is int and row["prefetch"] == 8)
++    require(type(row["prefetch"]) is int and row["prefetch"] == 12)
+     require(
+         row["threaded"] is True
+         and type(row["draws"]) is list
+@@ -146,10 +145,10 @@
+         return ready.data
+ 
+     def receipt(self, count):
+-        require(type(count) is int and count in (44, 200) and len(self.draws) >= count)
++        require(type(count) is int and count == 200 and len(self.draws) == count)
+         row = dict(
+             batches=count,
+-            prefetch=8,
++            prefetch=12,
+             threaded=True,
+             draws=[r.copy() for r in self.draws[:count]],
+         )
+@@ -172,7 +171,7 @@
+     require(
+         isinstance(loader, torch.utils.data.DataLoader)
+         and loader.batch_size == loader.num_workers == 1
+-        and loader.prefetch_factor == 8
++        and loader.prefetch_factor == 12
+         and loader.in_order is True
+         and loader.persistent_workers is False
+         and loader.pin_memory is False
+@@ -273,7 +272,7 @@
+             and data.epoch_len == 1600
+             and data.data_seed == 42
+             and len(configs) == 1
+-            and configs[0].crop.token_crop.token_budget == 768
++            and configs[0].crop.token_crop.token_budget == 384
+             and "train_dataloader" not in vars(data)
+         )
+         original = data.train_dataloader
+@@ -340,20 +339,20 @@
+ 
+                 def receive():
+                     require(current_thread() is main_thread())
+-                    if self.count == 200 and len(check.draws) == 200:
++                    if len(check.draws) == self.count:
+                         # A normal consumer may call next() again to detect EOF.
+                         # Leave StopIteration and worker shutdown to PyTorch.
+                         require(iterator._rcvd_idx == iterator._send_idx == 200)
+                         type(iterator)._next_data(iterator)
+                         raise ValueError("Unexpected delivery after the training epoch")
+-                    require(len(check.draws) < (45 if self.count == 44 else 200))
++                    require(len(check.draws) < self.count)
+                     # EpochReplay restores global RNGs between construction and
+                     # first fetch. Check each operation separately. Resolve the
+                     # class method now so later phase markers still see each wait.
+                     with startup_guard() if not check.draws else nullcontext():
+                         batch = check.fetch(iterator, type(iterator)._next_data)
+                         mask = batch["token_mask"]
+-                        require(mask.shape == (1, 768) and mask.is_shared())
++                        require(mask.shape == (1, 384) and mask.is_shared())
+                     return batch
+ 
+                 self.stack.enter_context(patch.object(iterator, "_next_data", receive))
+@@ -373,19 +372,18 @@
+         self.attached = True
+ 
+     def receipt(self):
+-        allowed = (44, 45) if self.count == 44 else (200,)
+-        require(self.check is not None and len(self.check.draws) in allowed)
++        require(self.check is not None and len(self.check.draws) == self.count)
+         return self.check.receipt(self.count)
+ 
+ 
+ @contextmanager
+-def training_prefix(rank, count=44):
+-    """Scope 44 or 200 updates of one 768-token loader to the trainer process."""
++def training_prefix(rank, count=200):
++    """Scope 200 updates of one 384-token loader to the trainer process."""
+     require(
+         type(rank) is int
+         and 0 <= rank < 8
+         and type(count) is int
+-        and count in (44, 200)
++        and count == 200
+         and current_thread() is main_thread()
+         and current_process().name == "MainProcess"
+     )
+@@ -415,7 +413,7 @@
+     )
+ 
+ 
+-def check_record(row, rank, count=44):
++def check_record(row, rank, count=200):
+     require(
+         type(rank) is int
+         and 0 <= rank < 8
+@@ -428,9 +426,9 @@
+     validate_resources(row["resources"], count)
+ 
+ 
+-def validate_resources(rows, count=44):
++def validate_resources(rows, count=200):
+     """Check snapshots at first, last warmup and final update for either arm."""
+-    require(type(count) is int and count in (44, 200))
++    require(type(count) is int and count == 200)
+     require(type(rows) is list and len(rows) == 3)
+     for step, data in zip((201, 220, 200 + count), rows, strict=True):
+         require(
+@@ -446,8 +444,8 @@
+         )
+ 
+ 
+-def prefix_stats(attempt, count=44):
+-    """Aggregate 20 warmup and 24 or 180 timed deliveries per rank."""
++def prefix_stats(attempt, count=200):
++    """Aggregate 20 warmup and 180 timed deliveries per rank."""
+     import json
+     from statistics import fmean, median, quantiles
+ 

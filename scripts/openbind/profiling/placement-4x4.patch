@@ -1,0 +1,120 @@
+--- a/scripts/openbind/pilot.sbatch
++++ b/scripts/openbind/pilot.sbatch
+@@ -40,6 +40,10 @@
+   [[ $stage == compare || $stage == parent ]]
+   n=${OF3_PER_NODE:-8}
+   [[ $n == 4 || $n == 8 ]]
++elif [[ $nodes == 4 ]]; then
++  [[ $stage == compare && $crop == 384 && ${OF3_TRAIN_SEED:-42} == 42 ]]
++  [[ ${OF3_PER_NODE:-} == 4 && ${OF3_AUDIT_RANKS:-} == 16 && $SLURM_NTASKS == 16 ]]
++  n=4
+ else
+   [[ $nodes == 1 ]]
+ fi
+@@ -60,7 +64,58 @@
+ fi
+ run="$STAGE/runs/$stage-$backend-$crop-$SLURM_JOB_ID"
+ echo "Starting $stage $backend $crop on $SLURM_NTASKS GPU(s) in $run"
+-base=$(mktemp -d /tmp/ob0-run.XXXXXXXX)
++if [[ $nodes == 4 ]]; then
++  # Validate the complete allocation before creating scratch on any host.
++  expanded=$(scontrol show hostnames "${SLURM_JOB_NODELIST:?}")
++  mapfile -t hosts <<< "$expanded"
++  [[ ${#hosts[@]} == 4 ]]
++  declare -A seen=()
++  peers=()
++  for host in "${hosts[@]}"; do
++    [[ $host =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]]
++    seen["$host"]=1
++    if [[ $host != "${SLURMD_NODENAME:?}" ]]; then peers+=("$host"); fi
++  done
++  [[ ${#seen[@]} == 4 && ${#peers[@]} == 3 ]]
++  peer_list=$(IFS=,; echo "${peers[*]}")
++  scratch_tag=$(/usr/bin/python3 -c 'import secrets; print(secrets.token_hex(32))')
++  base="/tmp/ob0-run.${scratch_tag:0:16}"
++  # The unpublished suffix identifies only directories claimed by this attempt.
++  scratch_script=$(cat <<'SCRATCH'
++set -euo pipefail
++umask 077
++base=$1
++operation=$2
++tag=${OF3_SCRATCH_TAG:?}
++[[ $tag =~ ^[a-f0-9]{64}$ && $base == "/tmp/ob0-run.${tag:0:16}" ]]
++marker="$base/.of3-${tag:16}"
++if [[ $operation == cleanup ]]; then
++  if [[ ! -e $base && ! -L $base ]]; then exit 0; fi
++  [[ -d $base && ! -L $base && -O $base ]]
++  [[ -d $marker && ! -L $marker && -O $marker ]]
++  exec /usr/bin/python3 -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' "$base"
++fi
++[[ $operation == claim || $operation == stage ]]
++mkdir -m 700 -- "$base"
++mkdir -m 700 -- "$marker" || { rmdir -- "$base"; exit 1; }
++if [[ $operation == stage ]]; then
++  cd "$base"
++  cp "$STAGE/env/runtime-$RUNTIME."{tar,sha256} .
++  sha256sum -c "runtime-$RUNTIME.sha256"
++  tar xf "runtime-$RUNTIME.tar"
++fi
++SCRATCH
++  )
++  placement_peers() {
++    local -x OF3_SCRATCH_TAG=$scratch_tag
++    # One task on each secondary. Let all tasks exit before retrying cleanup.
++    srun -N3 -n3 --ntasks-per-node=1 -c1 -w "$peer_list" --chdir="$STAGE" \
++      --exact --mpi=none --kill-on-bad-exit=0 \
++      /bin/bash -c "$scratch_script" scratch "$base" "$1"
++  }
++else
++  base=$(mktemp -d /tmp/ob0-run.XXXXXXXX)
++fi
+ if [[ $nodes == 2 ]]; then
+   # Scratch is host-local. Use a single exclusive random directory on each host.
+   other=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | tail -1)
+@@ -76,12 +131,26 @@
+   '
+ fi
+ clean_pilot_scratch() {
++  if [[ $nodes == 4 ]]; then
++    local failure=0
++    placement_peers cleanup || failure=1
++    OF3_SCRATCH_TAG=$scratch_tag /bin/bash -c "$scratch_script" scratch "$base" cleanup || failure=1
++    if ((failure)); then
++      echo "Failed to clean all owned placement scratch directories" >&2
++      return 1
++    fi
++    return 0
++  fi
+   if [[ $nodes == 2 ]]; then
+     srun -N1 -n1 -w "$other" --exact --mpi=none /usr/bin/python3 -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' "$base" || echo "Remote scratch cleanup failed" >&2
+   fi
+   /usr/bin/python3 -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' "$base"
+ }
+ trap clean_pilot_scratch EXIT
++if [[ $nodes == 4 ]]; then
++  OF3_SCRATCH_TAG=$scratch_tag /bin/bash -c "$scratch_script" scratch "$base" claim
++  placement_peers stage
++fi
+ cp "env/runtime-$RUNTIME."{tar,sha256} "$base/"
+ cd "$base"
+ sha256sum -c "runtime-$RUNTIME.sha256"
+--- a/docs/research/baseline.py
++++ b/docs/research/baseline.py
+@@ -16,6 +16,8 @@
+     """Use the generated subset YAML only for its data settings and paths."""
+     if set(base["dataset_configs"]["train"]) != {"weighted-pdb"}:
+         raise ValueError("Expected the generated PDB subset YAML")
++    if nodes == 4 and (stage, per_node, crop, seed) != ("compare", 4, 384, 42):
++        raise ValueError("Four nodes require 4x4 compare at crop 384 and seed 42")
+     devices = 1 if stage == "smoke" else per_node
+     updates = 200 if stage in {"parent", "compare"} else 5
+     resume = stage in {"replay", "compare"}
+@@ -118,7 +120,7 @@
+     parser.add_argument("--crop", type=int, choices=[384, 640, 768], default=384)
+     parser.add_argument("--precision", choices=["highest", "high"], default="high")
+     parser.add_argument("--seed", type=int, default=42)
+-    parser.add_argument("--nodes", type=int, default=1, choices=(1, 2))
++    parser.add_argument("--nodes", type=int, default=1, choices=(1, 2, 4))
+     parser.add_argument("--per-node", type=int, default=8, choices=(1, 4, 8))
+     args = parser.parse_args()
+     checkpoint = args.checkpoint.resolve(strict=True)

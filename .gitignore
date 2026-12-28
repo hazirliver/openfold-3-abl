@@ -37,3 +37,9 @@ cutlass/
 
 # The published offline ZIP contains this generated browser report.
 /docs/research/profiling/h100-20261223/visuals/H100-profiling.html
+
+# Private profiler captures and campaign recovery bundles.
+/docs/research/profiling/**/raw/
+/docs/research/profiling/**/*.nsys-rep
+/docs/research/profiling/**/*.sqlite*
+/snapshots/openfold3-hopper-*/

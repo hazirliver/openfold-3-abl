@@ -1,0 +1,128 @@
+--- a/openfold3/core/loss/diffusion.py
++++ b/openfold3/core/loss/diffusion.py
+@@ -434,6 +434,108 @@
+     return 1 - lddt
+ 
+ 
++def _can_reuse_lddt(x, kwargs, chunk_size):
++    # Scope this experiment to 16 equal training chunks. Preserve the public
++    # loss and the ordinary checkpoint path for every other call.
++    if (
++        chunk_size != 2
++        or not torch.is_grad_enabled()
++        or not x.requires_grad
++        or x.ndim != 4
++        or x.shape[:2] != (1, 32)
++        or x.shape[-1] != 3
++        or x.dtype != torch.float32
++        or x.device.type not in ("cuda", "cpu")
++        or (
++            torch.is_autocast_enabled(x.device.type)
++            and torch.get_autocast_dtype(x.device.type) != torch.float32
++        )
++        or kwargs.keys() != {"batch", "loss_token_mask", "eps"}
++        or not isinstance(kwargs["eps"], float)
++    ):
++        return False
++    batch = kwargs["batch"]
++    gt = batch["ground_truth"]
++    positions = gt["atom_positions"]
++    resolved = gt["atom_resolved_mask"]
++    tokens = batch["token_mask"]
++    if (
++        positions.shape != (1, 1, x.shape[-2], 3)
++        or positions.dtype != x.dtype
++        or resolved.shape != positions.shape[:-1]
++        or tokens.ndim != 3
++        or tokens.shape[:2] != (1, 1)
++    ):
++        return False
++    features = (
++        tokens,
++        batch["num_atoms_per_token"],
++        batch["is_dna"],
++        batch["is_rna"],
++        kwargs["loss_token_mask"],
++    )
++    return all(t.shape == tokens.shape for t in features) and all(
++        t.device == x.device and not t.requires_grad
++        for t in (positions, resolved, *features)
++    )
++
++
++def _prepare_lddt_reuse(x, batch, loss_token_mask, eps):
++    # Keep stock's directed thresholds, full two-sample mask, and denominator
++    # reduction shape. Only x's shape, device and dtype are read here.
++    x_gt = batch["ground_truth"]["atom_positions"]
++    atom_mask_gt = batch["ground_truth"]["atom_resolved_mask"]
++
++    dx_gt = torch.sqrt(
++        eps + torch.sum((x_gt[..., None, :] - x_gt[..., None, :, :]) ** 2, dim=-1),
++    )
++
++    # [*, N_atom]
++    is_nucleotide = broadcast_token_feat_to_atoms(
++        token_mask=batch["token_mask"],
++        num_atoms_per_token=batch["num_atoms_per_token"],
++        token_feat=batch["is_dna"] + batch["is_rna"],
++    )
++    loss_atom_mask = broadcast_token_feat_to_atoms(
++        token_mask=batch["token_mask"],
++        num_atoms_per_token=batch["num_atoms_per_token"],
++        token_feat=loss_token_mask,
++    )
++    loss_atom_mask = loss_atom_mask * atom_mask_gt
++
++    # [*, N_atom, N_atom]
++    c = (dx_gt < 30) * is_nucleotide[..., None] + (dx_gt < 15) * (
++        1 - is_nucleotide[..., None]
++    )
++
++    # [*]
++    mask = 1 - torch.eye(x.shape[-2], device=x.device, dtype=x.dtype).tile(
++        (*x.shape[:-2], 1, 1)
++    )
++
++    mask = (mask * (loss_atom_mask[..., None] * loss_atom_mask[..., None, :])).bool()
++
++    denominator = torch.sum(c * mask, dim=(-1, -2)) + eps
++    return dx_gt, c, mask, denominator
++
++
++def _reused_lddt_chunk(x, *, reference, eps):
++    dx_gt, c, mask, denominator = reference
++    dx = torch.sqrt(
++        eps + torch.sum((x[..., None, :] - x[..., None, :, :]) ** 2, dim=-1)
++    )
++    d = torch.abs(dx_gt - dx)
++    e = 0.25 * (
++        torch.sigmoid(0.5 - d)
++        + torch.sigmoid(1.0 - d)
++        + torch.sigmoid(2.0 - d)
++        + torch.sigmoid(4.0 - d)
++    )
++
++    lddt = torch.sum(c * e * mask, dim=(-1, -2)) / denominator
++    return 1 - lddt
++
++
+ def run_low_mem_loss_fn(
+     loss_fn: Callable, x: torch.Tensor, kwargs: dict, chunk_size: int
+ ) -> torch.Tensor:
+@@ -454,7 +556,15 @@
+     Returns:
+         [*, no_samples] Loss for each sample
+     """
+-    loss_fn_partial = partial(loss_fn, **kwargs)
++    if loss_fn is smooth_lddt_loss and _can_reuse_lddt(x, kwargs, chunk_size):
++        # The closure owns exactly one reference tuple through recomputation.
++        # Keep predictions, per-sample scores and all gradients checkpointed.
++        reference = _prepare_lddt_reuse(x[:, :chunk_size], **kwargs)
++        loss_fn_partial = partial(
++            _reused_lddt_chunk, reference=reference, eps=kwargs["eps"]
++        )
++    else:
++        loss_fn_partial = partial(loss_fn, **kwargs)
+     chunks = []
+     for i in range(0, x.shape[-3], chunk_size):
+         x_chunk = x[..., i : i + chunk_size, :, :]

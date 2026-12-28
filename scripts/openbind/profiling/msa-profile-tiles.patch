@@ -1,0 +1,65 @@
+--- a/openfold3/core/data/primitives/sequence/msa.py
++++ b/openfold3/core/data/primitives/sequence/msa.py
+@@ -1240,40 +1240,29 @@
+             STANDARD_RESIDUES_WITH_GAP_1 alphabet.
+     """
+ 
+-    msa_index = map_str_array_to_idx_array(msa_array, molecule_type)
+-
+-    n_rows, n_cols = msa_index.shape
++    if chunk_size <= 0:
++        raise ValueError("Expected positive profile chunk size")
++    if not msa_array.size:
++        # Preserve the dtype and alphabet checks on empty inputs.
++        map_str_array_to_idx_array(msa_array, molecule_type)
++    n_rows, n_cols = msa_array.shape
+     n_symbols = len(STANDARD_RESIDUES_WITH_GAP_1)
+     counts = np.zeros((n_cols, n_symbols), dtype=int)
+-    col_start = 0
+-
+-    while col_start < n_cols:
+-        col_end = min(col_start + chunk_size, n_cols)
+-        msa_chunk = msa_index[:, col_start:col_end]
+-        block_n_cols = col_end - col_start
+-        # Flatten subarray (size = n_rows * block_n_cols)
+-        val_indices = msa_chunk.ravel()  # row-major flatten by default
+-        # Build local col_indices of the same flattened shape
+-        col_indices_local = np.tile(np.arange(block_n_cols), n_rows)
+-        # Now each col in this chunk is offset from the "absolute" col_start, but for
+-        # bincount we just care about "relative" indexing from 0...(block_n_cols-1). We
+-        # combine into a single 1D array: offset + val Where offset = col_indices_local
+-        # * n_symbols That ensures each column in the chunk has a distinct range in the
+-        # output
+-        to_count_local = col_indices_local * n_symbols + val_indices
+-
+-        # Bincount for this chunk
+-        # We'll have block_n_cols*n_symbols possible bins
+-        chunk_counts_1d = np.bincount(
+-            to_count_local, minlength=block_n_cols * n_symbols
+-        )
+-
+-        # Reshape into (block_n_cols, n_symbols)
+-        chunk_counts_2d = chunk_counts_1d.reshape(block_n_cols, n_symbols)
+-
+-        # Accumulate into the global array
+-        counts[col_start:col_end, :] += chunk_counts_2d
+-
+-        col_start = col_end
++    # Each tile needs int16 residue indices and intp histogram indices.
++    # Keep the latter near 2 MiB even for a deep alignment.
++    for start in range(0, n_cols, chunk_size):
++        stop = min(start + chunk_size, n_cols)
++        width = stop - start
++        offsets = np.arange(width, dtype=np.intp) * n_symbols
++        height = max(1, (1 << 18) // width)
++        for row in range(0, n_rows, height):
++            residues = map_str_array_to_idx_array(
++                msa_array[row : row + height, start:stop], molecule_type
++            )
++            # Broadcast the per-column offsets without tiling them across rows.
++            indices = residues + offsets
++            counts[start:stop] += np.bincount(
++                indices.ravel(), minlength=width * n_symbols
++            ).reshape(width, n_symbols)
+ 
+     return counts / n_rows

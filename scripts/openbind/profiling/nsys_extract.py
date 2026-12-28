@@ -326,6 +326,8 @@ def extract(db, rank, first, last):
                 continue
             for win in windows.values():
                 if win.a <= a < win.b:
+                    if table == "RUNTIME" and "Launch" in name:
+                        win.record_host("runtime_launch_api", a, b)
                     win.launch.append(a)
                     break
             if cid is None:
@@ -371,6 +373,7 @@ def extract(db, rank, first, last):
     lookup = {}
     phases = defaultdict(Counter)
     kernels = defaultdict(Counter)
+    all_kernels = defaultdict(Counter)
     per_step = defaultdict(Counter)
     delays = defaultdict(list)
     device_ids = set()
@@ -401,6 +404,8 @@ def extract(db, rank, first, last):
                 )
                 lookup[short, full] = key
             key = lookup[short, full]
+            all_kernels[key]["work"] += min(b, end) - max(a, origin)
+            all_kernels[key]["calls"] += 1
             if symbols[key]["nccl"]:
                 kind = "nccl"
         elif kind == "copy":
@@ -465,6 +470,10 @@ def extract(db, rank, first, last):
         ],
     }
     report = {
+        "all_kernels": {
+            k: dict(name=symbols[k]["short"], ms=ms(v["work"]), calls=v["calls"])
+            for k, v in all_kernels.items()
+        },
         "rank": rank,
         "requested_steps": [first, last],
         "warnings": warnings,

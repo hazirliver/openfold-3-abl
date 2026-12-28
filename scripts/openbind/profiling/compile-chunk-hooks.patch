@@ -1,0 +1,48 @@
+--- a/scripts/openbind/dispatch.py
++++ b/scripts/openbind/dispatch.py
+@@ -47,6 +47,16 @@
+         if self.compiled:
+             self.snapshots = {}
+             self.start_step = trainer.global_step
++        self.chunk_observer = None
++        key = os.environ.get("RUN_KEY", "")
++        if key.startswith("candidate-"):
++            from scripts.openbind.profiling import compile_chunk
++
++            self.chunk_smoke = key == "candidate-smoke"
++            self.chunk_observer = compile_chunk.install(
++                trainer.global_rank, smoke=self.chunk_smoke
++            )
++            self.chunk_rows = []
+         if trainer.is_global_zero:
+             self.stack = ExitStack()
+             self.expected = []
+@@ -85,6 +95,20 @@
+             )
+ 
+     def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx):
++        if self.chunk_observer is not None:
++            step = trainer.global_step
++            self.chunk_rows.append(self.chunk_observer.finish_step(step))
++            if step == (205 if self.chunk_smoke else 400):
++                from scripts.openbind.profiling import compile_chunk
++
++                self.chunk_observer.remove()
++                self.chunk_observer = None
++                path = self.path.with_name(f"chunk-{trainer.global_rank:05d}.json")
++                with path.open("x") as stream:
++                    json.dump(self.chunk_rows, stream, allow_nan=False)
++                compile_chunk.validate(
++                    self.chunk_rows, trainer.global_rank, smoke=self.chunk_smoke
++                )
+         if self.compiled and (step := trainer.global_step - self.start_step) in (
+             1,
+             20,
+@@ -112,5 +136,7 @@
+             print("First training batch backend calls", dict(self.counts))
+ 
+     def on_exception(self, trainer, pl_module, exception):
++        if getattr(self, "chunk_observer", None) is not None:
++            self.chunk_observer.remove()
+         if self.stack is not None:
+             self.stack.close()

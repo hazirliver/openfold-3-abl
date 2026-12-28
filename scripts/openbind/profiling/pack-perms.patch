@@ -1,0 +1,61 @@
+--- a/openfold3/core/data/framework/data_module.py
++++ b/openfold3/core/data/framework/data_module.py
+@@ -554,7 +554,11 @@
+             batch_size=self.batch_size,
+             sampler=sampler,
+             num_workers=num_workers,
+-            collate_fn=openfold_batch_collator,
++            collate_fn=(
++                _training_batch_collator
++                if mode == DatasetMode.train and num_workers > 0
++                else openfold_batch_collator
++            ),
+             generator=self.generators[mode],
+             worker_init_fn=worker_init_fn,
+             persistent_workers=persistent_workers,
+@@ -784,3 +788,45 @@
+         samples["pdb_id"] = pdb_ids
+ 
+     return samples
++
++
++def _pack_permutation_views(permutations):
++    """Use one IPC storage for the int32 matrices of a single conformer map."""
++    if type(permutations) is not dict or len(permutations) < 2:
++        return permutations
++
++    # Match featurize_reference_conformers_of3. Preserve unusual maps, including
++    # any that already alias storage.
++    for key, value in permutations.items():
++        if (
++            type(key) is not int
++            or type(value) is not torch.Tensor
++            or value.device.type != "cpu"
++            or value.dtype != torch.int32
++            or value.layout != torch.strided
++            or value.is_nested
++            or value.ndim != 2
++            or value.numel() == 0
++            or not value.is_contiguous()
++            or value.has_names()
++        ):
++            return permutations
++
++    values = permutations.values()
++    if len({v.untyped_storage().data_ptr() for v in values}) != len(permutations):
++        return permutations
++    flat = torch.cat([v.view(-1) for v in values])
++    slices = flat.split([v.numel() for v in values])
++    return {
++        key: part.view_as(value)
++        for (key, value), part in zip(permutations.items(), slices, strict=True)
++    }
++
++
++def _training_batch_collator(samples):
++    """Pack only worker results. Stock collation pops keys, so copy outer dicts."""
++    batch = openfold_batch_collator([sample.copy() for sample in samples])
++    field = "ref_space_uid_to_perm"
++    if field in batch and torch.utils.data.get_worker_info() is not None:
++        batch[field] = [_pack_permutation_views(item) for item in batch[field]]
++    return batch

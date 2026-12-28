@@ -8,19 +8,20 @@
 #SBATCH --time=01:30:00
 #SBATCH --no-requeue
 
-# See scripts/openbind/profiling/RERUN.md. Each submission uses a fresh output directory.
+# See docs/research/pilot.md. Each submission uses a fresh output directory.
 set -euo pipefail
 umask 077
 ulimit -n 65536
 : "${STAGE:?absolute shared stage}" "${RUNTIME:?runtime build number}"
 stage=${1:?stage}
 backend=${2:-cueq}
+export OF3_TRIANGLE_BACKEND="$backend"
 crop=${3:-384}
 source_run=${4:-}
 precision=${5:-high}
 [[ "$STAGE" = /* && "$RUNTIME" =~ ^[0-9]+$ ]]
 [[ "$crop" =~ ^(384|640|768)$ && "$precision" =~ ^(high|highest)$ ]]
-[[ "$backend" =~ ^(native|cueq|triton)$ ]]
+[[ "$backend" =~ ^(native|cueq|triton|turboatt|turbomul|turbo)$ ]]
 n=8
 steps=5
 epochs=1
@@ -34,7 +35,15 @@ case "$stage" in
   compare) steps=400; epochs=2; subset=pilot ;;
   *) exit 2 ;;
 esac
-[[ "$SLURM_NTASKS" -eq "$n" && "$SLURM_JOB_NUM_NODES" -eq 1 ]]
+nodes=$SLURM_JOB_NUM_NODES
+if [[ $nodes == 2 ]]; then
+  [[ $stage == compare || $stage == parent ]]
+  n=${OF3_PER_NODE:-8}
+  [[ $n == 4 || $n == 8 ]]
+else
+  [[ $nodes == 1 ]]
+fi
+[[ "$SLURM_NTASKS" -eq $((nodes*n)) ]]
 if [[ "$stage" = replay || "$stage" = compare ]]; then
   [[ "$source_run" =~ ^[a-zA-Z0-9_.-]+$ && "$source_run" != .* ]]
   prev="$STAGE/runs/$source_run"
@@ -50,9 +59,29 @@ if [[ $subset = pilot ]]; then
   sha256sum -c pilot.verified
 fi
 run="$STAGE/runs/$stage-$backend-$crop-$SLURM_JOB_ID"
-echo "Starting $stage $backend $crop on $n GPU(s) in $run"
+echo "Starting $stage $backend $crop on $SLURM_NTASKS GPU(s) in $run"
 base=$(mktemp -d /tmp/ob0-run.XXXXXXXX)
-trap 'python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$base"' EXIT
+if [[ $nodes == 2 ]]; then
+  # Scratch is host-local. Use a single exclusive random directory on each host.
+  other=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | tail -1)
+  [[ $other != "$SLURMD_NODENAME" ]]
+  export base
+  srun -N1 -n1 -w "$other" --exact --mpi=none --kill-on-bad-exit=1 bash -ec '
+    umask 077
+    mkdir "$base"
+    cd "$base"
+    cp "$STAGE/env/runtime-$RUNTIME."{tar,sha256} .
+    sha256sum -c "runtime-$RUNTIME.sha256"
+    tar xf "runtime-$RUNTIME.tar"
+  '
+fi
+clean_pilot_scratch() {
+  if [[ $nodes == 2 ]]; then
+    srun -N1 -n1 -w "$other" --exact --mpi=none /usr/bin/python3 -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' "$base" || echo "Remote scratch cleanup failed" >&2
+  fi
+  /usr/bin/python3 -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' "$base"
+}
+trap clean_pilot_scratch EXIT
 cp "env/runtime-$RUNTIME."{tar,sha256} "$base/"
 cd "$base"
 sha256sum -c "runtime-$RUNTIME.sha256"
@@ -74,8 +103,8 @@ if [[ "$stage" = test ]]; then
   exit 0
 fi
 python docs/research/baseline.py "$stage" "$STAGE/$subset/train_pdb_subset.yaml" \
-  "$weights" "$run" --backend "$backend" --crop "$crop" --precision "$precision"
-sha256sum "$run/runner.yaml" "$STAGE/$subset.sha256" scripts/openbind/{metrics,dispatch,pilot_rank,replay}.py > "$run/inputs.sha256"
+  "$weights" "$run" --backend "$backend" --crop "$crop" --precision "$precision" --nodes "$nodes" --per-node "$n" --seed "${OF3_TRAIN_SEED:-42}"
+sha256sum "$run/runner.yaml" "$STAGE/$subset.sha256" scripts/openbind/{metrics,dispatch,pilot_rank,replay,turbo}.py > "$run/inputs.sha256"
 if [[ -n "${expected:-}" ]]; then
   echo "$expected  $weights" >> "$run/inputs.sha256"
 else
@@ -83,7 +112,7 @@ else
 fi
 cp "$STAGE/env/runtime-$RUNTIME.sha256" "$run/"
 nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv
-srun -N1 -n"$n" --ntasks-per-node="$n" -c"$SLURM_CPUS_PER_TASK" \
+srun -N"$nodes" -n"$SLURM_NTASKS" --ntasks-per-node="$n" -c"$SLURM_CPUS_PER_TASK" \
   --mpi=none --gpu-bind=none --cpu-bind=cores --label --kill-on-bad-exit=1 \
   /bin/bash -ec '
     export TRITON_CACHE_DIR="$TRITON_CACHE_DIR/$SLURM_LOCALID"

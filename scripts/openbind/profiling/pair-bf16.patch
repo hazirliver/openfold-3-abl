@@ -1,0 +1,32 @@
+--- a/openfold3/core/model/latent/base_blocks.py
++++ b/openfold3/core/model/latent/base_blocks.py
+@@ -236,7 +236,15 @@
+         self.weight = source.weight
+         self.bias = source.bias
+ 
++    def _direct(self, x, weight, bias):
++        from scripts.openbind.profiling.pair_norm_bf16 import pair_norm_bf16
++
++        return pair_norm_bf16(x, weight, bias, self.eps)
++
+     def _fused(self, x, weight, bias):
++        if x.dtype == torch.bfloat16:
++            return self._direct(x, weight, bias)
++
+         from scripts.openbind.profiling.pair_norm import pair_norm
+ 
+         return pair_norm(x, weight, bias, self.eps)
+@@ -262,11 +270,9 @@
+         ):
+             return super().forward(x)
+ 
+-        # Keep the stock conversion boundaries. FP32 residuals stay FP32
+-        # even when the following linear projections use BF16 autocast.
++        # Both kernels compute in FP32 and return the residual dtype.
+         with torch.autocast(x.device.type, enabled=False):
+-            out = self._fused(x.float(), self.weight, self.bias)
+-        return out.to(x.dtype)
++            return self._fused(x, self.weight, self.bias)
+ 
+ 
+ class PairBlock(nn.Module):

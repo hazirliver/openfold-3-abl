@@ -1,0 +1,20 @@
+--- a/openfold3/core/model/layers/triangular_attention.py
++++ b/openfold3/core/model/layers/triangular_attention.py
+@@ -102,6 +102,7 @@
+             _out=x if inplace_safe else None,
+         )
+ 
++    @torch.compile
+     def forward(
+         self,
+         x: torch.Tensor,
+--- a/openfold3/core/model/layers/triangular_multiplicative_update.py
++++ b/openfold3/core/model/layers/triangular_multiplicative_update.py
+@@ -1111,6 +1111,7 @@
+ 
+         return z
+ 
++    @torch.compile
+     def forward(
+         self,
+         z: torch.Tensor,

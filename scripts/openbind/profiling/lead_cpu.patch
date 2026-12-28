@@ -1,0 +1,129 @@
+--- a/prefetch_parity.py
++++ b/prefetch_parity.py
+@@ -16,7 +16,7 @@
+ from numbers import Integral
+ from pathlib import Path
+ 
+-DEPTHS = {"baseline": 2, "candidate": 4}
++DEPTHS = {"baseline": 12, "candidate": 16}
+ PACKING = ("pack-perms", "pack-readinto")
+ RANKS = 16
+ STEPS = 200
+@@ -176,7 +176,7 @@
+     return worker_cost
+ 
+ 
+-def run_rank(side, scratch, *, profile=None, stream=False):
++def run_rank(side, scratch, pace):
+     import torch
+     from audit_loader import build_loader, inspect_batch
+ 
+@@ -185,13 +185,9 @@
+     stage = Path(os.environ["STAGE"])
+     rank = int(os.environ["SLURM_PROCID"])
+     require(0 <= rank < RANKS and int(os.environ["SLURM_NTASKS"]) == RANKS, "Bad rank")
+-    # Both stream arms start from the same bounded reader. Only the worker
+-    # initializer of the experimental arm can opt into native decoding.
+-    src = Path(os.environ["PAIR_ROOT"]) / ("candidate" if stream else side) / "src"
+-    require(
+-        stream
+-        and profile is None
+-        and int(os.environ["SLURM_LOCALID"]) == rank
++    src = Path(os.environ["PAIR_ROOT"]) / "candidate/src"
++    require(
++        int(os.environ["SLURM_LOCALID"]) == rank
+         and Path(data_module.__file__).resolve()
+         == src / "openfold3/core/data/framework/data_module.py"
+         and Path(sys.modules["audit_loader"].__file__).resolve()
+@@ -225,7 +221,7 @@
+         and loader.sampler.rank == rank
+         and loader.sampler.seed == 42
+         and loader.sampler.epoch_len == RANKS * STEPS
+-        and loader.prefetch_factor == DEPTHS[side] == 12
++        and loader.prefetch_factor == 12
+         and loader.num_workers == 1
+         and not loader.persistent_workers
+         and getattr(loader, "in_order", True),
+@@ -236,68 +232,25 @@
+     order = list(loader.sampler)
+     require(len(order) == STEPS, "Incomplete sampler")
+     table = loader.sampler.datasets[0].datapoint_cache
+-    if stream:
+-        import zip_replay
+-
+-        require(profile in (None, "prefix"), "Unexpected stream instrumentation")
+-        loader.worker_init_fn = partial(
+-            zip_replay.install,
+-            original=loader.worker_init_fn,
+-            folder=scratch / "stream",
+-            side=side,
+-            rank=rank,
+-            stop=PROFILE_STOP if profile else STEPS,
+-        )
+-    if profile in ("worker", "archive"):
+-        # Start the profiler in the forkserver child, after the normal worker
+-        # seed initializer. The unchanged sampler still draws the full epoch.
+-        loader.worker_init_fn = partial(
+-            profiler(profile).install,
+-            original=loader.worker_init_fn,
+-            folder=scratch / "cost",
+-            rank=rank,
+-        )
+-    if profile:
+-        order = order[:PROFILE_STOP]
+     started = time.perf_counter()
+-    iterator = iter(loader)
++    iterator = pace.start(loader, DEPTHS[side])
+     digests = []
+-    permutations = []
+-    packing = (
+-        json.loads((src.parents[1] / "plan.json").read_bytes()).get("experiment")
+-        in PACKING
+-    )
+     peak = cpu = 0
+     waits = []
+     shm_free = shutil.disk_usage("/dev/shm").free
+     for i, (dataset, index) in enumerate(order):
+-        request = time.perf_counter()
+-        batch = next(iterator)
+-        waits.append(time.perf_counter() - request)
++        batch = pace.fetch(i)
++        waits.append(pace.rows[i][-1] / 1e9)
+         record = inspect_batch(batch, table.iloc[index], 384)
+         record.update(rank=rank, epoch=1, batch_idx=i, datapoint_index=index)
+         require(dataset == 0 and record == rows[STEPS + i], "Audit mismatch")
+-        if profile == "worker":
+-            del batch
+-            continue
+         digests.append(fingerprint(batch))
+-        if packing:
+-            permutations.append(permutation_receipt(batch))
+         rss, worker_cpu = worker_stats(iterator)
+         peak, cpu = max(peak, rss), max(cpu, worker_cpu)
+         shm_free = min(shm_free, shutil.disk_usage("/dev/shm").free)
+         del batch
++    require(next(iterator, None) is None, "Extra batch")
+     elapsed = time.perf_counter() - started
+-    if profile:
+-        # Compare only the requested prefix. Prefetch can run beyond it.
+-        del iterator
+-        if side == "candidate":
+-            (scratch / f"prefix-{rank}").write_text(str(len(order)))
+-        if profile == "worker":
+-            return
+-    else:
+-        require(next(iterator, None) is None, "Extra batch")
+-        elapsed = time.perf_counter() - started
+     receipt = dict(
+         rank=rank,
+         depth=loader.prefetch_factor,
+@@ -313,8 +266,7 @@
+         worker_peak_kib=peak or None,
+         min_shm_free_bytes=shm_free,
+     )
+-    if packing:
+-        receipt["permutations"] = permutations
++    receipt["pace"] = pace.receipt()
+     with (scratch / f"{side}-{rank}.json").open("x") as f:
+         json.dump(receipt, f, allow_nan=False)
+ 

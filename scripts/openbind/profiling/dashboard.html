@@ -1,0 +1,996 @@
+<!doctype html><!-- OpenFold3 experiment dashboard -->
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OpenFold3 | Experiment history</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #182f40;
+      background: #f2f5f7;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+      --a: #355ec4;
+      --b: #008371;
+      --muted: #586d7e;
+      --line: #dce4ea;
+    }
+    header {
+      background: #132d40;
+      color: white;
+      padding: 18px 4%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header b {
+      letter-spacing: 1px;
+      font-size: 17px;
+    }
+    header small {
+      color: #b8d3da;
+      margin-left: auto;
+    }
+    main {
+      width: 94%;
+      max-width: 1440px;
+      margin: 24px auto;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 24px;
+    }
+    article,
+    aside,
+    section {
+      min-width: 0;
+    }
+    aside {
+      align-self: start;
+      position: sticky;
+      top: 12px;
+    }
+    #history {
+      overflow: auto;
+      max-height: calc(100vh - 170px);
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: 26px;
+      letter-spacing: -0.7px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    small,
+    .muted,
+    label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    button,
+    select,
+    input {
+      background: white;
+      border: 1px solid #cedae3;
+      border-radius: 6px;
+      padding: 9px;
+      font: inherit;
+      color: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      color: #0a665b;
+      background: #e2f4ee;
+      border-color: #80bcb2;
+    }
+    #history button,
+    #history a {
+      display: block;
+      text-align: left;
+      width: 100%;
+      margin-bottom: 6px;
+      padding: 10px;
+      overflow-wrap: anywhere;
+    }
+    #history button small {
+      display: block;
+    }
+    input[type="search"] {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .grid,
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 16px 0;
+    }
+    section,
+    .box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+    .grid > section,
+    .cards section {
+      margin-bottom: 0;
+    }
+    .cards strong {
+      display: block;
+      font-size: 23px;
+      letter-spacing: -0.6px;
+    }
+    .cards small {
+      display: block;
+    }
+    .tag {
+      display: inline-block;
+      font-weight: 700;
+      color: white;
+      border-radius: 5px;
+      padding: 2px 7px;
+      margin-right: 6px;
+    }
+    .a {
+      background: var(--a);
+    }
+    .b {
+      background: var(--b);
+    }
+    .pick select {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .pick {
+      border-top: 3px solid var(--a);
+    }
+    .pick + section {
+      border-color: var(--line);
+      border-top: 3px solid var(--b);
+    }
+    nav {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #c6d3dc;
+      margin: 18px 0;
+    }
+    nav button {
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    nav button.active {
+      border-bottom: 3px solid var(--b);
+      background: transparent;
+    }
+    a {
+      color: #2454ab;
+      text-underline-offset: 3px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    details {
+      margin: 10px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #eff4f7;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 13px;
+    }
+    td,
+    th {
+      border-bottom: 1px solid #e4ebef;
+      padding: 9px 6px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(88px, 22%) 1fr 90px;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0;
+      text-align: right;
+    }
+    .bar i {
+      display: block;
+      height: 13px;
+      border-radius: 3px;
+      background: #a8bccc;
+    }
+    .bar button {
+      text-align: left;
+      padding: 3px;
+      border: none;
+      font-size: 13px;
+    }
+    .notice {
+      background: #fff1d8;
+      color: #764209;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    output {
+      display: block;
+      min-height: 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .toolbar h1,
+    .toolbar h2 {
+      margin: 0 auto 0 0;
+    }
+    .files a {
+      display: block;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .files small {
+      float: right;
+    }
+    .raw {
+      background: #e8f6f3;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 1000px) {
+      main {
+        display: block;
+      }
+      aside {
+        position: static;
+      }
+      #history {
+        max-height: 175px;
+        margin-bottom: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+    }
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      header small {
+        display: none;
+      }
+      section {
+        padding: 12px;
+      }
+      nav button {
+        font-size: 13px;
+        padding: 8px;
+      }
+      .bar {
+        gap: 4px;
+      }
+    }
+  </style>
+  <header><b>OpenFold3</b> / Experiment history <small id="count"></small></header>
+  <main>
+    <aside>
+      <h2>History</h2>
+      <input
+        type="search"
+        id="query"
+        aria-label="Search experiments"
+        placeholder="Search method, crop, job…"
+      />
+      <div id="history"></div>
+    </aside>
+    <article>
+      <div class="toolbar">
+        <h1>Compare runs</h1>
+        <button id="swap">Swap A / B</button><button id="downloads">↓ Downloads</button>
+      </div>
+      <div class="grid" id="picks"></div>
+      <div id="summary"></div>
+      <nav id="tabs"></nav>
+      <div id="body"></div>
+    </article>
+  </main>
+  <script>
+    "use strict";
+    const { runs, legacy } = DASHBOARD_DATA;
+    const $ = (id) => document.getElementById(id),
+      esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const colors = ["#355ec4", "#008371"],
+      labels = {
+        native: "Native",
+        triton: "OF3 Triton",
+        cueq: "cuEq",
+        turboatt: "Turbo attention",
+        turbomul: "Turbo multiply",
+        turbo: "TurboPairFormer",
+      };
+    const layout = (r) => `${r.plan.nodes || 1}×${r.plan.per_node || 8} · ${r.plan.crop} tokens`;
+    const label = (r, a) =>
+      a === "candidate" ? r.name :
+      a === "turbo" && ["pair-norm", "pair-bf16", "pair-grad", "bias-copy", "bias-sdpa"].includes(r.plan?.experiment) ? "Hybrid attention" :
+      labels[a] || a;
+    const options = (pairs, x) =>
+      pairs
+        .map(
+          ([k, n]) =>
+            `<option value="${esc(k)}" ${String(k) === String(x) ? "selected" : ""}>${esc(n)}</option>`,
+        )
+        .join("");
+    const fmt = (n, d = 2) => (Number.isFinite(n) ? n.toFixed(d) : "—"),
+      sign = (n, d = 2) => (n > 0 ? "+" : "") + fmt(n, d);
+    /* TRAINING_JS */
+    const tabs = ["Performance", "Training", "Quality", "Infrastructure", "GPU traces", "Reproduce", "Downloads"];
+    let selected = [
+        [0, "native", 1],
+        [0, "candidate", 1],
+      ],
+      tab = 1,
+      metric = "seconds",
+      sensor = 0,
+      rank = 0,
+      step = 233,
+      zoom = 1,
+      offset = 0,
+      focus = [[], []];
+    function unpack([i, a, n]) {
+      const r = runs[i],
+        key = a + "-" + n,
+        t = r.timing[a][n - 1],
+        env = r.env[r.jobs[key]],
+        q = n === 1 ? r.quality : null;
+      return {
+        i,
+        a,
+        n,
+        r,
+        key,
+        t,
+        env,
+        q,
+        score: q?.selection[a],
+        infra: r.infra[key],
+        name: label(r, a),
+        trace: n === 1 ? r.traces[a] : null,
+      };
+    }
+    const sides = () => selected.map(unpack);
+    $("count").textContent =
+      `${runs.length} suites   /   ${runs.reduce((n, r) => n + Object.values(r.timing).flat().length, 0)} training runs   /   ${legacy.length} earlier jobs`;
+    function historyList() {
+      const q = $("query").value.toLowerCase().replaceAll("×", "x"),
+        match = (s) => q.split(/\s+/).every((k) => s.toLowerCase().replaceAll("×", "x").includes(k));
+      $("history").innerHTML =
+        runs
+          .map((r, i) =>
+            match(
+              [
+                r.path,
+                r.name,
+                layout(r),
+                r.cluster,
+                ...Object.values(r.jobs),
+                ...Object.keys(r.timing).flatMap((a) => [a, label(r, a)]),
+                r.plan.screen ? "screen" : "full",
+                r.plan.profiles ? "nsys trace" : "",
+              ].join(" "),
+            )
+              ? `<button data-run="${i}" class="${selected.some((s) => s[0] === i) ? "active" : ""}"><small>${esc(r.path)}</small><b>${esc(r.name)}</b> · ${r.plan.screen ? "Screen" : "Suite"}<br>${esc(layout(r))}${r.plan.profiles ? " · Trace" : ""}</button>`
+              : "",
+          )
+          .join("") +
+          legacy
+            .filter(([r]) => match(Object.values(r).join(" ")))
+            .map(
+              ([r, url]) =>
+                `<a href="${url}">${esc([r.id, r.backend, r.crop, r.mode, r.state].join(" · "))}</a>`,
+            )
+            .join("") || "No matching runs";
+    }
+    $("query").oninput = historyList;
+    $("history").onclick = (e) => {
+      let b = e.target.closest("button");
+      if (b) {
+        selected = [
+          [+b.dataset.run, "native", 1],
+          [+b.dataset.run, "candidate", 1],
+        ];
+        refresh();
+      }
+    };
+    $("swap").onclick = () => {
+      selected.reverse();
+      refresh();
+    };
+    $("downloads").onclick = () => {
+      tab = 6;
+      render();
+    };
+    function refresh() {
+      focus = [[], []];
+      rank = 0;
+      render();
+    }
+    function render() {
+      historyList();
+      const [A, B] = sides();
+      $("picks").innerHTML = [A, B]
+        .map(
+          (
+            { i, a, n, r, key },
+            j,
+          ) => `<section class="pick"><span class="tag ${j ? "b" : "a"}">${j ? "B" : "A"}</span><b>${esc(layout(r))}</b> <small>${esc(r.jobs[key] ? "Job " + r.jobs[key] : "")}</small>
+ <select aria-label="Suite ${j}" data-side="${j}">${options(
+   runs.map((x, k) => [k, x.path + " · " + x.name]),
+   i,
+ )}</select>
+ <select aria-label="Method ${j}" data-arm="${j}">${options(
+   Object.entries(r.timing).flatMap(([k, v]) =>
+     v.map((_, m) => [k + ":" + (m + 1), label(r, k) + " · Round " + (m + 1)]),
+   ),
+   a + ":" + n,
+ )}</select></section>`,
+        )
+        .join("");
+      const same = A.i === B.i && A.n === B.n,
+        issues = [];
+      for (const [k, v] of Object.entries({
+        crop: 384,
+        nodes: 1,
+        per_node: 8,
+        train_seed: 42,
+        reference: null,
+        turbo_runtime: null,
+        expandable: false,
+      })) {
+        if ((A.r.plan[k] ?? v) !== (B.r.plan[k] ?? v)) issues.push(k);
+      }
+      if (JSON.stringify(A.r.plan.seeds) !== JSON.stringify(B.r.plan.seeds)) issues.push("evaluation seeds");
+      for (const k of ["data", "runtime", "placement", "instrumentation"])
+        if (A.env && B.env && A.env.provenance[k] !== B.env.provenance[k]) issues.push(k);
+      const speed = (A.t.seconds / B.t.seconds - 1) * 100,
+        energy = (B.infra?.j_update / A.infra?.j_update - 1) * 100,
+        delta = B.score - A.score;
+      const card = (title, value, detail) =>
+        `<section><small>${title}</small><strong>${value}</strong><small>${detail}</small></section>`;
+      const flags = [];
+      if (same) {
+        if (speed < -2) flags.push("Throughput down over 2%");
+        if (B.t.peak > A.t.peak * 1.05) flags.push("Peak allocation up over 5%");
+        if (energy > 5) flags.push("Energy per update up over 5%");
+        if (delta < -0.005) flags.push("Selection down over 0.005");
+      }
+      const profile = (x) => x.trace && x.r.profiles[x.a][0],
+        p = profile(B);
+      if (same && p && profile(A)) {
+        const diff = ["idle", "solo", "launch", "sync", "wait"]
+          .map((k) => [k, p[k] - profile(A)[k]])
+          .sort((a, b) => b[1] - a[1])[0];
+        if (diff[1] > 100)
+          flags.push(
+            "Largest increase on replay rank 0 · " +
+              {
+                idle: "GPU idle",
+                solo: "NCCL alone",
+                launch: "host launch API",
+                sync: "synchronization",
+                wait: "input wait during GPU idle",
+              }[diff[0]] +
+              " +" +
+              fmt(diff[1], 0) +
+              " ms/update",
+          );
+      }
+      $("summary").innerHTML =
+        (!same
+          ? `<div class="notice">Unpaired comparison. ${issues.length ? "Differences include " + issues.join(", ") + ". " : ""}Use these values for context only.</div>`
+          : "") +
+        `<div class="cards">${card("Updates / second", same ? sign(speed) + "%" : fmt(1 / B.t.seconds, 4), same ? "B relative to A" : "B only") + card("Seconds / update", fmt(B.t.seconds, 3), "A  " + fmt(A.t.seconds, 3)) + card("Selection score", fmt(B.score, 5), "A  " + fmt(A.score, 5)) + card("GPU kJ / update", fmt(B.infra?.j_update / 1000), "A  " + fmt(A.infra?.j_update / 1000))}</div>` +
+        (flags.length ? '<div class="notice">' + flags.join(" · ") + "</div>" : "") +
+        `<small>${same ? "Matched round. Flags are screening thresholds, not significance tests. " : ""}${p ? `B replay, rank 0 · ${fmt(100 - p.busy, 1)}% idle · ${fmt(p.solo, 0)} ms NCCL alone per update.` : ""}</small>`;
+      $("tabs").innerHTML = tabs
+        .map((v, i) => `<button data-tab="${i}" class="${i === tab ? "active" : ""}">${v}</button>`)
+        .join("");
+      [performanceView, trainingView, qualityView, infrastructure, traces, reproduce, downloads][tab](A, B);
+    }
+    $("tabs").onclick = (e) => {
+      if (e.target.dataset.tab != null) {
+        tab = +e.target.dataset.tab;
+        render();
+      }
+    };
+    $("picks").onchange = (e) => {
+      const { side, arm } = e.target.dataset;
+      if (side != null) {
+        let i = +e.target.value,
+          a = selected[side][1];
+        selected[side] = [i, runs[i].timing[a] ? a : "native", 1];
+      } else {
+        let [a, n] = e.target.value.split(":");
+        selected[arm] = [selected[arm][0], a, +n];
+      }
+      refresh();
+    };
+    function table(rows) {
+      return `<div class="scroll"><table><thead><tr><th>Metric</th><th>A</th><th>B</th><th>B − A</th></tr></thead><tbody>${rows.map(([key, x, y, d = 2]) => `<tr><td>${esc(key)}</td><td>${fmt(x, d)}</td><td>${fmt(y, d)}</td><td>${sign(y - x, d)}</td></tr>`).join("")}</tbody></table></div>`;
+    }
+    function canvas(id, height) {
+      const c = $(id),
+        w = c.clientWidth,
+        d = window.devicePixelRatio || 1;
+      c.width = w * d;
+      c.height = height * d;
+      c.style.height = height + "px";
+      const ctx = c.getContext("2d");
+      ctx.scale(d, d);
+      ctx.font = "12px system-ui";
+      return [c, ctx, w];
+    }
+    function lines(data, digits = 3) {
+      const [c, g, w] = canvas("line", 200),
+        v = data.flat().filter(Number.isFinite);
+      if (!v.length) return;
+      const hi = Math.max(...v),
+        lo = Math.min(...v),
+        x = (i) => 54 + ((w - 70) * i) / 199,
+        y = (n) => 160 - (145 * (n - lo)) / (hi - lo || 1);
+      g.fillStyle = "#607383";
+      for (let j = 0; j <= 4; j++) {
+        let n = lo + ((hi - lo) * j) / 4;
+        g.fillText(fmt(n, 2), 0, y(n) + 4);
+        g.fillRect(54, y(n), w - 70, 0.3);
+      }
+      for (let i of [0, 49, 99, 149, 199]) g.fillText(i + 201, x(i) - 11, 185);
+      data.forEach((a, j) => {
+        g.strokeStyle = colors[j];
+        g.lineWidth = 1.7;
+        g.beginPath();
+        a.forEach((n, i) => {
+          if (Number.isFinite(n)) g.lineTo(x(i), y(n));
+          else g.moveTo(x(i), 160);
+        });
+        g.stroke();
+      });
+      c.onmousemove = (e) => {
+        let i = Math.max(0, Math.min(199, Math.round(((e.offsetX - 54) * 199) / (w - 70))));
+        $("point").textContent =
+          `Update ${201 + i}   ·   A  ${fmt(data[0][i], digits)}   ·   B  ${fmt(data[1][i], digits)}`;
+      };
+    }
+    function performanceView(A, B) {
+      const metrics = {
+        seconds: "Seconds / update ↓",
+        tokens: "Valid tokens / second ↑",
+        peak: "Peak allocation · GiB ↓",
+        first: "First update · s ↓",
+        warmup: "Warmup · s ↓",
+        total: "All updates · s ↓",
+      };
+      const a = Object.entries(B.r.timing).map(([k, v]) => [k, v[B.n - 1]?.[metric]]);
+      const max = Math.max(...a.map((x) => x[1] || 0), A.t[metric] || 0);
+      if (A.i !== B.i || A.n !== B.n) a.unshift(["", A.t[metric]]);
+      $("body").innerHTML =
+        `<section><div class="toolbar"><h2>All methods · B’s suite, round ${B.n}</h2><select id="metric">${options(Object.entries(metrics), metric)}</select></div>
+ <p class="muted">Select a method to set B. Training timing excludes the first 20 of 200 updates.</p>
+ ${a.map(([k, v]) => `<div class="bar"><button data-method="${esc(k)}" ${k ? "" : "disabled"}>${esc(k ? label(B.r, k) : "A · " + A.name)}</button><i style="width:${max && v ? (v / max) * 100 : 0}%;background:${k === B.a ? colors[1] : !k || (A.i === B.i && A.n === B.n && k === A.a) ? colors[0] : "#a8bccc"}"></i><b>${fmt(v, 3)}</b></div>`).join("")}</section>
+ <section><h2>Training loss</h2><canvas id="line"></canvas><output id="point">Hover over updates 201–400 for values.</output>
+ ${table([...Object.entries(metrics).map(([k, title]) => [title, A.t[k], B.t[k], 3]), ["Mean preclip gradient norm", A.t.grad_norm, B.t.grad_norm, 5], ["Max |loss Δ| vs own native", A.t.max_loss_delta, B.t.max_loss_delta, 6]])}</section>`;
+      $("metric").onchange = (e) => {
+        metric = e.target.value;
+        render();
+      };
+      document.querySelectorAll("[data-method]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            selected[1][1] = b.dataset.method;
+            refresh();
+          }),
+      );
+      lines([A.t.loss, B.t.loss], 6);
+    }
+    function seedExtension(r) {
+      const extra = r.seed_extension;
+      if (!extra) return "";
+      const control = esc(label(r, extra.backend)),
+        candidate = esc(r.name),
+        row = (name, x) =>
+          `<tr><th scope="row">${name}</th><td>${fmt(x.control, 6)}</td><td>${fmt(x.candidate, 6)}</td><td>${sign(x.delta, 6)}</td></tr>`;
+      return `<section data-seed-extension>
+ <h2>Five evaluation seeds · ${esc(r.path)}</h2>
+ <p>Seed 0 is the original screen. Seeds 1–4 reuse the same round-1 EMA checkpoints and ${extra.targets} targets. These scores measure variation across evaluation seeds for a single training run per method.</p>
+ <p>Weighted selection within this suite. Each Δ is ${candidate} minus ${control}, regardless of the A/B choices above.</p>
+ <div class="scroll"><table><thead><tr><th>Evaluation seed</th><th>${control}</th><th>${candidate}</th><th>Δ</th></tr></thead>
+ <tbody>${extra.per_seed.map((x) => row(x.seed, x)).join("")}</tbody>
+ <tfoot>${row("Arithmetic mean", extra.mean)}</tfoot></table></div>
+ <a href="${esc(extra.url)}" download>Download five-seed results (JSON)</a></section>`;
+    }
+    function qualityView(A, B) {
+      const keys = [...new Set([A, B].flatMap((x) => Object.keys(x.q?.metrics || {})))];
+      const rows = [
+        ["Selection score", A.score, B.score, 6],
+        ...keys.map((k) => [k, ...[A, B].map((x) => x.q?.metrics[k]?.arms[x.a]?.mean), 6]),
+      ];
+      $("body").innerHTML =
+        `<section><h2>Validation · round 1 only</h2><p>Four targets, ${A.r.plan.seeds.length} seed(s) for A and ${B.r.plan.seeds.length} for B. This small panel screens for changes. Missing values have no measurement for this round.</p>
+ <select id="quality">${options(
+   rows.map(([k], i) => [i, k]),
+   0,
+ )}</select><div id="scores"></div>${table(rows)}</section>` +
+        [...new Set([A.r, B.r])].map(seedExtension).join("");
+      $("quality").onchange = () => {
+        const [k, a, b] = rows[+$("quality").value],
+          max = Math.max(a || 0, b || 0) || 1;
+        $("scores").innerHTML = [A, B]
+          .map((x, j) => {
+            let v = j ? b : a,
+              m = x.q?.metrics[k],
+              ci = m?.arms[x.a]?.ci95;
+            return `<div class="bar"><b>${j ? "B" : "A"}</b><i style="background:${colors[j]};width:${v ? (100 * v) / max : 0}%"></i>${fmt(v, 6)}</div><small>${esc(m?.targets.join(", ") || "")} ${ci ? " · 95% interval for Δ vs own native [" + ci.map((n) => fmt(n, 5)).join(", ") + "]" : ""}</small>`;
+          })
+          .join("");
+      };
+      $("quality").onchange();
+    }
+    function powerSummary(A, B) {
+      const runs = [A, B];
+      if (!runs.some((x) => x.r.power?.[x.key])) return "";
+      const rows = runs.map((x, i) => {
+        const p = x.r.power?.[x.key],
+          arm = `<th scope="row">${i ? "B" : "A"} · ${esc(x.name)}</th>`;
+        if (!p) return `<tr>${arm}<td colspan="4">No power limit recorded</td></tr>`;
+        const limit = p.min_limit === p.max_limit ? p.min_limit : `${p.min_limit}–${p.max_limit}`,
+          percent = (x) => fmt(100 * x, 2) + "%";
+        return `<tr>${arm}<td>${limit} W</td><td>${percent(p.mean_fraction)}</td><td>${percent(p.p95_fraction)}</td>
+ <td>${p.full_near_limit} / ${p.samples} (${percent(p.full_near_limit / p.samples)})</td></tr>`;
+      });
+      return `<section data-power-summary><h2>H100 power · updates 221–400</h2>
+ <div class="scroll"><table><thead><tr><th>Run</th><th>Enforced limit</th><th>Mean / limit</th><th>P95 / limit</th><th>≥90% of limit and 100% GPU active</th></tr></thead>
+ <tbody>${rows.join("")}</tbody></table></div>
+ <small>Each NVML reading uses its own enforced limit. The last column counts readings meeting both thresholds out of all timed readings across all ranks. Sampling about every two seconds can miss peaks. GPU activity includes collective waits.</small></section>`;
+    }
+    function infrastructure(A, B) {
+      const stats = {
+        watts: "Power / GPU · W",
+        temp: "Temperature · °C",
+        gpu: "GPU active · %",
+        memory: "Memory active · %",
+        used_gib: "Used memory · GiB",
+        peak_temp: "Peak sampled temperature · °C",
+        j_update: "Board energy / update · J",
+        tokens_j: "Valid tokens / J",
+        gpu_spread: "GPU spread · pp",
+        sm_mhz: "SM clock · MHz",
+        mem_mhz: "Memory clock · MHz",
+        cpu: "Host CPU · %",
+        ram_gib: "Host RAM · GiB",
+        read_mib_s: "Read · MiB/s",
+        write_mib_s: "Write · MiB/s",
+      };
+      const data = [A, B].map((x) => x.r.series[x.key] || {}),
+        ranks = [...new Set(data.flatMap(Object.keys))];
+      $("body").innerHTML =
+        powerSummary(A, B) +
+        `<section><h2>Infrastructure</h2><p>Timed training averages. Memory activity measures the fraction of time spent reading or writing. Energy covers GPU boards only.</p>
+ ${
+   ranks.length
+     ? `<div class="toolbar"><select id="sensor">${options(
+         [...Object.values(stats).slice(0, 5), "Seconds"].map((k, i) => [i, k]),
+         sensor,
+       )}</select><select id="rank">${options(
+         ranks.map((n) => [n, "Rank " + n]),
+         rank,
+       )}</select></div><canvas id="line"></canvas><output id="point">Per-rank samples include warmup. Hover for values.</output>`
+     : '<p class="notice">No per-update telemetry was collected for these runs.</p>'
+ }
+ ${table(Object.entries(stats).map(([k, n]) => [n, A.infra?.[k], B.infra?.[k]]))}</section>`;
+      if (ranks.length) {
+        $("sensor").onchange = (e) => {
+          sensor = +e.target.value;
+          render();
+        };
+        $("rank").onchange = (e) => {
+          rank = +e.target.value;
+          render();
+        };
+        lines(data.map((d) => (d[$("rank").value] || []).map((row) => row[sensor])));
+      }
+    }
+    function timeline(j, w) {
+      const [c, g, width] = canvas("time" + j, 142),
+        bins = w.bins;
+      const size = Math.ceil(bins.length / zoom),
+        start = Math.floor(((bins.length - size) * offset) / 100),
+        dx = (width - 60) / size;
+      ["GPU", "Compute", "NCCL", "Memory", "CPU wait"].forEach((name, l) => {
+        g.fillStyle = "#4c6270";
+        g.fillText(name, 0, 16 + l * 24);
+        for (let i = 0; i < size; i++) {
+          g.fillStyle = ["#294467", "#16857e", "#dc8133", "#785abe", "#c54e64"][l];
+          let h = (bins[start + i][l] / 1e7) * 20;
+          g.fillRect(58 + i * dx, l * 24 + 21 - h, dx + 0.1, h);
+        }
+      });
+      g.fillStyle = "#526879";
+      g.fillText(start * 10 + " ms", 58, 137);
+      g.fillText(fmt(Math.min(w.wall / 1e6, (start + size) * 10), 0) + " ms", width - 56, 137);
+      c.onmousemove = (e) => {
+        let i = start + Math.floor((e.offsetX - 58) / dx),
+          b = bins[i];
+        if (!b) return;
+        const hit = w.launch.find((row) => row[0] === i);
+        $("tip" + j).textContent =
+          `${i * 10} ms · GPU ${fmt(b[0] / 1e6)} ms · NCCL ${fmt(b[2] / 1e6)} ms` +
+          (hit
+            ? ` · Longest linked launch starting here: ${w.stacks[hit[1]][0].at(-1)} (${fmt(hit[4] / 1000, 1)} μs)`
+            : "");
+      };
+    }
+    function flame(j, w) {
+      let rows = w.stacks.filter(([path]) => focus[j].every((s, i) => path[i] === s));
+      const sum = (rows) => rows.reduce((s, [, v]) => s + v, 0),
+        total = sum(rows);
+      const h = 24 * (1 + Math.max(...rows.map(([p]) => p.length)) - focus[j].length),
+        [c, g, width] = canvas("flame" + j, h),
+        hits = [];
+      function draw(rows, p, x, y, span) {
+        if (span < 0.5) return;
+        let name = p.at(-1) || "All work",
+          v = sum(rows);
+        hits.push([x, y, span, p, v]);
+        g.fillStyle = ["#205469", "#198776", "#69b3a0", "#ebad58", "#e88559", "#cd6354"][p.length % 6];
+        g.fillRect(x, y, Math.max(0.4, span - 0.8), 22);
+        if (span > 24) {
+          g.fillStyle = [0, 1, 5].includes(p.length % 6) ? "white" : "#152c36";
+          g.save();
+          g.beginPath();
+          g.rect(x, y, span - 2, 22);
+          g.clip();
+          g.fillText(name, x + 4, y + 15);
+          g.restore();
+        }
+        let groups = new Map();
+        for (let r of rows) {
+          let k = r[0][p.length];
+          if (!k) continue;
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k).push(r);
+        }
+        for (let [k, sub] of groups) {
+          let len = (sum(sub) / total) * width;
+          draw(sub, [...p, k], x, y - 24, len);
+          x += len;
+        }
+      }
+      draw(rows, focus[j], 0, h - 24, width);
+      const hit = (e) =>
+        hits.find(([x, y, w]) => e.offsetX >= x && e.offsetX < x + w && e.offsetY >= y && e.offsetY < y + 23);
+      c.onmousemove = (e) => {
+        let r = hit(e);
+        if (r)
+          $("node" + j).textContent =
+            `${r[3].join(" › ") || "All work"} · ${fmt(r[4] / 1e6)} ms · ${fmt((100 * r[4]) / total, 1)}% of view`;
+      };
+      c.onclick = (e) => {
+        let r = hit(e);
+        if (r) {
+          focus[j] = r[3];
+          render();
+        }
+      };
+    }
+    function traces(A, B) {
+      const both = [A, B],
+        ranks = [...new Set(both.flatMap((x) => x.trace?.map((t) => t.rank) || []))];
+      if (!ranks.includes(rank)) rank = 0;
+      const ids = both.map((x) => x.trace?.findIndex((t) => t.rank === rank)),
+        p = both.map((x, i) => x.r.profiles[x.a]?.[ids[i]]);
+      const windows = both.map((x, j) => x.trace?.[ids[j]]?.steps[step]);
+      const stats = {
+        wall: "Wall · ms",
+        busy: "GPU active · %",
+        idle: "Idle · ms",
+        solo: "NCCL alone · ms",
+        wait: "Input wait during GPU idle · ms",
+        sync: "Sync API · ms",
+        launch: "Launch API · ms",
+        calls: "Calls",
+      };
+      const top = (w) => {
+        const grouped = new Map();
+        for (let [path, v] of w.stacks) {
+          let k = path.at(-1);
+          grouped.set(k, (grouped.get(k) || 0) + v);
+        }
+        return [...grouped]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([k, v]) => `<div>${esc(k)} · ${fmt(v / 1e6)} ms</div>`)
+          .join("");
+      };
+      $("body").innerHTML = `<section><h2>Nsight Systems · separate round 1 replays</h2>
+ <p>One sampled rank per node. Each lane shows active time in 10 ms bins. GPU work can overlap. Flame width sums duration by NVTX path and kernel. Click a frame to zoom.</p>
+ ${
+   ranks.length
+     ? `<div class="toolbar"><select id="rank">${options(
+         ranks.map((n) => [n, "Rank " + n]),
+         rank,
+       )}</select><select id="step">${options(
+         [233, 234, 235, 236, 237].map((n) => [n, "Update " + n]),
+         step,
+       )}</select><select id="zoom">${options(
+         [1, 2, 5, 10, 25, 50].map((n) => [n, n + "×"]),
+         zoom,
+       )}</select><label>Pan <input type="range" id="pan" value="${offset}" ${zoom === 1 ? "disabled" : ""}></label></div>`
+     : '<div class="notice">No profile for either selection. Choose round 1 of a traced native or candidate run.</div>'
+ }</section>
+ <div class="grid">${windows.map((w, j) => `<section><h2>${j ? "B" : "A"} · ${esc(both[j].name)}</h2>${w ? `<canvas id="time${j}"></canvas><output id="tip${j}">Hover for launch samples.</output><div class="toolbar"><h3>GPU work</h3><button data-reset="${j}">Reset zoom</button></div><canvas id="flame${j}"></canvas><output id="node${j}">Hover for attribution.</output><h3>Largest contributors</h3>${top(w)}` : "No saved timeline for this rank and round."}${rawLinks(both[j], rank)}</section>`).join("")}</div>
+ ${ranks.length ? `<section style="margin-top:14px"><h2>Mean per update · 233–237</h2>${table(Object.entries(stats).map(([k, n]) => [n, p[0]?.[k], p[1]?.[k]]))}</section>` : ""}`;
+      if (!ranks.length) return;
+      $("rank").onchange = (e) => {
+        rank = +e.target.value;
+        focus = [[], []];
+        render();
+      };
+      $("step").onchange = (e) => {
+        step = +e.target.value;
+        focus = [[], []];
+        render();
+      };
+      $("zoom").onchange = (e) => {
+        zoom = +e.target.value;
+        render();
+      };
+      $("pan").oninput = (e) => {
+        offset = +e.target.value;
+        windows.forEach((w, j) => {
+          if (w) timeline(j, w);
+        });
+      };
+      document.querySelectorAll("[data-reset]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            focus[b.dataset.reset] = [];
+            render();
+          }),
+      );
+      windows.forEach((w, j) => {
+        if (w) {
+          timeline(j, w);
+          flame(j, w);
+        }
+      });
+    }
+    function links(r, filter) {
+      return Object.entries(r.files)
+        .filter(([k]) => filter(k))
+        .map(
+          ([k, [url, size]]) =>
+            `<a download href="${url}"><small>${size > 1e6 ? fmt(size / 1e6, 1) + " MB" : Math.ceil(size / 1000) + " KB"}</small>↓ ${esc(k)}</a>`,
+        )
+        .join("");
+    }
+    function rawLinks(x, n) {
+      if (!x.trace?.some((t) => n == null || t.rank === n)) return "";
+      const urls = links(
+        x.r,
+        (k) => k.startsWith("raw/" + x.a + "-rank-" + (n == null ? "" : n + ".")) && !k.endsWith("sha256"),
+      );
+      return `<div class="raw files"><b>Nsight Systems · ${esc(x.name)}</b>${urls || "<p>Raw files are stored separately. See Downloads for the retrieval command.</p>"}</div>`;
+    }
+    function reproduce(A, B) {
+      $("body").innerHTML =
+        `<section>Use a clean checkout of the reference revision with the experiment harness. Review the patch for file mode changes in older runs and apply it with <code>git apply -p3 candidate.patch</code> if applicable. Set private OF3_HOST, OF3_STAGE and, for two nodes, WORKERS. Commands are reconstructed from saved plans using the current runner. Older captures may lack environment receipts.</section>
+ <div class="grid">${[A, B]
+   .map(
+     (
+       { r, t, env, key, name },
+       j,
+     ) => `<section class="files"><h2>${j ? "B" : "A"} · ${esc(name)}</h2><p>Reference <code>${esc(r.plan.reference)}</code></p>
+ ${links(r, (k) => k.includes(".patch") || k === "plan.json")}<pre>${esc(r.command)}</pre>
+ <h3>Training checkpoint · SHA-256</h3><code>${esc(t.checkpoint)}</code><h3>Environment · job ${esc(r.jobs[key] || "unrecorded")}</h3><pre>${esc(JSON.stringify(env || "No saved receipt", null, 2))}</pre>
+ <details><summary>Configuration and source hashes</summary><pre>${esc(JSON.stringify(r.plan, null, 2))}</pre></details></section>`,
+   )
+   .join("")}</div>`;
+    }
+    function downloads(A, B) {
+      $("body").innerHTML =
+        `<section><h2>Download artifacts</h2>Raw reports may include private paths and environment details. Open .nsys-rep in Nsight Systems or query the SQLite export. These local files remain separate from the portable report.</section>
+ <div class="grid">${[...new Set([A.r, B.r])]
+   .map(
+     (r) => `<section class="files"><h2>${esc(r.path)}</h2>
+ ${
+   Object.keys(r.traces)
+     .map((a) => rawLinks(unpack([runs.indexOf(r), a, 1])))
+     .join("") || "<p>No raw profiles recorded for this suite.</p>"
+ }
+ ${r.cluster && Object.keys(r.traces).length ? `<details><summary>Retrieve or verify private files over SSH</summary>From the repository root with OF3_HOST and OF3_STAGE set, fetch into a fresh directory.<pre>python3 scripts/openbind/profiling/collect.py --raw --fetch ${esc(r.cluster)} results/${esc(r.cluster)}</pre></details>` : ""}
+ <p><a href="${r.files["comparison.html"][0]}">Open standalone report ↗</a></p>
+ ${links(r, (k) => !k.includes("/"))}
+ ${["raw", "observations", "views", "submission", "quality", "baseline", "candidate"]
+   .map((s) => {
+     let list = links(r, (k) => k.startsWith(s + "/") && (s !== "raw" || k.endsWith("sha256")));
+     return list
+       ? `<details><summary>${s === "raw" ? "SHA-256 checksums" : s}</summary>${list}</details>`
+       : "";
+   })
+   .join("")}</section>`,
+   )
+   .join("")}</div>`;
+    }
+    let timer;
+    window.onresize = () => {
+      clearTimeout(timer);
+      timer = setTimeout(render, 150);
+    };
+    render();
+  </script>
+</html>

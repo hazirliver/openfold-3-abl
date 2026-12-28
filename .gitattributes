@@ -1,2 +1,13 @@
 # SCM syntax highlighting & preventing 3-way merges
 pixi.lock merge=binary linguist-language=YAML linguist-generated=true
+
+# Keep generated H100 measurements and dashboard data out of source language totals.
+docs/research/profiling/**/observations/** linguist-generated=true
+docs/research/profiling/**/*.json linguist-generated=true
+docs/research/profiling/**/*.csv -text whitespace=cr-at-eol linguist-generated=true
+docs/research/profiling/**/*.html linguist-generated=true
+docs/research/profiling/**/*.svg linguist-generated=true
+
+# Unified diffs use a single space for blank context lines. Preserve their exact bytes.
+docs/research/profiling/**/*.patch -text whitespace=-blank-at-eol,-blank-at-eof
+scripts/openbind/profiling/*.patch -text whitespace=-blank-at-eol,-blank-at-eof

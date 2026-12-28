@@ -9,10 +9,13 @@ gradients and throughput are outside the scope of this check.
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
-RANKS, UPDATES = 8, 200
+RANKS, UPDATES = int(os.environ.get("OF3_AUDIT_RANKS", 8)), 200
+if RANKS not in (8, 16):
+    raise ValueError("Unsupported audit size")
 FIELDS = (
     "pdb_id",
     "preferred_chain_or_interface",
@@ -127,6 +130,34 @@ def compare(ranks, run, epoch):
     return {"run": run.name, "epoch": epoch, "matched_samples": UPDATES * RANKS}
 
 
+def preflight(parent, ranks, crop, seed):
+    verified = json.loads((parent / "verified.json").read_bytes())
+    summary = json.loads((parent / "summary.json").read_bytes())
+    require(
+        verified["global_step"] == 200
+        and verified["next_epoch"] == 1
+        and re.fullmatch("[a-f0-9]{64}", verified["sha256"]),
+        "Invalid parent checkpoint receipt",
+    )
+    require(
+        summary["complete"]
+        and summary["finite"]
+        and summary["world_size"] == RANKS
+        and summary["start_step"] == 0
+        and summary["end_step"] == summary["updates"] == 200,
+        "Invalid parent dimensions",
+    )
+    # The staged pilot writes an integer data_seed on its own line.
+    seeds = re.findall(
+        r"^ *data_seed: *(\d+) *$", (parent / "runner.yaml").read_text(), re.MULTILINE
+    )
+    require(seeds == [str(seed)], "Parent data seed mismatch")
+    require(
+        all(row["tokens"] == crop for rank in ranks for row in rank),
+        "Audit crop mismatch",
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit", type=Path)
@@ -139,11 +170,22 @@ def main():
         default=[],
         help="Run directory for steps 201–400, repeatable",
     )
+    parser.add_argument(
+        "--preflight",
+        type=Path,
+        help="Check parent receipts and audit shape before staging",
+    )
+    parser.add_argument("--crop", type=int)
+    parser.add_argument("--seed", type=int)
     args = parser.parse_args()
     if args.compare and args.epochs != 2:
         parser.error("--compare requires both CPU epochs")
     try:
         ranks, summary = load_audit(args.audit, args.epochs)
+        if args.preflight:
+            require(args.epochs == 2, "Incomplete audit")
+            preflight(args.preflight, ranks, args.crop, args.seed)
+            return
         matches = [compare(ranks, args.parent, 0)] if args.parent else []
         matches.extend(compare(ranks, run, 1) for run in args.compare)
     except (ValueError, KeyError, TypeError, OSError) as error:

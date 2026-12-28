@@ -1,0 +1,246 @@
+"""Verify two compiled 768 receiver runs after the 9530 upstream control.
+
+From the private pair root, run PYTHONPATH=candidate/src python3 -BS -
+ORIGINAL_JOB DIRECT_JOB with this file on stdin. Only the two new runs
+contribute to the timing comparison.
+"""
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+if __package__ or __name__ == "__main__":
+    from scripts.openbind.profiling import graph_depth as graph
+    from scripts.openbind.profiling import rerun
+else:
+    import graph_depth as graph
+    import rerun
+
+require = graph.require
+read = graph.read
+KEYS = ("candidate-head-original", "candidate-head-direct")
+ENTRY = "stack_head_pair_rank.py"
+RANK = "1deadc2e65460f785545891b80e2bd93d78875fb5475a2f902706b6889854c99"
+SMOKE = "profiling/repeat-zaYMdEZB"
+# Canonical JSON for the forty rank-major proofs of head-projection-768-joint.json.
+PROOF = "f15f710d6bf677e9c1c764d8d439a0a2b4df4d88873034f2b7fc18f751038f0d"
+
+
+def fields():
+    return dict(
+        case="stack-head-pair",
+        jobs=[["candidate", key, "off"] for key in KEYS],
+        head_rank_sha256=RANK,
+        head_smoke_job=9530,
+        **{
+            key + "_sha256": value[1] for key, value in rerun.head_helpers(True).items()
+        },
+    )
+
+
+def validate_plan(plan):
+    expected = fields()
+    require(
+        type(plan) is dict
+        and "receiver_loop" not in plan
+        and all(
+            type(plan.get(k)) is type(v) and plan[k] == v for k, v in expected.items()
+        ),
+        "Wrong projection roles, source or smoke",
+    )
+    common = {k: v for k, v in plan.items() if k not in expected}
+    common.update(
+        case="receiver-pair",
+        jobs=[
+            ["candidate", key, "off"] for key in ("candidate-sync", "candidate-receive")
+        ],
+    )
+    rerun.validate_receiver_pair(common)
+
+
+def stage(root, plan):
+    """Validate the complete snapshots, including the shared candidate tree."""
+    validate_plan(plan)
+    root = Path(root)
+    graph.sources(root, plan)
+    src = root / "candidate/src"
+    tools = src / "scripts/openbind/profiling"
+    delta = root / "candidate.patch"
+    rerun.head_files(tools, True)
+    require(
+        not delta.is_symlink()
+        and rerun.sha(delta) == rerun.STACK_PLACEMENT_PATCH
+        and rerun.sha(src / rerun.EXPERIMENTS["stack-compile"]) == rerun.CHUNK_SOURCE
+        and rerun.sha(tools.parent / "dispatch.py") == rerun.STACK_HOOKS
+        and rerun.sha(tools / "compile_chunk.py") == rerun.CHUNK_SHA256
+        and rerun.sha(tools / "queue_thread.py") == rerun.RECEIVER_SHA256
+        and rerun.sha(tools / "receive_rank.py") == rerun.RECEIVE_RANK_SHA256
+        and rerun.sha(tools / ENTRY) == RANK
+        and all(
+            (tools / name).is_file()
+            for name in (
+                "stack_head_pair.py",
+                "stack_index_pair.py",
+                "receiver_pair.py",
+            )
+        )
+        and not any(
+            (tools / name).exists()
+            for name in (
+                "gate_rank.py",
+                "bmm_rank.py",
+                "stack_index_pair_rank.py",
+                "stack_optimizer_pair_rank.py",
+                "residual_fast.py",
+                "kernel_window.py",
+                "phase_clock.py",
+            )
+        ),
+        "Changed compiled snapshot or projection helpers",
+    )
+
+
+def _smoke(stage_dir):
+    # Use the current staged validators and the old stage's own manifests.
+    # Never import the old campaign's runner into the timing process.
+    from scripts.openbind.profiling import compare_runs, suite
+
+    root = Path(stage_dir) / SMOKE
+    plan = read(root / "plan.json")
+    rerun.validate_head(plan)
+    graph.sources(root, plan)
+    folder = compare_runs.attempt(root, "candidate", "candidate-smoke")
+    run = root / "candidate/runs/compare-turbo-768-9530"
+    require(
+        plan.get("head_joint_sha256") == rerun.HEAD_JOINT["head_joint"][1]
+        and rerun.sha(root / "candidate.patch") == rerun.STACK_PLACEMENT_PATCH
+        and (root / "submission/ids").read_text().splitlines()
+        == ["candidate candidate-smoke 9530"]
+        and re.fullmatch(r"turbo-768-markers\.[a-zA-Z0-9]+", folder.name)
+        and not folder.is_symlink()
+        and compare_runs.run_path(folder) == run == run.resolve()
+        and run.is_dir()
+        and (folder / "partial-verified").is_file()
+        and (folder / "id").read_text().strip() == "9530"
+        and (folder / "config").read_text().split()
+        == ["turbo", "768", "markers", "202", "204", "205", "0"]
+        and read(folder / "prefix.json")
+        == dict(first=201, last=205, ranks=8, matched=40),
+        "Unverified upstream control",
+    )
+    rows = suite.head_proofs(plan, folder)
+    payload = json.dumps(rows, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    require(
+        len(rows) == 40
+        and all(row["direct"] == row["head_major"] // 3 for row in rows)
+        and hashlib.sha256(payload.encode()).hexdigest() == PROOF,
+        "Missing, ineligible or changed 9530 proofs",
+    )
+
+
+def preflight(root, stage_dir):
+    root = Path(root)
+    plan = read(root / "plan.json")
+    stage(root, plan)
+    _smoke(Path(stage_dir).resolve())
+    return plan
+
+
+def coverage(folder, mode):
+    """Verify all 1,600 rank-updates, returning numeric branch totals."""
+    from scripts.openbind.profiling import stack_head_pair_rank as worker
+
+    folder = Path(folder)
+    paths = [folder / f"rank-{rank}/head-counts.json" for rank in range(8)]
+    require(
+        not folder.is_symlink()
+        and sorted(folder.glob("rank-*/head-*.json")) == paths
+        and all(
+            p.is_file() and not p.is_symlink() and not p.parent.is_symlink()
+            for p in paths
+        )
+        and not any(folder.glob("rank-*/*-checks.json"))
+        and not any(folder.glob("rank-*/prefix"))
+        and not (folder / "prefix.json").exists(),
+        "Incorrect projection timing receipts",
+    )
+    ranks = [worker.validate(read(p), rank, mode) for rank, p in enumerate(paths)]
+    return dict(
+        ranks=len(ranks),
+        updates=200,
+        rank_updates=sum(r["updates"] for r in ranks),
+        **{k: sum(r[k] for r in ranks) for k in ranks[0] if k != "updates"},
+    )
+
+
+def _arm(root, plan, key, job, reference, identity):
+    from scripts.openbind.profiling import compare_runs, receiver_pair, stack_index_pair
+
+    result, data, host = receiver_pair.arm(root, plan, key, job, reference, identity)
+    folder = compare_runs.attempt(root, "candidate", key)
+    script = folder / "job"
+    require(
+        not script.is_symlink()
+        and script.read_text().count(f"exec python scripts/openbind/profiling/{ENTRY}")
+        == 1
+        and rerun.sha(folder / "tools" / ENTRY) == RANK
+        and result["receiver"]["warmup"]["deliveries"] == 160
+        and result["receiver"]["timed"]["deliveries"] == 1440,
+        "Unmatched receiver or timing entry point",
+    )
+    result["coverage"] = coverage(folder, key.removeprefix("candidate-head-"))
+    for rank in range(8):
+        rows = read(folder / f"rank-{rank}/head-counts.json")
+        require(
+            [row["proof"]["recycles"] for row in rows]
+            == [batch[rank]["recycles"] for batch in data[1].values()],
+            "Projection counts do not match the ordered draws",
+        )
+    return result, data, host, stack_index_pair._replay(compare_runs.run_path(folder))
+
+
+def extract(root, original_job, direct_job):
+    from scripts.openbind.profiling import stack_index_pair, stack_placement
+
+    root = Path(root).resolve()
+    jobs = original_job, direct_job
+    require(
+        all(type(n) is int for n in jobs)
+        and 9530 < original_job < direct_job
+        and (root / "submission/ids").read_text().splitlines()
+        == [f"candidate {key} {job}" for key, job in zip(KEYS, jobs, strict=True)]
+        and not (root / "submission/profiles").exists(),
+        "Expected original then direct timing jobs",
+    )
+    stage_dir = root.parents[1]
+    plan = preflight(root, stage_dir)
+    archive = stage_dir / rerun.PHASE_PROBE_REFERENCE
+    _, reference, identity = stack_placement.arm(
+        archive.parents[2], stack_placement.REFERENCE
+    )
+    arms = [
+        _arm(root, plan, key, job, reference, identity)
+        for key, job in zip(KEYS, jobs, strict=True)
+    ]
+    return dict(
+        reference_job=stack_placement.REFERENCE,
+        smoke_job=9530,
+        depth=8,
+        crop=768,
+        world_size=8,
+        updates=200,
+        timed_updates=180,
+        original=arms[0][0],
+        direct=arms[1][0],
+        comparison=stack_index_pair._comparison(*arms),
+    )
+
+
+if __name__ == "__main__":
+    try:
+        a, b = map(int, sys.argv[1:])
+        print(json.dumps(extract(Path.cwd(), a, b), allow_nan=False))
+    except Exception:
+        sys.exit("Projection layouts pair verification failed")

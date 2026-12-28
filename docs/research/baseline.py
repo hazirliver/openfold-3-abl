@@ -10,11 +10,13 @@ from pathlib import Path
 import yaml
 
 
-def make_config(base, stage, checkpoint, output, backend, crop, seed, precision):
+def make_config(
+    base, stage, checkpoint, output, backend, crop, seed, precision, nodes=1, per_node=8
+):
     """Use the generated subset YAML only for its data settings and paths."""
     if set(base["dataset_configs"]["train"]) != {"weighted-pdb"}:
         raise ValueError("Expected the generated PDB subset YAML")
-    devices = 1 if stage == "smoke" else 8
+    devices = 1 if stage == "smoke" else per_node
     updates = 200 if stage in {"parent", "compare"} else 5
     resume = stage in {"replay", "compare"}
     datasets = deepcopy(base["dataset_configs"])
@@ -46,12 +48,12 @@ def make_config(base, stage, checkpoint, output, backend, crop, seed, precision)
             "num_workers": 0 if devices == 1 else 1,
             "num_workers_validation": 0,
             "persistent_workers": False,
-            "epoch_len": devices * updates,
+            "epoch_len": nodes * devices * updates,
         },
         "logging_config": {"log_lr": False, "wandb_config": None},
         "pl_trainer_args": {
             "devices": devices,
-            "num_nodes": 1,
+            "num_nodes": nodes,
             "cluster_environment": "slurm",
             "precision": "bf16-mixed",
             "accumulate_grad_batches": 1,
@@ -109,11 +111,15 @@ def main():
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("run_dir", type=Path, help="New directory for YAML and output")
     parser.add_argument(
-        "--backend", choices=["native", "cueq", "triton", "ds"], default="cueq"
+        "--backend",
+        choices=["native", "cueq", "triton", "ds", "turboatt", "turbomul", "turbo"],
+        default="cueq",
     )
     parser.add_argument("--crop", type=int, choices=[384, 640, 768], default=384)
     parser.add_argument("--precision", choices=["highest", "high"], default="high")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--nodes", type=int, default=1, choices=(1, 2))
+    parser.add_argument("--per-node", type=int, default=8, choices=(1, 4, 8))
     args = parser.parse_args()
     checkpoint = args.checkpoint.resolve(strict=True)
     if not checkpoint.is_file():
@@ -138,6 +144,8 @@ def main():
         args.crop,
         args.seed,
         args.precision,
+        args.nodes,
+        args.per_node,
     )
     # Run on the staging host inside the OF3 environment, once before srun.
     from openfold3.entry_points.experiment_runner import TrainingExperimentRunner

@@ -1,0 +1,117 @@
+--- a/zip_worker.py
++++ b/zip_worker.py
+@@ -35,12 +35,20 @@
+         and attempt.parent == campaign
+         and not attempt.is_symlink()
+         and re.fullmatch(r"cueq-384-off\.[A-Za-z0-9]{8}", attempt.name)
+-        and re.fullmatch(r"clean-[123]", key)
++        and key == "clean-1"
+         and re.fullmatch(r"[1-9][0-9]*", job)
+         and path == campaign / "runs" / f"compare-cueq-384-{job}" / "runner.yaml"
+-        and rank == int(env["SLURM_LOCALID"]) in zip_replay.RANKS
+-        and env["SLURM_NTASKS"] == "8"
+-        and env["SLURM_JOB_NUM_NODES"] == "1"
++        and range(16) == zip_replay.RANKS
++        and rank in zip_replay.RANKS
++        and divmod(rank, 8) == (int(env["SLURM_NODEID"]), int(env["SLURM_LOCALID"]))
++        and env["SLURM_NTASKS"] == "16"
++        and env["SLURM_JOB_NUM_NODES"] == "2"
++        and env["OF3_NODES"] == "2"
++        and env["OF3_PER_NODE"] == "8"
++        and env["OF3_AUDIT_RANKS"] == "16"
++        and env["PARENT"] == "parent-native-384-8433"
++        and env["AUDIT_384"] == "audit-8431"
++        and Path(env["OF3_OBSERVE"]) == root / "observations" / f"{side}-{key}"
+         and env["OF3_TRIANGLE_BACKEND"] == "cueq"
+         and env["OF3_SHARED_GRAPH_LOOP"] == "1"
+         and env["OF3_TRAIN_SEED"] == "42"
+@@ -58,11 +66,25 @@
+         and plan.get("case") == "S01"
+         and plan.get("backend") == "cueq"
+         and plan.get("crop") == 384
+-        and plan.get("nodes") == 1
++        and plan.get("zip16_pair") is True
++        and plan.get("parent_job") == 8433
++        and plan.get("audit_job") == 8431
++        and plan.get("nodes") == 2
+         and plan.get("per_node") == 8
+         and plan.get("train_seed") == 42
+         and plan.get("turbo_runtime") == 8399
+-        and plan["jobs"].count([side, key, "off"]) == 1
++        and plan["jobs"]
++        == [["baseline", "clean-1", "off"], ["candidate", "clean-1", "off"]]
++        and not (
++            plan.keys()
++            & {
++                "index_pair_384",
++                "norm_pair_384",
++                "receiver_pair_384",
++                "stack16",
++                "profiles",
++            }
++        )
+         and ledger
+         and ledger[-1] == str(attempt)
+         and (attempt / "config").read_text().split()
+@@ -96,14 +118,18 @@
+         _require(
+             not started
+             and data.global_rank == rank
+-            and data.world_size == 8
++            and data.world_size == 16
+             and data.data_seed == 42
+-            and data.epoch_len == 1600
++            and data.epoch_len == 3200
+         )
+         loader = original(data)
+         _require(
+             loader.num_workers == loader.batch_size == 1
+             and loader.prefetch_factor == 12
++            and loader.sampler.rank == rank
++            and loader.sampler.num_replicas == 16
++            and loader.sampler.epoch_len == 3200
++            and loader.sampler.seed == 42
+             and not loader.persistent_workers
+             and loader.in_order
+             and loader.multiprocessing_context.get_start_method() == "forkserver"
+--- a/zip_replay.py
++++ b/zip_replay.py
+@@ -11,7 +11,7 @@
+ from pathlib import Path
+ from time import perf_counter_ns, process_time_ns
+ 
+-RANKS = range(8)
++RANKS = range(16)
+ FIELDS = {
+     f"{arm}_{field}"
+     for arm in ("native", "fallback")
+@@ -30,7 +30,8 @@
+         worker_id == 0
+         and rank in RANKS
+         and side in ("baseline", "candidate")
+-        and stop in (44, 200)
++        and stop == 200
++        and rss_folder is not None
+     )
+     original(worker_id)
+     if rss_folder is None:
+@@ -86,7 +87,7 @@
+ 
+ 
+ def summarize(folder, stop, *, candidate_folder=None):
+-    require(stop in (44, 200))
++    require(stop == 200 and candidate_folder is not None)
+     points = sorted({20, 44, stop})
+     sides = ("baseline", "candidate")
+     folders = dict.fromkeys(sides, Path(folder))
+@@ -151,8 +152,10 @@
+                         for r in selected
+                     )
+                 )
++            volume = sorted(k for k in FIELDS if not k.endswith("_ns"))
+             windows.setdefault(f"{201 + lo}_{200 + hi}", {})[side] = dict(
+                 total=total,
++                volume_by_rank=[{k: r[k] for k in volume} for r in selected],
+                 elapsed_s_by_rank=[r["elapsed_ns"] / 1e9 for r in selected],
+                 cpu_s_by_rank=[r["cpu_ns"] / 1e9 for r in selected],
+             )

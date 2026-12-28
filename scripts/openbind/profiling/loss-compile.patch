@@ -1,0 +1,24 @@
+--- a/openfold3/core/loss/diffusion.py
++++ b/openfold3/core/loss/diffusion.py
+@@ -535,6 +535,12 @@
+     return 1 - lddt
+ 
+ 
++def _compiled_lddt_chunk(x, *, reference, eps):
++    from scripts.openbind.profiling.compile_chunk import dispatch
++
++    return dispatch(_reused_lddt_chunk, x, reference=reference, eps=eps)
++
++
+ def run_low_mem_loss_fn(
+     loss_fn: Callable, x: torch.Tensor, kwargs: dict, chunk_size: int
+ ) -> torch.Tensor:
+@@ -561,7 +567,7 @@
+         # Keep predictions, per-sample scores and all gradients checkpointed.
+         reference = _prepare_lddt_reuse(x[:, :chunk_size], **kwargs)
+         loss_fn_partial = partial(
+-            _reused_lddt_chunk, reference=reference, eps=kwargs["eps"]
++            _compiled_lddt_chunk, reference=reference, eps=kwargs["eps"]
+         )
+     else:
+         loss_fn_partial = partial(loss_fn, **kwargs)

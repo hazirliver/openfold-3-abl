@@ -1,0 +1,203 @@
+--- a/openfold3/core/utils/permutation_alignment.py
++++ b/openfold3/core/utils/permutation_alignment.py
+@@ -1003,6 +1003,67 @@
+     )
+ 
+     return transformation
++
++
++def _split_ordered_groups(feats, ids):
++    """Use read-only contiguous groups only inside final index construction."""
++    if ids.ndim != 1 or not ids.numel() or ids.dtype not in (torch.int32, torch.int64):
++        return split_feats_by_id(feats, ids)
++    unique, counts = torch.unique_consecutive(ids, return_counts=True)
++    # The stock split sorts keys. A repeated non-adjacent key or a decrease
++    # needs the original boolean indexing to preserve group and element order.
++    keys = unique.tolist()
++    if any(a >= b for a, b in zip(keys, keys[1:], strict=False)):
++        return split_feats_by_id(feats, ids)
++    sizes = counts.tolist()
++
++    def parts(value):
++        return list(value.contiguous().split(sizes, dim=0))
++
++    if isinstance(feats, torch.Tensor):
++        return parts(feats), unique
++    return [parts(value) for value in feats], unique
++
++
++def _checked_index_batch(keys, choices, targets):
++    """Prove every table is in bounds before any gather in this group.
++
++    A single row must be the complete identity to use the target directly.
++    Otherwise leave the original checks and indexing operations in charge.
++    """
++    if not keys or len(keys) != len(targets) or type(choices) is not dict:
++        return False
++    identity, expected, alternatives, limits = [], [], [], []
++    for key, target in zip(keys, targets, strict=True):
++        table = choices.get(key)
++        if (
++            type(table) is not torch.Tensor
++            or table.ndim != 2
++            or table.dtype not in (torch.int32, torch.int64)
++            or table.device != target.device
++            or table.layout != torch.strided
++            or table.numel() == 0
++        ):
++            return False
++        width = target.shape[0]
++        if table.shape[0] == 1:
++            if table.shape[1] != width:
++                return False
++            identity.append(table)
++            expected.extend(range(width))
++        else:
++            alternatives.append(table.reshape(-1))
++            limits.extend([width] * table.numel())
++    valid = None
++    if identity:
++        single = torch.cat(identity, dim=1)[0]
++        valid = single.eq(single.new_tensor(expected)).all()
++    if alternatives:
++        values = torch.cat(alternatives)
++        bounds = values.new_tensor(limits)
++        within = ((values >= 0) & (values < bounds)).all()
++        valid = within if valid is None else valid & within
++    return bool(valid)
+ 
+ 
+ def get_final_atom_permutation_index(
+@@ -1136,7 +1197,7 @@
+         # Group predictions by ref-space UID (= absolute conformer ID) - this gets the
+         # same split as grouping by symmetry conformer ID but we need the absolute IDs
+         # for permutation mapping
+-        pred_positions_subset_grouped, unique_ref_space_uids_subset = split_feats_by_id(
++        pred_positions_subset_grouped, unique_ref_space_uids_subset = _split_ordered_groups(
+             pred_positions_subset, pred_ref_space_uids_subset
+         )
+ 
+@@ -1147,7 +1208,7 @@
+                 gt_atom_idx_subset_grouped,
+             ),
+             _,
+-        ) = split_feats_by_id(
++        ) = _split_ordered_groups(
+             [gt_positions_subset, gt_resolved_mask_subset, gt_atom_idx_subset],
+             gt_sym_conformer_id_atom_subset,
+         )
+@@ -1158,6 +1219,10 @@
+ 
+         # Get the optimal permutation for each conformer
+         permuted_atom_idxs = []
++        group_keys = unique_ref_space_uids_subset.tolist()
++        checked_batch = _checked_index_batch(
++            group_keys, pred_ref_space_uid_to_perm, gt_atom_idx_subset_grouped
++        )
+         for (
+             ref_space_uid,
+             pred_positions_subset_conf,
+@@ -1165,7 +1230,7 @@
+             gt_resolved_mask_subset_conf,
+             gt_atom_idx_subset_conf,
+         ) in zip(
+-            unique_ref_space_uids_subset,
++            group_keys,
+             pred_positions_subset_grouped,
+             gt_positions_subset_grouped,
+             gt_resolved_mask_subset_grouped,
+@@ -1173,11 +1238,14 @@
+             strict=False,
+         ):
+             # All possible permutations for this conformer
+-            permutations = pred_ref_space_uid_to_perm[ref_space_uid.item()]
++            permutations = pred_ref_space_uid_to_perm[ref_space_uid]
+ 
+             # If there is only a single permutation (which is the case for a lot of
+             # residues) skip the remaining computations
+             if permutations.shape[0] == 1:
++                if checked_batch:
++                    permuted_atom_idxs.append(gt_atom_idx_subset_conf)
++                    continue
+                 identity_permutation = permutations[0]
+ 
+                 check_out_of_bounds_indices(
+@@ -1185,9 +1253,7 @@
+                     input_tensor=gt_atom_idx_subset_conf,
+                 )
+ 
+-                permuted_atom_idxs.extend(
+-                    gt_atom_idx_subset_conf[identity_permutation].tolist()
+-                )
++                permuted_atom_idxs.append(gt_atom_idx_subset_conf[identity_permutation])
+ 
+                 # Ensure that the permutation does not change the order of the atoms
+                 # (which would be unexpected)
+@@ -1196,12 +1262,13 @@
+                 continue
+ 
+             # Versions of the ground-truth positions for each permutation
+-            check_out_of_bounds_indices(
+-                indices=permutations, input_tensor=gt_positions_subset_conf
+-            )
+-            check_out_of_bounds_indices(
+-                indices=permutations, input_tensor=gt_resolved_mask_subset_conf
+-            )
++            if not checked_batch:
++                check_out_of_bounds_indices(
++                    indices=permutations, input_tensor=gt_positions_subset_conf
++                )
++                check_out_of_bounds_indices(
++                    indices=permutations, input_tensor=gt_resolved_mask_subset_conf
++                )
+             gt_positions_subset_conf_perm = gt_positions_subset_conf[permutations]
+             gt_resolved_mask_subset_conf_perm = gt_resolved_mask_subset_conf[
+                 permutations
+@@ -1218,27 +1285,33 @@
+             rmsd = torch.sqrt(dists_sq.sum(dim=-1) / n_resolved_atoms)
+ 
+             # Get permutation that minimizes RMSD
+-            check_out_of_bounds_indices(
+-                indices=torch.argmin(rmsd), input_tensor=permutations
+-            )
+-            best_permutation = permutations[torch.argmin(rmsd)]
+-
+-            check_out_of_bounds_indices(
+-                indices=best_permutation, input_tensor=gt_atom_idx_subset_conf
+-            )
++            if checked_batch and rmsd.numel() == permutations.shape[0]:
++                # Nonempty table, one score per row. Its flat argmin is in bounds.
++                selected = torch.argmin(rmsd).reshape(1)
++                best_permutation = permutations.index_select(0, selected)[0]
++            else:
++                check_out_of_bounds_indices(
++                    indices=torch.argmin(rmsd), input_tensor=permutations
++                )
++                best_permutation = permutations[torch.argmin(rmsd)]
++                check_out_of_bounds_indices(
++                    indices=best_permutation, input_tensor=gt_atom_idx_subset_conf
++                )
+ 
+             # Append the global atom indices corresponding to this permutation
+-            permuted_atom_idxs.extend(
+-                gt_atom_idx_subset_conf[best_permutation].tolist()
+-            )
++            permuted_atom_idxs.append(gt_atom_idx_subset_conf[best_permutation])
+ 
+         # Add the atom indices to the final atom index that tracks the global
+         # permutation. We use pred_mask here to ensure that we directly match the layout
+         # of the pred-features, even if the features belonging to a connected molecule
+         # are not contiguous.
+-        atom_subset_index[pred_mask] = torch.tensor(
+-            permuted_atom_idxs, device=gt_mol_sym_id.device
+-        )
++        # Keep integer indices on the device. Preserve the original empty-list
++        # construction when no indices were selected.
++        if any(x.numel() for x in permuted_atom_idxs):
++            values = torch.cat(permuted_atom_idxs).to(gt_mol_sym_id.device)
++        else:
++            values = torch.tensor([], device=gt_mol_sym_id.device)
++        atom_subset_index[pred_mask] = values
+ 
+     assert torch.all(atom_subset_index != -1)
+ 

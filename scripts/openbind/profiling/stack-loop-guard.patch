@@ -1,0 +1,19 @@
+--- a/openfold3/core/loss/diffusion.py
++++ b/openfold3/core/loss/diffusion.py
+@@ -16,6 +16,7 @@
+ """Diffusion losses."""
+ 
+ import logging
++import os
+ from collections.abc import Callable
+ from functools import partial
+ 
+@@ -435,6 +436,8 @@
+ 
+ 
+ def _can_reuse_lddt(x, kwargs, chunk_size):
++    if os.getenv("OF3_TRIANGLE_BACKEND") != "turbo":
++        return False
+     # Scope this experiment to 16 equal training chunks. Preserve the public
+     # loss and the ordinary checkpoint path for every other call.
+     if (

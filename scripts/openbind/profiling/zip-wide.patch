@@ -1,0 +1,21 @@
+--- a/archive_cost.py
++++ b/archive_cost.py
+@@ -31,7 +31,8 @@
+ STEPS = range(221, 245)
+ MIB = 1 << 20
+ READ_LIMIT = 64 << 10
+-OUTPUT_LIMIT = 256 * MIB
++OUTPUT_LIMIT = 768 * MIB
++INFLATED_LIMIT = 1280 * MIB
+ COMPRESSED_LIMIT = 64 * MIB
+ ARCHIVE_LIMIT = 512 * MIB
+ CAPS = (64, 128, 256)
+@@ -617,7 +618,7 @@
+         file["source_ok"]
+         and 0 < file["entries"] <= MAX_ENTRIES
+         and 0 < file["disk"] <= ARCHIVE_LIMIT
+-        and file["inflated"] <= ARCHIVE_LIMIT
++        and file["inflated"] <= INFLATED_LIMIT
+         and all(r["compressed_bytes"] > 0 for r in file["rows"])
+         and 0 < row["compressed_bytes"] <= COMPRESSED_LIMIT
+         and 0 < row["inflated_bytes"] <= OUTPUT_LIMIT

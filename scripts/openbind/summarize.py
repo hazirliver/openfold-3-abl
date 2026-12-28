@@ -120,10 +120,20 @@ def provenance(directory, settings, assignments):
     if dispatch.is_file():
         calls = json.loads(dispatch.read_text())
         flags = settings["requested_backends"]
-        if flags.get("use_cueq_triangle_kernels"):
+        turbo = settings.get("turbo_backend")
+        if turbo:
+            require(not any(flags.values()), "Conflicting triangle backends")
+            required = {
+                "turboatt": ("turbo_attention", "_combine_projections"),
+                "turbomul": ("_attention", "turbo_trimul"),
+                "turbo": ("turbo_attention", "turbo_trimul"),
+            }[turbo]
+        elif flags.get("use_cueq_triangle_kernels"):
             required = ("_cueq_triangle_attn", "_cueq_triangle_mult")
         elif flags.get("use_triton_triangle_kernels"):
             required = ("_triton_evo_attn", "_combine_projections")
+        elif "TriangleAttention" in calls and not any(flags.values()):
+            required = ("TriangleAttention", "TriangleMultiplicativeUpdate")
         elif not any(flags.values()):
             required = ("_attention", "_combine_projections")
         else:
@@ -143,6 +153,8 @@ def load_run(directory):
         require(path.name == f"rank-{rank:05d}.jsonl", f"Missing rank {rank}")
         ranks.append(read_rank(path, rank, len(files)))
     start, steps, epochs, timed = ranks[0]
+    for config, *_ in ranks:
+        config.setdefault("turbo_backend", None)
     assignments = [rank[0].get("device_assignment") for rank in ranks]
     if any(assignments):
         require(
@@ -154,6 +166,7 @@ def load_run(directory):
         "step",
         "epoch",
         "requested_backends",
+        "turbo_backend",
         "diffusion_samples",
         "precision",
         "matmul_precision",
@@ -211,6 +224,10 @@ def load_run(directory):
         "mean_loss": mean(values),
         "mean_preclip_grad_norm": mean(norms),
         "max_preclip_grad_norm": max(norms, default=None),
+        "warmup_seconds": max(
+            sum(r["seconds"] for s, r in rank[1].items() if s not in timed)
+            for rank in ranks
+        ),
         "first_update_seconds": max(r["seconds"] for r in records[min(steps)]),
         "all_updates_seconds": max(
             sum(r["seconds"] for r in rank[1].values()) for rank in ranks

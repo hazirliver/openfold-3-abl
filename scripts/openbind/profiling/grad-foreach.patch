@@ -1,0 +1,66 @@
+--- a/openfold3/core/utils/grad_manager.py
++++ b/openfold3/core/utils/grad_manager.py
+@@ -175,9 +175,20 @@
+             global_norm, self._max_norm_tensor
+         )
+ 
+-        # Rescale gradients
+-        for p in params_with_grad:
+-            p.grad.mul_(clip_coef.to(p.dtype))
++        # Preserve both norm reductions and the device scalar. The FP32
++        # training path needs no coefficient cast. Keep the original casts
++        # for other parameter dtypes.
++        grads = [p.grad for p in params_with_grad]
++        if clip_coef.device.type in ("cuda", "cpu") and all(
++            g.dtype == clip_coef.dtype == torch.float32 for g in grads
++        ):
++            self._foreach_rescale(grads, clip_coef)
++        else:
++            for p in params_with_grad:
++                p.grad.mul_(clip_coef.to(p.dtype))
++
++    def _foreach_rescale(self, grads, clip_coef):
++        torch._foreach_mul_(grads, clip_coef)
+ 
+     @torch.no_grad()
+     def _sync_and_average_grads(self):
+@@ -264,18 +275,17 @@
+         if disabled_params is None:
+             disabled_params = set()
+ 
+-        # Manually accumulate clipped grads and track param participation
++        # Each parameter has a separate accumulator. Keep the accumulation
++        # add separate from rescaling to preserve the intermediate rounding.
++        targets, grads = [], []
++        counts = self.parameter_participation_counts
+         for name, param in self._params_to_update.items():
+-            if name in disabled_params:
+-                continue
+-
+-            if param.grad is not None:
+-                self.grad_accumulator[name].add_(param.grad)
+-
+-                if name not in self.parameter_participation_counts:
+-                    self.parameter_participation_counts[name] = 0
+-
+-                self.parameter_participation_counts[name] += 1
++            if name not in disabled_params and param.grad is not None:
++                targets.append(self.grad_accumulator[name])
++                grads.append(param.grad)
++                counts[name] = counts.get(name, 0) + 1
++        if targets:
++            torch._foreach_add_(targets, grads)
+ 
+         # Increment the global counter (still used for logging)
+         # TODO: Get rid of this later
+@@ -305,8 +315,8 @@
+         Resets the gradient accumulator and counter to zeros.
+         This should be called after opt.step().
+         """
+-        for acc_grad in self.grad_accumulator.values():
+-            acc_grad.zero_()
++        if self.grad_accumulator:
++            torch._foreach_zero_(list(self.grad_accumulator.values()))
+ 
+         # Reset the counters
+         self.accum_count = 0

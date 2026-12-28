@@ -1,0 +1,81 @@
+--- a/openfold3/core/data/io/sequence/msa.py
++++ b/openfold3/core/data/io/sequence/msa.py
+@@ -19,9 +19,11 @@
+ import warnings
+ from collections import OrderedDict
+ from collections.abc import Sequence
++from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import dataclass, field
+ from enum import Enum
+ from functools import partial
++from itertools import pairwise
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -525,20 +527,42 @@
+             - rep_id_to_paired_msa: dict
+                 Maps representative IDs to paired MSA objects.
+         """
+-        # Parse MSAs for each representative ID
++
++        def read_archive(rep_id: str) -> dict[str, MsaArray]:
++            assert self.alignment_array_directory is not None
++            if self.use_roda_monomer_format:
++                path = self.alignment_array_directory / rep_id / "alignment.npz"
++            else:
++                path = self.alignment_array_directory / f"{rep_id}.npz"
++            return parse_msas_preparsed(file_list=standardize_filepaths(path))
++
++        def store(rep_id: str, msas: dict[str, MsaArray]) -> None:
++            maps.rep_id_to_main_msa[rep_id] = msas
++            # Stock uses the first archive key in alphabetical order.
++            query = msas[sorted(msas)[0]].msa[0, :]
++            maps.rep_id_to_query_seq[rep_id] = query[np.newaxis, :]
++
+         if len(maps.chain_id_to_rep_id) > 0:
+-            # Parse MSAs for each representative ID
+             representative_chain_ids = sorted(set(maps.chain_id_to_rep_id.values()))
++            if (
++                self.alignment_array_directory is not None
++                and len(representative_chain_ids) > 1
++            ):
++                # Decode at most two archives at once, without queuing the rest.
++                # Consume results and raise errors in stock representative order.
++                # All map updates, pairing and sampling stay on the worker thread.
++                with ThreadPoolExecutor(max_workers=2) as pool:
++                    current = pool.submit(read_archive, representative_chain_ids[0])
++                    for rep_id, following in pairwise(representative_chain_ids):
++                        pending = pool.submit(read_archive, following)
++                        store(rep_id, current.result())
++                        current = pending
++                    store(representative_chain_ids[-1], current.result())
++                return maps
++
+             for rep_id in representative_chain_ids:
+                 if self.alignment_array_directory is not None:
+-                    if self.use_roda_monomer_format:
+-                        pre_parsed = (
+-                            self.alignment_array_directory / rep_id / "alignment.npz"
+-                        )
+-                    else:
+-                        pre_parsed = self.alignment_array_directory / f"{rep_id}.npz"
+-                    file_list = standardize_filepaths(pre_parsed)
+-                    all_msas_per_chain = parse_msas_preparsed(file_list=file_list)
++                    all_msas_per_chain = read_archive(rep_id)
+                 elif self.alignment_db_directory is not None:
+                     all_msas_per_chain = parse_msas_alignment_database(
+                         alignment_index_entry=self.alignment_index[rep_id],
+@@ -553,12 +577,7 @@
+                         file_list=file_list,
+                         max_seq_counts=self.config.max_seq_counts,
+                     )
+-                maps.rep_id_to_main_msa[rep_id] = all_msas_per_chain
+-
+-                # Create query sequence from the first row
+-                maps.rep_id_to_query_seq[rep_id] = all_msas_per_chain[
+-                    sorted(all_msas_per_chain.keys())[0]
+-                ].msa[0, :][np.newaxis, :]
++                store(rep_id, all_msas_per_chain)
+ 
+             # Parsing precomputed paired MSAs is not currently supported for training
+ 

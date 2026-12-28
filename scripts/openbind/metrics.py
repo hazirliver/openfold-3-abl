@@ -66,6 +66,11 @@ class UpdateMetrics(pl.Callback):
         if self.cuda:
             uuid = str(torch.cuda.get_device_properties(self.device).uuid)
             assignment = hashlib.sha256(uuid.encode()).hexdigest()
+        self.observer = None
+        if os.getenv("OF3_OBSERVE"):
+            from scripts.openbind.profiling.monitor import Observer
+
+            self.observer = Observer(uuid, self.rank)
         self._write(
             "start",
             step=self.step,
@@ -76,6 +81,7 @@ class UpdateMetrics(pl.Callback):
             matmul_precision=torch.get_float32_matmul_precision(),
             device_assignment=assignment,
             device=torch.cuda.get_device_name(self.device) if self.cuda else "cpu",
+            turbo_backend=getattr(pl_module.model, "_turbo_backend", None),
             requested_backends={
                 key: memory[key]
                 for key in (
@@ -91,6 +97,8 @@ class UpdateMetrics(pl.Callback):
     def on_train_epoch_start(self, trainer, pl_module):
         self.epoch_start = self.step
         self.previous = self.boundary = perf_counter()
+        if self.observer:
+            self.observer.boundaries.append((self.step, self.previous))
 
     def on_train_batch_start(self, trainer, pl_module, batch, batch_idx):
         if not self.microbatches:
@@ -164,6 +172,8 @@ class UpdateMetrics(pl.Callback):
         if self.cuda and (updates == self.warmup or trainer.is_last_batch):
             torch.cuda.synchronize(self.device)
         now = perf_counter()
+        if self.observer:
+            self.observer.boundaries.append((self.step, now))
         if updates == self.warmup:
             self.boundary = now
         row = dict(
@@ -186,6 +196,9 @@ class UpdateMetrics(pl.Callback):
     def on_train_epoch_end(self, trainer, pl_module):
         if self.cuda:
             torch.cuda.synchronize(self.device)
+        if self.observer:
+            self.observer.finish()
+            self.observer = None
         self._flush_ready()
         count = max(0, self.step - self.epoch_start - self.warmup)
         self._write(
@@ -212,6 +225,8 @@ class UpdateMetrics(pl.Callback):
         self.partial.rename(self.final)
 
     def on_exception(self, trainer, pl_module, exception):
+        if getattr(self, "observer", None):
+            self.observer.abort()
         if self._file is not None:
             self._write("error", exception=type(exception).__name__)
             self._close()
