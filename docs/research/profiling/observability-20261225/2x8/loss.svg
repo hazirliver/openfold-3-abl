@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46">
+<text x="22" y="32" font-size="21">Training loss · ten-update means across rounds</text>
+<path d="M90 90H890" stroke="#d0d9e2"/><text x="16" y="95">1.2921</text>
+<path d="M90 150H890" stroke="#d0d9e2"/><text x="16" y="155">1.2665</text>
+<path d="M90 210H890" stroke="#d0d9e2"/><text x="16" y="215">1.2410</text>
+<path d="M90 270H890" stroke="#d0d9e2"/><text x="16" y="275">1.2155</text>
+<path d="M90 330H890" stroke="#d0d9e2"/><text x="16" y="335">1.1899</text>
+<text x="75" y="358">210</text>
+<text x="243" y="358">250</text>
+<text x="453" y="358">300</text>
+<text x="663" y="358">350</text>
+<text x="873" y="358">400</text>
+<text x="30" y="64" font-size="14" fill="#425671">Native</text><polyline fill="none" stroke="#425671" stroke-width="2.5" points="90,217.86 132,196.43 174,218.02 216,243.01 258,238.85 300,297.24 342,291.26 384,239.22 426,330.00 468,315.85 510,288.49 552,294.39 594,119.07 636,247.40 678,230.42 720,309.49 762,303.70 804,92.49 846,245.60 888,304.62"/>
+<text x="470" y="64" font-size="14" fill="#ca551a">torch.compile</text><polyline fill="none" stroke="#ca551a" stroke-width="2.5" points="90,217.78 132,195.84 174,215.92 216,242.03 258,238.47 300,290.13 342,289.84 384,238.75 426,328.22 468,316.05 510,284.16 552,292.87 594,117.23 636,247.84 678,228.71 720,313.16 762,304.86 804,90.00 846,243.36 888,309.58"/>
+</g></svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 638" width="920" height="638">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">OpenFold3   /   768 tokens   /   1 round(s)   /   1 × 8 H100</text>
+<text x="24" y="71" font-size="18">Paired throughput relative to native · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="217.22" fill="#425671"/>
+<text x="756" y="101" font-size="16">1</text>
+<text x="32" y="131" font-size="16">Hybrid attention</text>
+<rect x="158" y="116" height="18" rx="3" width="572.53" fill="#ba235b"/>
+<text x="756" y="131" font-size="16">2.6357</text>
+<text x="32" y="161" font-size="16">bias-copy</text>
+<rect x="158" y="146" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="161" font-size="16">2.6701</text>
+<text x="24" y="213" font-size="18">Seconds per update · lower is better</text>
+<text x="32" y="243" font-size="16">Native</text>
+<rect x="158" y="228" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="243" font-size="16">30.572</text>
+<text x="32" y="273" font-size="16">Hybrid attention</text>
+<rect x="158" y="258" height="18" rx="3" width="220.05" fill="#ba235b"/>
+<text x="756" y="273" font-size="16">11.599</text>
+<text x="32" y="303" font-size="16">bias-copy</text>
+<rect x="158" y="288" height="18" rx="3" width="217.22" fill="#ca551a"/>
+<text x="756" y="303" font-size="16">11.45</text>
+<text x="24" y="355" font-size="18">Valid tokens per second · higher is better</text>
+<text x="32" y="385" font-size="16">Native</text>
+<rect x="158" y="370" height="18" rx="3" width="217.22" fill="#425671"/>
+<text x="756" y="385" font-size="16">147.36</text>
+<text x="32" y="415" font-size="16">Hybrid attention</text>
+<rect x="158" y="400" height="18" rx="3" width="572.53" fill="#ba235b"/>
+<text x="756" y="415" font-size="16">388.4</text>
+<text x="32" y="445" font-size="16">bias-copy</text>
+<rect x="158" y="430" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="445" font-size="16">393.47</text>
+<text x="24" y="497" font-size="18">Peak allocation per GPU in GiB · lower is better</text>
+<text x="32" y="527" font-size="16">Native</text>
+<rect x="158" y="512" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="527" font-size="16">69.119</text>
+<text x="32" y="557" font-size="16">Hybrid attention</text>
+<rect x="158" y="542" height="18" rx="3" width="500.77" fill="#ba235b"/>
+<text x="756" y="557" font-size="16">59.677</text>
+<text x="32" y="587" font-size="16">bias-copy</text>
+<rect x="158" y="572" height="18" rx="3" width="500.77" fill="#ca551a"/>
+<text x="756" y="587" font-size="16">59.677</text>
+</g></svg>

@@ -1,0 +1,41 @@
+diff --git a/baseline/src/openfold3/core/utils/grad_manager.py b/candidate/src/openfold3/core/utils/grad_manager.py
+index 0222f23..6bd3745 100644
+--- a/baseline/src/openfold3/core/utils/grad_manager.py
++++ b/candidate/src/openfold3/core/utils/grad_manager.py
+@@ -226,17 +226,26 @@ class PerSampleGradManager:
+         reduced_flat = self._trainer.strategy.reduce(
+             flat_grad, reduce_op=dist.ReduceOp.SUM
+         )
+-        summed_grads = _unflatten_dense_tensors(reduced_flat, grads)
+-
+-        # Average grads by active counts
+-        for i, (p, summed_grad) in enumerate(zip(params, summed_grads)):
+-            count = global_active_counts[i]
+-            if count > 0:
+-                # Average by actual sample count for that parameter
+-                p.grad.copy_(summed_grad / count)
++        # One host read after reduction. Contiguous named parameters frequently
++        # share the same active count. Keep the original scalar tensor division
++        # on each run, including in the sparse confidence path.
++        counts = global_active_counts.tolist()
++        start, offset = 0, 0
++        while start < len(counts):
++            end = start + 1
++            while end < len(counts) and counts[end] == counts[start]:
++                end += 1
++            size = sum(g.numel() for g in grads[start:end])
++            chunk = reduced_flat.narrow(0, offset, size)
++            if counts[start] > 0:
++                chunk.div_(global_active_counts[start])
+             else:
+-                # No samples used this parameter globally
+-                p.grad.zero_()
++                chunk.zero_()
++            offset += size
++            start = end
++
++        averaged = _unflatten_dense_tensors(reduced_flat, grads)
++        torch._foreach_copy_(grads, list(averaged))
+ 
+     @torch.no_grad()
+     def clip_and_accumulate(

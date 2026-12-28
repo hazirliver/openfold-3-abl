@@ -1,0 +1,128 @@
+{
+  "trace_job": 9271,
+  "service_job": 9330,
+  "crop": 384,
+  "ranks": 8,
+  "early_lead_ms": 5000,
+  "phase_and_gc_threshold_ms": 500,
+  "observed_depth_8": {
+    "timed_updates": 180,
+    "timed_draws": 1440,
+    "early_draws": 1355,
+    "early_last_arrivals": 151,
+    "early_last_arrival_median_wait_ms": 168.819,
+    "matched_long_collections": 88,
+    "overlap_before_request_rank_ms": 2091.372,
+    "overlap_after_receipt_rank_ms": 59652.007,
+    "excluded_adam_rank_ms": 2352.815
+  },
+  "pre_decoder": [
+    {
+      "depth": 8,
+      "hidden_fraction": 0,
+      "incremental_handoff_ms_per_update": 0.0,
+      "baseline_advance_ms_per_update": 0.0,
+      "baseline_early_draws": 1355,
+      "gc_effects": [
+        {
+          "removed_fraction": 0.5,
+          "incremental_ms_per_update": 20.08,
+          "changed_last_rank_updates": 11,
+          "early_draws": 1342
+        },
+        {
+          "removed_fraction": 1,
+          "incremental_ms_per_update": 34.898,
+          "changed_last_rank_updates": 25,
+          "early_draws": 1335
+        }
+      ]
+    },
+    {
+      "depth": 12,
+      "hidden_fraction": 0,
+      "incremental_handoff_ms_per_update": 0.0,
+      "baseline_advance_ms_per_update": 225.327,
+      "baseline_early_draws": 1393,
+      "gc_effects": [
+        {
+          "removed_fraction": 0.5,
+          "incremental_ms_per_update": 7.737,
+          "changed_last_rank_updates": 12,
+          "early_draws": 1382
+        },
+        {
+          "removed_fraction": 1,
+          "incremental_ms_per_update": 11.768,
+          "changed_last_rank_updates": 27,
+          "early_draws": 1377
+        }
+      ]
+    }
+  ],
+  "projected_depth_12": [
+    {
+      "depth": 12,
+      "hidden_fraction": 0,
+      "incremental_handoff_ms_per_update": 0.0,
+      "baseline_advance_ms_per_update": 387.537,
+      "baseline_early_draws": 1429,
+      "gc_effects": [
+        {
+          "removed_fraction": 0.5,
+          "incremental_ms_per_update": 56.42,
+          "changed_last_rank_updates": 12,
+          "early_draws": 1428
+        },
+        {
+          "removed_fraction": 1,
+          "incremental_ms_per_update": 90.297,
+          "changed_last_rank_updates": 27,
+          "early_draws": 1427
+        }
+      ]
+    },
+    {
+      "depth": 12,
+      "hidden_fraction": 0.5,
+      "incremental_handoff_ms_per_update": 75.739,
+      "baseline_advance_ms_per_update": 463.277,
+      "baseline_early_draws": 1424,
+      "gc_effects": [
+        {
+          "removed_fraction": 0.5,
+          "incremental_ms_per_update": 59.57,
+          "changed_last_rank_updates": 13,
+          "early_draws": 1422
+        },
+        {
+          "removed_fraction": 1,
+          "incremental_ms_per_update": 95.748,
+          "changed_last_rank_updates": 30,
+          "early_draws": 1422
+        }
+      ]
+    },
+    {
+      "depth": 12,
+      "hidden_fraction": 1,
+      "incremental_handoff_ms_per_update": 140.673,
+      "baseline_advance_ms_per_update": 528.21,
+      "baseline_early_draws": 1419,
+      "gc_effects": [
+        {
+          "removed_fraction": 0.5,
+          "incremental_ms_per_update": 60.056,
+          "changed_last_rank_updates": 14,
+          "early_draws": 1416
+        },
+        {
+          "removed_fraction": 1,
+          "incremental_ms_per_update": 97.252,
+          "changed_last_rank_updates": 31,
+          "early_draws": 1414
+        }
+      ]
+    }
+  ]
+}

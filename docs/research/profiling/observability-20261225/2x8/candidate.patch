@@ -1,0 +1,24 @@
+diff --git a/baseline/src/openfold3/core/model/layers/triangular_attention.py b/candidate/src/openfold3/core/model/layers/triangular_attention.py
+index 65a24bb..074863a 100644
+--- a/baseline/src/openfold3/core/model/layers/triangular_attention.py
++++ b/candidate/src/openfold3/core/model/layers/triangular_attention.py
+@@ -102,6 +102,7 @@ class TriangleAttention(nn.Module):
+             _out=x if inplace_safe else None,
+         )
+ 
++    @torch.compile
+     def forward(
+         self,
+         x: torch.Tensor,
+diff --git a/baseline/src/openfold3/core/model/layers/triangular_multiplicative_update.py b/candidate/src/openfold3/core/model/layers/triangular_multiplicative_update.py
+index 42575ec..b01fb1c 100644
+--- a/baseline/src/openfold3/core/model/layers/triangular_multiplicative_update.py
++++ b/candidate/src/openfold3/core/model/layers/triangular_multiplicative_update.py
+@@ -1111,6 +1111,7 @@ class TriangleMultiplicativeUpdate(BaseTriangleMultiplicativeUpdate):
+ 
+         return z
+ 
++    @torch.compile
+     def forward(
+         self,
+         z: torch.Tensor,

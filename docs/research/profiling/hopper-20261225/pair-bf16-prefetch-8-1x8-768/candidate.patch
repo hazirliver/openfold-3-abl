@@ -1,0 +1,98 @@
+diff --git a/baseline/src/openfold3/core/model/latent/base_blocks.py b/candidate/src/openfold3/core/model/latent/base_blocks.py
+index d7777b6..e53f462 100644
+--- a/baseline/src/openfold3/core/model/latent/base_blocks.py
++++ b/candidate/src/openfold3/core/model/latent/base_blocks.py
+@@ -21,6 +21,7 @@ the EvoformerStack, ExtraMSAStack, and MSAModule.
+ """
+ 
+ from abc import ABC, abstractmethod
++from functools import cache
+ 
+ import torch
+ import torch.nn as nn
+@@ -38,7 +39,7 @@ from openfold3.core.model.layers.triangular_multiplicative_update import (
+     TriangleMultiplicationOutgoing,
+ )
+ from openfold3.core.model.memory import move_and_free
+-from openfold3.core.model.primitives import DropoutRowwise
++from openfold3.core.model.primitives import DropoutRowwise, LayerNorm
+ from openfold3.core.utils.tensor_utils import add
+ 
+ 
+@@ -215,6 +216,65 @@ class MSABlock(nn.Module, ABC):
+         pass
+ 
+ 
++_PAIR_NORM_CROPS = (384, 640, 768)
++
++
++@cache
++def _pair_norm_device(device):
++    return (
++        device.type == "cuda"
++        and torch.cuda.get_device_capability(device) == (9, 0)
++        and "H100" in torch.cuda.get_device_name(device)
++    )
++
++
++class _PairLayerNorm(LayerNorm):
++    """Use the isolated FP32 forward for square pair tensors during training."""
++
++    def __init__(self, source):
++        super().__init__(128, create_scale=False, create_offset=False, eps=source.eps)
++        self.weight = source.weight
++        self.bias = source.bias
++
++    def _direct(self, x, weight, bias):
++        from scripts.openbind.profiling.pair_norm_bf16 import pair_norm_bf16
++
++        return pair_norm_bf16(x, weight, bias, self.eps)
++
++    def _fused(self, x, weight, bias):
++        if x.dtype == torch.bfloat16:
++            return self._direct(x, weight, bias)
++
++        from scripts.openbind.profiling.pair_norm import pair_norm
++
++        return pair_norm(x, weight, bias, self.eps)
++
++    def forward(self, x):
++        if (
++            not self.training
++            or x.ndim != 4
++            or x.shape[0] != 1
++            or x.shape[1] != x.shape[2]
++            or x.shape[1] not in _PAIR_NORM_CROPS
++            or x.shape[3] != 128
++            or x.dtype not in (torch.float32, torch.bfloat16)
++            or x.layout != torch.strided
++            or not (x.is_contiguous() or x.transpose(-2, -3).is_contiguous())
++            or self.eps != 1e-5
++            or not _pair_norm_device(x.device)
++            or (x.is_cuda and x.device.index != torch.cuda.current_device())
++            or any(
++                t is None or t.dtype != torch.float32 or not t.is_contiguous()
++                for t in (self.weight, self.bias)
++            )
++        ):
++            return super().forward(x)
++
++        # Both kernels compute in FP32 and return the residual dtype.
++        with torch.autocast(x.device.type, enabled=False):
++            return self._fused(x, self.weight, self.bias)
++
++
+ class PairBlock(nn.Module):
+     def __init__(
+         self,
+@@ -301,6 +361,10 @@ class PairBlock(nn.Module):
+         else:
+             raise ValueError(f"Transition type {transition_type} is not available")
+ 
++        if c_z == 128:
++            for layer in (self.tri_att_start, self.tri_att_end, self.pair_transition):
++                layer.layer_norm = _PairLayerNorm(layer.layer_norm)
++
+         self.ps_dropout_row_layer = DropoutRowwise(pair_dropout)
+ 
+     def tri_mul_out_in(

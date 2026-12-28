@@ -1,0 +1,1397 @@
+{
+  "job": 9466,
+  "crop": 768,
+  "matches": 40,
+  "proofs": [
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 3,
+      "no_grad": 156,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 156,
+          "mul": 156,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 2,
+      "no_grad": 104,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 104,
+          "mul": 104,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    },
+    {
+      "sites": 52,
+      "matched_sites": 52,
+      "matches": true,
+      "device": "cuda",
+      "recycles": 1,
+      "no_grad": 52,
+      "forward": 52,
+      "recompute": 52,
+      "backward": 52,
+      "operations": {
+        "no_grad": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "forward": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "recompute": {
+          "silu": 52,
+          "mul": 52,
+          "silu_backward": 0
+        },
+        "backward": {
+          "silu": 0,
+          "mul": 104,
+          "silu_backward": 52
+        }
+      },
+      "deviations": {}
+    }
+  ],
+  "observer_sha256": "d156ba2f414c8c53976fa6973b12d46230f9cef5a2dd5cc438756af3af39893d",
+  "core_sha256": "5f35067e12feffe1d8c22815502890ec3f8689eb3f919dd5c69f0945163bd925",
+  "totals": {
+    "sites": 2080,
+    "matched_sites": 2080,
+    "recycles": 64,
+    "no_grad": 3328,
+    "forward": 2080,
+    "recompute": 2080,
+    "backward": 2080
+  },
+  "operations": {
+    "no_grad": {
+      "silu": 3328,
+      "mul": 3328
+    },
+    "forward": {
+      "silu": 2080,
+      "mul": 2080
+    },
+    "recompute": {
+      "silu": 2080,
+      "mul": 2080
+    },
+    "backward": {
+      "mul": 4160,
+      "silu_backward": 2080
+    }
+  },
+  "deviations": {}
+}

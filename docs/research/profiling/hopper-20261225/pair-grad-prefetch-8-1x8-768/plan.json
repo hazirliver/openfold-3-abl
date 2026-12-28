@@ -1,0 +1,76 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "norm_sha256": "90318dc7720bebb98a86ec56e4c425090e506ce16a83a672e2220610e704653a",
+  "direct_sha256": "199808ca39f00dfc8b15c32b65bf154ee0a8d84cd3916ba10460af82d849acd2",
+  "grad_sha256": "7f2e0adcfc7471e588d3d8a4e6899c3f69a07528f3610709373f3188fd484ec8",
+  "experiment": "pair-grad",
+  "changes": {
+    "openfold3/core/model/latent/base_blocks.py": [
+      "2b65093dd223fe6f6f6d826790dbda92b104b90588137e7c59526ed3ad9b5aee",
+      "61e8b5609d9661fa1e1f231beb69053c65923bb676a57b714ca645362be147f1"
+    ]
+  },
+  "patch_sha256": "e3820e7022177026f1d901ed79b6e323442d724e8d290babfddf4c6674fae620",
+  "manifests": {
+    "baseline/core": "571c247798f8a1cdd954cc33fee3bb7a0562e5049e53d4fe8f3dd6f974496592",
+    "baseline/helpers": "de129b4c462fc081a9054917905136628d0199ba3edb50d27af616aae3bdf7df",
+    "candidate/core": "cc1f9c3747515653b030f7b38614aff331fcda85eb35b324a03fe7d8953ea288",
+    "candidate/helpers": "de129b4c462fc081a9054917905136628d0199ba3edb50d27af616aae3bdf7df"
+  },
+  "launcher_sha256": "d177e7fd9f697c92b7e5e3a63c81ad28c1c4bdc73d2577dcf559b28b504b7bba",
+  "name": "pair-grad",
+  "expected_calls": [
+    "openfold3.core.model.latent.base_blocks:_PairLayerNorm._fused",
+    "openfold3.core.model.latent.base_blocks:_PairLayerNorm._grad"
+  ],
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "turbo",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

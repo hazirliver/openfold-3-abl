@@ -1,0 +1,65 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 384,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "experiment": "packed-qkv",
+  "changes": {
+    "openfold3/core/model/layers/triangular_attention.py": [
+      "7827662d7039453abc4085bf17d93107416edfd1d8a6a458664d7ae1fa052d19",
+      "b25c347e0e365a55db6bdde325dc84d9ae930d1088c130fe5bb5ec771813c5ea"
+    ]
+  },
+  "patch_sha256": "dd94cb1820752a11c350dfeedc92e3334f04e59ed7d852b6781edcb8b886350c",
+  "manifests": {
+    "baseline/core": "6e670e33e67bd37981101dee145319cfc7175c20361045def8b8ffb021c4782d",
+    "baseline/helpers": "02dae9f5a7c85cba52014a4d5071a4113dcdf6d176658dceb1a9778a27a19f24",
+    "candidate/core": "cbbca4b5b5083a0fb4ba5d5ce984724e9543e2755516a7ccb4bf4d86fa0f5f32",
+    "candidate/helpers": "02dae9f5a7c85cba52014a4d5071a4113dcdf6d176658dceb1a9778a27a19f24"
+  },
+  "launcher_sha256": "b5a534150f00ac82e282966d8acb7c689c54d8c06d8c13727e1ef47098e15ab2",
+  "name": "packed-qkv",
+  "expected_calls": [
+    "openfold3.core.model.layers.triangular_attention:PackedTriangleAttention._packed_qkv"
+  ],
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "turbo",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

@@ -1,0 +1,164 @@
+diff --git a/baseline/src/openfold3/core/utils/exponential_moving_average.py b/candidate/src/openfold3/core/utils/exponential_moving_average.py
+index 6aa1fa8..323ec76 100644
+--- a/baseline/src/openfold3/core/utils/exponential_moving_average.py
++++ b/candidate/src/openfold3/core/utils/exponential_moving_average.py
+@@ -75,15 +75,54 @@ class ExponentialMovingAverage:
+         return self
+ 
+     def _update_state_dict_(self, update, state_dict):
++        # EMA storage is cloned per key by init_params/load_state_dict. Keep
++        # updating each copy, even when multiple keys refer to a shared module.
++        targets, sources = [], []
++        size = 0
++
++        def flush():
++            nonlocal size
++            if targets:
++                # Preserve the three separately rounded operations in stock EMA.
++                diff = torch._foreach_sub(targets, sources)
++                torch._foreach_mul_(diff, 1 - self.decay)
++                torch._foreach_sub_(targets, diff)
++                targets.clear()
++                sources.clear()
++                size = 0
++
+         with torch.no_grad():
+             for k, v in update.items():
+                 stored = state_dict[k]
+                 if not isinstance(v, torch.Tensor):
++                    flush()
+                     self._update_state_dict_(v, stored)
++                elif (
++                    stored.dtype == v.dtype == torch.float32
++                    and stored.device == v.device
++                    and v.device.type in ("cuda", "cpu")
++                    and stored.is_contiguous()
++                    and v.is_contiguous()
++                    and stored.shape == v.shape
++                ):
++                    # Bound the additional temporary tensor storage to 32 MiB
++                    # or the size of one unusually large state entry.
++                    if targets and (
++                        len(targets) == 128
++                        or targets[0].device != stored.device
++                        or size + stored.nbytes > 32 * 1024**2
++                    ):
++                        flush()
++                    targets.append(stored)
++                    sources.append(v)
++                    size += stored.nbytes
+                 else:
++                    flush()
+                     diff = stored - v
+                     diff *= 1 - self.decay
+                     stored -= diff
++                    del diff
++            flush()
+ 
+     def update(self, model: torch.nn.Module) -> None:
+         """
+diff --git a/baseline/src/openfold3/core/utils/grad_manager.py b/candidate/src/openfold3/core/utils/grad_manager.py
+index 0222f23..0948ca9 100644
+--- a/baseline/src/openfold3/core/utils/grad_manager.py
++++ b/candidate/src/openfold3/core/utils/grad_manager.py
+@@ -175,9 +175,20 @@ class PerSampleGradManager:
+             global_norm, self._max_norm_tensor
+         )
+ 
+-        # Rescale gradients
+-        for p in params_with_grad:
+-            p.grad.mul_(clip_coef.to(p.dtype))
++        # Preserve both norm reductions and the device scalar. The FP32
++        # training path needs no coefficient cast. Keep the original casts
++        # for other parameter dtypes.
++        grads = [p.grad for p in params_with_grad]
++        if clip_coef.device.type in ("cuda", "cpu") and all(
++            g.dtype == clip_coef.dtype == torch.float32 for g in grads
++        ):
++            self._foreach_rescale(grads, clip_coef)
++        else:
++            for p in params_with_grad:
++                p.grad.mul_(clip_coef.to(p.dtype))
++
++    def _foreach_rescale(self, grads, clip_coef):
++        torch._foreach_mul_(grads, clip_coef)
+ 
+     @torch.no_grad()
+     def _sync_and_average_grads(self):
+@@ -226,17 +237,26 @@ class PerSampleGradManager:
+         reduced_flat = self._trainer.strategy.reduce(
+             flat_grad, reduce_op=dist.ReduceOp.SUM
+         )
+-        summed_grads = _unflatten_dense_tensors(reduced_flat, grads)
+-
+-        # Average grads by active counts
+-        for i, (p, summed_grad) in enumerate(zip(params, summed_grads)):
+-            count = global_active_counts[i]
+-            if count > 0:
+-                # Average by actual sample count for that parameter
+-                p.grad.copy_(summed_grad / count)
++        # One host read after reduction. Contiguous named parameters frequently
++        # share the same active count. Keep the original scalar tensor division
++        # on each run, including in the sparse confidence path.
++        counts = global_active_counts.tolist()
++        start, offset = 0, 0
++        while start < len(counts):
++            end = start + 1
++            while end < len(counts) and counts[end] == counts[start]:
++                end += 1
++            size = sum(g.numel() for g in grads[start:end])
++            chunk = reduced_flat.narrow(0, offset, size)
++            if counts[start] > 0:
++                chunk.div_(global_active_counts[start])
+             else:
+-                # No samples used this parameter globally
+-                p.grad.zero_()
++                chunk.zero_()
++            offset += size
++            start = end
++
++        averaged = _unflatten_dense_tensors(reduced_flat, grads)
++        torch._foreach_copy_(grads, list(averaged))
+ 
+     @torch.no_grad()
+     def clip_and_accumulate(
+@@ -264,18 +284,17 @@ class PerSampleGradManager:
+         if disabled_params is None:
+             disabled_params = set()
+ 
+-        # Manually accumulate clipped grads and track param participation
++        # Each parameter has a separate accumulator. Keep the accumulation
++        # add separate from rescaling to preserve the intermediate rounding.
++        targets, grads = [], []
++        counts = self.parameter_participation_counts
+         for name, param in self._params_to_update.items():
+-            if name in disabled_params:
+-                continue
+-
+-            if param.grad is not None:
+-                self.grad_accumulator[name].add_(param.grad)
+-
+-                if name not in self.parameter_participation_counts:
+-                    self.parameter_participation_counts[name] = 0
+-
+-                self.parameter_participation_counts[name] += 1
++            if name not in disabled_params and param.grad is not None:
++                targets.append(self.grad_accumulator[name])
++                grads.append(param.grad)
++                counts[name] = counts.get(name, 0) + 1
++        if targets:
++            torch._foreach_add_(targets, grads)
+ 
+         # Increment the global counter (still used for logging)
+         # TODO: Get rid of this later
+@@ -305,8 +324,8 @@ class PerSampleGradManager:
+         Resets the gradient accumulator and counter to zeros.
+         This should be called after opt.step().
+         """
+-        for acc_grad in self.grad_accumulator.values():
+-            acc_grad.zero_()
++        if self.grad_accumulator:
++            torch._foreach_zero_(list(self.grad_accumulator.values()))
+ 
+         # Reset the counters
+         self.accum_count = 0

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 922" width="920" height="922">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Steady state   /   updates 221–400</text>
+<text x="24" y="71" font-size="18">GPU energy per update · joules, all ranks</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="101" font-size="16">47310</text>
+<text x="32" y="131" font-size="16">cuEq</text>
+<rect x="158" y="116" height="18" rx="3" width="385.22" fill="#7452aa"/>
+<text x="756" y="131" font-size="16">31422</text>
+<text x="32" y="161" font-size="16">prefetch-8</text>
+<rect x="158" y="146" height="18" rx="3" width="330.00" fill="#ca551a"/>
+<text x="756" y="161" font-size="16">26918</text>
+<text x="24" y="213" font-size="18">Valid tokens per GPU joule · higher is better</text>
+<text x="32" y="243" font-size="16">Native</text>
+<rect x="158" y="228" height="18" rx="3" width="330.00" fill="#425671"/>
+<text x="756" y="243" font-size="16">0.11616</text>
+<text x="32" y="273" font-size="16">cuEq</text>
+<rect x="158" y="258" height="18" rx="3" width="496.86" fill="#7452aa"/>
+<text x="756" y="273" font-size="16">0.17489</text>
+<text x="32" y="303" font-size="16">prefetch-8</text>
+<rect x="158" y="288" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="303" font-size="16">0.20416</text>
+<text x="24" y="355" font-size="18">Average power per GPU · watts</text>
+<text x="32" y="385" font-size="16">Native</text>
+<rect x="158" y="370" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="385" font-size="16">357.54</text>
+<text x="32" y="415" font-size="16">cuEq</text>
+<rect x="158" y="400" height="18" rx="3" width="422.07" fill="#7452aa"/>
+<text x="756" y="415" font-size="16">260.19</text>
+<text x="32" y="445" font-size="16">prefetch-8</text>
+<rect x="158" y="430" height="18" rx="3" width="529.69" fill="#ca551a"/>
+<text x="756" y="445" font-size="16">326.53</text>
+<text x="24" y="497" font-size="18">GPU active time · %</text>
+<text x="32" y="527" font-size="16">Native</text>
+<rect x="158" y="512" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="527" font-size="16">86.041</text>
+<text x="32" y="557" font-size="16">cuEq</text>
+<rect x="158" y="542" height="18" rx="3" width="546.63" fill="#7452aa"/>
+<text x="756" y="557" font-size="16">81.091</text>
+<text x="32" y="587" font-size="16">prefetch-8</text>
+<rect x="158" y="572" height="18" rx="3" width="513.47" fill="#ca551a"/>
+<text x="756" y="587" font-size="16">76.172</text>
+<text x="24" y="639" font-size="18">Memory read/write activity · % of time</text>
+<text x="32" y="669" font-size="16">Native</text>
+<rect x="158" y="654" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="669" font-size="16">38.486</text>
+<text x="32" y="699" font-size="16">cuEq</text>
+<rect x="158" y="684" height="18" rx="3" width="321.65" fill="#7452aa"/>
+<text x="756" y="699" font-size="16">21.343</text>
+<text x="32" y="729" font-size="16">prefetch-8</text>
+<rect x="158" y="714" height="18" rx="3" width="459.81" fill="#ca551a"/>
+<text x="756" y="729" font-size="16">30.511</text>
+<text x="24" y="781" font-size="18">Peak sampled GPU temperature · °C</text>
+<text x="32" y="811" font-size="16">Native</text>
+<rect x="158" y="796" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="811" font-size="16">64</text>
+<text x="32" y="841" font-size="16">cuEq</text>
+<rect x="158" y="826" height="18" rx="3" width="507.50" fill="#7452aa"/>
+<text x="756" y="841" font-size="16">56</text>
+<text x="32" y="871" font-size="16">prefetch-8</text>
+<rect x="158" y="856" height="18" rx="3" width="552.81" fill="#ca551a"/>
+<text x="756" y="871" font-size="16">61</text>
+</g></svg>

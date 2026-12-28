@@ -1,0 +1,272 @@
+{
+  "draws_per_job": 1600,
+  "updates": 200,
+  "clip_threshold": 10,
+  "runs": [
+    {
+      "job": 9455,
+      "scheduled": 0,
+      "retained": 0,
+      "mean_loss": 1.2440600216016173,
+      "mean_preclip": 1.1148255288600921,
+      "peak_preclip": 24.685964584350586,
+      "clips": 2,
+      "mean_capped": 1.1053683531284333
+    },
+    {
+      "job": 9456,
+      "scheduled": 0,
+      "retained": 1,
+      "mean_loss": 1.2438338305428625,
+      "mean_preclip": 1.1279485874809325,
+      "peak_preclip": 47.17610168457031,
+      "clips": 2,
+      "mean_capped": 1.1023816179670394
+    },
+    {
+      "job": 9487,
+      "scheduled": 0,
+      "retained": 0,
+      "mean_loss": 1.244283814802766,
+      "mean_preclip": 1.1164373823069036,
+      "peak_preclip": 37.5023307800293,
+      "clips": 2,
+      "mean_capped": 1.0955881162546575
+    },
+    {
+      "job": 9486,
+      "scheduled": 0,
+      "retained": 1,
+      "mean_loss": 1.244618277810514,
+      "mean_preclip": 1.109385804766789,
+      "peak_preclip": 25.873870849609375,
+      "clips": 2,
+      "mean_capped": 1.0982169880811126
+    },
+    {
+      "job": 9483,
+      "scheduled": 0,
+      "retained": 0,
+      "mean_loss": 1.2446943585947157,
+      "mean_preclip": 1.0949596432037652,
+      "peak_preclip": 15.011384010314941,
+      "clips": 1,
+      "mean_capped": 1.0918275281973182
+    },
+    {
+      "job": 9482,
+      "scheduled": 1,
+      "retained": 0,
+      "mean_loss": 1.2438863169029355,
+      "mean_preclip": 1.0847220958024264,
+      "peak_preclip": 9.119403839111328,
+      "clips": 0,
+      "mean_capped": 1.0847220958024264
+    },
+    {
+      "job": 9522,
+      "scheduled": 0,
+      "retained": 0,
+      "mean_loss": 1.2440160906687379,
+      "mean_preclip": 1.0978009624872356,
+      "peak_preclip": 10.466020584106445,
+      "clips": 1,
+      "mean_capped": 1.0975096996221692
+    },
+    {
+      "job": 9523,
+      "scheduled": 1,
+      "retained": 0,
+      "mean_loss": 1.2439866321906448,
+      "mean_preclip": 1.1082281051203609,
+      "peak_preclip": 16.136505126953125,
+      "clips": 2,
+      "mean_capped": 1.1042971591278912
+    },
+    {
+      "job": 9527,
+      "scheduled": 1,
+      "retained": 0,
+      "mean_loss": 1.243724191635847,
+      "mean_preclip": 1.1034301124047488,
+      "peak_preclip": 11.102275848388672,
+      "clips": 2,
+      "mean_capped": 1.102152098817751
+    },
+    {
+      "job": 9528,
+      "scheduled": 1,
+      "retained": 1,
+      "mean_loss": 1.2442713134735823,
+      "mean_preclip": 1.1475578742660582,
+      "peak_preclip": 37.464115142822266,
+      "clips": 7,
+      "mean_capped": 1.1197573720850051
+    }
+  ],
+  "pairs": [
+    {
+      "control": 9455,
+      "treatment": 9456,
+      "delta": {
+        "mean_loss": -0.00022619105875487655,
+        "mean_preclip": 0.0131230586208404,
+        "peak_preclip": 22.490137100219727,
+        "clips": 0,
+        "mean_capped": -0.0029867351613939164
+      },
+      "shared_clips": 0
+    },
+    {
+      "control": 9487,
+      "treatment": 9486,
+      "delta": {
+        "mean_loss": 0.000334463007747976,
+        "mean_preclip": -0.00705157754011454,
+        "peak_preclip": -11.628459930419922,
+        "clips": 0,
+        "mean_capped": 0.0026288718264551036
+      },
+      "shared_clips": 0
+    },
+    {
+      "control": 9483,
+      "treatment": 9482,
+      "delta": {
+        "mean_loss": -0.0008080416917801703,
+        "mean_preclip": -0.010237547401338754,
+        "peak_preclip": -5.891980171203613,
+        "clips": -1,
+        "mean_capped": -0.0071054323948918086
+      },
+      "shared_clips": 0
+    },
+    {
+      "control": 9522,
+      "treatment": 9523,
+      "delta": {
+        "mean_loss": -2.945847809310287e-05,
+        "mean_preclip": 0.010427142633125275,
+        "peak_preclip": 5.67048454284668,
+        "clips": 1,
+        "mean_capped": 0.0067874595057220155
+      },
+      "shared_clips": 0
+    },
+    {
+      "control": 9527,
+      "treatment": 9528,
+      "delta": {
+        "mean_loss": 0.0005471218377353093,
+        "mean_preclip": 0.0441277618613094,
+        "peak_preclip": 26.361839294433594,
+        "clips": 5,
+        "mean_capped": 0.01760527326725425
+      },
+      "shared_clips": 0
+    }
+  ],
+  "regular_controls": {
+    "jobs": [
+      9455,
+      9487,
+      9483,
+      9522
+    ],
+    "ranges": {
+      "mean_loss": [
+        1.2440160906687379,
+        1.2446943585947157
+      ],
+      "mean_preclip": [
+        1.0949596432037652,
+        1.1164373823069036
+      ],
+      "peak_preclip": [
+        10.466020584106445,
+        37.5023307800293
+      ],
+      "clips": [
+        1,
+        2
+      ],
+      "mean_capped": [
+        1.0918275281973182,
+        1.1053683531284333
+      ]
+    }
+  },
+  "scheduled_controls": {
+    "jobs": [
+      9482,
+      9523,
+      9527
+    ],
+    "ranges": {
+      "mean_loss": [
+        1.243724191635847,
+        1.2439866321906448
+      ],
+      "mean_preclip": [
+        1.0847220958024264,
+        1.1082281051203609
+      ],
+      "peak_preclip": [
+        9.119403839111328,
+        16.136505126953125
+      ],
+      "clips": [
+        0,
+        2
+      ],
+      "mean_capped": [
+        1.0847220958024264,
+        1.1042971591278912
+      ]
+    }
+  },
+  "earlier": {
+    "jobs": [
+      9455,
+      9456,
+      9487,
+      9486,
+      9483,
+      9482,
+      9522,
+      9523
+    ],
+    "ranges": {
+      "mean_loss": [
+        1.2438338305428625,
+        1.2446943585947157
+      ],
+      "mean_preclip": [
+        1.0847220958024264,
+        1.1279485874809325
+      ],
+      "peak_preclip": [
+        9.119403839111328,
+        47.17610168457031
+      ],
+      "clips": [
+        0,
+        2
+      ],
+      "mean_capped": [
+        1.0847220958024264,
+        1.1053683531284333
+      ]
+    }
+  },
+  "latest": {
+    "clips_seen_earlier": 0,
+    "clips_seen_in_regular_controls": 0,
+    "clips_unseen_in_other_nine": 7,
+    "earlier_jobs_clipping_at_peak": 0,
+    "shared_unclipped": 1591,
+    "shared_unclipped_loss_contribution": 0.0004700907692313194,
+    "shared_unclipped_capped_contribution": -0.011184419030323625,
+    "treatment_clipped_loss_contribution": 3.624450415372848e-05
+  }
+}

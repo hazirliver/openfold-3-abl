@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "job": 9477,
+  "parent_job": 8034,
+  "runtime_job": 8399,
+  "world": 8,
+  "start": 5,
+  "stop": 10,
+  "timed_updates": 0,
+  "matched_draws": 40,
+  "same_rank_placement": true,
+  "matching_provenance": true,
+  "matching_lr": true,
+  "finite": true,
+  "control": {
+    "first_update_seconds": 20.747186654247344,
+    "all_updates_seconds": 36.45601812098175,
+    "mean_loss": 1.1626588001847267,
+    "mean_preclip_grad_norm": 0.8924417398869992
+  },
+  "clocked": {
+    "first_update_seconds": 21.18140919925645,
+    "all_updates_seconds": 36.98494983371347,
+    "mean_loss": 1.1548542603850365,
+    "mean_preclip_grad_norm": 3.0513550713658333
+  },
+  "max_abs_mean_loss_delta": 0.03926197439432144,
+  "max_abs_grad_norm_delta": 87.61860513687134,
+  "endpoint": {
+    "global_step": 10,
+    "next_epoch": 2,
+    "lr": 2.9999999999999997e-05,
+    "rng_equal": true,
+    "rng_digest_equal": true,
+    "all_tensors_bitwise_equal": false,
+    "online": {
+      "changed": 4866,
+      "tensors": 4890,
+      "max_abs": 0.00011861324310302734,
+      "rms": 1.0298264393108217e-05,
+      "relative_l2": 2.3282785040358778e-05
+    },
+    "ema": {
+      "changed": 4813,
+      "tensors": 4890,
+      "max_abs": 4.76837158203125e-07,
+      "rms": 2.6801946884846844e-08,
+      "relative_l2": 6.059507799281009e-08
+    },
+    "exp_avg": {
+      "changed": 4147,
+      "tensors": 4147,
+      "max_abs": 0.02056744322180748,
+      "rms": 5.581292462421825e-06,
+      "relative_l2": 0.7822313018588792
+    },
+    "exp_avg_sq": {
+      "changed": 4147,
+      "tensors": 4147,
+      "max_abs": 0.0035350354519323446,
+      "rms": 2.3639436782053254e-07,
+      "relative_l2": 0.37940687988538685
+    }
+  },
+  "clock": {
+    "version": 1,
+    "start": 5,
+    "stop": 10,
+    "world": 8,
+    "ranks": [
+      {
+        "version": 1,
+        "rank": 0,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167939169481,
+        "phases_ns": {
+          "entry_imports": 2563811504,
+          "backend": 5122090908,
+          "framework_imports": 12787877908,
+          "prepare_fit": 49111645522,
+          "prepare_restore": 6711672262,
+          "read_checkpoint": 4952687108,
+          "restore_modules": 1573373780,
+          "strategy_setup": 638568545,
+          "restore_training_state": 930254550,
+          "prepare_epoch": 11036348223,
+          "epoch": 37059020078,
+          "finish_epoch": 100882681,
+          "dump": 20002383,
+          "save": 33336605043,
+          "save_barrier": 560777,
+          "prepare_link": 6985531,
+          "link": 2498811,
+          "link_barrier": 187654,
+          "finish_train": 5370134,
+          "teardown": 1978535483,
+          "finish_fit": 156416,
+          "return": 34180
+        },
+        "details_ns": {
+          "runner_setup": 38275,
+          "trainer": 7043697,
+          "model": 48046704692,
+          "write": 2947712397,
+          "commit": 9937876236
+        }
+      },
+      {
+        "version": 1,
+        "rank": 1,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167972955865,
+        "phases_ns": {
+          "entry_imports": 2597163252,
+          "backend": 5089697219,
+          "framework_imports": 12755442310,
+          "prepare_fit": 49013804345,
+          "prepare_restore": 6864986088,
+          "read_checkpoint": 4952855549,
+          "restore_modules": 1564850744,
+          "strategy_setup": 671098202,
+          "restore_training_state": 906076822,
+          "prepare_epoch": 11034326131,
+          "epoch": 37077503821,
+          "finish_epoch": 84432074,
+          "dump": 21463036,
+          "save": 10473,
+          "save_barrier": 33335894796,
+          "prepare_link": 6801366,
+          "link": 69304,
+          "link_barrier": 2615395,
+          "finish_train": 14720520,
+          "teardown": 1978910181,
+          "finish_fit": 190443,
+          "return": 43794
+        },
+        "details_ns": {
+          "runner_setup": 34885,
+          "trainer": 5962128,
+          "model": 47872128636
+        }
+      },
+      {
+        "version": 1,
+        "rank": 2,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167956591607,
+        "phases_ns": {
+          "entry_imports": 2594998412,
+          "backend": 5127226881,
+          "framework_imports": 12673142662,
+          "prepare_fit": 48984796600,
+          "prepare_restore": 6937485760,
+          "read_checkpoint": 4952960895,
+          "restore_modules": 1558811047,
+          "strategy_setup": 677120904,
+          "restore_training_state": 905993410,
+          "prepare_epoch": 11022552136,
+          "epoch": 37090291471,
+          "finish_epoch": 83419287,
+          "dump": 21433605,
+          "save": 10682,
+          "save_barrier": 33336005409,
+          "prepare_link": 6715810,
+          "link": 74097,
+          "link_barrier": 2610750,
+          "finish_train": 13382200,
+          "teardown": 1967333800,
+          "finish_fit": 167908,
+          "return": 57881
+        },
+        "details_ns": {
+          "runner_setup": 73903,
+          "trainer": 7131158,
+          "model": 47800587929
+        }
+      },
+      {
+        "version": 1,
+        "rank": 3,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167970706515,
+        "phases_ns": {
+          "entry_imports": 2582430523,
+          "backend": 4980575689,
+          "framework_imports": 12858922792,
+          "prepare_fit": 49123459642,
+          "prepare_restore": 6783557034,
+          "read_checkpoint": 4952978133,
+          "restore_modules": 1591736887,
+          "strategy_setup": 642228391,
+          "restore_training_state": 907942770,
+          "prepare_epoch": 11038482054,
+          "epoch": 37063274162,
+          "finish_epoch": 94502811,
+          "dump": 20234289,
+          "save": 10428,
+          "save_barrier": 33337314578,
+          "prepare_link": 6611164,
+          "link": 76602,
+          "link_barrier": 2605628,
+          "finish_train": 10750992,
+          "teardown": 1972797470,
+          "finish_fit": 160012,
+          "return": 54464
+        },
+        "details_ns": {
+          "runner_setup": 34576,
+          "trainer": 6071299,
+          "model": 47949681137
+        }
+      },
+      {
+        "version": 1,
+        "rank": 4,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167888054144,
+        "phases_ns": {
+          "entry_imports": 2539331584,
+          "backend": 5099155254,
+          "framework_imports": 12701192788,
+          "prepare_fit": 47125276061,
+          "prepare_restore": 8870154467,
+          "read_checkpoint": 4834710886,
+          "restore_modules": 1574339963,
+          "strategy_setup": 774435601,
+          "restore_training_state": 911399294,
+          "prepare_epoch": 11030003406,
+          "epoch": 37082667147,
+          "finish_epoch": 83588063,
+          "dump": 22147916,
+          "save": 10367,
+          "save_barrier": 33335542523,
+          "prepare_link": 6475433,
+          "link": 74039,
+          "link_barrier": 2606206,
+          "finish_train": 9605751,
+          "teardown": 1885122782,
+          "finish_fit": 154114,
+          "return": 60499
+        },
+        "details_ns": {
+          "runner_setup": 46060,
+          "trainer": 6627815,
+          "model": 46074416788
+        }
+      },
+      {
+        "version": 1,
+        "rank": 5,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167930007627,
+        "phases_ns": {
+          "entry_imports": 2544788629,
+          "backend": 4996854422,
+          "framework_imports": 12823054061,
+          "prepare_fit": 47217364698,
+          "prepare_restore": 8755214073,
+          "read_checkpoint": 4834721460,
+          "restore_modules": 1552952675,
+          "strategy_setup": 767836391,
+          "restore_training_state": 939381087,
+          "prepare_epoch": 11032652260,
+          "epoch": 37076307683,
+          "finish_epoch": 87307245,
+          "dump": 19952644,
+          "save": 10940,
+          "save_barrier": 33337809463,
+          "prepare_link": 6390771,
+          "link": 74544,
+          "link_barrier": 2607208,
+          "finish_train": 8060185,
+          "teardown": 1926459900,
+          "finish_fit": 148311,
+          "return": 58977
+        },
+        "details_ns": {
+          "runner_setup": 35590,
+          "trainer": 6093024,
+          "model": 46185884076
+        }
+      },
+      {
+        "version": 1,
+        "rank": 6,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167976699412,
+        "phases_ns": {
+          "entry_imports": 2546389318,
+          "backend": 5055589205,
+          "framework_imports": 12791592668,
+          "prepare_fit": 47822895145,
+          "prepare_restore": 8115068841,
+          "read_checkpoint": 4834863568,
+          "restore_modules": 1516534787,
+          "strategy_setup": 825031113,
+          "restore_training_state": 918461814,
+          "prepare_epoch": 11027721131,
+          "epoch": 37101489023,
+          "finish_epoch": 67047349,
+          "dump": 19823034,
+          "save": 11234,
+          "save_barrier": 33338127843,
+          "prepare_link": 6209382,
+          "link": 88391,
+          "link_barrier": 2594508,
+          "finish_train": 12074168,
+          "teardown": 1974843597,
+          "finish_fit": 166640,
+          "return": 76653
+        },
+        "details_ns": {
+          "runner_setup": 38370,
+          "trainer": 6269786,
+          "model": 46678596244
+        }
+      },
+      {
+        "version": 1,
+        "rank": 7,
+        "world": 8,
+        "start": 5,
+        "stop": 10,
+        "elapsed_ns": 167949048670,
+        "phases_ns": {
+          "entry_imports": 2544206279,
+          "backend": 5128028081,
+          "framework_imports": 12715903092,
+          "prepare_fit": 47228046188,
+          "prepare_restore": 8723087262,
+          "read_checkpoint": 4834911809,
+          "restore_modules": 1582132070,
+          "strategy_setup": 760736964,
+          "restore_training_state": 917110414,
+          "prepare_epoch": 11040467957,
+          "epoch": 37084785530,
+          "finish_epoch": 71004086,
+          "dump": 21809939,
+          "save": 11007,
+          "save_barrier": 33336045329,
+          "prepare_link": 6309525,
+          "link": 76400,
+          "link_barrier": 2604107,
+          "finish_train": 6795569,
+          "teardown": 1944773552,
+          "finish_fit": 148474,
+          "return": 55036
+        },
+        "details_ns": {
+          "runner_setup": 38560,
+          "trainer": 6607269,
+          "model": 46121541008
+        }
+      }
+    ],
+    "elapsed_ns": {
+      "min": 167888054144,
+      "max": 167976699412
+    },
+    "outside_epoch_ns": {
+      "min": 130805386997,
+      "max": 130907432353
+    },
+    "phases_ns": {
+      "entry_imports": {
+        "min": 2539331584,
+        "max": 2597163252
+      },
+      "backend": {
+        "min": 4980575689,
+        "max": 5128028081
+      },
+      "framework_imports": {
+        "min": 12673142662,
+        "max": 12858922792
+      },
+      "prepare_fit": {
+        "min": 47125276061,
+        "max": 49123459642
+      },
+      "prepare_restore": {
+        "min": 6711672262,
+        "max": 8870154467
+      },
+      "read_checkpoint": {
+        "min": 4834710886,
+        "max": 4952978133
+      },
+      "restore_modules": {
+        "min": 1516534787,
+        "max": 1591736887
+      },
+      "strategy_setup": {
+        "min": 638568545,
+        "max": 825031113
+      },
+      "restore_training_state": {
+        "min": 905993410,
+        "max": 939381087
+      },
+      "prepare_epoch": {
+        "min": 11022552136,
+        "max": 11040467957
+      },
+      "epoch": {
+        "min": 37059020078,
+        "max": 37101489023
+      },
+      "finish_epoch": {
+        "min": 67047349,
+        "max": 100882681
+      },
+      "dump": {
+        "min": 19823034,
+        "max": 22147916
+      },
+      "save": {
+        "min": 10367,
+        "max": 33336605043
+      },
+      "save_barrier": {
+        "min": 560777,
+        "max": 33338127843
+      },
+      "prepare_link": {
+        "min": 6209382,
+        "max": 6985531
+      },
+      "link": {
+        "min": 69304,
+        "max": 2498811
+      },
+      "link_barrier": {
+        "min": 187654,
+        "max": 2615395
+      },
+      "finish_train": {
+        "min": 5370134,
+        "max": 14720520
+      },
+      "teardown": {
+        "min": 1885122782,
+        "max": 1978910181
+      },
+      "finish_fit": {
+        "min": 148311,
+        "max": 190443
+      },
+      "return": {
+        "min": 34180,
+        "max": 76653
+      }
+    },
+    "details_ns": {
+      "runner_setup": {
+        "min": 34576,
+        "max": 73903
+      },
+      "trainer": {
+        "min": 5962128,
+        "max": 7131158
+      },
+      "model": {
+        "min": 46074416788,
+        "max": 48046704692
+      },
+      "write": {
+        "min": 2947712397,
+        "max": 2947712397
+      },
+      "commit": {
+        "min": 9937876236,
+        "max": 9937876236
+      }
+    }
+  }
+}

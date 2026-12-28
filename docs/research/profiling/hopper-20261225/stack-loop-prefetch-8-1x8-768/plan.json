@@ -1,0 +1,84 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "stack_norm_sha256": "80a9399f6eff521f209ecf4fb0acc85dc647dc38b51278c6b149407ac0e3e019",
+  "chunk_sha256": "bae038354b28c60665db05b9114dff9c89197fc9457106cd9c8344280870a210",
+  "chunk_dispatch_sha256": "1307bb5334ef9cd1051da21340f8766d15207f76989aefb186f6db9cc4ff5cf1",
+  "norm_sha256": "90318dc7720bebb98a86ec56e4c425090e506ce16a83a672e2220610e704653a",
+  "direct_sha256": "199808ca39f00dfc8b15c32b65bf154ee0a8d84cd3916ba10460af82d849acd2",
+  "grad_sha256": "7f2e0adcfc7471e588d3d8a4e6899c3f69a07528f3610709373f3188fd484ec8",
+  "experiment": "stack-loop",
+  "changes": {
+    "openfold3/core/utils/exponential_moving_average.py": [
+      "5071a0095a5b6901c2f8e51349a4ab4c82e3b7875b881434a783de9005f24137",
+      "726c30ff5af77e634ef9b7e3e750b9de9b76670da23dea906e6ae956ad3ac817"
+    ],
+    "openfold3/core/utils/grad_manager.py": [
+      "03b9f887b203a9841a248346bfd4bf80e58d716dc4d8389b7c955cb6c484aeca",
+      "3083da944b694a7e57bce7494cd4b043d2357b9a0491204cd9c9c326559d8223"
+    ]
+  },
+  "patch_sha256": "ff605c568d632ac4a2b252d556c36c45244bb19ac41d7f96b169da5fffef52fe",
+  "manifests": {
+    "baseline/core": "614a1f4940f55f14f5c79b85b9411078a78704d0bf73201f5c51da168dcc7587",
+    "baseline/helpers": "f71fd77a845eb6e153c4ffeda7a98d2aa60f08bd149923e5002f8e9af4d1dc80",
+    "candidate/core": "cb94303222fd4cca39c5df7829335c1f78e20e38eb843657cbde07e6759fc7f6",
+    "candidate/helpers": "f71fd77a845eb6e153c4ffeda7a98d2aa60f08bd149923e5002f8e9af4d1dc80"
+  },
+  "launcher_sha256": "79022935196277b6944d7eb654e184901977df5853317ac11e8f10f72961b842",
+  "name": "stack-loop",
+  "expected_calls": [
+    "openfold3.core.loss.diffusion:_prepare_lddt_reuse",
+    "openfold3.core.loss.diffusion:_compiled_lddt_chunk",
+    "openfold3.core.utils.grad_manager:PerSampleGradManager._foreach_rescale"
+  ],
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "turbo",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

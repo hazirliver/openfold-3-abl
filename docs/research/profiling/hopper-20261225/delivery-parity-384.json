@@ -1,0 +1,28 @@
+{
+  "ranks": 8,
+  "updates": 200,
+  "depth": 12,
+  "crop": 384,
+  "audited_batches_per_arm": 1600,
+  "matched_batches": 1600,
+  "different_batches": 0,
+  "tensors_per_arm": 608956,
+  "receiver_deliveries": 1600,
+  "matched_loader_generators": 8,
+  "unchanged_main_rng_per_arm": 8,
+  "matched_worker_windows_per_arm": 24,
+  "traffic_per_arm": {
+    "fallback_input_bytes": 0,
+    "fallback_members": 0,
+    "fallback_output_bytes": 0,
+    "native_input_bytes": 18600234420,
+    "native_members": 15488,
+    "native_output_bytes": 641109687234
+  },
+  "job": 9385,
+  "manifest": "091987c56be21c9c7a46c0f9f1c2ca5a74ddbfba09a46e1862d978cb9ba3d681",
+  "reference_jobs": [
+    9360,
+    9361
+  ]
+}

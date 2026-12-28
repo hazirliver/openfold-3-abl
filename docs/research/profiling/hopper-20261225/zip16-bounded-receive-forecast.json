@@ -1,0 +1,170 @@
+{
+  "job": 9516,
+  "depth": 12,
+  "ranks": 16,
+  "median_lead_s": 42.663109461000005,
+  "total_late_s": 56.3480887,
+  "all": [
+    {
+      "threshold_s": 2,
+      "deliveries": 2880,
+      "late": 16,
+      "alarms": 26,
+      "hits": 5,
+      "precision": 0.19230769230769232,
+      "recall": 0.3125
+    },
+    {
+      "threshold_s": 4,
+      "deliveries": 2880,
+      "late": 16,
+      "alarms": 52,
+      "hits": 8,
+      "precision": 0.15384615384615385,
+      "recall": 0.5
+    },
+    {
+      "threshold_s": 8,
+      "deliveries": 2880,
+      "late": 16,
+      "alarms": 95,
+      "hits": 15,
+      "precision": 0.15789473684210525,
+      "recall": 0.9375
+    },
+    {
+      "threshold_s": 12,
+      "deliveries": 2880,
+      "late": 16,
+      "alarms": 134,
+      "hits": 16,
+      "precision": 0.11940298507462686,
+      "recall": 1.0
+    },
+    {
+      "threshold_s": 16,
+      "deliveries": 2880,
+      "late": 16,
+      "alarms": 192,
+      "hits": 16,
+      "precision": 0.08333333333333333,
+      "recall": 1.0
+    }
+  ],
+  "halves": [
+    {
+      "threshold_s": 8,
+      "deliveries": 1440,
+      "late": 12,
+      "alarms": 59,
+      "hits": 11,
+      "precision": 0.1864406779661017,
+      "recall": 0.9166666666666666
+    },
+    {
+      "threshold_s": 8,
+      "deliveries": 1440,
+      "late": 4,
+      "alarms": 36,
+      "hits": 4,
+      "precision": 0.1111111111111111,
+      "recall": 1.0
+    }
+  ],
+  "scenarios": [
+    {
+      "depth": 12,
+      "exposed": 0.5,
+      "late": 16,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 0.0
+    },
+    {
+      "depth": 12,
+      "exposed": 1.0,
+      "late": 16,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 0.0,
+      "prior": {
+        "checks": 3184,
+        "violations": 7,
+        "min_gap_s": -0.707942549
+      },
+      "refill": {
+        "checks": 3008,
+        "violations": 2,
+        "min_gap_s": -0.09555720800017298
+      }
+    },
+    {
+      "depth": 13,
+      "exposed": 0.5,
+      "late": 11,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 35.82635928776038
+    },
+    {
+      "depth": 13,
+      "exposed": 1.0,
+      "late": 13,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 38.24028613333326
+    },
+    {
+      "depth": 14,
+      "exposed": 0.5,
+      "late": 10,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 59.495755520399385
+    },
+    {
+      "depth": 14,
+      "exposed": 1.0,
+      "late": 11,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 79.45663498333342
+    },
+    {
+      "depth": 16,
+      "exposed": 0.5,
+      "late": 10,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 70.90729868046803
+    },
+    {
+      "depth": 16,
+      "exposed": 1.0,
+      "late": 11,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 91.23629243888817
+    },
+    {
+      "depth": 20,
+      "exposed": 0.5,
+      "late": 10,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 70.90729868046803
+    },
+    {
+      "depth": 20,
+      "exposed": 1.0,
+      "late": 11,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 91.23629243888817
+    },
+    {
+      "depth": 24,
+      "exposed": 0.5,
+      "late": 10,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 70.90729868046803
+    },
+    {
+      "depth": 24,
+      "exposed": 1.0,
+      "late": 11,
+      "warmup_saved_s": 0.0,
+      "timed_saved_ms": 91.23629243888817
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "binary_sha256": "ef60e0fdc3e88e20c1cc6b149ff5886a495b94e49f3faf146e83a973a5df8222",
+  "manifest_sha256": "0eaa39cd5e5b5131d09e391842f9e2d94f280cec1db2650987101fe5204e0921",
+  "output_128": {
+    "HMMA": 128,
+    "local_bytes_per_thread": 768,
+    "logical_local_bytes_768": 905969664,
+    "read_ldl64": 32,
+    "rows_per_tile": 128,
+    "threads": 256,
+    "write_stl128": 16,
+    "zero_stl128": 16
+  },
+  "symbols": {
+    "fold": {
+      "HGMMA": 0,
+      "HMMA": 0,
+      "LDGSTS": 0,
+      "LDL": 0,
+      "QGMMA": 0,
+      "STL": 0,
+      "UTMALDG": 0,
+      "registers": 14,
+      "stack": 0,
+      "symbol_sha256": "5c33383aa0c1f46c31b8807ed76aac335ac5f043449d1415c4630baed9912429"
+    },
+    "gate": {
+      "HGMMA": 0,
+      "HMMA": 240,
+      "LDGSTS": 12,
+      "LDL": 15,
+      "QGMMA": 0,
+      "STL": 10,
+      "UTMALDG": 0,
+      "registers": 128,
+      "stack": 64,
+      "symbol_sha256": "112014cd9a26d6273fb565a739c8a2e6b8e36654e43add3909028e5152734014"
+    },
+    "input": {
+      "HGMMA": 0,
+      "HMMA": 460,
+      "LDGSTS": 0,
+      "LDL": 3,
+      "QGMMA": 0,
+      "STL": 5,
+      "UTMALDG": 0,
+      "registers": 128,
+      "stack": 40,
+      "symbol_sha256": "b6e614244f74ca8b77f6dd4dd2e9c273fca14381f6f4c84ca478b6e1ab281b10"
+    },
+    "output": {
+      "HGMMA": 0,
+      "HMMA": 156,
+      "LDGSTS": 2,
+      "LDL": 62,
+      "QGMMA": 0,
+      "STL": 61,
+      "UTMALDG": 0,
+      "registers": 128,
+      "stack": 272,
+      "symbol_sha256": "e1db96b3321db1f80487b7f7acafdc2c7de5bfe847cc39d8671c5c1ab932f693"
+    }
+  }
+}

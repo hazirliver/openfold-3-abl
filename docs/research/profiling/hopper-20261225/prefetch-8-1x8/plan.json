@@ -1,0 +1,62 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 384,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "cueq-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "experiment": "prefetch-8",
+  "changes": {
+    "openfold3/core/data/framework/data_module.py": [
+      "09bb8da362b50a787b4604151c9df95284335ae6a121f65477fe4c7f477c9191",
+      "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981"
+    ]
+  },
+  "patch_sha256": "e081e796816597a9281a349de12f252da1802aabdd4247d77497cabeee4d94fc",
+  "manifests": {
+    "baseline/core": "6e670e33e67bd37981101dee145319cfc7175c20361045def8b8ffb021c4782d",
+    "baseline/helpers": "80687810a947285d4fc9773fd3080f75f604de3acc26e5e9acc6385c4274a50f",
+    "candidate/core": "d097b18f853eb6de387d0a09c3e14f9e8280c435f62398e1fc3ac246c8daf5bd",
+    "candidate/helpers": "80687810a947285d4fc9773fd3080f75f604de3acc26e5e9acc6385c4274a50f"
+  },
+  "launcher_sha256": "081b16a60e3d4bbe67c38c1d6541a4768c530ef3e62ff079721726c8947c221e",
+  "name": "prefetch-8",
+  "pairs": 1,
+  "candidate_backend": "cueq",
+  "seeds": [
+    0
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "cueq",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

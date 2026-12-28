@@ -1,0 +1,59 @@
+diff --git a/baseline/src/openfold3/core/model/layers/triangular_attention.py b/candidate/src/openfold3/core/model/layers/triangular_attention.py
+index 65a24bb..ecd40ec 100644
+--- a/baseline/src/openfold3/core/model/layers/triangular_attention.py
++++ b/candidate/src/openfold3/core/model/layers/triangular_attention.py
+@@ -29,6 +29,45 @@ from openfold3.core.utils.tensor_utils import (
+ )
+ 
+ 
++class PackedTriangleAttention(Attention):
++    """Train with one QKV projection and contiguous [B, O, H, N, D] outputs."""
++
++    def _packed_qkv(
++        self, x: torch.Tensor
++    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
++        # Keep the stock parameters and optimizer slots. Repack on each call
++        # so that both update boundaries and checkpoint recomputation are safe.
++        weight = torch.cat(
++            (self.linear_q.weight, self.linear_k.weight, self.linear_v.weight)
++        )
++        if x.dtype == torch.bfloat16:
++            weight = weight.to(x.dtype)
++        projected = nn.functional.linear(x, weight)
++        # A plain split gives an N stride of 3*H*D and forces separate copies
++        # in the TPF facade. Materialize its kernel layout in one reorder.
++        qkv = projected.unflatten(-1, (3, self.no_heads, self.c_hidden))
++        q, k, v = qkv.permute(3, 0, 1, 4, 2, 5).contiguous().unbind(0)
++        return q, k, v
++
++    def _prep_qkv(
++        self, q_x: torch.Tensor, kv_x: torch.Tensor, apply_scale: bool = True
++    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
++        if (
++            self.training
++            and not apply_scale
++            and q_x is kv_x
++            and q_x.ndim == 4
++            and q_x.dtype in (torch.float32, torch.bfloat16)
++            and (self.c_q, self.no_heads, self.c_hidden) == (128, 4, 32)
++            and all(
++                layer.bias is None and layer.precision is None
++                for layer in (self.linear_q, self.linear_k, self.linear_v)
++            )
++        ):
++            return self._packed_qkv(q_x)
++        return super()._prep_qkv(q_x, kv_x, apply_scale)
++
++
+ class TriangleAttention(nn.Module):
+     def __init__(
+         self,
+@@ -60,7 +99,7 @@ class TriangleAttention(nn.Module):
+ 
+         self.linear_z = Linear(c_in, self.no_heads, **linear_init_params.linear_z)
+ 
+-        self.mha = Attention(
++        self.mha = PackedTriangleAttention(
+             c_q=self.c_in,
+             c_k=self.c_in,
+             c_v=self.c_in,

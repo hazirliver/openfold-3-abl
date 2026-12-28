@@ -1,0 +1,109 @@
+{
+  "early_lead_ms": 5000,
+  "half_cap_ms_per_draw": 100,
+  "observed_depth_8": {
+    "timed_updates": 180,
+    "timed_draws": 1440,
+    "early_draws": 1355,
+    "early_last_arrivals": 151,
+    "early_last_arrival_median_wait_ms": 168.819
+  },
+  "projections": {
+    "unchanged_service": {
+      "depth_12_to_16_ms_per_update": 1.605,
+      "depths": {
+        "8": {
+          "queue_and_service_ms_per_update": 0.0,
+          "early_draws": 1355,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 23.865,
+            "half_early": 33.087,
+            "full_available_lead": 58.907
+          }
+        },
+        "12": {
+          "queue_and_service_ms_per_update": 225.327,
+          "early_draws": 1393,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 7.293,
+            "half_early": 10.884,
+            "full_available_lead": 17.207
+          }
+        },
+        "16": {
+          "queue_and_service_ms_per_update": 226.932,
+          "early_draws": 1396,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 5.688,
+            "half_early": 9.278,
+            "full_available_lead": 15.601
+          }
+        }
+      }
+    },
+    "wide_depth_8_rates": {
+      "depth_12_to_16_ms_per_update": 0.0,
+      "depths": {
+        "8": {
+          "queue_and_service_ms_per_update": 300.442,
+          "early_draws": 1405,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 45.584,
+            "half_early": 57.262,
+            "full_available_lead": 99.756
+          }
+        },
+        "12": {
+          "queue_and_service_ms_per_update": 373.933,
+          "early_draws": 1426,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 60.877,
+            "half_early": 75.739,
+            "full_available_lead": 140.926
+          }
+        },
+        "16": {
+          "queue_and_service_ms_per_update": 373.933,
+          "early_draws": 1426,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 60.877,
+            "half_early": 75.739,
+            "full_available_lead": 140.926
+          }
+        }
+      }
+    },
+    "wide_depth_12_rates": {
+      "depth_12_to_16_ms_per_update": 0.0,
+      "depths": {
+        "8": {
+          "queue_and_service_ms_per_update": 322.499,
+          "early_draws": 1405,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 40.202,
+            "half_early": 49.709,
+            "full_available_lead": 86.106
+          }
+        },
+        "12": {
+          "queue_and_service_ms_per_update": 387.537,
+          "early_draws": 1429,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 60.877,
+            "half_early": 75.739,
+            "full_available_lead": 140.926
+          }
+        },
+        "16": {
+          "queue_and_service_ms_per_update": 387.537,
+          "early_draws": 1429,
+          "incremental_handoff_ms_per_update": {
+            "half_early_capped": 60.877,
+            "half_early": 75.739,
+            "full_available_lead": 140.926
+          }
+        }
+      }
+    }
+  }
+}

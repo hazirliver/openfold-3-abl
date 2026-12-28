@@ -1,0 +1,170 @@
+{
+  "job": 9599,
+  "nodes": 4,
+  "ranks": 32,
+  "per_node": 8,
+  "warmup": 2,
+  "iterations": 3,
+  "ib_ranks": 32,
+  "ib_send": 832,
+  "ib_receive": 832,
+  "port_speed_warnings": 256,
+  "validation_errors": 0,
+  "average_bus_gbps": 181.756,
+  "sizes": [
+    {
+      "bytes": 2097152,
+      "count": 524288,
+      "out_of_place": {
+        "us": 162.53,
+        "algorithm_gbps": 12.9,
+        "bus_gbps": 25.0
+      },
+      "in_place": {
+        "us": 136.12,
+        "algorithm_gbps": 15.41,
+        "bus_gbps": 29.85
+      }
+    },
+    {
+      "bytes": 4194304,
+      "count": 1048576,
+      "out_of_place": {
+        "us": 194.97,
+        "algorithm_gbps": 21.51,
+        "bus_gbps": 41.68
+      },
+      "in_place": {
+        "us": 200.58,
+        "algorithm_gbps": 20.91,
+        "bus_gbps": 40.52
+      }
+    },
+    {
+      "bytes": 8388608,
+      "count": 2097152,
+      "out_of_place": {
+        "us": 329.95,
+        "algorithm_gbps": 25.42,
+        "bus_gbps": 49.26
+      },
+      "in_place": {
+        "us": 249.91,
+        "algorithm_gbps": 33.57,
+        "bus_gbps": 65.04
+      }
+    },
+    {
+      "bytes": 16777216,
+      "count": 4194304,
+      "out_of_place": {
+        "us": 309.69,
+        "algorithm_gbps": 54.17,
+        "bus_gbps": 104.96
+      },
+      "in_place": {
+        "us": 302.76,
+        "algorithm_gbps": 55.41,
+        "bus_gbps": 107.37
+      }
+    },
+    {
+      "bytes": 33554432,
+      "count": 8388608,
+      "out_of_place": {
+        "us": 437.26,
+        "algorithm_gbps": 76.74,
+        "bus_gbps": 148.68
+      },
+      "in_place": {
+        "us": 448.72,
+        "algorithm_gbps": 74.78,
+        "bus_gbps": 144.88
+      }
+    },
+    {
+      "bytes": 67108864,
+      "count": 16777216,
+      "out_of_place": {
+        "us": 665.16,
+        "algorithm_gbps": 100.89,
+        "bus_gbps": 195.48
+      },
+      "in_place": {
+        "us": 686.54,
+        "algorithm_gbps": 97.75,
+        "bus_gbps": 189.39
+      }
+    },
+    {
+      "bytes": 134217728,
+      "count": 33554432,
+      "out_of_place": {
+        "us": 1150.42,
+        "algorithm_gbps": 116.67,
+        "bus_gbps": 226.05
+      },
+      "in_place": {
+        "us": 1206.82,
+        "algorithm_gbps": 111.22,
+        "bus_gbps": 215.48
+      }
+    },
+    {
+      "bytes": 268435456,
+      "count": 67108864,
+      "out_of_place": {
+        "us": 1968.75,
+        "algorithm_gbps": 136.35,
+        "bus_gbps": 264.18
+      },
+      "in_place": {
+        "us": 2008.11,
+        "algorithm_gbps": 133.68,
+        "bus_gbps": 259.0
+      }
+    },
+    {
+      "bytes": 536870912,
+      "count": 134217728,
+      "out_of_place": {
+        "us": 3605.98,
+        "algorithm_gbps": 148.88,
+        "bus_gbps": 288.46
+      },
+      "in_place": {
+        "us": 3454.94,
+        "algorithm_gbps": 155.39,
+        "bus_gbps": 301.07
+      }
+    },
+    {
+      "bytes": 1073741824,
+      "count": 268435456,
+      "out_of_place": {
+        "us": 6431.67,
+        "algorithm_gbps": 166.95,
+        "bus_gbps": 323.46
+      },
+      "in_place": {
+        "us": 6440.6,
+        "algorithm_gbps": 166.71,
+        "bus_gbps": 323.01
+      }
+    },
+    {
+      "bytes": 2147483648,
+      "count": 536870912,
+      "out_of_place": {
+        "us": 12678.3,
+        "algorithm_gbps": 169.38,
+        "bus_gbps": 328.18
+      },
+      "in_place": {
+        "us": 12698.6,
+        "algorithm_gbps": 169.11,
+        "bus_gbps": 327.65
+      }
+    }
+  ]
+}

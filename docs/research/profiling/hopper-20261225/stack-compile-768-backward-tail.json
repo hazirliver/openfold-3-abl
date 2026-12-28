@@ -1,0 +1,785 @@
+{
+  "rank": 0,
+  "job": 9359,
+  "reference_sha256": "be53ead5e489eeb47e0a2260b9d6d2e9e7ea3acf15b9eac3a3e4a23beee62c8f",
+  "steps": [
+    {
+      "step": 233,
+      "host_ms": 4840.759416,
+      "first_after_host_start_ms": 0.139261,
+      "last_minus_host_end_ms": -7.989884,
+      "device_span_ms": 4832.630271,
+      "slices": [
+        {
+          "span_ms": 250.0,
+          "busy_ms": 211.887023,
+          "shared_ms": 0.0,
+          "work_ms": 211.887023,
+          "solo_ms": {
+            "DtoD": 30.837571,
+            "activation": 12.518328,
+            "copy_cast": 45.891169,
+            "gemm": 29.385053,
+            "index": 1.446469,
+            "layer_norm": 7.979185,
+            "memset": 0.255072,
+            "pointwise": 61.857333,
+            "reduce": 10.192757,
+            "softmax": 11.085589,
+            "split_k_reduce": 0.438497
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 245.558424,
+          "shared_ms": 0.0,
+          "work_ms": 245.558424,
+          "solo_ms": {
+            "DtoD": 44.911679,
+            "activation": 7.022123,
+            "copy_cast": 54.277875,
+            "gemm": 36.394801,
+            "layer_norm": 5.474442,
+            "memset": 0.273088,
+            "pointwise": 75.101336,
+            "reduce": 5.774343,
+            "softmax": 15.802624,
+            "split_k_reduce": 0.526113
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 474.691237,
+          "shared_ms": 0.0,
+          "work_ms": 474.691237,
+          "solo_ms": {
+            "DtoD": 64.733925,
+            "DtoH": 0.00688,
+            "activation": 15.352098,
+            "attention": 9.677301,
+            "copy_cast": 116.837527,
+            "dropout": 0.008864,
+            "gemm": 70.459736,
+            "index": 2.123173,
+            "layer_norm": 25.514324,
+            "memset": 0.523554,
+            "other": 0.139168,
+            "pointwise": 135.901019,
+            "reduce": 9.82693,
+            "softmax": 22.613552,
+            "split_k_reduce": 0.973186
+          }
+        },
+        {
+          "span_ms": 2832.630271,
+          "busy_ms": 2796.988108,
+          "shared_ms": 0.0,
+          "work_ms": 2796.988108,
+          "solo_ms": {
+            "DtoD": 8.253813,
+            "activation": 116.445434,
+            "attention": 1014.628593,
+            "copy_cast": 337.905122,
+            "dropout": 0.369857,
+            "gemm": 426.291138,
+            "layer_norm": 136.132388,
+            "memset": 1.907365,
+            "other": 103.145625,
+            "pointwise": 479.759259,
+            "reduce": 2.879781,
+            "softmax": 3.408262,
+            "split_k_reduce": 3.017257,
+            "triangle_multiplication": 162.844214
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 493.289709,
+          "shared_ms": 0.0,
+          "work_ms": 493.289709,
+          "solo_ms": {
+            "DtoD": 1.373602,
+            "activation": 14.406563,
+            "attention": 195.540818,
+            "copy_cast": 29.017157,
+            "dropout": 0.078657,
+            "gemm": 93.268808,
+            "layer_norm": 25.247822,
+            "memset": 0.382529,
+            "other": 22.818385,
+            "pointwise": 73.474811,
+            "reduce": 0.549376,
+            "softmax": 0.531104,
+            "split_k_reduce": 0.605761,
+            "triangle_multiplication": 35.994316
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 246.917114,
+          "shared_ms": 0.0,
+          "work_ms": 246.917114,
+          "solo_ms": {
+            "DtoD": 0.129569,
+            "activation": 7.074002,
+            "attention": 50.969687,
+            "copy_cast": 26.64329,
+            "dropout": 0.053312,
+            "gemm": 51.958633,
+            "layer_norm": 36.073902,
+            "memset": 0.247873,
+            "other": 21.972016,
+            "pointwise": 34.864487,
+            "reduce": 1.078754,
+            "softmax": 0.049472,
+            "split_k_reduce": 0.296161,
+            "triangle_multiplication": 15.505956
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 239.353382,
+          "shared_ms": 0.971844,
+          "work_ms": 240.325226,
+          "solo_ms": {
+            "DtoD": 0.196896,
+            "activation": 3.05338,
+            "attention": 13.554087,
+            "copy_cast": 17.430787,
+            "dropout": 0.032384,
+            "gemm": 29.411523,
+            "index": 0.184449,
+            "layer_norm": 24.892823,
+            "memset": 0.286336,
+            "other": 108.571242,
+            "pointwise": 22.781422,
+            "reduce": 6.258989,
+            "softmax": 0.030976,
+            "split_k_reduce": 0.5696,
+            "triangle_multiplication": 11.126644
+          }
+        }
+      ]
+    },
+    {
+      "step": 234,
+      "host_ms": 4879.428267,
+      "first_after_host_start_ms": 0.14086,
+      "last_minus_host_end_ms": -6.289155,
+      "device_span_ms": 4872.998252,
+      "slices": [
+        {
+          "span_ms": 250.0,
+          "busy_ms": 226.667722,
+          "shared_ms": 0.0,
+          "work_ms": 226.667722,
+          "solo_ms": {
+            "DtoD": 31.468163,
+            "activation": 16.349664,
+            "copy_cast": 48.450185,
+            "gemm": 30.403521,
+            "index": 1.745412,
+            "layer_norm": 8.895538,
+            "memset": 0.25309,
+            "pointwise": 63.660973,
+            "reduce": 13.687678,
+            "softmax": 11.280537,
+            "split_k_reduce": 0.472961
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 245.542255,
+          "shared_ms": 0.0,
+          "work_ms": 245.542255,
+          "solo_ms": {
+            "DtoD": 44.923137,
+            "activation": 7.028206,
+            "copy_cast": 54.259865,
+            "gemm": 36.441187,
+            "layer_norm": 5.394699,
+            "memset": 0.268193,
+            "pointwise": 75.148586,
+            "reduce": 5.748937,
+            "softmax": 15.803299,
+            "split_k_reduce": 0.526146
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 472.579881,
+          "shared_ms": 0.0,
+          "work_ms": 472.579881,
+          "solo_ms": {
+            "DtoD": 65.344939,
+            "DtoH": 0.007168,
+            "activation": 14.332927,
+            "attention": 9.764725,
+            "copy_cast": 115.125541,
+            "dropout": 0.008608,
+            "gemm": 70.36222,
+            "index": 2.560807,
+            "layer_norm": 25.788124,
+            "memset": 0.523329,
+            "other": 0.166209,
+            "pointwise": 134.66577,
+            "reduce": 10.08412,
+            "softmax": 22.843345,
+            "split_k_reduce": 1.002049
+          }
+        },
+        {
+          "span_ms": 2872.998252,
+          "busy_ms": 2836.726135,
+          "shared_ms": 0.0,
+          "work_ms": 2836.726135,
+          "solo_ms": {
+            "DtoD": 8.251537,
+            "activation": 118.538505,
+            "attention": 1030.485606,
+            "copy_cast": 343.730169,
+            "dropout": 0.370528,
+            "gemm": 432.672912,
+            "layer_norm": 137.404219,
+            "memset": 1.929602,
+            "other": 103.628346,
+            "pointwise": 486.761471,
+            "reduce": 2.91079,
+            "softmax": 3.470251,
+            "split_k_reduce": 3.078057,
+            "triangle_multiplication": 163.494142
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 493.194006,
+          "shared_ms": 0.0,
+          "work_ms": 493.194006,
+          "solo_ms": {
+            "DtoD": 1.38141,
+            "activation": 14.343393,
+            "attention": 188.21381,
+            "copy_cast": 29.321954,
+            "dropout": 0.077696,
+            "gemm": 95.171054,
+            "layer_norm": 26.961813,
+            "memset": 0.396547,
+            "other": 24.432308,
+            "pointwise": 74.377012,
+            "reduce": 0.575458,
+            "softmax": 0.5408,
+            "split_k_reduce": 0.601571,
+            "triangle_multiplication": 36.79918
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 246.889403,
+          "shared_ms": 0.017984,
+          "work_ms": 246.907387,
+          "solo_ms": {
+            "DtoD": 0.130432,
+            "activation": 6.568653,
+            "attention": 44.520895,
+            "copy_cast": 26.475457,
+            "dropout": 0.054432,
+            "gemm": 48.961865,
+            "layer_norm": 36.278858,
+            "memset": 0.249952,
+            "other": 33.765183,
+            "pointwise": 32.856788,
+            "reduce": 1.771333,
+            "softmax": 0.050112,
+            "split_k_reduce": 0.295616,
+            "triangle_multiplication": 14.891843
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 215.699572,
+          "shared_ms": 0.940193,
+          "work_ms": 216.639765,
+          "solo_ms": {
+            "DtoD": 0.219937,
+            "activation": 2.762884,
+            "attention": 11.606208,
+            "copy_cast": 16.10771,
+            "dropout": 0.032768,
+            "gemm": 26.576899,
+            "index": 0.19472,
+            "layer_norm": 23.597138,
+            "memset": 0.259392,
+            "other": 95.802253,
+            "pointwise": 20.825833,
+            "reduce": 5.578223,
+            "softmax": 0.036416,
+            "split_k_reduce": 0.582432,
+            "triangle_multiplication": 10.576566
+          }
+        }
+      ]
+    },
+    {
+      "step": 235,
+      "host_ms": 5006.679517,
+      "first_after_host_start_ms": 0.166031,
+      "last_minus_host_end_ms": -6.594118,
+      "device_span_ms": 4999.919368,
+      "slices": [
+        {
+          "span_ms": 250.0,
+          "busy_ms": 232.656862,
+          "shared_ms": 0.0,
+          "work_ms": 232.656862,
+          "solo_ms": {
+            "DtoD": 17.619975,
+            "activation": 44.826207,
+            "copy_cast": 41.705626,
+            "gemm": 23.506768,
+            "index": 3.252678,
+            "layer_norm": 11.599993,
+            "memset": 0.179232,
+            "pointwise": 48.504312,
+            "reduce": 34.098503,
+            "softmax": 7.049807,
+            "split_k_reduce": 0.313761
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 245.722129,
+          "shared_ms": 0.0,
+          "work_ms": 245.722129,
+          "solo_ms": {
+            "DtoD": 44.926079,
+            "activation": 6.553265,
+            "copy_cast": 53.177864,
+            "gemm": 36.253618,
+            "layer_norm": 5.503724,
+            "memset": 0.271072,
+            "pointwise": 77.124908,
+            "reduce": 5.596748,
+            "softmax": 15.818051,
+            "split_k_reduce": 0.4968
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 490.681002,
+          "shared_ms": 0.0,
+          "work_ms": 490.681002,
+          "solo_ms": {
+            "DtoD": 82.849904,
+            "activation": 13.231322,
+            "copy_cast": 114.255381,
+            "gemm": 71.740786,
+            "index": 3.016551,
+            "layer_norm": 16.440447,
+            "memset": 0.528097,
+            "pointwise": 147.286301,
+            "reduce": 12.087193,
+            "softmax": 28.217818,
+            "split_k_reduce": 1.027202
+          }
+        },
+        {
+          "span_ms": 2999.919368,
+          "busy_ms": 2958.645138,
+          "shared_ms": 0.0,
+          "work_ms": 2958.645138,
+          "solo_ms": {
+            "DtoD": 10.61276,
+            "DtoH": 0.006752,
+            "activation": 122.810134,
+            "attention": 1050.015865,
+            "copy_cast": 378.9315,
+            "dropout": 0.388002,
+            "gemm": 448.823523,
+            "index": 1.765283,
+            "layer_norm": 154.143539,
+            "memset": 2.013124,
+            "other": 101.250715,
+            "pointwise": 510.267789,
+            "reduce": 4.298062,
+            "softmax": 4.544007,
+            "split_k_reduce": 3.30103,
+            "triangle_multiplication": 165.473053
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 493.349169,
+          "shared_ms": 0.0,
+          "work_ms": 493.349169,
+          "solo_ms": {
+            "DtoD": 1.377985,
+            "activation": 13.679034,
+            "attention": 196.201937,
+            "copy_cast": 29.326178,
+            "dropout": 0.079968,
+            "gemm": 93.140299,
+            "layer_norm": 25.693371,
+            "memset": 0.379073,
+            "other": 22.391312,
+            "pointwise": 72.688604,
+            "reduce": 0.561573,
+            "softmax": 0.570721,
+            "split_k_reduce": 0.602656,
+            "triangle_multiplication": 36.656458
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 246.939195,
+          "shared_ms": 0.0,
+          "work_ms": 246.939195,
+          "solo_ms": {
+            "DtoD": 0.129952,
+            "activation": 6.927312,
+            "attention": 43.684101,
+            "copy_cast": 26.943647,
+            "dropout": 0.0552,
+            "gemm": 52.923233,
+            "layer_norm": 37.278133,
+            "memset": 0.247873,
+            "other": 27.246778,
+            "pointwise": 33.9555,
+            "reduce": 1.415682,
+            "softmax": 0.04864,
+            "split_k_reduce": 0.29168,
+            "triangle_multiplication": 15.791464
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 237.92106,
+          "shared_ms": 0.969473,
+          "work_ms": 238.890533,
+          "solo_ms": {
+            "DtoD": 0.303649,
+            "activation": 3.104356,
+            "attention": 13.157917,
+            "copy_cast": 18.007331,
+            "dropout": 0.032896,
+            "gemm": 29.843867,
+            "index": 0.32496,
+            "layer_norm": 26.222079,
+            "memset": 0.291744,
+            "other": 104.052229,
+            "pointwise": 23.614295,
+            "reduce": 6.061101,
+            "softmax": 0.067424,
+            "split_k_reduce": 0.626208,
+            "triangle_multiplication": 11.241531
+          }
+        }
+      ]
+    },
+    {
+      "step": 236,
+      "host_ms": 5377.815173,
+      "first_after_host_start_ms": 0.187224,
+      "last_minus_host_end_ms": -5.868222,
+      "device_span_ms": 5371.759727,
+      "slices": [
+        {
+          "span_ms": 250.0,
+          "busy_ms": 236.950147,
+          "shared_ms": 0.0,
+          "work_ms": 236.950147,
+          "solo_ms": {
+            "DtoD": 0.046112,
+            "activation": 139.37796,
+            "pointwise": 0.226784,
+            "reduce": 97.151323,
+            "softmax": 0.147968
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 238.771754,
+          "shared_ms": 0.0,
+          "work_ms": 238.771754,
+          "solo_ms": {
+            "DtoD": 23.026576,
+            "activation": 5.427116,
+            "copy_cast": 65.692723,
+            "gemm": 33.163019,
+            "index": 5.940208,
+            "layer_norm": 19.50129,
+            "memset": 0.210052,
+            "pointwise": 68.476205,
+            "reduce": 7.953351,
+            "softmax": 9.020894,
+            "split_k_reduce": 0.36032
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 491.277419,
+          "shared_ms": 0.0,
+          "work_ms": 491.277419,
+          "solo_ms": {
+            "DtoD": 89.839043,
+            "activation": 13.506626,
+            "copy_cast": 105.552126,
+            "gemm": 73.161094,
+            "layer_norm": 11.114044,
+            "memset": 0.53517,
+            "pointwise": 153.841041,
+            "reduce": 11.37401,
+            "softmax": 31.334328,
+            "split_k_reduce": 1.019937
+          }
+        },
+        {
+          "span_ms": 3371.759727,
+          "busy_ms": 3313.08979,
+          "shared_ms": 0.0,
+          "work_ms": 3313.08979,
+          "solo_ms": {
+            "DtoD": 54.203125,
+            "DtoH": 0.007168,
+            "activation": 131.50656,
+            "attention": 1059.866179,
+            "copy_cast": 464.047861,
+            "dropout": 0.397568,
+            "gemm": 501.529451,
+            "index": 8.678803,
+            "layer_norm": 175.244743,
+            "memset": 2.320679,
+            "other": 104.116254,
+            "pointwise": 606.527936,
+            "reduce": 12.471929,
+            "softmax": 18.458702,
+            "split_k_reduce": 3.863142,
+            "triangle_multiplication": 169.84969
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 493.476815,
+          "shared_ms": 0.0,
+          "work_ms": 493.476815,
+          "solo_ms": {
+            "DtoD": 1.190402,
+            "activation": 13.249046,
+            "attention": 186.859061,
+            "copy_cast": 34.343183,
+            "dropout": 0.071136,
+            "gemm": 97.68888,
+            "layer_norm": 29.897564,
+            "memset": 0.389088,
+            "other": 22.360821,
+            "pointwise": 71.447147,
+            "reduce": 0.845603,
+            "softmax": 0.508,
+            "split_k_reduce": 0.616384,
+            "triangle_multiplication": 34.0105
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 246.87849,
+          "shared_ms": 0.090816,
+          "work_ms": 246.969306,
+          "solo_ms": {
+            "DtoD": 0.129281,
+            "activation": 6.535598,
+            "attention": 46.221349,
+            "copy_cast": 22.443574,
+            "dropout": 0.055104,
+            "gemm": 44.662905,
+            "layer_norm": 33.693898,
+            "memset": 0.25056,
+            "other": 42.62707,
+            "pointwise": 32.277031,
+            "reduce": 2.162021,
+            "softmax": 0.039392,
+            "split_k_reduce": 0.311264,
+            "triangle_multiplication": 15.378627
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 209.583432,
+          "shared_ms": 0.877441,
+          "work_ms": 210.460873,
+          "solo_ms": {
+            "DtoD": 0.5256,
+            "activation": 2.850951,
+            "attention": 10.543223,
+            "copy_cast": 17.311725,
+            "dropout": 0.033312,
+            "gemm": 27.065451,
+            "index": 0.608448,
+            "layer_norm": 24.750933,
+            "memset": 0.268577,
+            "other": 86.45401,
+            "pointwise": 22.102535,
+            "reduce": 5.182985,
+            "softmax": 0.122272,
+            "split_k_reduce": 0.576288,
+            "triangle_multiplication": 10.309681
+          }
+        }
+      ]
+    },
+    {
+      "step": 237,
+      "host_ms": 4955.356096,
+      "first_after_host_start_ms": 0.15148,
+      "last_minus_host_end_ms": -7.09348,
+      "device_span_ms": 4948.111136,
+      "slices": [
+        {
+          "span_ms": 250.0,
+          "busy_ms": 230.358074,
+          "shared_ms": 0.0,
+          "work_ms": 230.358074,
+          "solo_ms": {
+            "DtoD": 27.096507,
+            "activation": 25.982619,
+            "copy_cast": 46.788714,
+            "gemm": 27.802654,
+            "index": 2.383079,
+            "layer_norm": 10.053846,
+            "memset": 0.23072,
+            "pointwise": 59.775453,
+            "reduce": 20.159277,
+            "softmax": 9.677845,
+            "split_k_reduce": 0.40736
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 245.493173,
+          "shared_ms": 0.0,
+          "work_ms": 245.493173,
+          "solo_ms": {
+            "DtoD": 44.934689,
+            "activation": 7.076464,
+            "copy_cast": 54.507605,
+            "gemm": 37.121107,
+            "layer_norm": 5.749422,
+            "memset": 0.274176,
+            "pointwise": 73.684892,
+            "reduce": 5.806414,
+            "softmax": 15.810659,
+            "split_k_reduce": 0.527745
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 474.46257,
+          "shared_ms": 0.0,
+          "work_ms": 474.46257,
+          "solo_ms": {
+            "DtoD": 72.054462,
+            "DtoH": 0.006848,
+            "activation": 13.445656,
+            "copy_cast": 113.010291,
+            "gemm": 69.260687,
+            "index": 3.494663,
+            "layer_norm": 22.998285,
+            "memset": 0.528096,
+            "other": 0.190722,
+            "pointwise": 142.003948,
+            "reduce": 11.259831,
+            "softmax": 25.145623,
+            "split_k_reduce": 1.063458
+          }
+        },
+        {
+          "span_ms": 2948.111136,
+          "busy_ms": 2911.51878,
+          "shared_ms": 0.0,
+          "work_ms": 2911.51878,
+          "solo_ms": {
+            "DtoD": 8.461914,
+            "activation": 120.627328,
+            "attention": 1052.81307,
+            "copy_cast": 359.3458,
+            "dropout": 0.391201,
+            "gemm": 443.00829,
+            "layer_norm": 143.894559,
+            "memset": 1.959303,
+            "other": 105.741703,
+            "pointwise": 496.497461,
+            "reduce": 2.987179,
+            "softmax": 3.761868,
+            "split_k_reduce": 3.127274,
+            "triangle_multiplication": 168.90183
+          }
+        },
+        {
+          "span_ms": 500.0,
+          "busy_ms": 493.265173,
+          "shared_ms": 0.0,
+          "work_ms": 493.265173,
+          "solo_ms": {
+            "DtoD": 1.385157,
+            "activation": 14.431327,
+            "attention": 189.822519,
+            "copy_cast": 30.764384,
+            "dropout": 0.075232,
+            "gemm": 94.292106,
+            "layer_norm": 28.973798,
+            "memset": 0.392641,
+            "other": 22.891854,
+            "pointwise": 74.497516,
+            "reduce": 0.640706,
+            "softmax": 0.574369,
+            "split_k_reduce": 0.623233,
+            "triangle_multiplication": 33.900331
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 246.9791,
+          "shared_ms": 0.019488,
+          "work_ms": 246.998588,
+          "solo_ms": {
+            "DtoD": 0.131648,
+            "activation": 6.465038,
+            "attention": 45.180293,
+            "copy_cast": 25.736122,
+            "dropout": 0.056096,
+            "gemm": 48.559879,
+            "layer_norm": 35.372012,
+            "memset": 0.237568,
+            "other": 36.123919,
+            "pointwise": 32.021955,
+            "reduce": 1.7377,
+            "softmax": 0.043136,
+            "split_k_reduce": 0.289056,
+            "triangle_multiplication": 15.00519
+          }
+        },
+        {
+          "span_ms": 250.0,
+          "busy_ms": 214.359539,
+          "shared_ms": 0.930275,
+          "work_ms": 215.289814,
+          "solo_ms": {
+            "DtoD": 0.25312,
+            "activation": 2.787527,
+            "attention": 11.47129,
+            "copy_cast": 16.450832,
+            "dropout": 0.032992,
+            "gemm": 26.881149,
+            "index": 0.254656,
+            "layer_norm": 23.946675,
+            "memset": 0.272224,
+            "other": 93.042116,
+            "pointwise": 21.231688,
+            "reduce": 5.619884,
+            "softmax": 0.049856,
+            "split_k_reduce": 0.58304,
+            "triangle_multiplication": 10.552215
+          }
+        }
+      ]
+    }
+  ]
+}

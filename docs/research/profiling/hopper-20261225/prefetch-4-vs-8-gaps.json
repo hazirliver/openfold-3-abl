@@ -1,0 +1,1222 @@
+{
+  "baseline": {
+    "job": 9018,
+    "windows": {
+      "233": {
+        "wall_ms": 5407.850458,
+        "gpu_busy_ms": 2322.632133,
+        "no_recorded_activity_ms": 3085.218325,
+        "nccl_without_other_activity_ms": 7.869833,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 160.850123,
+            "without_recorded_gpu_ms": 138.798622
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 262.201361,
+            "without_recorded_gpu_ms": 262.201361
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 17.669059,
+            "without_recorded_gpu_ms": 7.370765
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 680.346241,
+            "without_recorded_gpu_ms": 372.239277
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1245.668877,
+            "without_recorded_gpu_ms": 999.538041
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 105.06387,
+            "without_recorded_gpu_ms": 12.084055
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 75.66851,
+            "without_recorded_gpu_ms": 35.642492
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 1967.132713,
+            "without_recorded_gpu_ms": 503.469261
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 149.868572,
+            "without_recorded_gpu_ms": 113.336686
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 244.119382,
+            "without_recorded_gpu_ms": 196.661377
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 74.523137,
+            "without_recorded_gpu_ms": 60.487735
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 31.675532,
+            "without_recorded_gpu_ms": 27.443287
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1201.616386,
+            "without_recorded_gpu_ms": 983.00562
+          },
+          "_attention": {
+            "calls": 770,
+            "union_ms": 262.46136,
+            "without_recorded_gpu_ms": 192.938251
+          },
+          "api_sync": {
+            "calls": 7672,
+            "union_ms": 127.115637,
+            "without_recorded_gpu_ms": 42.305169
+          },
+          "runtime_launch_api": {
+            "calls": 150593,
+            "union_ms": 797.405159,
+            "without_recorded_gpu_ms": 513.446048
+          },
+          "osrt_ge_100us": {
+            "calls": 29,
+            "union_ms": 5407.850458,
+            "without_recorded_gpu_ms": 3085.218325
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 160.635463,
+          "wait": 262.092029,
+          "transfer": 17.546309,
+          "run_trunk": 680.293116,
+          "_rollout": 1245.637366,
+          "_train_diffusion": 104.954877,
+          "loss": 75.567854,
+          "backward": 1967.030919,
+          "clip_and_accumulate": 149.727124,
+          "_sync_and_average_grads": 243.927818,
+          "adam": 74.440851,
+          "reset_accumulator": 31.548876
+        },
+        "median_host_peer_ms": {
+          "ema": 116.618285,
+          "wait": 94.478185,
+          "transfer": 16.059509,
+          "run_trunk": 860.198471,
+          "_rollout": 770.972176,
+          "_train_diffusion": 72.39839,
+          "loss": 81.633548,
+          "backward": 1585.442175,
+          "clip_and_accumulate": 98.399389,
+          "_sync_and_average_grads": 1087.796531,
+          "adam": 53.081763,
+          "reset_accumulator": 18.768362
+        }
+      },
+      "234": {
+        "wall_ms": 7026.621999,
+        "gpu_busy_ms": 3288.231359,
+        "no_recorded_activity_ms": 3738.39064,
+        "nccl_without_other_activity_ms": 8.217451,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 171.669409,
+            "without_recorded_gpu_ms": 149.604176
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 167.504809,
+            "without_recorded_gpu_ms": 167.504809
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 12.341262,
+            "without_recorded_gpu_ms": 8.662331
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 2111.257981,
+            "without_recorded_gpu_ms": 889.285689
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1236.8319,
+            "without_recorded_gpu_ms": 984.83507
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 102.984291,
+            "without_recorded_gpu_ms": 10.163211
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 87.109006,
+            "without_recorded_gpu_ms": 32.330317
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 1892.579858,
+            "without_recorded_gpu_ms": 396.608834
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 512.678194,
+            "without_recorded_gpu_ms": 475.880528
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 234.422166,
+            "without_recorded_gpu_ms": 186.520378
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 59.837945,
+            "without_recorded_gpu_ms": 45.809873
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 33.50449,
+            "without_recorded_gpu_ms": 29.272657
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1194.648752,
+            "without_recorded_gpu_ms": 970.211666
+          },
+          "_attention": {
+            "calls": 914,
+            "union_ms": 302.623817,
+            "without_recorded_gpu_ms": 184.350456
+          },
+          "api_sync": {
+            "calls": 8191,
+            "union_ms": 169.800916,
+            "without_recorded_gpu_ms": 45.691427
+          },
+          "runtime_launch_api": {
+            "calls": 180706,
+            "union_ms": 970.144862,
+            "without_recorded_gpu_ms": 557.933032
+          },
+          "osrt_ge_100us": {
+            "calls": 47,
+            "union_ms": 7026.621999,
+            "without_recorded_gpu_ms": 3738.39064
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 171.469847,
+          "wait": 167.35956,
+          "transfer": 12.230944,
+          "run_trunk": 2111.202914,
+          "_rollout": 1236.796744,
+          "_train_diffusion": 102.881357,
+          "loss": 87.008624,
+          "backward": 1892.464992,
+          "clip_and_accumulate": 512.524157,
+          "_sync_and_average_grads": 234.230741,
+          "adam": 59.747498,
+          "reset_accumulator": 33.380564
+        },
+        "median_host_peer_ms": {
+          "ema": 114.517708,
+          "wait": 114.511127,
+          "transfer": 15.413904,
+          "run_trunk": 1544.285042,
+          "_rollout": 771.483954,
+          "_train_diffusion": 74.893795,
+          "loss": 95.660989,
+          "backward": 1600.633824,
+          "clip_and_accumulate": 102.285287,
+          "_sync_and_average_grads": 1989.044201,
+          "adam": 46.554362,
+          "reset_accumulator": 18.143458
+        }
+      },
+      "235": {
+        "wall_ms": 5855.972921,
+        "gpu_busy_ms": 2693.676549,
+        "no_recorded_activity_ms": 3162.296372,
+        "nccl_without_other_activity_ms": 9.189328,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 156.833635,
+            "without_recorded_gpu_ms": 134.762328
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 161.615741,
+            "without_recorded_gpu_ms": 161.615741
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 16.636014,
+            "without_recorded_gpu_ms": 8.318594
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 1171.556367,
+            "without_recorded_gpu_ms": 560.683132
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1184.515878,
+            "without_recorded_gpu_ms": 932.221018
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 105.578979,
+            "without_recorded_gpu_ms": 10.834836
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 86.219694,
+            "without_recorded_gpu_ms": 32.254774
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 2032.842332,
+            "without_recorded_gpu_ms": 536.480735
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 154.929085,
+            "without_recorded_gpu_ms": 118.417003
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 215.855378,
+            "without_recorded_gpu_ms": 167.30548
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 66.119672,
+            "without_recorded_gpu_ms": 52.09954
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 30.883282,
+            "without_recorded_gpu_ms": 26.670012
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1144.042245,
+            "without_recorded_gpu_ms": 919.254916
+          },
+          "_attention": {
+            "calls": 818,
+            "union_ms": 274.378396,
+            "without_recorded_gpu_ms": 185.566116
+          },
+          "api_sync": {
+            "calls": 9128,
+            "union_ms": 167.923345,
+            "without_recorded_gpu_ms": 49.989058
+          },
+          "runtime_launch_api": {
+            "calls": 166138,
+            "union_ms": 848.508672,
+            "without_recorded_gpu_ms": 539.245396
+          },
+          "osrt_ge_100us": {
+            "calls": 378,
+            "union_ms": 5855.972921,
+            "without_recorded_gpu_ms": 3162.296372
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 156.645939,
+          "wait": 161.511376,
+          "transfer": 16.513519,
+          "run_trunk": 1171.499943,
+          "_rollout": 1184.484535,
+          "_train_diffusion": 105.445722,
+          "loss": 86.103363,
+          "backward": 2032.752859,
+          "clip_and_accumulate": 154.794098,
+          "_sync_and_average_grads": 214.739922,
+          "adam": 66.038541,
+          "reset_accumulator": 30.730571
+        },
+        "median_host_peer_ms": {
+          "ema": 112.788674,
+          "wait": 117.878963,
+          "transfer": 16.87294,
+          "run_trunk": 853.635503,
+          "_rollout": 754.457335,
+          "_train_diffusion": 71.691489,
+          "loss": 94.147346,
+          "backward": 1617.967706,
+          "clip_and_accumulate": 97.807464,
+          "_sync_and_average_grads": 1540.508934,
+          "adam": 48.883903,
+          "reset_accumulator": 17.96532
+        }
+      },
+      "236": {
+        "wall_ms": 6778.999813,
+        "gpu_busy_ms": 3611.758762,
+        "no_recorded_activity_ms": 3167.241051,
+        "nccl_without_other_activity_ms": 8.145579,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 161.1552,
+            "without_recorded_gpu_ms": 139.082678
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 192.724121,
+            "without_recorded_gpu_ms": 192.724121
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 23.133407,
+            "without_recorded_gpu_ms": 9.061113
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 1658.990996,
+            "without_recorded_gpu_ms": 733.546736
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1249.043584,
+            "without_recorded_gpu_ms": 924.671917
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 103.611514,
+            "without_recorded_gpu_ms": 8.376409
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 259.668764,
+            "without_recorded_gpu_ms": 31.516196
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 2210.857348,
+            "without_recorded_gpu_ms": 366.160832
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 170.048124,
+            "without_recorded_gpu_ms": 133.505673
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 217.806313,
+            "without_recorded_gpu_ms": 169.976105
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 66.998176,
+            "without_recorded_gpu_ms": 52.990232
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 33.306853,
+            "without_recorded_gpu_ms": 29.095467
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1204.955253,
+            "without_recorded_gpu_ms": 908.121455
+          },
+          "_attention": {
+            "calls": 866,
+            "union_ms": 288.711813,
+            "without_recorded_gpu_ms": 174.76642
+          },
+          "api_sync": {
+            "calls": 8426,
+            "union_ms": 624.661963,
+            "without_recorded_gpu_ms": 49.296466
+          },
+          "runtime_launch_api": {
+            "calls": 172515,
+            "union_ms": 964.07925,
+            "without_recorded_gpu_ms": 526.423595
+          },
+          "osrt_ge_100us": {
+            "calls": 69,
+            "union_ms": 6778.999813,
+            "without_recorded_gpu_ms": 3167.241051
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 160.960407,
+          "wait": 192.616076,
+          "transfer": 23.00068,
+          "run_trunk": 1658.942988,
+          "_rollout": 1249.004555,
+          "_train_diffusion": 103.510591,
+          "loss": 259.573677,
+          "backward": 2210.754922,
+          "clip_and_accumulate": 169.910519,
+          "_sync_and_average_grads": 216.777459,
+          "adam": 66.914307,
+          "reset_accumulator": 33.163471
+        },
+        "median_host_peer_ms": {
+          "ema": 114.05565,
+          "wait": 121.953318,
+          "transfer": 7.673123,
+          "run_trunk": 1216.061329,
+          "_rollout": 759.427444,
+          "_train_diffusion": 71.879606,
+          "loss": 103.03774,
+          "backward": 1618.162048,
+          "clip_and_accumulate": 92.86968,
+          "_sync_and_average_grads": 1705.925232,
+          "adam": 46.704261,
+          "reset_accumulator": 18.114645
+        }
+      },
+      "237": {
+        "wall_ms": 6693.511894,
+        "gpu_busy_ms": 2996.452929,
+        "no_recorded_activity_ms": 3697.058965,
+        "nccl_without_other_activity_ms": 7.199364,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 189.439821,
+            "without_recorded_gpu_ms": 167.388388
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 398.089034,
+            "without_recorded_gpu_ms": 398.089034
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 11.214579,
+            "without_recorded_gpu_ms": 8.59447
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 1906.948605,
+            "without_recorded_gpu_ms": 992.834714
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1181.33796,
+            "without_recorded_gpu_ms": 925.671552
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 98.034756,
+            "without_recorded_gpu_ms": 9.24174
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 94.409665,
+            "without_recorded_gpu_ms": 31.130648
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 1926.481723,
+            "without_recorded_gpu_ms": 420.576849
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 141.242654,
+            "without_recorded_gpu_ms": 104.691354
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 240.75873,
+            "without_recorded_gpu_ms": 194.12003
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 66.94728,
+            "without_recorded_gpu_ms": 52.942183
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 33.514392,
+            "without_recorded_gpu_ms": 29.301635
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1137.443394,
+            "without_recorded_gpu_ms": 909.295389
+          },
+          "_attention": {
+            "calls": 866,
+            "union_ms": 281.68014,
+            "without_recorded_gpu_ms": 181.234435
+          },
+          "api_sync": {
+            "calls": 8243,
+            "union_ms": 180.5095,
+            "without_recorded_gpu_ms": 45.472315
+          },
+          "runtime_launch_api": {
+            "calls": 171403,
+            "union_ms": 916.967486,
+            "without_recorded_gpu_ms": 531.853589
+          },
+          "osrt_ge_100us": {
+            "calls": 137,
+            "union_ms": 6693.511894,
+            "without_recorded_gpu_ms": 3697.058965
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 189.23144,
+          "wait": 397.97679,
+          "transfer": 11.090119,
+          "run_trunk": 1906.902683,
+          "_rollout": 1181.303698,
+          "_train_diffusion": 97.902299,
+          "loss": 94.315693,
+          "backward": 1926.381056,
+          "clip_and_accumulate": 141.093313,
+          "_sync_and_average_grads": 239.637654,
+          "adam": 66.858357,
+          "reset_accumulator": 33.306778
+        },
+        "median_host_peer_ms": {
+          "ema": 111.566318,
+          "wait": 129.421677,
+          "transfer": 16.956044,
+          "run_trunk": 1215.579567,
+          "_rollout": 750.758672,
+          "_train_diffusion": 71.888465,
+          "loss": 95.832134,
+          "backward": 1581.528269,
+          "clip_and_accumulate": 94.299857,
+          "_sync_and_average_grads": 1947.549042,
+          "adam": 55.800817,
+          "reset_accumulator": 18.691703
+        }
+      }
+    }
+  },
+  "candidate": {
+    "job": 9019,
+    "windows": {
+      "233": {
+        "wall_ms": 5030.234436,
+        "gpu_busy_ms": 2325.803631,
+        "no_recorded_activity_ms": 2704.430805,
+        "nccl_without_other_activity_ms": 9.307951,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 164.58565,
+            "without_recorded_gpu_ms": 142.540746
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 96.105181,
+            "without_recorded_gpu_ms": 96.105181
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 17.195557,
+            "without_recorded_gpu_ms": 7.08821
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 653.725725,
+            "without_recorded_gpu_ms": 345.267844
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1217.900074,
+            "without_recorded_gpu_ms": 971.807145
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 102.378061,
+            "without_recorded_gpu_ms": 10.364121
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 75.454879,
+            "without_recorded_gpu_ms": 34.201546
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 1864.263085,
+            "without_recorded_gpu_ms": 399.085751
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 142.890491,
+            "without_recorded_gpu_ms": 106.379727
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 225.943408,
+            "without_recorded_gpu_ms": 177.103474
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 66.256114,
+            "without_recorded_gpu_ms": 52.251756
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 32.22302,
+            "without_recorded_gpu_ms": 28.011997
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1175.914025,
+            "without_recorded_gpu_ms": 957.314495
+          },
+          "_attention": {
+            "calls": 770,
+            "union_ms": 255.823883,
+            "without_recorded_gpu_ms": 179.274558
+          },
+          "api_sync": {
+            "calls": 7672,
+            "union_ms": 129.31245,
+            "without_recorded_gpu_ms": 42.610075
+          },
+          "runtime_launch_api": {
+            "calls": 150593,
+            "union_ms": 773.801733,
+            "without_recorded_gpu_ms": 498.786583
+          },
+          "osrt_ge_100us": {
+            "calls": 55,
+            "union_ms": 5030.234436,
+            "without_recorded_gpu_ms": 2704.430805
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 164.402844,
+          "wait": 95.992989,
+          "transfer": 17.07833,
+          "run_trunk": 653.681249,
+          "_rollout": 1217.867839,
+          "_train_diffusion": 102.273725,
+          "loss": 75.351388,
+          "backward": 1864.163259,
+          "clip_and_accumulate": 142.753655,
+          "_sync_and_average_grads": 225.748596,
+          "adam": 66.17321,
+          "reset_accumulator": 32.09573
+        },
+        "median_host_peer_ms": {
+          "ema": 109.680494,
+          "wait": 120.568527,
+          "transfer": 17.47669,
+          "run_trunk": 860.291614,
+          "_rollout": 780.255385,
+          "_train_diffusion": 73.334214,
+          "loss": 81.031727,
+          "backward": 1582.641357,
+          "clip_and_accumulate": 97.725717,
+          "_sync_and_average_grads": 726.36714,
+          "adam": 54.389403,
+          "reset_accumulator": 19.827276
+        }
+      },
+      "234": {
+        "wall_ms": 6854.707883,
+        "gpu_busy_ms": 3289.074667,
+        "no_recorded_activity_ms": 3565.633216,
+        "nccl_without_other_activity_ms": 10.694584,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 155.968862,
+            "without_recorded_gpu_ms": 133.952246
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 161.636405,
+            "without_recorded_gpu_ms": 161.636405
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 11.330132,
+            "without_recorded_gpu_ms": 8.083556
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 2098.610368,
+            "without_recorded_gpu_ms": 879.829511
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1173.467449,
+            "without_recorded_gpu_ms": 921.655617
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 103.145785,
+            "without_recorded_gpu_ms": 10.197932
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 86.580708,
+            "without_recorded_gpu_ms": 31.892366
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 1851.940155,
+            "without_recorded_gpu_ms": 353.42498
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 481.819808,
+            "without_recorded_gpu_ms": 445.18223
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 234.52582,
+            "without_recorded_gpu_ms": 184.24103
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 61.75904,
+            "without_recorded_gpu_ms": 47.75465
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 32.393455,
+            "without_recorded_gpu_ms": 28.179577
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1129.823064,
+            "without_recorded_gpu_ms": 905.558228
+          },
+          "_attention": {
+            "calls": 914,
+            "union_ms": 292.856562,
+            "without_recorded_gpu_ms": 170.109037
+          },
+          "api_sync": {
+            "calls": 8191,
+            "union_ms": 171.11127,
+            "without_recorded_gpu_ms": 45.39587
+          },
+          "runtime_launch_api": {
+            "calls": 180706,
+            "union_ms": 962.734472,
+            "without_recorded_gpu_ms": 541.054753
+          },
+          "osrt_ge_100us": {
+            "calls": 128,
+            "union_ms": 6854.707883,
+            "without_recorded_gpu_ms": 3565.633216
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 155.756587,
+          "wait": 161.535733,
+          "transfer": 11.20434,
+          "run_trunk": 2098.565504,
+          "_rollout": 1173.435624,
+          "_train_diffusion": 103.040965,
+          "loss": 86.471865,
+          "backward": 1851.84611,
+          "clip_and_accumulate": 481.667943,
+          "_sync_and_average_grads": 234.348945,
+          "adam": 61.680854,
+          "reset_accumulator": 32.08118
+        },
+        "median_host_peer_ms": {
+          "ema": 110.313361,
+          "wait": 122.105385,
+          "transfer": 15.589263,
+          "run_trunk": 1561.476963,
+          "_rollout": 776.964285,
+          "_train_diffusion": 73.643156,
+          "loss": 99.496337,
+          "backward": 1600.416155,
+          "clip_and_accumulate": 103.110788,
+          "_sync_and_average_grads": 1847.980513,
+          "adam": 53.212667,
+          "reset_accumulator": 18.481434
+        }
+      },
+      "235": {
+        "wall_ms": 5758.376042,
+        "gpu_busy_ms": 2697.772896,
+        "no_recorded_activity_ms": 3060.603146,
+        "nccl_without_other_activity_ms": 11.69619,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 157.120161,
+            "without_recorded_gpu_ms": 135.126096
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 163.020951,
+            "without_recorded_gpu_ms": 163.020951
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 16.979856,
+            "without_recorded_gpu_ms": 8.584261
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 1170.999538,
+            "without_recorded_gpu_ms": 559.820296
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1217.646787,
+            "without_recorded_gpu_ms": 965.219302
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 101.395497,
+            "without_recorded_gpu_ms": 9.833522
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 87.458138,
+            "without_recorded_gpu_ms": 30.76087
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 1905.950269,
+            "without_recorded_gpu_ms": 408.027366
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 146.986066,
+            "without_recorded_gpu_ms": 110.420145
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 226.487801,
+            "without_recorded_gpu_ms": 175.350465
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 61.027001,
+            "without_recorded_gpu_ms": 47.02443
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 32.697763,
+            "without_recorded_gpu_ms": 28.485426
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1175.096856,
+            "without_recorded_gpu_ms": 950.18598
+          },
+          "_attention": {
+            "calls": 818,
+            "union_ms": 270.732618,
+            "without_recorded_gpu_ms": 185.736027
+          },
+          "api_sync": {
+            "calls": 9128,
+            "union_ms": 181.896796,
+            "without_recorded_gpu_ms": 49.875433
+          },
+          "runtime_launch_api": {
+            "calls": 166138,
+            "union_ms": 875.470639,
+            "without_recorded_gpu_ms": 532.043446
+          },
+          "osrt_ge_100us": {
+            "calls": 149,
+            "union_ms": 5758.376042,
+            "without_recorded_gpu_ms": 3060.603146
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 156.927526,
+          "wait": 162.921203,
+          "transfer": 16.845354,
+          "run_trunk": 1170.955023,
+          "_rollout": 1217.615725,
+          "_train_diffusion": 101.269896,
+          "loss": 87.355904,
+          "backward": 1905.854331,
+          "clip_and_accumulate": 146.884426,
+          "_sync_and_average_grads": 225.545894,
+          "adam": 60.951316,
+          "reset_accumulator": 32.593675
+        },
+        "median_host_peer_ms": {
+          "ema": 117.669291,
+          "wait": 123.7443,
+          "transfer": 16.773627,
+          "run_trunk": 878.482553,
+          "_rollout": 768.502677,
+          "_train_diffusion": 73.600869,
+          "loss": 95.804405,
+          "backward": 1607.356394,
+          "clip_and_accumulate": 96.6643,
+          "_sync_and_average_grads": 1399.507379,
+          "adam": 45.961324,
+          "reset_accumulator": 18.425858
+        }
+      },
+      "236": {
+        "wall_ms": 6667.643247,
+        "gpu_busy_ms": 3611.18404,
+        "no_recorded_activity_ms": 3056.459207,
+        "nccl_without_other_activity_ms": 9.249422,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 155.424256,
+            "without_recorded_gpu_ms": 133.33061
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 132.89422,
+            "without_recorded_gpu_ms": 132.89422
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 21.646063,
+            "without_recorded_gpu_ms": 8.503694
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 1652.334475,
+            "without_recorded_gpu_ms": 728.660352
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1230.733519,
+            "without_recorded_gpu_ms": 906.299824
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 104.585235,
+            "without_recorded_gpu_ms": 8.633353
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 260.972479,
+            "without_recorded_gpu_ms": 32.536199
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 2228.4629,
+            "without_recorded_gpu_ms": 383.905953
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 145.9338,
+            "without_recorded_gpu_ms": 109.457999
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 218.853837,
+            "without_recorded_gpu_ms": 169.919605
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 60.683667,
+            "without_recorded_gpu_ms": 46.657965
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 30.619485,
+            "without_recorded_gpu_ms": 26.403306
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1186.81658,
+            "without_recorded_gpu_ms": 889.914362
+          },
+          "_attention": {
+            "calls": 866,
+            "union_ms": 286.221851,
+            "without_recorded_gpu_ms": 173.851182
+          },
+          "api_sync": {
+            "calls": 8426,
+            "union_ms": 626.736743,
+            "without_recorded_gpu_ms": 49.119047
+          },
+          "runtime_launch_api": {
+            "calls": 172515,
+            "union_ms": 955.275276,
+            "without_recorded_gpu_ms": 514.618318
+          },
+          "osrt_ge_100us": {
+            "calls": 87,
+            "union_ms": 6667.643247,
+            "without_recorded_gpu_ms": 3056.459207
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 155.273094,
+          "wait": 132.789711,
+          "transfer": 21.531841,
+          "run_trunk": 1652.287964,
+          "_rollout": 1230.702057,
+          "_train_diffusion": 104.464904,
+          "loss": 260.867911,
+          "backward": 2228.35738,
+          "clip_and_accumulate": 145.837202,
+          "_sync_and_average_grads": 217.922571,
+          "adam": 60.611261,
+          "reset_accumulator": 30.519226
+        },
+        "median_host_peer_ms": {
+          "ema": 108.739094,
+          "wait": 124.047409,
+          "transfer": 7.663328,
+          "run_trunk": 1255.781302,
+          "_rollout": 777.169874,
+          "_train_diffusion": 74.396966,
+          "loss": 102.503387,
+          "backward": 1651.844859,
+          "clip_and_accumulate": 96.714231,
+          "_sync_and_average_grads": 1607.137149,
+          "adam": 53.74799,
+          "reset_accumulator": 18.108089
+        }
+      },
+      "237": {
+        "wall_ms": 6406.228174,
+        "gpu_busy_ms": 2998.314575,
+        "no_recorded_activity_ms": 3407.913599,
+        "nccl_without_other_activity_ms": 7.681575,
+        "host": {
+          "ema": {
+            "calls": 1,
+            "union_ms": 153.359179,
+            "without_recorded_gpu_ms": 131.272281
+          },
+          "wait": {
+            "calls": 1,
+            "union_ms": 132.197535,
+            "without_recorded_gpu_ms": 132.197535
+          },
+          "transfer": {
+            "calls": 1,
+            "union_ms": 10.885427,
+            "without_recorded_gpu_ms": 8.250628
+          },
+          "run_trunk": {
+            "calls": 1,
+            "union_ms": 1960.892363,
+            "without_recorded_gpu_ms": 1045.735732
+          },
+          "_rollout": {
+            "calls": 1,
+            "union_ms": 1180.366846,
+            "without_recorded_gpu_ms": 924.774488
+          },
+          "_train_diffusion": {
+            "calls": 1,
+            "union_ms": 104.121791,
+            "without_recorded_gpu_ms": 9.991093
+          },
+          "loss": {
+            "calls": 1,
+            "union_ms": 91.118919,
+            "without_recorded_gpu_ms": 32.778252
+          },
+          "backward": {
+            "calls": 1,
+            "union_ms": 1882.136654,
+            "without_recorded_gpu_ms": 376.115112
+          },
+          "clip_and_accumulate": {
+            "calls": 1,
+            "union_ms": 144.755916,
+            "without_recorded_gpu_ms": 108.252306
+          },
+          "_sync_and_average_grads": {
+            "calls": 1,
+            "union_ms": 239.759124,
+            "without_recorded_gpu_ms": 192.658613
+          },
+          "adam": {
+            "calls": 1,
+            "union_ms": 65.003349,
+            "without_recorded_gpu_ms": 50.988334
+          },
+          "reset_accumulator": {
+            "calls": 1,
+            "union_ms": 33.08658,
+            "without_recorded_gpu_ms": 28.872635
+          },
+          "sample_diffusion": {
+            "calls": 1,
+            "union_ms": 1137.495512,
+            "without_recorded_gpu_ms": 909.448479
+          },
+          "_attention": {
+            "calls": 866,
+            "union_ms": 281.002596,
+            "without_recorded_gpu_ms": 177.265511
+          },
+          "api_sync": {
+            "calls": 8243,
+            "union_ms": 175.871152,
+            "without_recorded_gpu_ms": 45.503123
+          },
+          "runtime_launch_api": {
+            "calls": 171403,
+            "union_ms": 926.15052,
+            "without_recorded_gpu_ms": 531.358812
+          },
+          "osrt_ge_100us": {
+            "calls": 75,
+            "union_ms": 6406.228174,
+            "without_recorded_gpu_ms": 3407.913599
+          }
+        },
+        "host_rank0_ms": {
+          "ema": 153.192854,
+          "wait": 132.094084,
+          "transfer": 10.774025,
+          "run_trunk": 1960.84637,
+          "_rollout": 1180.334043,
+          "_train_diffusion": 103.995841,
+          "loss": 91.015026,
+          "backward": 1882.037097,
+          "clip_and_accumulate": 144.611277,
+          "_sync_and_average_grads": 238.585961,
+          "adam": 64.919675,
+          "reset_accumulator": 32.952126
+        },
+        "median_host_peer_ms": {
+          "ema": 111.122896,
+          "wait": 113.082982,
+          "transfer": 15.031572,
+          "run_trunk": 1242.021344,
+          "_rollout": 776.415144,
+          "_train_diffusion": 71.348276,
+          "loss": 93.824079,
+          "backward": 1585.689959,
+          "clip_and_accumulate": 97.917497,
+          "_sync_and_average_grads": 1685.471975,
+          "adam": 51.031511,
+          "reset_accumulator": 18.239399
+        }
+      }
+    }
+  }
+}

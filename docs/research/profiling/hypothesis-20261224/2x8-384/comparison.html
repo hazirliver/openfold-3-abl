@@ -1,0 +1,489 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFold3 comparison</title><style>body{margin:3% auto;max-width:950px;font:16px/1.5 system-ui;color:#1a2e46;overflow-wrap:anywhere;padding:0 1em}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.45em;text-align:right;border-bottom:1px solid #cbd5e1}td:first-child,th:first-child{text-align:left}th{background:#e7edf4}tr:nth-child(4n+1){background:#f5f7fb}div{overflow:auto}</style>
+<h1>OpenFold3 · 384 tokens · 2×8 H100 · 1 matched round(s)</h1>
+<p>Native reference 3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569. Candidate uses native dispatch. Updates 221–400 include input waits. Ratios use matched rounds. A single round is exploratory.</p>
+<h2>Candidate versus each implementation</h2>
+<p>Higher throughput favors the candidate. Negative memory deltas mean it allocated less. Speed and memory use medians of paired rounds. Quality uses round 1 only. Four targets are a smoke check.</p>
+<div><table>
+<tr><th>Compared with</th><th>Throughput change</th><th>Peak GiB change</th><th>Selection score change</th></tr>
+<tr><td>Native</td><td>+4.80%</td><td>+0.000</td><td>+0.00050</td></tr>
+<tr><td>Triton</td><td>-1.09%</td><td>+0.000</td><td>+0.00030</td></tr>
+<tr><td>cuEq</td><td>-4.01%</td><td>-0.018</td><td>+0.00146</td></tr>
+<tr><td>TPF attention</td><td>-1.59%</td><td>+0.000</td><td>+0.00203</td></tr>
+<tr><td>TPF multiply</td><td>+1.39%</td><td>+0.000</td><td>+0.00063</td></tr>
+<tr><td>TPF both</td><td>-3.99%</td><td>+0.000</td><td>+0.00066</td></tr>
+</table></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1118" width="920" height="1118">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">OpenFold3   /   384 tokens   /   1 round(s)   /   2 × 8 H100</text>
+<text x="24" y="71" font-size="18">Paired throughput relative to native · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="531.24" fill="#425671"/>
+<text x="756" y="101" font-size="16">1</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="562.90" fill="#157b80"/>
+<text x="756" y="131" font-size="16">1.0596</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">1.0918</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="565.72" fill="#996b04"/>
+<text x="756" y="191" font-size="16">1.0649</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="549.11" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">1.0336</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="579.90" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">1.0916</text>
+<text x="32" y="281" font-size="16">torch.compile</text>
+<rect x="158" y="266" height="18" rx="3" width="556.74" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">1.048</text>
+<text x="24" y="333" font-size="18">Seconds per update · lower is better</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="363" font-size="16">8.4114</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="547.37" fill="#157b80"/>
+<text x="756" y="393" font-size="16">7.9382</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="531.24" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">7.7042</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="544.65" fill="#996b04"/>
+<text x="756" y="453" font-size="16">7.8987</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="561.12" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">8.1376</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="531.33" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">7.7056</text>
+<text x="32" y="543" font-size="16">torch.compile</text>
+<rect x="158" y="528" height="18" rx="3" width="553.43" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">8.0261</text>
+<text x="24" y="595" font-size="18">Valid tokens per second · higher is better</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="531.24" fill="#425671"/>
+<text x="756" y="625" font-size="16">653.35</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="562.90" fill="#157b80"/>
+<text x="756" y="655" font-size="16">692.29</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">713.32</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="565.72" fill="#996b04"/>
+<text x="756" y="715" font-size="16">695.75</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="549.11" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">675.33</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="579.90" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">713.19</text>
+<text x="32" y="805" font-size="16">torch.compile</text>
+<rect x="158" y="790" height="18" rx="3" width="556.74" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">684.71</text>
+<text x="24" y="857" font-size="18">Peak allocation per GPU in GiB · lower is better</text>
+<text x="32" y="887" font-size="16">Native</text>
+<rect x="158" y="872" height="18" rx="3" width="579.59" fill="#425671"/>
+<text x="756" y="887" font-size="16">25.085</text>
+<text x="32" y="917" font-size="16">Triton</text>
+<rect x="158" y="902" height="18" rx="3" width="579.59" fill="#157b80"/>
+<text x="756" y="917" font-size="16">25.085</text>
+<text x="32" y="947" font-size="16">cuEq</text>
+<rect x="158" y="932" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="947" font-size="16">25.102</text>
+<text x="32" y="977" font-size="16">TPF attention</text>
+<rect x="158" y="962" height="18" rx="3" width="579.59" fill="#996b04"/>
+<text x="756" y="977" font-size="16">25.085</text>
+<text x="32" y="1007" font-size="16">TPF multiply</text>
+<rect x="158" y="992" height="18" rx="3" width="579.59" fill="#416cd0"/>
+<text x="756" y="1007" font-size="16">25.085</text>
+<text x="32" y="1037" font-size="16">TPF both</text>
+<rect x="158" y="1022" height="18" rx="3" width="579.59" fill="#ba235b"/>
+<text x="756" y="1037" font-size="16">25.085</text>
+<text x="32" y="1067" font-size="16">torch.compile</text>
+<rect x="158" y="1052" height="18" rx="3" width="579.59" fill="#ca551a"/>
+<text x="756" y="1067" font-size="16">25.085</text>
+</g></svg>
+<div><table>
+<tr><th>Arm</th><th>Round</th><th>s/update</th><th>Speed vs native</th><th>Tokens/s</th><th>Peak GiB</th><th>Max loss gap</th><th>Mean gradient norm</th></tr>
+<tr><td>Native</td><td>1</td><td>8.4114</td><td>1.0000×</td><td>653.3</td><td>25.08</td><td>0</td><td>1.056</td></tr>
+<tr><td>Triton</td><td>1</td><td>7.9382</td><td>1.0596×</td><td>692.3</td><td>25.08</td><td>0.021501</td><td>1.061</td></tr>
+<tr><td>cuEq</td><td>1</td><td>7.7042</td><td>1.0918×</td><td>713.3</td><td>25.10</td><td>0.020076</td><td>1.101</td></tr>
+<tr><td>TPF attention</td><td>1</td><td>7.8987</td><td>1.0649×</td><td>695.7</td><td>25.08</td><td>0.017529</td><td>1.043</td></tr>
+<tr><td>TPF multiply</td><td>1</td><td>8.1376</td><td>1.0336×</td><td>675.3</td><td>25.08</td><td>0.034294</td><td>1.056</td></tr>
+<tr><td>TPF both</td><td>1</td><td>7.7056</td><td>1.0916×</td><td>713.2</td><td>25.08</td><td>0.014391</td><td>1.07</td></tr>
+<tr><td>torch.compile</td><td>1</td><td>8.0261</td><td>1.0480×</td><td>684.7</td><td>25.08</td><td>0.02823</td><td>1.047</td></tr>
+</table></div>
+<h2>Candidate evidence</h2>
+<p>Candidate torch.compile · 2 changed files. The JSON plan contains before and after SHA-256 hashes.</p>
+<p>Changed file openfold3/core/model/layers/triangular_attention.py</p>
+<p>Changed file openfold3/core/model/layers/triangular_multiplicative_update.py</p>
+<p>First-batch calls to openfold3.core.model.layers.triangular_attention:TriangleAttention.forward on rank zero by round were [376].</p>
+<p>First-batch calls to openfold3.core.model.layers.triangular_multiplicative_update:TriangleMultiplicativeUpdate.forward on rank zero by round were [376].</p>
+<h2>Native triangle forwards with torch.compile</h2>
+<p>Default Inductor settings on attention and multiplication only. Cold times include compilation and normal training. Timed updates include any later compilation. Counts show the range across ranks after 20 updates and the maximum additional graphs through update 200.</p>
+<div><table>
+<tr><th>Arm</th><th>Round</th><th>First update s</th><th>First 20 s</th><th>All 200 s</th><th>Graphs</th><th>Generated kernels</th><th>Later graphs</th></tr>
+<tr><td>Native</td><td>1</td><td>21.31</td><td>175.24</td><td>1689.22</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>Triton</td><td>1</td><td>34.10</td><td>170.99</td><td>1599.82</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>cuEq</td><td>1</td><td>31.07</td><td>162.92</td><td>1549.64</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>TPF attention</td><td>1</td><td>19.91</td><td>161.13</td><td>1582.88</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>TPF multiply</td><td>1</td><td>20.87</td><td>167.38</td><td>1632.11</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>TPF both</td><td>1</td><td>19.72</td><td>157.12</td><td>1544.11</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>torch.compile</td><td>1</td><td>113.63</td><td>254.42</td><td>1699.12</td><td>16–16</td><td>324–324</td><td>0</td></tr>
+</table></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46">
+<text x="22" y="32" font-size="21">Training loss · ten-update means across rounds</text>
+<path d="M90 90H890" stroke="#d0d9e2"/><text x="16" y="95">1.2927</text>
+<path d="M90 150H890" stroke="#d0d9e2"/><text x="16" y="155">1.2669</text>
+<path d="M90 210H890" stroke="#d0d9e2"/><text x="16" y="215">1.2411</text>
+<path d="M90 270H890" stroke="#d0d9e2"/><text x="16" y="275">1.2153</text>
+<path d="M90 330H890" stroke="#d0d9e2"/><text x="16" y="335">1.1894</text>
+<text x="75" y="358">210</text>
+<text x="243" y="358">250</text>
+<text x="453" y="358">300</text>
+<text x="663" y="358">350</text>
+<text x="873" y="358">400</text>
+<text x="30" y="64" font-size="14" fill="#425671">Native</text><polyline fill="none" stroke="#425671" stroke-width="2.5" points="90,218.15 132,197.38 174,217.80 216,244.33 258,233.18 300,287.57 342,291.66 384,235.42 426,329.56 468,316.58 510,288.74 552,293.29 594,129.75 636,245.39 678,230.53 720,311.70 762,304.15 804,97.43 846,243.57 888,305.79"/>
+<text x="155" y="64" font-size="14" fill="#157b80">Triton</text><polyline fill="none" stroke="#157b80" stroke-width="2.5" points="90,218.97 132,197.08 174,218.03 216,239.76 258,237.75 300,285.51 342,289.63 384,234.30 426,330.00 468,314.77 510,287.85 552,293.50 594,122.56 636,243.56 678,230.11 720,310.87 762,301.70 804,91.39 846,241.63 888,307.11"/>
+<text x="280" y="64" font-size="14" fill="#7452aa">cuEq</text><polyline fill="none" stroke="#7452aa" stroke-width="2.5" points="90,218.49 132,197.89 174,218.41 216,241.43 258,238.14 300,288.51 342,292.33 384,236.48 426,329.45 468,317.69 510,288.23 552,289.33 594,126.58 636,245.07 678,232.11 720,310.17 762,301.36 804,91.32 846,241.08 888,302.00"/>
+<text x="405" y="64" font-size="14" fill="#996b04">TPF attention</text><polyline fill="none" stroke="#996b04" stroke-width="2.5" points="90,219.06 132,198.25 174,216.91 216,244.13 258,238.29 300,287.60 342,289.23 384,235.61 426,329.76 468,315.75 510,287.12 552,293.87 594,138.08 636,245.26 678,229.26 720,308.08 762,301.83 804,90.00 846,244.12 888,307.02"/>
+<text x="530" y="64" font-size="14" fill="#416cd0">TPF multiply</text><polyline fill="none" stroke="#416cd0" stroke-width="2.5" points="90,218.73 132,197.01 174,220.50 216,242.62 258,236.97 300,293.13 342,292.61 384,238.17 426,329.27 468,314.71 510,288.46 552,292.75 594,124.13 636,246.50 678,229.19 720,313.30 762,303.84 804,90.37 846,244.25 888,307.38"/>
+<text x="655" y="64" font-size="14" fill="#ba235b">TPF both</text><polyline fill="none" stroke="#ba235b" stroke-width="2.5" points="90,218.74 132,197.39 174,217.68 216,243.15 258,238.45 300,290.49 342,292.55 384,236.89 426,328.16 468,315.73 510,286.17 552,289.08 594,129.51 636,245.41 678,229.74 720,309.27 762,302.91 804,94.27 846,242.58 888,307.15"/>
+<text x="780" y="64" font-size="14" fill="#ca551a">torch.compile</text><polyline fill="none" stroke="#ca551a" stroke-width="2.5" points="90,218.12 132,197.22 174,217.67 216,242.89 258,241.35 300,297.12 342,292.20 384,235.10 426,329.30 468,315.47 510,288.89 552,293.52 594,127.60 636,247.71 678,229.76 720,311.76 762,301.45 804,94.30 846,243.54 888,306.57"/>
+</g></svg>
+<h2>TurboPairFormer dispatch</h2>
+<p>Runtime 8399 · Python 3.14 · TPF 0.1.3.post1. First training batch on rank zero, including recomputation. Counts show kernel calls / stock fallbacks.</p>
+<div><table>
+<tr><th>Arm</th><th>Round</th><th>Attention</th><th>Multiplication</th></tr>
+<tr><td>Native</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>Triton</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>cuEq</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>TPF attention</td><td>1</td><td>360 / 16</td><td>0 / 0</td></tr>
+<tr><td>TPF multiply</td><td>1</td><td>0 / 0</td><td>360 / 16</td></tr>
+<tr><td>TPF both</td><td>1</td><td>360 / 16</td><td>360 / 16</td></tr>
+<tr><td>torch.compile</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+</table></div>
+<h2>Checkpoint quality</h2>
+<p>Smoke check only. Round 1 EMA, 5 evaluation seed(s), five rollouts. Intervals resample eligible targets, excluding training variability. Four targets cannot establish equivalence.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 2952" width="920" height="2952">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">EMA validation   /   four-target smoke check</text>
+<text x="24" y="71" font-size="18">OF3 fine-tuning selection score · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="579.68" fill="#425671"/>
+<text x="756" y="101" font-size="16">0.88921</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="579.80" fill="#157b80"/>
+<text x="756" y="131" font-size="16">0.8894</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="579.05" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">0.88824</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="578.68" fill="#996b04"/>
+<text x="756" y="191" font-size="16">0.88767</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="579.59" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">0.88908</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="579.57" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">0.88904</text>
+<text x="32" y="281" font-size="16">torch.compile</text>
+<rect x="158" y="266" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">0.8897</text>
+<text x="24" y="333" font-size="18">dockq_protein_protein_w · n=1 · higher is better</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="578.49" fill="#425671"/>
+<text x="756" y="363" font-size="16">0.94518</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="578.76" fill="#157b80"/>
+<text x="756" y="393" font-size="16">0.94562</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="578.55" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">0.94528</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="578.83" fill="#996b04"/>
+<text x="756" y="453" font-size="16">0.94574</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="580.00" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">0.94765</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="578.58" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">0.94534</text>
+<text x="32" y="543" font-size="16">torch.compile</text>
+<rect x="158" y="528" height="18" rx="3" width="578.62" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">0.94539</text>
+<text x="24" y="595" font-size="18">gdt_ts · n=4 · higher is better</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="625" font-size="16">0.91529</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="579.81" fill="#157b80"/>
+<text x="756" y="655" font-size="16">0.91499</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="579.73" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">0.91487</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="579.36" fill="#996b04"/>
+<text x="756" y="715" font-size="16">0.91429</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="579.60" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">0.91466</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="579.58" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">0.91463</text>
+<text x="32" y="805" font-size="16">torch.compile</text>
+<rect x="158" y="790" height="18" rx="3" width="579.88" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">0.91511</text>
+<text x="24" y="857" font-size="18">lddt_inter_protein_ligand · n=1 · higher is better</text>
+<text x="32" y="887" font-size="16">Native</text>
+<rect x="158" y="872" height="18" rx="3" width="579.12" fill="#425671"/>
+<text x="756" y="887" font-size="16">0.86605</text>
+<text x="32" y="917" font-size="16">Triton</text>
+<rect x="158" y="902" height="18" rx="3" width="578.37" fill="#157b80"/>
+<text x="756" y="917" font-size="16">0.86493</text>
+<text x="32" y="947" font-size="16">cuEq</text>
+<rect x="158" y="932" height="18" rx="3" width="571.92" fill="#7452aa"/>
+<text x="756" y="947" font-size="16">0.85529</text>
+<text x="32" y="977" font-size="16">TPF attention</text>
+<rect x="158" y="962" height="18" rx="3" width="570.65" fill="#996b04"/>
+<text x="756" y="977" font-size="16">0.85339</text>
+<text x="32" y="1007" font-size="16">TPF multiply</text>
+<rect x="158" y="992" height="18" rx="3" width="578.56" fill="#416cd0"/>
+<text x="756" y="1007" font-size="16">0.86522</text>
+<text x="32" y="1037" font-size="16">TPF both</text>
+<rect x="158" y="1022" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="1037" font-size="16">0.86737</text>
+<text x="32" y="1067" font-size="16">torch.compile</text>
+<rect x="158" y="1052" height="18" rx="3" width="579.20" fill="#ca551a"/>
+<text x="756" y="1067" font-size="16">0.86618</text>
+<text x="24" y="1119" font-size="18">lddt_inter_protein_protein · n=1 · higher is better</text>
+<text x="32" y="1149" font-size="16">Native</text>
+<rect x="158" y="1134" height="18" rx="3" width="578.71" fill="#425671"/>
+<text x="756" y="1149" font-size="16">0.94869</text>
+<text x="32" y="1179" font-size="16">Triton</text>
+<rect x="158" y="1164" height="18" rx="3" width="579.48" fill="#157b80"/>
+<text x="756" y="1179" font-size="16">0.94997</text>
+<text x="32" y="1209" font-size="16">cuEq</text>
+<rect x="158" y="1194" height="18" rx="3" width="579.53" fill="#7452aa"/>
+<text x="756" y="1209" font-size="16">0.95005</text>
+<text x="32" y="1239" font-size="16">TPF attention</text>
+<rect x="158" y="1224" height="18" rx="3" width="580.00" fill="#996b04"/>
+<text x="756" y="1239" font-size="16">0.95082</text>
+<text x="32" y="1269" font-size="16">TPF multiply</text>
+<rect x="158" y="1254" height="18" rx="3" width="579.44" fill="#416cd0"/>
+<text x="756" y="1269" font-size="16">0.9499</text>
+<text x="32" y="1299" font-size="16">TPF both</text>
+<rect x="158" y="1284" height="18" rx="3" width="578.73" fill="#ba235b"/>
+<text x="756" y="1299" font-size="16">0.94873</text>
+<text x="32" y="1329" font-size="16">torch.compile</text>
+<rect x="158" y="1314" height="18" rx="3" width="579.75" fill="#ca551a"/>
+<text x="756" y="1329" font-size="16">0.9504</text>
+<text x="24" y="1381" font-size="18">lddt_intra_complex · n=3 · higher is better</text>
+<text x="32" y="1411" font-size="16">Native</text>
+<rect x="158" y="1396" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="1411" font-size="16">0.94547</text>
+<text x="32" y="1441" font-size="16">Triton</text>
+<rect x="158" y="1426" height="18" rx="3" width="579.85" fill="#157b80"/>
+<text x="756" y="1441" font-size="16">0.94523</text>
+<text x="32" y="1471" font-size="16">cuEq</text>
+<rect x="158" y="1456" height="18" rx="3" width="579.62" fill="#7452aa"/>
+<text x="756" y="1471" font-size="16">0.94485</text>
+<text x="32" y="1501" font-size="16">TPF attention</text>
+<rect x="158" y="1486" height="18" rx="3" width="579.57" fill="#996b04"/>
+<text x="756" y="1501" font-size="16">0.94477</text>
+<text x="32" y="1531" font-size="16">TPF multiply</text>
+<rect x="158" y="1516" height="18" rx="3" width="579.74" fill="#416cd0"/>
+<text x="756" y="1531" font-size="16">0.94505</text>
+<text x="32" y="1561" font-size="16">TPF both</text>
+<rect x="158" y="1546" height="18" rx="3" width="579.76" fill="#ba235b"/>
+<text x="756" y="1561" font-size="16">0.94508</text>
+<text x="32" y="1591" font-size="16">torch.compile</text>
+<rect x="158" y="1576" height="18" rx="3" width="579.98" fill="#ca551a"/>
+<text x="756" y="1591" font-size="16">0.94544</text>
+<text x="24" y="1643" font-size="18">lddt_intra_dna · n=1 · higher is better</text>
+<text x="32" y="1673" font-size="16">Native</text>
+<rect x="158" y="1658" height="18" rx="3" width="579.74" fill="#425671"/>
+<text x="756" y="1673" font-size="16">0.76512</text>
+<text x="32" y="1703" font-size="16">Triton</text>
+<rect x="158" y="1688" height="18" rx="3" width="579.00" fill="#157b80"/>
+<text x="756" y="1703" font-size="16">0.76414</text>
+<text x="32" y="1733" font-size="16">cuEq</text>
+<rect x="158" y="1718" height="18" rx="3" width="578.49" fill="#7452aa"/>
+<text x="756" y="1733" font-size="16">0.76347</text>
+<text x="32" y="1763" font-size="16">TPF attention</text>
+<rect x="158" y="1748" height="18" rx="3" width="579.10" fill="#996b04"/>
+<text x="756" y="1763" font-size="16">0.76428</text>
+<text x="32" y="1793" font-size="16">TPF multiply</text>
+<rect x="158" y="1778" height="18" rx="3" width="578.86" fill="#416cd0"/>
+<text x="756" y="1793" font-size="16">0.76396</text>
+<text x="32" y="1823" font-size="16">TPF both</text>
+<rect x="158" y="1808" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="1823" font-size="16">0.76546</text>
+<text x="32" y="1853" font-size="16">torch.compile</text>
+<rect x="158" y="1838" height="18" rx="3" width="579.51" fill="#ca551a"/>
+<text x="756" y="1853" font-size="16">0.76481</text>
+<text x="24" y="1905" font-size="18">lddt_intra_protein · n=1 · higher is better</text>
+<text x="32" y="1935" font-size="16">Native</text>
+<rect x="158" y="1920" height="18" rx="3" width="579.69" fill="#425671"/>
+<text x="756" y="1935" font-size="16">0.98328</text>
+<text x="32" y="1965" font-size="16">Triton</text>
+<rect x="158" y="1950" height="18" rx="3" width="579.85" fill="#157b80"/>
+<text x="756" y="1965" font-size="16">0.98355</text>
+<text x="32" y="1995" font-size="16">cuEq</text>
+<rect x="158" y="1980" height="18" rx="3" width="579.85" fill="#7452aa"/>
+<text x="756" y="1995" font-size="16">0.98355</text>
+<text x="32" y="2025" font-size="16">TPF attention</text>
+<rect x="158" y="2010" height="18" rx="3" width="579.80" fill="#996b04"/>
+<text x="756" y="2025" font-size="16">0.98346</text>
+<text x="32" y="2055" font-size="16">TPF multiply</text>
+<rect x="158" y="2040" height="18" rx="3" width="579.34" fill="#416cd0"/>
+<text x="756" y="2055" font-size="16">0.98269</text>
+<text x="32" y="2085" font-size="16">TPF both</text>
+<rect x="158" y="2070" height="18" rx="3" width="579.34" fill="#ba235b"/>
+<text x="756" y="2085" font-size="16">0.98269</text>
+<text x="32" y="2115" font-size="16">torch.compile</text>
+<rect x="158" y="2100" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="2115" font-size="16">0.98381</text>
+<text x="24" y="2167" font-size="18">lddt_intra_rna · n=1 · higher is better</text>
+<text x="32" y="2197" font-size="16">Native</text>
+<rect x="158" y="2182" height="18" rx="3" width="579.99" fill="#425671"/>
+<text x="756" y="2197" font-size="16">0.95982</text>
+<text x="32" y="2227" font-size="16">Triton</text>
+<rect x="158" y="2212" height="18" rx="3" width="579.56" fill="#157b80"/>
+<text x="756" y="2227" font-size="16">0.95911</text>
+<text x="32" y="2257" font-size="16">cuEq</text>
+<rect x="158" y="2242" height="18" rx="3" width="579.44" fill="#7452aa"/>
+<text x="756" y="2257" font-size="16">0.9589</text>
+<text x="32" y="2287" font-size="16">TPF attention</text>
+<rect x="158" y="2272" height="18" rx="3" width="579.20" fill="#996b04"/>
+<text x="756" y="2287" font-size="16">0.9585</text>
+<text x="32" y="2317" font-size="16">TPF multiply</text>
+<rect x="158" y="2302" height="18" rx="3" width="579.53" fill="#416cd0"/>
+<text x="756" y="2317" font-size="16">0.95906</text>
+<text x="32" y="2347" font-size="16">TPF both</text>
+<rect x="158" y="2332" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="2347" font-size="16">0.95983</text>
+<text x="32" y="2377" font-size="16">torch.compile</text>
+<rect x="158" y="2362" height="18" rx="3" width="579.55" fill="#ca551a"/>
+<text x="756" y="2377" font-size="16">0.95908</text>
+<text x="24" y="2429" font-size="18">rasa · n=1 · higher is better</text>
+<text x="32" y="2459" font-size="16">Native</text>
+<rect x="158" y="2444" height="18" rx="3" width="577.96" fill="#425671"/>
+<text x="756" y="2459" font-size="16">0.54189</text>
+<text x="32" y="2489" font-size="16">Triton</text>
+<rect x="158" y="2474" height="18" rx="3" width="579.17" fill="#157b80"/>
+<text x="756" y="2489" font-size="16">0.54303</text>
+<text x="32" y="2519" font-size="16">cuEq</text>
+<rect x="158" y="2504" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="2519" font-size="16">0.5438</text>
+<text x="32" y="2549" font-size="16">TPF attention</text>
+<rect x="158" y="2534" height="18" rx="3" width="576.08" fill="#996b04"/>
+<text x="756" y="2549" font-size="16">0.54013</text>
+<text x="32" y="2579" font-size="16">TPF multiply</text>
+<rect x="158" y="2564" height="18" rx="3" width="578.21" fill="#416cd0"/>
+<text x="756" y="2579" font-size="16">0.54213</text>
+<text x="32" y="2609" font-size="16">TPF both</text>
+<rect x="158" y="2594" height="18" rx="3" width="576.16" fill="#ba235b"/>
+<text x="756" y="2609" font-size="16">0.54021</text>
+<text x="32" y="2639" font-size="16">torch.compile</text>
+<rect x="158" y="2624" height="18" rx="3" width="578.70" fill="#ca551a"/>
+<text x="756" y="2639" font-size="16">0.54259</text>
+<text x="24" y="2691" font-size="18">rmsd · n=4 · lower is better</text>
+<text x="32" y="2721" font-size="16">Native</text>
+<rect x="158" y="2706" height="18" rx="3" width="576.44" fill="#425671"/>
+<text x="756" y="2721" font-size="16">1.0096</text>
+<text x="32" y="2751" font-size="16">Triton</text>
+<rect x="158" y="2736" height="18" rx="3" width="580.00" fill="#157b80"/>
+<text x="756" y="2751" font-size="16">1.0158</text>
+<text x="32" y="2781" font-size="16">cuEq</text>
+<rect x="158" y="2766" height="18" rx="3" width="578.63" fill="#7452aa"/>
+<text x="756" y="2781" font-size="16">1.0134</text>
+<text x="32" y="2811" font-size="16">TPF attention</text>
+<rect x="158" y="2796" height="18" rx="3" width="576.24" fill="#996b04"/>
+<text x="756" y="2811" font-size="16">1.0092</text>
+<text x="32" y="2841" font-size="16">TPF multiply</text>
+<rect x="158" y="2826" height="18" rx="3" width="577.38" fill="#416cd0"/>
+<text x="756" y="2841" font-size="16">1.0112</text>
+<text x="32" y="2871" font-size="16">TPF both</text>
+<rect x="158" y="2856" height="18" rx="3" width="576.72" fill="#ba235b"/>
+<text x="756" y="2871" font-size="16">1.0101</text>
+<text x="32" y="2901" font-size="16">torch.compile</text>
+<rect x="158" y="2886" height="18" rx="3" width="576.07" fill="#ca551a"/>
+<text x="756" y="2901" font-size="16">1.0089</text>
+</g></svg>
+<div><table>
+<tr><th>Metric</th><th>Targets</th><th>Arm</th><th>Mean</th><th>Δ vs native</th><th>Paired 95% interval</th></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Native</td><td>0.94518</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Triton</td><td>0.94562</td><td>+0.00044</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>cuEq</td><td>0.94528</td><td>+0.00010</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>TPF attention</td><td>0.94574</td><td>+0.00056</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>TPF multiply</td><td>0.94765</td><td>+0.00247</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>TPF both</td><td>0.94534</td><td>+0.00015</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>torch.compile</td><td>0.94539</td><td>+0.00021</td><td>single target</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Native</td><td>0.91529</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Triton</td><td>0.91499</td><td>-0.00031</td><td>-0.00059, -0.00003</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>cuEq</td><td>0.91487</td><td>-0.00042</td><td>-0.00279, +0.00281</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>TPF attention</td><td>0.91429</td><td>-0.00101</td><td>-0.00273, +0.00118</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>TPF multiply</td><td>0.91466</td><td>-0.00063</td><td>-0.00184, +0.00014</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>TPF both</td><td>0.91463</td><td>-0.00066</td><td>-0.00139, -0.00019</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>torch.compile</td><td>0.91511</td><td>-0.00019</td><td>-0.00057, +0.00031</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Native</td><td>0.86605</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Triton</td><td>0.86493</td><td>-0.00112</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>cuEq</td><td>0.85529</td><td>-0.01076</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>TPF attention</td><td>0.85339</td><td>-0.01266</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>TPF multiply</td><td>0.86522</td><td>-0.00083</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>TPF both</td><td>0.86737</td><td>+0.00132</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>torch.compile</td><td>0.86618</td><td>+0.00012</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Native</td><td>0.94869</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Triton</td><td>0.94997</td><td>+0.00128</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>cuEq</td><td>0.95005</td><td>+0.00135</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>TPF attention</td><td>0.95082</td><td>+0.00212</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>TPF multiply</td><td>0.94990</td><td>+0.00121</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>TPF both</td><td>0.94873</td><td>+0.00004</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>torch.compile</td><td>0.95040</td><td>+0.00171</td><td>single target</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Native</td><td>0.94547</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Triton</td><td>0.94523</td><td>-0.00024</td><td>-0.00048, +0.00011</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>cuEq</td><td>0.94485</td><td>-0.00062</td><td>-0.00146, +0.00015</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>TPF attention</td><td>0.94477</td><td>-0.00070</td><td>-0.00155, -0.00003</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>TPF multiply</td><td>0.94505</td><td>-0.00042</td><td>-0.00076, -0.00021</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>TPF both</td><td>0.94508</td><td>-0.00039</td><td>-0.00064, +0.00007</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>torch.compile</td><td>0.94544</td><td>-0.00003</td><td>-0.00025, +0.00033</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Native</td><td>0.76512</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Triton</td><td>0.76414</td><td>-0.00098</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>cuEq</td><td>0.76347</td><td>-0.00165</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>TPF attention</td><td>0.76428</td><td>-0.00084</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>TPF multiply</td><td>0.76396</td><td>-0.00116</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>TPF both</td><td>0.76546</td><td>+0.00035</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>torch.compile</td><td>0.76481</td><td>-0.00031</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Native</td><td>0.98328</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Triton</td><td>0.98355</td><td>+0.00027</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>cuEq</td><td>0.98355</td><td>+0.00027</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>TPF attention</td><td>0.98346</td><td>+0.00018</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>TPF multiply</td><td>0.98269</td><td>-0.00060</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>TPF both</td><td>0.98269</td><td>-0.00060</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>torch.compile</td><td>0.98381</td><td>+0.00052</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Native</td><td>0.95982</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Triton</td><td>0.95911</td><td>-0.00071</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>cuEq</td><td>0.95890</td><td>-0.00092</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>TPF attention</td><td>0.95850</td><td>-0.00131</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>TPF multiply</td><td>0.95906</td><td>-0.00076</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>TPF both</td><td>0.95983</td><td>+0.00001</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>torch.compile</td><td>0.95908</td><td>-0.00074</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Native</td><td>0.54189</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Triton</td><td>0.54303</td><td>+0.00114</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>cuEq</td><td>0.54380</td><td>+0.00191</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>TPF attention</td><td>0.54013</td><td>-0.00176</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>TPF multiply</td><td>0.54213</td><td>+0.00024</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>TPF both</td><td>0.54021</td><td>-0.00169</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>torch.compile</td><td>0.54259</td><td>+0.00069</td><td>single target</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Native</td><td>1.00957</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Triton</td><td>1.01581</td><td>+0.00624</td><td>+0.00006, +0.01676</td></tr>
+<tr><td>rmsd</td><td>4</td><td>cuEq</td><td>1.01341</td><td>+0.00383</td><td>-0.00326, +0.00970</td></tr>
+<tr><td>rmsd</td><td>4</td><td>TPF attention</td><td>1.00923</td><td>-0.00034</td><td>-0.01079, +0.00544</td></tr>
+<tr><td>rmsd</td><td>4</td><td>TPF multiply</td><td>1.01123</td><td>+0.00165</td><td>-0.00040, +0.00371</td></tr>
+<tr><td>rmsd</td><td>4</td><td>TPF both</td><td>1.01006</td><td>+0.00049</td><td>-0.00219, +0.00317</td></tr>
+<tr><td>rmsd</td><td>4</td><td>torch.compile</td><td>1.00893</td><td>-0.00064</td><td>-0.00614, +0.00514</td></tr>
+</table></div>

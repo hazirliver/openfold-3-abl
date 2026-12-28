@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 742" width="920" height="742">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Steady state   /   updates 221–400</text>
+<text x="24" y="71" font-size="18">GPU energy per update · joules, all ranks</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="101" font-size="16">49086</text>
+<text x="32" y="131" font-size="16">torch.compile</text>
+<rect x="158" y="116" height="18" rx="3" width="500.85" fill="#ca551a"/>
+<text x="756" y="131" font-size="16">42388</text>
+<text x="24" y="183" font-size="18">Valid tokens per GPU joule · higher is better</text>
+<text x="32" y="213" font-size="16">Native</text>
+<rect x="158" y="198" height="18" rx="3" width="500.85" fill="#425671"/>
+<text x="756" y="213" font-size="16">0.11196</text>
+<text x="32" y="243" font-size="16">torch.compile</text>
+<rect x="158" y="228" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="243" font-size="16">0.12965</text>
+<text x="24" y="295" font-size="18">Average power per GPU · watts</text>
+<text x="32" y="325" font-size="16">Native</text>
+<rect x="158" y="310" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="325" font-size="16">363.86</text>
+<text x="32" y="355" font-size="16">torch.compile</text>
+<rect x="158" y="340" height="18" rx="3" width="524.93" fill="#ca551a"/>
+<text x="756" y="355" font-size="16">329.31</text>
+<text x="24" y="407" font-size="18">GPU active time · %</text>
+<text x="32" y="437" font-size="16">Native</text>
+<rect x="158" y="422" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="437" font-size="16">85.544</text>
+<text x="32" y="467" font-size="16">torch.compile</text>
+<rect x="158" y="452" height="18" rx="3" width="567.13" fill="#ca551a"/>
+<text x="756" y="467" font-size="16">83.646</text>
+<text x="24" y="519" font-size="18">Memory read/write activity · % of time</text>
+<text x="32" y="549" font-size="16">Native</text>
+<rect x="158" y="534" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="549" font-size="16">37.371</text>
+<text x="32" y="579" font-size="16">torch.compile</text>
+<rect x="158" y="564" height="18" rx="3" width="443.29" fill="#ca551a"/>
+<text x="756" y="579" font-size="16">28.562</text>
+<text x="24" y="631" font-size="18">Peak sampled GPU temperature · °C</text>
+<text x="32" y="661" font-size="16">Native</text>
+<rect x="158" y="646" height="18" rx="3" width="564.11" fill="#425671"/>
+<text x="756" y="661" font-size="16">71</text>
+<text x="32" y="691" font-size="16">torch.compile</text>
+<rect x="158" y="676" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="691" font-size="16">73</text>
+</g></svg>

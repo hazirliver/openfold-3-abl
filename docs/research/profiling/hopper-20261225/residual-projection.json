@@ -1,0 +1,51 @@
+{
+  "timed_updates": 180,
+  "extra_recycles": 254,
+  "cases": [
+    {
+      "layout": "dense",
+      "mode": "no_grad",
+      "timing_units": 39624,
+      "forwards": 39624,
+      "projected_ms_per_update": 30.12832832833131
+    },
+    {
+      "layout": "dense",
+      "mode": "plain",
+      "timing_units": 0,
+      "forwards": 0,
+      "projected_ms_per_update": 0.0
+    },
+    {
+      "layout": "dense",
+      "mode": "checkpoint",
+      "timing_units": 28080,
+      "forwards": 56160,
+      "projected_ms_per_update": 37.89925968647003
+    },
+    {
+      "layout": "transposed",
+      "mode": "no_grad",
+      "timing_units": 13208,
+      "forwards": 13208,
+      "projected_ms_per_update": 15.821422583195899
+    },
+    {
+      "layout": "transposed",
+      "mode": "plain",
+      "timing_units": 0,
+      "forwards": 0,
+      "projected_ms_per_update": 0.0
+    },
+    {
+      "layout": "transposed",
+      "mode": "checkpoint",
+      "timing_units": 9360,
+      "forwards": 18720,
+      "projected_ms_per_update": 19.952194571495056
+    }
+  ],
+  "forwards_per_update": 709.5111111111111,
+  "projected_ms_per_update": 103.80120516949229,
+  "projected_ms_per_update_without_checkpointing": 77.59653509789042
+}

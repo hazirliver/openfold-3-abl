@@ -1,0 +1,178 @@
+{
+  "job_id": 8969,
+  "manifest_sha256": "78b5f1745dab1f92bcae18779d25c62a608f8f097b39a6c44016968a10da97e1",
+  "experiment": "grad-runs",
+  "records": [
+    {
+      "toy_cases": 8,
+      "optimizer_exact": true
+    },
+    {
+      "scope": "sync_and_average_grads without transport",
+      "torch": "2.10.0+cu128",
+      "device": "NVIDIA H100 80GB HBM3",
+      "parameters": 4147,
+      "runs": 3,
+      "sparse": 243,
+      "exact": true
+    },
+    {
+      "order": [
+        "stock",
+        "runs"
+      ],
+      "warmup": true,
+      "wall_ms": {
+        "stock": 153.41407599044032,
+        "runs": 44.82899600407109
+      },
+      "extra_peak_mib": {
+        "stock": 1408.68212890625,
+        "runs": 1405.8369140625
+      }
+    },
+    {
+      "order": [
+        "runs",
+        "stock"
+      ],
+      "warmup": true,
+      "wall_ms": {
+        "runs": 44.902432011440396,
+        "stock": 673.3224940253422
+      },
+      "extra_peak_mib": {
+        "runs": 1404.9619140625,
+        "stock": 1410.3369140625
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "runs"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "stock": 152.1513710031286,
+        "runs": 44.95781098376028
+      },
+      "extra_peak_mib": {
+        "stock": 1410.3369140625,
+        "runs": 1404.9619140625
+      }
+    },
+    {
+      "order": [
+        "runs",
+        "stock"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "runs": 43.95450800075196,
+        "stock": 152.24212800967507
+      },
+      "extra_peak_mib": {
+        "runs": 1405.8369140625,
+        "stock": 1409.4619140625
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "runs"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "stock": 152.38142298767343,
+        "runs": 43.83291499107145
+      },
+      "extra_peak_mib": {
+        "stock": 1410.3369140625,
+        "runs": 1405.8369140625
+      }
+    },
+    {
+      "order": [
+        "runs",
+        "stock"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "runs": 43.81500100134872,
+        "stock": 150.36226497613825
+      },
+      "extra_peak_mib": {
+        "runs": 1404.9619140625,
+        "stock": 1410.3369140625
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "runs"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "stock": 151.9262380024884,
+        "runs": 44.036234001396224
+      },
+      "extra_peak_mib": {
+        "stock": 1408.5869140625,
+        "runs": 1406.7119140625
+      }
+    },
+    {
+      "order": [
+        "runs",
+        "stock"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "runs": 43.51146097178571,
+        "stock": 151.30897899507545
+      },
+      "extra_peak_mib": {
+        "runs": 1405.8369140625,
+        "stock": 1409.4619140625
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "runs"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "stock": 154.21006400720216,
+        "runs": 45.23938900092617
+      },
+      "extra_peak_mib": {
+        "stock": 1410.3369140625,
+        "runs": 1405.8369140625
+      }
+    },
+    {
+      "order": [
+        "runs",
+        "stock"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "runs": 43.73050597496331,
+        "stock": 150.13464400544763
+      },
+      "extra_peak_mib": {
+        "runs": 1404.0869140625,
+        "stock": 1411.2119140625
+      }
+    },
+    {
+      "pairs": 8,
+      "median_wall_ms": {
+        "stock": 152.0388045028085,
+        "runs": 43.8937114959117
+      },
+      "median_saved_ms": 107.84376101219095
+    }
+  ]
+}

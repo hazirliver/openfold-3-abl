@@ -1,0 +1,189 @@
+{
+  "job_id": 9033,
+  "manifest_sha256": "e3f8f00fba77a93c1b2e4d76e2126e6ca49f5f6491ef248a95562ea962846411",
+  "experiment": "grad-foreach",
+  "records": [
+    {
+      "toy_cases": 8,
+      "optimizer_exact": true
+    },
+    {
+      "scope": "clip_and_accumulate plus reset_accumulator",
+      "parameters": 4147,
+      "elements": 368293788,
+      "sparse": 243,
+      "torch": "2.10.0+cu128",
+      "device": "NVIDIA H100 80GB HBM3",
+      "clip": 10.0,
+      "exact": true
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "disabled": 0,
+      "warmup": true,
+      "wall_ms": {
+        "stock": 88.03448220714927,
+        "foreach": 38.07380888611078
+      },
+      "extra_peak_mib": {
+        "stock": 2.04150390625,
+        "foreach": 2.04150390625
+      }
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "disabled": 0,
+      "warmup": true,
+      "wall_ms": {
+        "foreach": 40.96241295337677,
+        "stock": 88.89089711010456
+      },
+      "extra_peak_mib": {
+        "foreach": 2.04150390625,
+        "stock": 2.04150390625
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "disabled": 243,
+      "warmup": false,
+      "wall_ms": {
+        "stock": 84.04347719624639,
+        "foreach": 38.15917810425162
+      },
+      "extra_peak_mib": {
+        "stock": 1.921875,
+        "foreach": 1.921875
+      }
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "disabled": 243,
+      "warmup": false,
+      "wall_ms": {
+        "foreach": 38.27520599588752,
+        "stock": 85.53231693804264
+      },
+      "extra_peak_mib": {
+        "foreach": 1.921875,
+        "stock": 1.921875
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "disabled": 0,
+      "warmup": false,
+      "wall_ms": {
+        "stock": 86.73176122829318,
+        "foreach": 38.92414132133126
+      },
+      "extra_peak_mib": {
+        "stock": 2.04150390625,
+        "foreach": 2.04150390625
+      }
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "disabled": 0,
+      "warmup": false,
+      "wall_ms": {
+        "foreach": 39.41909223794937,
+        "stock": 88.65591417998075
+      },
+      "extra_peak_mib": {
+        "foreach": 2.04150390625,
+        "stock": 2.04150390625
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "disabled": 243,
+      "warmup": false,
+      "wall_ms": {
+        "stock": 83.62487889826298,
+        "foreach": 38.77374995499849
+      },
+      "extra_peak_mib": {
+        "stock": 1.921875,
+        "foreach": 1.921875
+      }
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "disabled": 243,
+      "warmup": false,
+      "wall_ms": {
+        "foreach": 36.28378314897418,
+        "stock": 81.93294890224934
+      },
+      "extra_peak_mib": {
+        "foreach": 1.921875,
+        "stock": 1.921875
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "disabled": 0,
+      "warmup": false,
+      "wall_ms": {
+        "stock": 86.53217414394021,
+        "foreach": 39.179211016744375
+      },
+      "extra_peak_mib": {
+        "stock": 2.04150390625,
+        "foreach": 2.04150390625
+      }
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "disabled": 0,
+      "warmup": false,
+      "wall_ms": {
+        "foreach": 39.44341978058219,
+        "stock": 86.66243636980653
+      },
+      "extra_peak_mib": {
+        "foreach": 2.04150390625,
+        "stock": 2.04150390625
+      }
+    },
+    {
+      "pairs": 8,
+      "median_wall_ms": {
+        "stock": 86.03224554099143,
+        "foreach": 38.84894563816488
+      },
+      "median_saved_ms": 47.23806376568973
+    }
+  ]
+}

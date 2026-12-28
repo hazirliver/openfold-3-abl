@@ -1,0 +1,295 @@
+{
+  "job": 9277,
+  "reference_job": 9174,
+  "patch_sha256": "273d6fc07039d08e616c99402f2579b7aa472e31f3b0159c224967e0c805103e",
+  "first": 201,
+  "last": 244,
+  "ranks": 8,
+  "matched": 352,
+  "rank": 0,
+  "graph_node_mode": true,
+  "graph_launches": 100,
+  "nodes_per_launch": {
+    "kernel": 1035,
+    "copy": 0,
+    "memset": 24
+  },
+  "totals": {
+    "wall_ms": 25563.949055,
+    "gpu_busy_ms": 14692.848194,
+    "no_recorded_activity_ms": 10871.100861,
+    "nccl_only_ms": 108.245422,
+    "graph_busy_ms": 603.568093,
+    "graph_only_ms": 603.568093,
+    "graph_after_rollout_ms": 0.0,
+    "replay_host_ms": 180.504529,
+    "graph_api_ms": 157.298067
+  },
+  "steps": [
+    {
+      "step": 233,
+      "offset_ms": 0.0,
+      "wall_ms": 4268.18268,
+      "gpu_busy_ms": 2331.357894,
+      "no_recorded_activity_ms": 1936.824786,
+      "nccl_only_ms": 75.623429,
+      "graph_busy_ms": 120.532712,
+      "graph_only_ms": 120.532712,
+      "graph_after_rollout_ms": 0.0,
+      "launches": 20,
+      "replay_host_ms": 36.661408,
+      "graph_api_ms": 32.354985,
+      "intersections": {
+        "kernel": 115763,
+        "copy": 10029,
+        "memset": 7781
+      },
+      "phases": {
+        "ema": {
+          "wall_ms": 63.931957,
+          "no_recorded_activity_ms": 54.923783
+        },
+        "wait": {
+          "wall_ms": 266.215505,
+          "no_recorded_activity_ms": 266.215505
+        },
+        "run_trunk": {
+          "wall_ms": 649.990572,
+          "no_recorded_activity_ms": 340.492372
+        },
+        "_rollout": {
+          "wall_ms": 568.600866,
+          "no_recorded_activity_ms": 324.580885
+        },
+        "_train_diffusion": {
+          "wall_ms": 98.503284,
+          "no_recorded_activity_ms": 9.653769
+        },
+        "backward": {
+          "wall_ms": 1906.013156,
+          "no_recorded_activity_ms": 439.913027
+        },
+        "adam": {
+          "wall_ms": 66.956422,
+          "no_recorded_activity_ms": 52.944769
+        },
+        "post_rollout": {
+          "wall_ms": 187.938761,
+          "no_recorded_activity_ms": 161.675283
+        }
+      }
+    },
+    {
+      "step": 234,
+      "offset_ms": 4268.18268,
+      "wall_ms": 5553.218042,
+      "gpu_busy_ms": 3228.339721,
+      "no_recorded_activity_ms": 2324.878321,
+      "nccl_only_ms": 8.169482,
+      "graph_busy_ms": 120.797576,
+      "graph_only_ms": 120.797576,
+      "graph_after_rollout_ms": 0.0,
+      "launches": 20,
+      "replay_host_ms": 31.967733,
+      "graph_api_ms": 26.966229,
+      "intersections": {
+        "kernel": 145876,
+        "copy": 10613,
+        "memset": 11238
+      },
+      "phases": {
+        "ema": {
+          "wall_ms": 71.803517,
+          "no_recorded_activity_ms": 62.82066
+        },
+        "wait": {
+          "wall_ms": 127.645658,
+          "no_recorded_activity_ms": 127.645658
+        },
+        "run_trunk": {
+          "wall_ms": 1943.427257,
+          "no_recorded_activity_ms": 719.257294
+        },
+        "_rollout": {
+          "wall_ms": 588.425136,
+          "no_recorded_activity_ms": 338.417144
+        },
+        "_train_diffusion": {
+          "wall_ms": 104.660956,
+          "no_recorded_activity_ms": 10.864229
+        },
+        "backward": {
+          "wall_ms": 2022.316662,
+          "no_recorded_activity_ms": 524.611932
+        },
+        "adam": {
+          "wall_ms": 56.741866,
+          "no_recorded_activity_ms": 42.765282
+        },
+        "post_rollout": {
+          "wall_ms": 222.067464,
+          "no_recorded_activity_ms": 191.639759
+        }
+      }
+    },
+    {
+      "step": 235,
+      "offset_ms": 9821.400722,
+      "wall_ms": 4686.761673,
+      "gpu_busy_ms": 2636.296993,
+      "no_recorded_activity_ms": 2050.46468,
+      "nccl_only_ms": 8.706444,
+      "graph_busy_ms": 120.614231,
+      "graph_only_ms": 120.614231,
+      "graph_after_rollout_ms": 0.0,
+      "launches": 20,
+      "replay_host_ms": 32.537937,
+      "graph_api_ms": 27.810167,
+      "intersections": {
+        "kernel": 131318,
+        "copy": 11773,
+        "memset": 9077
+      },
+      "phases": {
+        "ema": {
+          "wall_ms": 61.091359,
+          "no_recorded_activity_ms": 52.124304
+        },
+        "wait": {
+          "wall_ms": 161.163364,
+          "no_recorded_activity_ms": 161.163364
+        },
+        "run_trunk": {
+          "wall_ms": 1061.933323,
+          "no_recorded_activity_ms": 447.434147
+        },
+        "_rollout": {
+          "wall_ms": 591.318818,
+          "no_recorded_activity_ms": 341.293428
+        },
+        "_train_diffusion": {
+          "wall_ms": 115.22504,
+          "no_recorded_activity_ms": 16.297449
+        },
+        "backward": {
+          "wall_ms": 1928.525799,
+          "no_recorded_activity_ms": 429.612857
+        },
+        "adam": {
+          "wall_ms": 66.724207,
+          "no_recorded_activity_ms": 52.71927
+        },
+        "post_rollout": {
+          "wall_ms": 287.781395,
+          "no_recorded_activity_ms": 247.554511
+        }
+      }
+    },
+    {
+      "step": 236,
+      "offset_ms": 14508.162395,
+      "wall_ms": 5882.401245,
+      "gpu_busy_ms": 3558.297143,
+      "no_recorded_activity_ms": 2324.104102,
+      "nccl_only_ms": 6.893573,
+      "graph_busy_ms": 120.83621,
+      "graph_only_ms": 120.83621,
+      "graph_after_rollout_ms": 0.0,
+      "launches": 20,
+      "replay_host_ms": 36.710192,
+      "graph_api_ms": 32.234544,
+      "intersections": {
+        "kernel": 137687,
+        "copy": 10855,
+        "memset": 10228
+      },
+      "phases": {
+        "ema": {
+          "wall_ms": 57.104638,
+          "no_recorded_activity_ms": 48.138286
+        },
+        "wait": {
+          "wall_ms": 256.191214,
+          "no_recorded_activity_ms": 256.191214
+        },
+        "run_trunk": {
+          "wall_ms": 1539.961541,
+          "no_recorded_activity_ms": 609.554875
+        },
+        "_rollout": {
+          "wall_ms": 609.407467,
+          "no_recorded_activity_ms": 286.871605
+        },
+        "_train_diffusion": {
+          "wall_ms": 98.297596,
+          "no_recorded_activity_ms": 7.4636
+        },
+        "backward": {
+          "wall_ms": 2392.502174,
+          "no_recorded_activity_ms": 546.710306
+        },
+        "adam": {
+          "wall_ms": 59.18173,
+          "no_recorded_activity_ms": 45.193724
+        },
+        "post_rollout": {
+          "wall_ms": 239.899746,
+          "no_recorded_activity_ms": 206.460267
+        }
+      }
+    },
+    {
+      "step": 237,
+      "offset_ms": 20390.56364,
+      "wall_ms": 5173.385415,
+      "gpu_busy_ms": 2938.556443,
+      "no_recorded_activity_ms": 2234.828972,
+      "nccl_only_ms": 8.852494,
+      "graph_busy_ms": 120.787364,
+      "graph_only_ms": 120.787364,
+      "graph_after_rollout_ms": 0.0,
+      "launches": 20,
+      "replay_host_ms": 42.627259,
+      "graph_api_ms": 37.932142,
+      "intersections": {
+        "kernel": 136575,
+        "copy": 10654,
+        "memset": 10086
+      },
+      "phases": {
+        "ema": {
+          "wall_ms": 63.880206,
+          "no_recorded_activity_ms": 54.896254
+        },
+        "wait": {
+          "wall_ms": 189.403035,
+          "no_recorded_activity_ms": 189.403035
+        },
+        "run_trunk": {
+          "wall_ms": 1460.567079,
+          "no_recorded_activity_ms": 544.109644
+        },
+        "_rollout": {
+          "wall_ms": 585.521607,
+          "no_recorded_activity_ms": 332.350589
+        },
+        "_train_diffusion": {
+          "wall_ms": 106.221033,
+          "no_recorded_activity_ms": 10.303527
+        },
+        "backward": {
+          "wall_ms": 2075.856711,
+          "no_recorded_activity_ms": 568.794102
+        },
+        "adam": {
+          "wall_ms": 65.091213,
+          "no_recorded_activity_ms": 51.093734
+        },
+        "post_rollout": {
+          "wall_ms": 241.58177,
+          "no_recorded_activity_ms": 209.672778
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "kernel": "vectorized_layer_norm_kernel",
+  "source": "h100-20261223/exports/gpu",
+  "cases": {
+    "S01": {
+      "updates": 5,
+      "mean_device_work_ms": {
+        "all": 320.4981,
+        "pair_transition": 50.3551,
+        "tagged": 151.0984,
+        "eligible_128": 131.6224,
+        "eligible_pair_transition": 43.8646,
+        "eligible_grad": 37.7375,
+        "tri_att_end": 50.3402,
+        "eligible_tri_att_end": 43.8509,
+        "tri_att_start": 50.4031,
+        "eligible_tri_att_start": 43.9069,
+        "main_stack": 116.4991,
+        "template_64": 19.476,
+        "eligible_recompute": 37.8379,
+        "eligible_no_grad": 56.047
+      }
+    },
+    "S04": {
+      "updates": 5,
+      "mean_device_work_ms": {
+        "all": 753.1819,
+        "pair_transition": 136.4975,
+        "tagged": 409.5581,
+        "eligible_128": 356.5993,
+        "eligible_pair_transition": 118.8467,
+        "eligible_grad": 102.9894,
+        "tri_att_end": 136.4631,
+        "eligible_tri_att_end": 118.813,
+        "tri_att_start": 136.5976,
+        "eligible_tri_att_start": 118.9395,
+        "main_stack": 315.4741,
+        "template_64": 52.9588,
+        "eligible_recompute": 100.6969,
+        "eligible_no_grad": 152.9131
+      }
+    },
+    "S05": {
+      "updates": 5,
+      "mean_device_work_ms": {
+        "all": 1042.4126,
+        "pair_transition": 195.6949,
+        "tagged": 587.0904,
+        "eligible_128": 511.162,
+        "eligible_pair_transition": 170.3926,
+        "eligible_grad": 147.2251,
+        "tri_att_end": 195.6348,
+        "eligible_tri_att_end": 170.3291,
+        "tri_att_start": 195.7607,
+        "eligible_tri_att_start": 170.4404,
+        "main_stack": 452.0731,
+        "template_64": 75.9283,
+        "eligible_recompute": 145.8523,
+        "eligible_no_grad": 218.0846
+      }
+    },
+    "S06": {
+      "updates": 4,
+      "mean_device_work_ms": {
+        "all": 299.2587,
+        "pair_transition": 49.1194,
+        "tagged": 147.4076,
+        "eligible_128": 128.4357,
+        "eligible_pair_transition": 42.7967,
+        "eligible_grad": 37.7882,
+        "tri_att_end": 49.1027,
+        "eligible_tri_att_end": 42.7817,
+        "tri_att_start": 49.1855,
+        "eligible_tri_att_start": 42.8572,
+        "main_stack": 113.5666,
+        "template_64": 18.972,
+        "eligible_no_grad": 52.7933,
+        "eligible_recompute": 37.8542
+      }
+    },
+    "S07": {
+      "updates": 5,
+      "mean_device_work_ms": {
+        "all": 302.4814,
+        "pair_transition": 50.2172,
+        "tagged": 150.6681,
+        "eligible_128": 131.2367,
+        "eligible_pair_transition": 43.7426,
+        "eligible_grad": 37.6207,
+        "tri_att_end": 50.1968,
+        "eligible_tri_att_end": 43.7224,
+        "tri_att_start": 50.2541,
+        "eligible_tri_att_start": 43.7717,
+        "main_stack": 116.1315,
+        "template_64": 19.4314,
+        "eligible_recompute": 37.6977,
+        "eligible_no_grad": 55.9183
+      }
+    }
+  }
+}

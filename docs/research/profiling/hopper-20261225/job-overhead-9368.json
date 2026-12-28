@@ -1,0 +1,50 @@
+{
+  "jobs": [
+    {
+      "job": 9368,
+      "nodes": 2,
+      "per_node": 8,
+      "crop": 768,
+      "updates": 200,
+      "timed_updates": 180,
+      "elapsed_s": 2415,
+      "setup_s": 49,
+      "launcher_s": 23,
+      "rank_s": 2301,
+      "rank_residual_s": 144.78448122972623,
+      "validation_s": 34,
+      "postcheck_s": 8,
+      "overhead_s": 258.7844812297262,
+      "all_updates_s": 2156.215518770274,
+      "timed_s": 1860.3314290898852,
+      "warmup_s": 295.90268145501614,
+      "first_update_s": 95.21763469371945,
+      "observation": {
+        "ranks": 16,
+        "bounds_per_rank": 201,
+        "approx_before_updates_s": 100.66973298043013,
+        "approx_after_updates_s": 44.1147482492961,
+        "approx_finish_skew_s": 0.022895413916558027,
+        "mtime_skew_s": 0.0,
+        "max_sample_lag_s": 0.132543939165771,
+        "marker_resolution_s": 1,
+        "clock_flush_bound_known": 0,
+        "max_within_node_anchor_skew_s": 0.03170837089419365,
+        "max_within_node_finish_skew_s": 0.041895688977092505,
+        "approx_finish_to_checkpoint_s": 10.114748249296099,
+        "approx_checkpoint_to_rank_end_s": 34.0
+      },
+      "boundaries": {
+        "min_train_start_to_epoch_s": 0.003933351952582598,
+        "max_train_start_to_epoch_s": 0.006416629999876022,
+        "checkpoint_to_link_s": 24.0,
+        "link_to_metrics_s": 0.0,
+        "metrics_skew_s": 0.0,
+        "metrics_to_srun_end_s": 10.0,
+        "snapshots": 0,
+        "ordered": 1,
+        "within_resolution": 1
+      }
+    }
+  ]
+}

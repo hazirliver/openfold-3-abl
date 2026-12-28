@@ -1,0 +1,997 @@
+{
+  "job_id": 9327,
+  "manifest_sha256": "906821d8ff3d233c056762cb9c7220291e832469cb27d16730377aa1a24b1fd0",
+  "experiment": "transition-tiles",
+  "crop": 768,
+  "records": [
+    {
+      "scope": "synthetic bf16 transition forward",
+      "device": "NVIDIA H100 80GB HBM3",
+      "torch": "2.10.0+cu128",
+      "tokens": 768,
+      "seed": 42,
+      "shape": [
+        589824,
+        128
+      ],
+      "weights": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "inputs_unchanged": true,
+      "rng_equal": true,
+      "arms": {
+        "full": {
+          "tile_rows": 589824,
+          "scratch_mib": 1728,
+          "setup_ms": 12.728712055832148,
+          "capture_ms": 6.656305864453316,
+          "mismatches": [
+            0,
+            0
+          ],
+          "max_abs": [
+            0.0,
+            0.0
+          ],
+          "exact": true,
+          "checks_per_input": 37
+        },
+        "tile4096": {
+          "tile_rows": 4096,
+          "scratch_mib": 12,
+          "setup_ms": 33.997682854533195,
+          "capture_ms": 11.760920751839876,
+          "mismatches": [
+            0,
+            0
+          ],
+          "max_abs": [
+            0.0,
+            0.0
+          ],
+          "exact": true,
+          "checks_per_input": 13
+        },
+        "tile8192": {
+          "tile_rows": 8192,
+          "scratch_mib": 24,
+          "setup_ms": 16.72580512240529,
+          "capture_ms": 5.566074047237635,
+          "mismatches": [
+            0,
+            0
+          ],
+          "max_abs": [
+            0.0,
+            0.0
+          ],
+          "exact": true,
+          "checks_per_input": 13
+        },
+        "tile16384": {
+          "tile_rows": 16384,
+          "scratch_mib": 48,
+          "setup_ms": 12.623683083802462,
+          "capture_ms": 3.5480139777064323,
+          "mismatches": [
+            0,
+            0
+          ],
+          "max_abs": [
+            0.0,
+            0.0
+          ],
+          "exact": true,
+          "checks_per_input": 13
+        }
+      },
+      "comparisons": {
+        "tile4096": {
+          "pairs": [
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 0,
+              "warmup": true,
+              "ms": {
+                "full": 1.7980159521102905,
+                "tile4096": 2.635551929473877
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 0,
+              "warmup": true,
+              "ms": {
+                "tile4096": 2.6335039138793945,
+                "full": 1.7973439693450928
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 1,
+              "warmup": true,
+              "ms": {
+                "full": 1.795456051826477,
+                "tile4096": 2.634848117828369
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 1,
+              "warmup": true,
+              "ms": {
+                "tile4096": 2.63321590423584,
+                "full": 1.79420804977417
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7961920499801636,
+                "tile4096": 2.631488084793091
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.6387200355529785,
+                "full": 1.7938560247421265
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7971199750900269,
+                "tile4096": 2.640255928039551
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.6276800632476807,
+                "full": 1.7966400384902954
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.793984055519104,
+                "tile4096": 2.6110079288482666
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.612351894378662,
+                "full": 1.799232006072998
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7953920364379883,
+                "tile4096": 2.612799882888794
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.609920024871826,
+                "full": 1.796671986579895
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7981760501861572,
+                "tile4096": 2.612799882888794
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.611232042312622,
+                "full": 1.7985919713974
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7973120212554932,
+                "tile4096": 2.6099839210510254
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.6120638847351074,
+                "full": 1.796895980834961
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.795807957649231,
+                "tile4096": 2.6105918884277344
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.6101438999176025,
+                "full": 1.796447992324829
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7954879999160767,
+                "tile4096": 2.6137280464172363
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.610975980758667,
+                "full": 1.7973439693450928
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7948800325393677,
+                "tile4096": 2.6110079288482666
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.6098239421844482,
+                "full": 1.7983039617538452
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile4096"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7959680557250977,
+                "tile4096": 2.610016107559204
+              }
+            },
+            {
+              "order": [
+                "tile4096",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile4096": 2.613568067550659,
+                "full": 1.7976319789886475
+              }
+            }
+          ],
+          "summary": {
+            "median_full_ms": 1.7966560125350952,
+            "median_tile_ms": 2.6116479635238647,
+            "median_paired_saved_ms": -0.814975917339325,
+            "wins": 0
+          }
+        },
+        "tile8192": {
+          "pairs": [
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 0,
+              "warmup": true,
+              "ms": {
+                "full": 1.7961920499801636,
+                "tile8192": 1.9772160053253174
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 0,
+              "warmup": true,
+              "ms": {
+                "tile8192": 1.975167989730835,
+                "full": 1.7953599691390991
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 1,
+              "warmup": true,
+              "ms": {
+                "full": 1.7970240116119385,
+                "tile8192": 1.9774080514907837
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 1,
+              "warmup": true,
+              "ms": {
+                "tile8192": 1.9800959825515747,
+                "full": 1.7958400249481201
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7981120347976685,
+                "tile8192": 1.9796479940414429
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9776959419250488,
+                "full": 1.7979199886322021
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7968319654464722,
+                "tile8192": 1.9782400131225586
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.978592038154602,
+                "full": 1.793727993965149
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7976000308990479,
+                "tile8192": 1.9796799421310425
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9813120365142822,
+                "full": 1.7948800325393677
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7952959537506104,
+                "tile8192": 1.9795199632644653
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9808640480041504,
+                "full": 1.796671986579895
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7974720001220703,
+                "tile8192": 1.9778239727020264
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9782079458236694,
+                "full": 1.7968000173568726
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.797760009765625,
+                "tile8192": 1.9771840572357178
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.978111982345581,
+                "full": 1.7936960458755493
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7966400384902954,
+                "tile8192": 1.9804480075836182
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9809279441833496,
+                "full": 1.7953599691390991
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7946239709854126,
+                "tile8192": 1.9753919839859009
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9776639938354492,
+                "full": 1.7946560382843018
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.797279953956604,
+                "tile8192": 1.9793280363082886
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9772160053253174,
+                "full": 1.7967360019683838
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile8192"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7976959943771362,
+                "tile8192": 1.9763840436935425
+              }
+            },
+            {
+              "order": [
+                "tile8192",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile8192": 1.9783680438995361,
+                "full": 1.7957760095596313
+              }
+            }
+          ],
+          "summary": {
+            "median_full_ms": 1.7967039942741394,
+            "median_tile_ms": 1.9783040285110474,
+            "median_paired_saved_ms": -0.1820639967918396,
+            "wins": 0
+          }
+        },
+        "tile16384": {
+          "pairs": [
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 0,
+              "warmup": true,
+              "ms": {
+                "full": 1.7960000038146973,
+                "tile16384": 1.7650560140609741
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 0,
+              "warmup": true,
+              "ms": {
+                "tile16384": 1.7622720003128052,
+                "full": 1.7971839904785156
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 1,
+              "warmup": true,
+              "ms": {
+                "full": 1.7946879863739014,
+                "tile16384": 1.762495994567871
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 1,
+              "warmup": true,
+              "ms": {
+                "tile16384": 1.7609280347824097,
+                "full": 1.7976959943771362
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7958719730377197,
+                "tile16384": 1.7618240118026733
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.7645440101623535,
+                "full": 1.7944320440292358
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7970880270004272,
+                "tile16384": 1.7606079578399658
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.7634559869766235,
+                "full": 1.797055959701538
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7960000038146973,
+                "tile16384": 1.765887975692749
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.761888027191162,
+                "full": 1.7960959672927856
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.798624038696289,
+                "tile16384": 1.7605760097503662
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.760416030883789,
+                "full": 1.7948479652404785
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.797536015510559,
+                "tile16384": 1.7627840042114258
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.764415979385376,
+                "full": 1.7967360019683838
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7978240251541138,
+                "tile16384": 1.767680048942566
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.7644480466842651,
+                "full": 1.7982399463653564
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.796895980834961,
+                "tile16384": 1.7651519775390625
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.7677119970321655,
+                "full": 1.7976640462875366
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7960000038146973,
+                "tile16384": 1.764639973640442
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.765504002571106,
+                "full": 1.7973439693450928
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "full": 1.7968640327453613,
+                "tile16384": 1.765984058380127
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 0,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.7660800218582153,
+                "full": 1.7973439693450928
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile16384"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "full": 1.7974079847335815,
+                "tile16384": 1.7658239603042603
+              }
+            },
+            {
+              "order": [
+                "tile16384",
+                "full"
+              ],
+              "input": 1,
+              "warmup": false,
+              "ms": {
+                "tile16384": 1.7655680179595947,
+                "full": 1.7949440479278564
+              }
+            }
+          ],
+          "summary": {
+            "median_full_ms": 1.7969759702682495,
+            "median_tile_ms": 1.7645919919013977,
+            "median_paired_saved_ms": 0.03179198503494263,
+            "wins": 20
+          }
+        }
+      }
+    }
+  ]
+}

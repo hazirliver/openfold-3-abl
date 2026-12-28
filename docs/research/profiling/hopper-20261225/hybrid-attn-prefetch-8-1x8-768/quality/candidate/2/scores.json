@@ -1,0 +1,48 @@
+{
+  "arm": "candidate",
+  "seed": 2,
+  "checkpoint": "63bf6014f526a885b60f31d6ef4270e52a3086d900f4c96f1235787effd57f59",
+  "weights": {
+    "lddt_inter_ligand_dna": 5.0,
+    "lddt_inter_ligand_rna": 2.0,
+    "lddt_inter_protein_dna": 10.0,
+    "lddt_inter_protein_ligand": 10.0,
+    "lddt_inter_protein_protein": 20.0,
+    "lddt_inter_protein_rna": 2.0,
+    "lddt_intra_dna": 4.0,
+    "lddt_intra_ligand": 20.0,
+    "lddt_intra_protein": 20.0,
+    "lddt_intra_rna": 16.0,
+    "rasa": 10.0
+  },
+  "targets": {
+    "7kud": {
+      "gdt_ts": 0.9995471239089966,
+      "lddt_intra_complex": 0.9898329377174377,
+      "lddt_intra_rna": 0.9809569716453552,
+      "rmsd": 0.329805850982666
+    },
+    "7ohe": {
+      "gdt_ts": 0.7947530746459961,
+      "lddt_intra_complex": 0.8795911073684692,
+      "lddt_intra_dna": 0.7648783922195435,
+      "rmsd": 1.5978769063949585
+    },
+    "7fb8": {
+      "dockq_protein_protein_w": 0.9464788436889648,
+      "gdt_ts": 0.9885416626930237,
+      "lddt_inter_protein_protein": 0.9469522833824158,
+      "lddt_intra_complex": 0.9767248630523682,
+      "lddt_intra_protein": 0.9834715127944946,
+      "rmsd": 0.509195864200592
+    },
+    "7vus": {
+      "gdt_ts": 0.8757211565971375,
+      "lddt_inter_protein_ligand": 0.8569644689559937,
+      "rasa": 0.548711895942688,
+      "rmsd": 1.6063549518585205
+    }
+  },
+  "dataset": "6b482ba7c49d3de04fb7e8b6422e72c8f5beecaa47f6da25978fee9bb9f3bbc7",
+  "torch": "2.10.0+cu128"
+}

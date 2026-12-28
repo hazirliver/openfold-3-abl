@@ -1,0 +1,84 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 384,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "cueq-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "shared_readinto": true,
+  "reader_sha256": "0c10d003debbbba6133b6b265cb119961cd94563b925a6bd37acd9bb41ef6798",
+  "experiment": "graph-loop",
+  "changes": {
+    "openfold3/core/model/structure/diffusion_module.py": [
+      "1dd31a56b82a7a584af5d3d0db152ecdd99472c01bdee1660b08545cf3736b06",
+      "a3439f57805e3b65fd245b87051422fbd7523c30403cc05aa5a5ea10388c68de"
+    ],
+    "openfold3/core/utils/exponential_moving_average.py": [
+      "5071a0095a5b6901c2f8e51349a4ab4c82e3b7875b881434a783de9005f24137",
+      "726c30ff5af77e634ef9b7e3e750b9de9b76670da23dea906e6ae956ad3ac817"
+    ],
+    "openfold3/core/utils/grad_manager.py": [
+      "03b9f887b203a9841a248346bfd4bf80e58d716dc4d8389b7c955cb6c484aeca",
+      "3083da944b694a7e57bce7494cd4b043d2357b9a0491204cd9c9c326559d8223"
+    ]
+  },
+  "patch_sha256": "273d6fc07039d08e616c99402f2579b7aa472e31f3b0159c224967e0c805103e",
+  "manifests": {
+    "baseline/core": "391a02376d3a77b4309acd8ccbb23104cc327f9c04ecc41da23253b4f017e99f",
+    "baseline/helpers": "00ef6b111edc94f23b4cc5b7d5731abf9a3f8fb2ecfb82fc23e186f50bb482de",
+    "candidate/core": "8d337dac950dc6785b1cc9aca23252205c694d25c674bd17e2ab34cfdeb6e881",
+    "candidate/helpers": "00ef6b111edc94f23b4cc5b7d5731abf9a3f8fb2ecfb82fc23e186f50bb482de"
+  },
+  "launcher_sha256": "d177e7fd9f697c92b7e5e3a63c81ad28c1c4bdc73d2577dcf559b28b504b7bba",
+  "name": "graph-loop",
+  "expected_calls": [
+    "openfold3.core.utils.grad_manager:PerSampleGradManager._foreach_rescale",
+    "openfold3.core.model.structure.diffusion_module:_TokenReplay.run"
+  ],
+  "pairs": 1,
+  "candidate_backend": "cueq",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "cueq",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 2,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true,
+  "parent_job": 8433,
+  "audit_job": 8431
+}

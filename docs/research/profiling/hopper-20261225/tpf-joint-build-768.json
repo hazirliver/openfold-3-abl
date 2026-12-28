@@ -1,0 +1,75 @@
+{
+  "job_id": 9556,
+  "manifest_sha256": "ac92d4e8a8b64d85012e8cac4c95a2fa7941a1d514155cc10c7f30261d5bda9d",
+  "experiment": "tpf-joint-build",
+  "crop": 768,
+  "records": [
+    {
+      "version": 1,
+      "job": 9553,
+      "arch": "sm_90a",
+      "copies": 2,
+      "tools": {
+        "nvcc": "13.0.88",
+        "cuobjdump": "13.0.85"
+      },
+      "source_sha256": {
+        "forward": "2e29b0904d7da31a478a63b81fb29ef7fbb92aff29838a8ac47e1a60e6100c3e",
+        "backward": "684f03f8239de1f25bed557859d5cb8fccc2c550dcf0d89cdf544ddc40dfe5b9"
+      },
+      "pinned": 0,
+      "machine": {
+        "forward": {
+          "registers": 93,
+          "stack_bytes": 0,
+          "static_shared": 2048,
+          "local": 0,
+          "qk": 2,
+          "pv_warpgroup": 4,
+          "pv_warp": 0,
+          "tma": 6,
+          "ldsm_t": 0,
+          "local_ops": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0,
+          "max_blocks_per_sm": 5,
+          "driver_static_shared": 1024
+        },
+        "backward": {
+          "registers": 128,
+          "stack_bytes": 0,
+          "static_shared": 3072,
+          "local": 0,
+          "hgmma": 16,
+          "hmma": 16,
+          "ldsm_t": 16,
+          "ldsm": 4,
+          "transposed_per_group": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "local_loads": 0,
+          "local_stores": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0,
+          "max_blocks_per_sm": 2,
+          "driver_static_shared": 2048
+        }
+      },
+      "matching_9553_elf": {
+        "forward": 0,
+        "backward": 0
+      },
+      "text_sha256": {
+        "forward": "303f7585d66b8cac37f076e978adc3dfec61c4ef3e61a7410e72063489075ff6",
+        "backward": "9ddec9c1a5e04feaef85344060de03155969e632e0be06fdae561d405d25cfaa"
+      },
+      "replica_sha256": {
+        "forward": "303f7585d66b8cac37f076e978adc3dfec61c4ef3e61a7410e72063489075ff6",
+        "backward": "9ddec9c1a5e04feaef85344060de03155969e632e0be06fdae561d405d25cfaa"
+      }
+    }
+  ]
+}

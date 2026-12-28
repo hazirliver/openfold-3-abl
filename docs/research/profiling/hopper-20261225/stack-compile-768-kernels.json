@@ -1,0 +1,5862 @@
+{
+  "job": 9359,
+  "rank": 0,
+  "coverage": {
+    "runtime": 961848,
+    "driver": 0,
+    "from_leading_guard": 0,
+    "unmatched_copy_apis": 0,
+    "unmatched_memset_apis": 3304
+  },
+  "totals": {
+    "busy_ms": 43848.480973,
+    "calls": 961848,
+    "gap_ms": 8888.559805,
+    "gaps": 960853,
+    "host_ms": 52737.040778,
+    "kernel_api_ms": 24859.035396,
+    "kernels": 813052,
+    "max_gap_ms": 227.316769,
+    "off_thread_calls": 198615,
+    "off_thread_work_ms": 24403.175176,
+    "overlap_ms": 4.817514,
+    "past_phase_ms": 3859.564766,
+    "solo_ms": 43843.663459,
+    "sync_api_ms": 5881.381136,
+    "sync_calls": 49957,
+    "work_ms": 43853.298487
+  },
+  "steps": [
+    {
+      "step": 233,
+      "cycles": 1,
+      "totals": {
+        "busy_ms": 6831.573188,
+        "calls": 165735,
+        "gap_ms": 1606.72091,
+        "gaps": 165534,
+        "host_ms": 8438.294098,
+        "kernel_api_ms": 4119.750896,
+        "kernels": 140892,
+        "max_gap_ms": 65.740329,
+        "off_thread_calls": 39609,
+        "off_thread_work_ms": 4709.655849,
+        "overlap_ms": 0.971844,
+        "past_phase_ms": 344.749085,
+        "solo_ms": 6830.601344,
+        "sync_api_ms": 681.401883,
+        "sync_calls": 7486,
+        "work_ms": 6832.545032
+      },
+      "backward": {
+        "busy_ms": 4708.684997,
+        "calls": 39610,
+        "gap_ms": 132.074419,
+        "gaps": 39388,
+        "host_ms": 4840.759416,
+        "kernel_api_ms": 3230.99199,
+        "kernels": 34849,
+        "max_gap_ms": 9.967126,
+        "off_thread_calls": 39609,
+        "off_thread_work_ms": 4709.655849,
+        "overlap_ms": 0.971844,
+        "past_phase_ms": 0.0,
+        "solo_ms": 4707.713153,
+        "sync_api_ms": 28.65898,
+        "sync_calls": 3,
+        "work_ms": 4709.656841
+      }
+    },
+    {
+      "step": 234,
+      "cycles": 4,
+      "totals": {
+        "busy_ms": 10171.471662,
+        "calls": 194644,
+        "gap_ms": 1746.115768,
+        "gaps": 194449,
+        "host_ms": 11917.58743,
+        "kernel_api_ms": 5531.495777,
+        "kernels": 165808,
+        "max_gap_ms": 194.347022,
+        "off_thread_calls": 39703,
+        "off_thread_work_ms": 4738.256095,
+        "overlap_ms": 0.958177,
+        "past_phase_ms": 1127.28062,
+        "solo_ms": 10170.513485,
+        "sync_api_ms": 1729.229539,
+        "sync_calls": 8190,
+        "work_ms": 10172.429839
+      },
+      "backward": {
+        "busy_ms": 4737.298974,
+        "calls": 39704,
+        "gap_ms": 142.129293,
+        "gaps": 39484,
+        "host_ms": 4879.428267,
+        "kernel_api_ms": 3175.97022,
+        "kernels": 34926,
+        "max_gap_ms": 10.360439,
+        "off_thread_calls": 39703,
+        "off_thread_work_ms": 4738.256095,
+        "overlap_ms": 0.958177,
+        "past_phase_ms": 0.0,
+        "solo_ms": 4736.340797,
+        "sync_api_ms": 33.92808,
+        "sync_calls": 3,
+        "work_ms": 4738.257151
+      }
+    },
+    {
+      "step": 235,
+      "cycles": 2,
+      "totals": {
+        "busy_ms": 8053.781246,
+        "calls": 204660,
+        "gap_ms": 1941.458773,
+        "gaps": 204461,
+        "host_ms": 9995.240019,
+        "kernel_api_ms": 4833.715317,
+        "kernels": 171711,
+        "max_gap_ms": 180.781125,
+        "off_thread_calls": 39711,
+        "off_thread_work_ms": 4906.883004,
+        "overlap_ms": 0.969473,
+        "past_phase_ms": 622.9696,
+        "solo_ms": 8052.811773,
+        "sync_api_ms": 867.920416,
+        "sync_calls": 13313,
+        "work_ms": 8054.750719
+      },
+      "backward": {
+        "busy_ms": 4905.914555,
+        "calls": 39712,
+        "gap_ms": 100.764962,
+        "gaps": 39491,
+        "host_ms": 5006.679517,
+        "kernel_api_ms": 3369.359993,
+        "kernels": 34930,
+        "max_gap_ms": 10.929912,
+        "off_thread_calls": 39711,
+        "off_thread_work_ms": 4906.883004,
+        "overlap_ms": 0.969473,
+        "past_phase_ms": 0.0,
+        "solo_ms": 4904.945082,
+        "sync_api_ms": 61.441059,
+        "sync_calls": 3,
+        "work_ms": 4906.884028
+      }
+    },
+    {
+      "step": 236,
+      "cycles": 3,
+      "totals": {
+        "busy_ms": 9597.648766,
+        "calls": 204437,
+        "gap_ms": 1811.337701,
+        "gaps": 204239,
+        "host_ms": 11408.986467,
+        "kernel_api_ms": 5265.493676,
+        "kernels": 171881,
+        "max_gap_ms": 227.316769,
+        "off_thread_calls": 39866,
+        "off_thread_work_ms": 5230.99508,
+        "overlap_ms": 0.968257,
+        "past_phase_ms": 906.491319,
+        "solo_ms": 9596.680509,
+        "sync_api_ms": 1218.251401,
+        "sync_calls": 11587,
+        "work_ms": 9598.617023
+      },
+      "backward": {
+        "busy_ms": 5230.027847,
+        "calls": 39867,
+        "gap_ms": 147.787326,
+        "gaps": 39647,
+        "host_ms": 5377.815173,
+        "kernel_api_ms": 3308.231899,
+        "kernels": 34988,
+        "max_gap_ms": 10.455831,
+        "off_thread_calls": 39866,
+        "off_thread_work_ms": 5230.99508,
+        "overlap_ms": 0.968257,
+        "past_phase_ms": 0.0,
+        "solo_ms": 5229.05959,
+        "sync_api_ms": 108.747344,
+        "sync_calls": 3,
+        "work_ms": 5230.996104
+      }
+    },
+    {
+      "step": 237,
+      "cycles": 3,
+      "totals": {
+        "busy_ms": 9194.006111,
+        "calls": 192372,
+        "gap_ms": 1782.926653,
+        "gaps": 192170,
+        "host_ms": 10976.932764,
+        "kernel_api_ms": 5108.57973,
+        "kernels": 162760,
+        "max_gap_ms": 158.964375,
+        "off_thread_calls": 39726,
+        "off_thread_work_ms": 4817.385148,
+        "overlap_ms": 0.949763,
+        "past_phase_ms": 858.074142,
+        "solo_ms": 9193.056348,
+        "sync_api_ms": 1384.577897,
+        "sync_calls": 9381,
+        "work_ms": 9194.955874
+      },
+      "backward": {
+        "busy_ms": 4816.436409,
+        "calls": 39727,
+        "gap_ms": 138.919687,
+        "gaps": 39501,
+        "host_ms": 4955.356096,
+        "kernel_api_ms": 3251.019076,
+        "kernels": 34930,
+        "max_gap_ms": 12.03705,
+        "off_thread_calls": 39726,
+        "off_thread_work_ms": 4817.385148,
+        "overlap_ms": 0.949763,
+        "past_phase_ms": 0.0,
+        "solo_ms": 4815.486646,
+        "sync_api_ms": 45.254378,
+        "sync_calls": 3,
+        "work_ms": 4817.386172
+      }
+    }
+  ],
+  "phases": {
+    "_rollout": {
+      "busy_ms": 1.851592,
+      "calls": 30,
+      "gap_ms": 0.962475,
+      "gaps": 5,
+      "host_ms": 2.814067,
+      "kernel_api_ms": 0.204268,
+      "kernels": 30,
+      "max_gap_ms": 0.216119,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.040256,
+      "solo_ms": 0.040256,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 0.040256,
+      "families": {
+        "pointwise": {
+          "calls": 30,
+          "solo_ms": 0.040256,
+          "work_ms": 0.040256
+        }
+      },
+      "top": [
+        {
+          "family": "pointwise",
+          "symbol": "5667c8544a390d06",
+          "calls": 10,
+          "solo_ms": 0.012704,
+          "work_ms": 0.012704,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 10,
+              "solo_ms": 0.012704,
+              "work_ms": 0.012704
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "178b45b196171fe1",
+          "calls": 5,
+          "solo_ms": 0.009632,
+          "work_ms": 0.009632,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.009632,
+              "work_ms": 0.009632
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "1d677c5f5c31539c",
+          "calls": 5,
+          "solo_ms": 0.007264,
+          "work_ms": 0.007264,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.007264,
+              "work_ms": 0.007264
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "75fc27f73fa5ec14",
+          "calls": 5,
+          "solo_ms": 0.005952,
+          "work_ms": 0.005952,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.005952,
+              "work_ms": 0.005952
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0672b1f2d15342a1",
+          "calls": 5,
+          "solo_ms": 0.004704,
+          "work_ms": 0.004704,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                64,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.004704,
+              "work_ms": 0.004704
+            }
+          ]
+        }
+      ]
+    },
+    "_sync_and_average_grads": {
+      "busy_ms": 1401.33024,
+      "calls": 83165,
+      "gap_ms": 832.764629,
+      "gaps": 83170,
+      "host_ms": 2234.094869,
+      "kernel_api_ms": 165.81786,
+      "kernels": 41680,
+      "max_gap_ms": 6.23291,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 1401.33024,
+      "sync_api_ms": 1350.072902,
+      "sync_calls": 20765,
+      "work_ms": 1401.33024,
+      "families": {
+        "DtoD": {
+          "bytes": 7365875760,
+          "calls": 20735,
+          "solo_ms": 24.690547,
+          "work_ms": 24.690547
+        },
+        "DtoH": {
+          "bytes": 20775,
+          "calls": 20740,
+          "solo_ms": 46.606912,
+          "work_ms": 46.606912
+        },
+        "HtoD": {
+          "bytes": 165920,
+          "calls": 10,
+          "solo_ms": 0.018752,
+          "work_ms": 0.018752
+        },
+        "copy_cast": {
+          "calls": 165,
+          "solo_ms": 27.954717,
+          "work_ms": 27.954717
+        },
+        "nccl": {
+          "calls": 30,
+          "solo_ms": 1204.422486,
+          "work_ms": 1204.422486
+        },
+        "pointwise": {
+          "calls": 41485,
+          "solo_ms": 97.636826,
+          "work_ms": 97.636826
+        }
+      },
+      "top": [
+        {
+          "family": "nccl",
+          "symbol": "b740b2ebe4c9da84",
+          "calls": 20,
+          "solo_ms": 1199.246988,
+          "work_ms": 1199.246988,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 15,
+              "solo_ms": 1171.959122,
+              "work_ms": 1171.959122
+            },
+            {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                640,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 27.287866,
+              "work_ms": 27.287866
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0bc5c9761cd5b532",
+          "calls": 20735,
+          "solo_ms": 72.710601,
+          "work_ms": 72.710601,
+          "shapes": 25,
+          "geometry": [
+            {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6795,
+              "solo_ms": 27.204433,
+              "work_ms": 27.204433
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 7600,
+              "solo_ms": 16.307584,
+              "work_ms": 16.307584
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "c5cc88ddcea09c29",
+          "calls": 150,
+          "solo_ms": 26.596186,
+          "work_ms": 26.596186,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                2304,
+                128,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 145,
+              "solo_ms": 26.237945,
+              "work_ms": 26.237945
+            },
+            {
+              "grid": [
+                2304,
+                51,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.358241,
+              "work_ms": 0.358241
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "f94952303e34254e",
+          "calls": 10365,
+          "solo_ms": 11.616505,
+          "work_ms": 11.616505,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 10365,
+              "solo_ms": 11.616505,
+              "work_ms": 11.616505
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0881a5a3f2a0da04",
+          "calls": 5185,
+          "solo_ms": 6.381095,
+          "work_ms": 6.381095,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5185,
+              "solo_ms": 6.381095,
+              "work_ms": 6.381095
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "69ff0ea345ca836d",
+          "calls": 5185,
+          "solo_ms": 6.913457,
+          "work_ms": 6.913457,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5185,
+              "solo_ms": 6.913457,
+              "work_ms": 6.913457
+            }
+          ]
+        }
+      ]
+    },
+    "_train_diffusion": {
+      "busy_ms": 1013.410147,
+      "calls": 13753,
+      "gap_ms": 30.749964,
+      "gaps": 8665,
+      "host_ms": 1044.160111,
+      "kernel_api_ms": 549.084733,
+      "kernels": 11183,
+      "max_gap_ms": 2.586533,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 611.051468,
+      "solo_ms": 1624.461615,
+      "sync_api_ms": 50.502713,
+      "sync_calls": 20,
+      "work_ms": 1624.461615,
+      "families": {
+        "DtoD": {
+          "bytes": 96762816,
+          "calls": 105,
+          "solo_ms": 0.291586,
+          "work_ms": 0.291586
+        },
+        "DtoH": {
+          "bytes": 70,
+          "calls": 20,
+          "solo_ms": 0.04496,
+          "work_ms": 0.04496
+        },
+        "activation": {
+          "calls": 950,
+          "solo_ms": 53.340171,
+          "work_ms": 53.340171
+        },
+        "copy_cast": {
+          "calls": 1150,
+          "solo_ms": 97.946298,
+          "work_ms": 97.946298
+        },
+        "gemm": {
+          "calls": 2814,
+          "solo_ms": 342.883478,
+          "work_ms": 342.883478
+        },
+        "index": {
+          "calls": 200,
+          "solo_ms": 19.003945,
+          "work_ms": 19.003945
+        },
+        "layer_norm": {
+          "calls": 745,
+          "solo_ms": 128.68215,
+          "work_ms": 128.68215
+        },
+        "memset": {
+          "bytes": 9804,
+          "calls": 2445,
+          "solo_ms": 2.398375,
+          "work_ms": 2.398375
+        },
+        "other": {
+          "calls": 15,
+          "solo_ms": 0.023328,
+          "work_ms": 0.023328
+        },
+        "pointwise": {
+          "calls": 4995,
+          "solo_ms": 871.745978,
+          "work_ms": 871.745978
+        },
+        "reduce": {
+          "calls": 145,
+          "solo_ms": 4.038569,
+          "work_ms": 4.038569
+        },
+        "softmax": {
+          "calls": 150,
+          "solo_ms": 104.011929,
+          "work_ms": 104.011929
+        },
+        "split_k_reduce": {
+          "calls": 19,
+          "solo_ms": 0.050848,
+          "work_ms": 0.050848
+        }
+      },
+      "top": [
+        {
+          "family": "pointwise",
+          "symbol": "c3bd36e3d4421e57",
+          "calls": 425,
+          "solo_ms": 673.953607,
+          "work_ms": 673.953607,
+          "shapes": 33,
+          "geometry": [
+            {
+              "grid": [
+                1179648,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 240,
+              "solo_ms": 638.38281,
+              "work_ms": 638.38281
+            },
+            {
+              "grid": [
+                698368,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 18,
+              "solo_ms": 13.387068,
+              "work_ms": 13.387068
+            },
+            {
+              "grid": [
+                159744,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 18,
+              "solo_ms": 2.648742,
+              "work_ms": 2.648742
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "e92f20da68cd7f3c",
+          "calls": 2019,
+          "solo_ms": 189.836598,
+          "work_ms": 189.836598,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                66,
+                2,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 1807,
+              "solo_ms": 158.97496,
+              "work_ms": 158.97496
+            },
+            {
+              "grid": [
+                30,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 165,
+              "solo_ms": 22.185457,
+              "work_ms": 22.185457
+            }
+          ]
+        },
+        {
+          "family": "layer_norm",
+          "symbol": "1eb555b4a349d3bb",
+          "calls": 725,
+          "solo_ms": 108.91862,
+          "work_ms": 108.91862,
+          "shapes": 34,
+          "geometry": [
+            {
+              "grid": [
+                24576,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 500,
+              "solo_ms": 31.336538,
+              "work_ms": 31.336538
+            },
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 20,
+              "solo_ms": 17.777862,
+              "work_ms": 17.777862
+            }
+          ]
+        },
+        {
+          "family": "softmax",
+          "symbol": "93378ef5ead6a96c",
+          "calls": 120,
+          "solo_ms": 97.034668,
+          "work_ms": 97.034668,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                98304,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 120,
+              "solo_ms": 97.034668,
+              "work_ms": 97.034668
+            }
+          ]
+        },
+        {
+          "family": "activation",
+          "symbol": "8dbb28154064f496",
+          "calls": 780,
+          "solo_ms": 33.311941,
+          "work_ms": 33.311941,
+          "shapes": 20,
+          "geometry": [
+            {
+              "grid": [
+                18432,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 600,
+              "solo_ms": 31.052893,
+              "work_ms": 31.052893
+            },
+            {
+              "grid": [
+                43648,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6,
+              "solo_ms": 0.72173,
+              "work_ms": 0.72173
+            },
+            {
+              "grid": [
+                736,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 24,
+              "solo_ms": 0.061857,
+              "work_ms": 0.061857
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "f428dd0b489f5b42",
+          "calls": 695,
+          "solo_ms": 83.699292,
+          "work_ms": 83.699292,
+          "shapes": 31,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 480,
+              "solo_ms": 43.429599,
+              "work_ms": 43.429599
+            },
+            {
+              "grid": [
+                698368,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 12,
+              "solo_ms": 11.318232,
+              "work_ms": 11.318232
+            },
+            {
+              "grid": [
+                39936,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 12,
+              "solo_ms": 0.452096,
+              "work_ms": 0.452096
+            }
+          ]
+        }
+      ]
+    },
+    "adam": {
+      "busy_ms": 69.998776,
+      "calls": 2220,
+      "gap_ms": 223.855094,
+      "gaps": 2225,
+      "host_ms": 293.85387,
+      "kernel_api_ms": 9.810573,
+      "kernels": 2220,
+      "max_gap_ms": 30.784179,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 69.998776,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 69.998776,
+      "families": {
+        "multi_tensor": {
+          "calls": 2220,
+          "solo_ms": 69.998776,
+          "work_ms": 69.998776
+        }
+      },
+      "top": [
+        {
+          "family": "multi_tensor",
+          "symbol": "2fc881fee623543d",
+          "calls": 435,
+          "solo_ms": 15.569186,
+          "work_ms": 15.569186,
+          "shapes": 20,
+          "geometry": [
+            {
+              "grid": [
+                82,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 210,
+              "solo_ms": 6.074319,
+              "work_ms": 6.074319
+            },
+            {
+              "grid": [
+                302,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 10,
+              "solo_ms": 1.009474,
+              "work_ms": 1.009474
+            },
+            {
+              "grid": [
+                48,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 35,
+              "solo_ms": 0.581666,
+              "work_ms": 0.581666
+            }
+          ]
+        },
+        {
+          "family": "multi_tensor",
+          "symbol": "0521f4ddd2bb80cb",
+          "calls": 435,
+          "solo_ms": 12.331644,
+          "work_ms": 12.331644,
+          "shapes": 20,
+          "geometry": [
+            {
+              "grid": [
+                82,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 210,
+              "solo_ms": 4.938696,
+              "work_ms": 4.938696
+            },
+            {
+              "grid": [
+                302,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 10,
+              "solo_ms": 0.782274,
+              "work_ms": 0.782274
+            },
+            {
+              "grid": [
+                48,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 35,
+              "solo_ms": 0.390338,
+              "work_ms": 0.390338
+            }
+          ]
+        },
+        {
+          "family": "multi_tensor",
+          "symbol": "73d569df1307c9cf",
+          "calls": 335,
+          "solo_ms": 10.744662,
+          "work_ms": 10.744662,
+          "shapes": 16,
+          "geometry": [
+            {
+              "grid": [
+                98,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 170,
+              "solo_ms": 4.070152,
+              "work_ms": 4.070152
+            },
+            {
+              "grid": [
+                320,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 45,
+              "solo_ms": 3.695561,
+              "work_ms": 3.695561
+            }
+          ]
+        },
+        {
+          "family": "multi_tensor",
+          "symbol": "2684c0002c369a90",
+          "calls": 335,
+          "solo_ms": 9.689367,
+          "work_ms": 9.689367,
+          "shapes": 16,
+          "geometry": [
+            {
+              "grid": [
+                98,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 170,
+              "solo_ms": 4.223244,
+              "work_ms": 4.223244
+            },
+            {
+              "grid": [
+                320,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 45,
+              "solo_ms": 2.542982,
+              "work_ms": 2.542982
+            }
+          ]
+        }
+      ]
+    },
+    "aux_heads": {
+      "busy_ms": 927.214883,
+      "calls": 4115,
+      "gap_ms": 41.435554,
+      "gaps": 4085,
+      "host_ms": 968.650437,
+      "kernel_api_ms": 18.799135,
+      "kernels": 3370,
+      "max_gap_ms": 6.70347,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 9.840635,
+      "solo_ms": 937.055518,
+      "sync_api_ms": 773.994505,
+      "sync_calls": 80,
+      "work_ms": 937.055518,
+      "families": {
+        "DtoD": {
+          "bytes": 1540007712,
+          "calls": 50,
+          "solo_ms": 1.085186,
+          "work_ms": 1.085186
+        },
+        "DtoH": {
+          "bytes": 185,
+          "calls": 35,
+          "solo_ms": 0.079776,
+          "work_ms": 0.079776
+        },
+        "HtoD": {
+          "bytes": 10260,
+          "calls": 45,
+          "solo_ms": 0.038912,
+          "work_ms": 0.038912
+        },
+        "activation": {
+          "calls": 220,
+          "solo_ms": 48.146538,
+          "work_ms": 48.146538
+        },
+        "attention": {
+          "calls": 40,
+          "solo_ms": 194.705765,
+          "work_ms": 194.705765
+        },
+        "copy_cast": {
+          "calls": 585,
+          "solo_ms": 266.960925,
+          "work_ms": 266.960925
+        },
+        "dropout": {
+          "calls": 80,
+          "solo_ms": 0.172161,
+          "work_ms": 0.172161
+        },
+        "gemm": {
+          "calls": 880,
+          "solo_ms": 153.196201,
+          "work_ms": 153.196201
+        },
+        "index": {
+          "calls": 25,
+          "solo_ms": 0.127169,
+          "work_ms": 0.127169
+        },
+        "layer_norm": {
+          "calls": 220,
+          "solo_ms": 111.504881,
+          "work_ms": 111.504881
+        },
+        "memset": {
+          "bytes": 2460,
+          "calls": 615,
+          "solo_ms": 0.600449,
+          "work_ms": 0.600449
+        },
+        "other": {
+          "calls": 45,
+          "solo_ms": 0.118656,
+          "work_ms": 0.118656
+        },
+        "pointwise": {
+          "calls": 1190,
+          "solo_ms": 159.616019,
+          "work_ms": 159.616019
+        },
+        "reduce": {
+          "calls": 65,
+          "solo_ms": 0.1984,
+          "work_ms": 0.1984
+        },
+        "softmax": {
+          "calls": 20,
+          "solo_ms": 0.50448,
+          "work_ms": 0.50448
+        }
+      },
+      "top": [
+        {
+          "family": "copy_cast",
+          "symbol": "f428dd0b489f5b42",
+          "calls": 340,
+          "solo_ms": 266.024765,
+          "work_ms": 266.024765,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 280,
+              "solo_ms": 265.317627,
+              "work_ms": 265.317627
+            },
+            {
+              "grid": [
+                9216,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 0.657122,
+              "work_ms": 0.657122
+            }
+          ]
+        },
+        {
+          "family": "attention",
+          "symbol": "893864735e83c004",
+          "calls": 40,
+          "solo_ms": 194.705765,
+          "work_ms": 194.705765,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                4,
+                768
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 194.705765,
+              "work_ms": 194.705765
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "e92f20da68cd7f3c",
+          "calls": 540,
+          "solo_ms": 124.940811,
+          "work_ms": 124.940811,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                66,
+                2,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 460,
+              "solo_ms": 102.554461,
+              "work_ms": 102.554461
+            },
+            {
+              "grid": [
+                132,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 22.01035,
+              "work_ms": 22.01035
+            },
+            {
+              "grid": [
+                72,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 0.376,
+              "work_ms": 0.376
+            }
+          ]
+        },
+        {
+          "family": "layer_norm",
+          "symbol": "1eb555b4a349d3bb",
+          "calls": 160,
+          "solo_ms": 99.067576,
+          "work_ms": 99.067576,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 110,
+              "solo_ms": 98.865368,
+              "work_ms": 98.865368
+            },
+            {
+              "grid": [
+                768,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 50,
+              "solo_ms": 0.202208,
+              "work_ms": 0.202208
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "91297a911e5ce0bc",
+          "calls": 265,
+          "solo_ms": 59.49311,
+          "work_ms": 59.49311,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 220,
+              "solo_ms": 59.37551,
+              "work_ms": 59.37551
+            },
+            {
+              "grid": [
+                1152,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 0.100416,
+              "work_ms": 0.100416
+            }
+          ]
+        },
+        {
+          "family": "activation",
+          "symbol": "8dbb28154064f496",
+          "calls": 180,
+          "solo_ms": 32.176328,
+          "work_ms": 32.176328,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 160,
+              "solo_ms": 32.137608,
+              "work_ms": 32.137608
+            },
+            {
+              "grid": [
+                288,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 20,
+              "solo_ms": 0.03872,
+              "work_ms": 0.03872
+            }
+          ]
+        }
+      ]
+    },
+    "backward": {
+      "busy_ms": 24398.362782,
+      "calls": 198620,
+      "gap_ms": 661.675687,
+      "gaps": 197511,
+      "host_ms": 25060.038469,
+      "kernel_api_ms": 16335.573178,
+      "kernels": 174623,
+      "max_gap_ms": 12.03705,
+      "off_thread_calls": 198615,
+      "off_thread_work_ms": 24403.175176,
+      "overlap_ms": 4.817514,
+      "past_phase_ms": 0.0,
+      "solo_ms": 24393.545268,
+      "sync_api_ms": 278.029841,
+      "sync_calls": 15,
+      "work_ms": 24403.180296,
+      "families": {
+        "DtoD": {
+          "bytes": 1183150931688,
+          "calls": 3971,
+          "solo_ms": 783.25455,
+          "work_ms": 783.25455
+        },
+        "DtoH": {
+          "bytes": 65,
+          "calls": 15,
+          "solo_ms": 0.034816,
+          "work_ms": 0.034816
+        },
+        "activation": {
+          "calls": 5605,
+          "solo_ms": 1070.197606,
+          "work_ms": 1070.293382
+        },
+        "attention": {
+          "calls": 6720,
+          "solo_ms": 6474.798534,
+          "work_ms": 6474.897318
+        },
+        "copy_cast": {
+          "calls": 58840,
+          "solo_ms": 3279.816275,
+          "work_ms": 3280.615925
+        },
+        "dropout": {
+          "calls": 1295,
+          "solo_ms": 2.755813,
+          "work_ms": 2.755813
+        },
+        "gemm": {
+          "calls": 38188,
+          "solo_ms": 3758.188116,
+          "work_ms": 3761.232794
+        },
+        "index": {
+          "calls": 415,
+          "solo_ms": 37.974359,
+          "work_ms": 37.974359
+        },
+        "layer_norm": {
+          "calls": 7775,
+          "solo_ms": 1367.70763,
+          "work_ms": 1367.70763
+        },
+        "memset": {
+          "bytes": 2412880,
+          "calls": 20011,
+          "solo_ms": 19.534991,
+          "work_ms": 19.537103
+        },
+        "other": {
+          "calls": 4785,
+          "solo_ms": 1282.930238,
+          "work_ms": 1282.981598
+        },
+        "pointwise": {
+          "calls": 35490,
+          "solo_ms": 4540.089401,
+          "work_ms": 4545.584005
+        },
+        "reduce": {
+          "calls": 3280,
+          "solo_ms": 326.388544,
+          "work_ms": 326.40544
+        },
+        "softmax": {
+          "calls": 905,
+          "solo_ms": 278.557719,
+          "work_ms": 278.557719
+        },
+        "split_k_reduce": {
+          "calls": 8925,
+          "solo_ms": 33.013245,
+          "work_ms": 33.013245
+        },
+        "triangle_multiplication": {
+          "calls": 2400,
+          "solo_ms": 1138.303431,
+          "work_ms": 1138.334599
+        }
+      },
+      "top": [
+        {
+          "family": "attention",
+          "symbol": "d7fc3fc0ed3ea54e",
+          "calls": 2080,
+          "solo_ms": 3466.252918,
+          "work_ms": 3466.252918,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                4,
+                56
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1560,
+              "solo_ms": 3020.11389,
+              "work_ms": 3020.11389
+            },
+            {
+              "grid": [
+                12,
+                4,
+                24
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 520,
+              "solo_ms": 446.139028,
+              "work_ms": 446.139028
+            }
+          ]
+        },
+        {
+          "family": "attention",
+          "symbol": "613f534927740d9d",
+          "calls": 520,
+          "solo_ms": 1078.593618,
+          "work_ms": 1078.593618,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                4,
+                768
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 520,
+              "solo_ms": 1078.593618,
+              "work_ms": 1078.593618
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "6d64df327b5ffa7c",
+          "calls": 29895,
+          "solo_ms": 1036.63537,
+          "work_ms": 1037.026891,
+          "shapes": 117,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 2335,
+              "solo_ms": 338.664427,
+              "work_ms": 338.664427
+            },
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 460,
+              "solo_ms": 268.623526,
+              "work_ms": 268.623526
+            },
+            {
+              "grid": [
+                288,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 4385,
+              "solo_ms": 7.722479,
+              "work_ms": 7.722479
+            },
+            {
+              "grid": [
+                18432,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 4385,
+              "solo_ms": 163.726376,
+              "work_ms": 163.726376
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "b6bd650f349a7a79",
+          "calls": 4795,
+          "solo_ms": 874.493474,
+          "work_ms": 874.585251,
+          "shapes": 9,
+          "geometry": [
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1980,
+              "solo_ms": 741.176925,
+              "work_ms": 741.176925
+            },
+            {
+              "grid": [
+                1179648,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 68.225751,
+              "work_ms": 68.225751
+            },
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1200,
+              "solo_ms": 3.319847,
+              "work_ms": 3.319847
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "b5355c237a0b23ed",
+          "calls": 3750,
+          "solo_ms": 750.550312,
+          "work_ms": 750.885001,
+          "shapes": 8,
+          "geometry": [
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 780,
+              "solo_ms": 456.160882,
+              "work_ms": 456.160882
+            },
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1680,
+              "solo_ms": 249.319279,
+              "work_ms": 249.435088
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "b292436bdfddfd16",
+          "calls": 7155,
+          "solo_ms": 749.753239,
+          "work_ms": 749.970072,
+          "shapes": 4,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 4680,
+              "solo_ms": 684.926671,
+              "work_ms": 684.926671
+            },
+            {
+              "grid": [
+                36864,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 670,
+              "solo_ms": 49.593837,
+              "work_ms": 49.81067
+            },
+            {
+              "grid": [
+                288,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1680,
+              "solo_ms": 2.854853,
+              "work_ms": 2.854853
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "4f807c08dd33d0bc",
+          "calls": 20195,
+          "solo_ms": 724.080179,
+          "work_ms": 724.273747,
+          "shapes": 87,
+          "geometry": [
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1300,
+              "solo_ms": 303.738285,
+              "work_ms": 303.738285
+            },
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 140,
+              "solo_ms": 130.598807,
+              "work_ms": 130.598807
+            },
+            {
+              "grid": [
+                32,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3675,
+              "solo_ms": 13.734331,
+              "work_ms": 13.734331
+            },
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3615,
+              "solo_ms": 13.033465,
+              "work_ms": 13.033465
+            }
+          ]
+        },
+        {
+          "family": "attention",
+          "symbol": "9e4edd7ec054f514",
+          "calls": 40,
+          "solo_ms": 716.259147,
+          "work_ms": 716.259147,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                4,
+                768
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 716.259147,
+              "work_ms": 716.259147
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "c3bd36e3d4421e57",
+          "calls": 550,
+          "solo_ms": 692.049469,
+          "work_ms": 692.049469,
+          "shapes": 36,
+          "geometry": [
+            {
+              "grid": [
+                1179648,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 240,
+              "solo_ms": 635.900352,
+              "work_ms": 635.900352
+            },
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 45,
+              "solo_ms": 14.938213,
+              "work_ms": 14.938213
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "de6d1ec19de34622",
+          "calls": 4718,
+          "solo_ms": 656.955488,
+          "work_ms": 656.955488,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                66,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 4718,
+              "solo_ms": 656.955488,
+              "work_ms": 656.955488
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "91297a911e5ce0bc",
+          "calls": 1850,
+          "solo_ms": 637.780628,
+          "work_ms": 637.780628,
+          "shapes": 69,
+          "geometry": [
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 610,
+              "solo_ms": 544.134091,
+              "work_ms": 544.134091
+            },
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 360,
+              "solo_ms": 29.807995,
+              "work_ms": 29.807995
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "f428dd0b489f5b42",
+          "calls": 2820,
+          "solo_ms": 626.42359,
+          "work_ms": 626.42359,
+          "shapes": 35,
+          "geometry": [
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 720,
+              "solo_ms": 432.174367,
+              "work_ms": 432.174367
+            },
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1205,
+              "solo_ms": 104.299231,
+              "work_ms": 104.299231
+            }
+          ]
+        },
+        {
+          "family": "layer_norm",
+          "symbol": "1eb555b4a349d3bb",
+          "calls": 1820,
+          "solo_ms": 581.575509,
+          "work_ms": 581.575509,
+          "shapes": 34,
+          "geometry": [
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 480,
+              "solo_ms": 422.795948,
+              "work_ms": 422.795948
+            },
+            {
+              "grid": [
+                786432,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 65,
+              "solo_ms": 76.599137,
+              "work_ms": 76.599137
+            },
+            {
+              "grid": [
+                768,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 525,
+              "solo_ms": 2.009603,
+              "work_ms": 2.009603
+            },
+            {
+              "grid": [
+                24576,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 480,
+              "solo_ms": 30.377924,
+              "work_ms": 30.377924
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0fc33ee9d9febd54",
+          "calls": 3860,
+          "solo_ms": 572.338307,
+          "work_ms": 572.463139,
+          "shapes": 5,
+          "geometry": [
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 2580,
+              "solo_ms": 509.945352,
+              "work_ms": 509.945352
+            },
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 390,
+              "solo_ms": 39.255751,
+              "work_ms": 39.380583
+            },
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 720,
+              "solo_ms": 2.569671,
+              "work_ms": 2.569671
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "4a2d2d2f9cddf4a9",
+          "calls": 3330,
+          "solo_ms": 522.451534,
+          "work_ms": 522.451534,
+          "shapes": 48,
+          "geometry": [
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 180,
+              "solo_ms": 210.704006,
+              "work_ms": 210.704006
+            },
+            {
+              "grid": [
+                18432,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1580,
+              "solo_ms": 118.447514,
+              "work_ms": 118.447514
+            },
+            {
+              "grid": [
+                36864,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 360,
+              "solo_ms": 53.36508,
+              "work_ms": 53.36508
+            }
+          ]
+        },
+        {
+          "family": "triangle_multiplication",
+          "symbol": "4d498aae7f20099c",
+          "calls": 600,
+          "solo_ms": 423.008534,
+          "work_ms": 423.039702,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                4,
+                66,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 520,
+              "solo_ms": 393.375061,
+              "work_ms": 393.375061
+            },
+            {
+              "grid": [
+                2,
+                132,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 80,
+              "solo_ms": 29.633473,
+              "work_ms": 29.664641
+            }
+          ]
+        },
+        {
+          "family": "split_k_reduce",
+          "symbol": "0aef96d9a9f200ee",
+          "calls": 7823,
+          "solo_ms": 28.006521,
+          "work_ms": 28.006521,
+          "shapes": 22,
+          "geometry": [
+            {
+              "grid": [
+                4,
+                8,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "calls": 3567,
+              "solo_ms": 12.051736,
+              "work_ms": 12.051736
+            },
+            {
+              "grid": [
+                24,
+                24,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "calls": 850,
+              "solo_ms": 4.354665,
+              "work_ms": 4.354665
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "333c8ef7d2dea123",
+          "calls": 4830,
+          "solo_ms": 335.476426,
+          "work_ms": 340.29394,
+          "shapes": 47,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 665,
+              "solo_ms": 194.725895,
+              "work_ms": 194.725895
+            },
+            {
+              "grid": [
+                18432,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1080,
+              "solo_ms": 81.125925,
+              "work_ms": 81.125925
+            },
+            {
+              "grid": [
+                9216,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 740,
+              "solo_ms": 27.007869,
+              "work_ms": 27.007869
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "c4fd29b3537b5641",
+          "calls": 3154,
+          "solo_ms": 367.025993,
+          "work_ms": 368.062989,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                66,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 3058,
+              "solo_ms": 361.017184,
+              "work_ms": 361.017184
+            },
+            {
+              "grid": [
+                2,
+                41,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 60,
+              "solo_ms": 4.117894,
+              "work_ms": 5.15489
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "169d0879a088f68f",
+          "calls": 2940,
+          "solo_ms": 341.737483,
+          "work_ms": 341.737483,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                66,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 2940,
+              "solo_ms": 341.737483,
+              "work_ms": 341.737483
+            }
+          ]
+        },
+        {
+          "family": "reduce",
+          "symbol": "57e0f50babb6e86b",
+          "calls": 2595,
+          "solo_ms": 133.202945,
+          "work_ms": 133.202945,
+          "shapes": 44,
+          "geometry": [
+            {
+              "grid": [
+                18432,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 120,
+              "solo_ms": 49.839531,
+              "work_ms": 49.839531
+            },
+            {
+              "grid": [
+                6,
+                352,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 600,
+              "solo_ms": 37.080682,
+              "work_ms": 37.080682
+            },
+            {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 901,
+              "solo_ms": 13.403464,
+              "work_ms": 13.403464
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "e92f20da68cd7f3c",
+          "calls": 2496,
+          "solo_ms": 302.205402,
+          "work_ms": 302.205402,
+          "shapes": 4,
+          "geometry": [
+            {
+              "grid": [
+                66,
+                2,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 2242,
+              "solo_ms": 257.074863,
+              "work_ms": 257.074863
+            },
+            {
+              "grid": [
+                132,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 64,
+              "solo_ms": 23.316887,
+              "work_ms": 23.316887
+            },
+            {
+              "grid": [
+                30,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 150,
+              "solo_ms": 21.443859,
+              "work_ms": 21.443859
+            }
+          ]
+        },
+        {
+          "family": "attention",
+          "symbol": "6a2aee601981841c",
+          "calls": 2400,
+          "solo_ms": 242.413619,
+          "work_ms": 242.413619,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1152,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 2400,
+              "solo_ms": 242.413619,
+              "work_ms": 242.413619
+            }
+          ]
+        }
+      ]
+    },
+    "clip_and_accumulate": {
+      "busy_ms": 180.762575,
+      "calls": 66225,
+      "gap_ms": 449.529865,
+      "gaps": 66230,
+      "host_ms": 630.29244,
+      "kernel_api_ms": 233.734158,
+      "kernels": 62385,
+      "max_gap_ms": 4.990694,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 180.762575,
+      "sync_api_ms": 0.048025,
+      "sync_calls": 5,
+      "work_ms": 180.762575,
+      "families": {
+        "DtoH": {
+          "bytes": 20,
+          "calls": 5,
+          "solo_ms": 0.011936,
+          "work_ms": 0.011936
+        },
+        "copy_cast": {
+          "calls": 165,
+          "solo_ms": 0.266977,
+          "work_ms": 0.266977
+        },
+        "memset": {
+          "bytes": 15340,
+          "calls": 3835,
+          "solo_ms": 2.940548,
+          "work_ms": 2.940548
+        },
+        "pointwise": {
+          "calls": 41480,
+          "solo_ms": 82.168744,
+          "work_ms": 82.168744
+        },
+        "reduce": {
+          "calls": 20740,
+          "solo_ms": 95.37437,
+          "work_ms": 95.37437
+        }
+      },
+      "top": [
+        {
+          "family": "reduce",
+          "symbol": "aa128da9309cd16a",
+          "calls": 20740,
+          "solo_ms": 95.37437,
+          "work_ms": 95.37437,
+          "shapes": 14,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 8680,
+              "solo_ms": 53.363197,
+              "work_ms": 53.363197
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                1,
+                1
+              ],
+              "calls": 5005,
+              "solo_ms": 10.212472,
+              "work_ms": 10.212472
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "91297a911e5ce0bc",
+          "calls": 20735,
+          "solo_ms": 44.072947,
+          "work_ms": 44.072947,
+          "shapes": 29,
+          "geometry": [
+            {
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6795,
+              "solo_ms": 14.268897,
+              "work_ms": 14.268897
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5415,
+              "solo_ms": 7.51409,
+              "work_ms": 7.51409
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "333c8ef7d2dea123",
+          "calls": 20735,
+          "solo_ms": 38.080885,
+          "work_ms": 38.080885,
+          "shapes": 24,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 8225,
+              "solo_ms": 11.672025,
+              "work_ms": 11.672025
+            },
+            {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6795,
+              "solo_ms": 10.737653,
+              "work_ms": 10.737653
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "c5cc88ddcea09c29",
+          "calls": 165,
+          "solo_ms": 0.266977,
+          "work_ms": 0.266977,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                128,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 160,
+              "solo_ms": 0.259393,
+              "work_ms": 0.259393
+            },
+            {
+              "grid": [
+                1,
+                51,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.007584,
+              "work_ms": 0.007584
+            }
+          ]
+        }
+      ]
+    },
+    "ema": {
+      "busy_ms": 110.045531,
+      "calls": 73350,
+      "gap_ms": 578.816779,
+      "gaps": 73355,
+      "host_ms": 688.86231,
+      "kernel_api_ms": 268.301845,
+      "kernels": 73350,
+      "max_gap_ms": 26.339144,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 110.045531,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 110.045531,
+      "families": {
+        "pointwise": {
+          "calls": 73350,
+          "solo_ms": 110.045531,
+          "work_ms": 110.045531
+        }
+      },
+      "top": [
+        {
+          "family": "pointwise",
+          "symbol": "333c8ef7d2dea123",
+          "calls": 48900,
+          "solo_ms": 79.875974,
+          "work_ms": 79.875974,
+          "shapes": 24,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 19080,
+              "solo_ms": 24.970253,
+              "work_ms": 24.970253
+            },
+            {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 14370,
+              "solo_ms": 19.433738,
+              "work_ms": 19.433738
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "5667c8544a390d06",
+          "calls": 24450,
+          "solo_ms": 30.169557,
+          "work_ms": 30.169557,
+          "shapes": 24,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 9540,
+              "solo_ms": 11.375188,
+              "work_ms": 11.375188
+            },
+            {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 7185,
+              "solo_ms": 7.778508,
+              "work_ms": 7.778508
+            }
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "busy_ms": 832.024562,
+      "calls": 7897,
+      "gap_ms": 104.178176,
+      "gaps": 12974,
+      "host_ms": 936.202738,
+      "kernel_api_ms": 45.144906,
+      "kernels": 7164,
+      "max_gap_ms": 0.594529,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 221.88806,
+      "sync_api_ms": 764.369024,
+      "sync_calls": 515,
+      "work_ms": 221.88806,
+      "families": {
+        "DtoD": {
+          "bytes": 2684065,
+          "calls": 161,
+          "solo_ms": 0.179457,
+          "work_ms": 0.179457
+        },
+        "DtoH": {
+          "bytes": 1210,
+          "calls": 175,
+          "solo_ms": 0.39744,
+          "work_ms": 0.39744
+        },
+        "HtoD": {
+          "bytes": 87040,
+          "calls": 340,
+          "solo_ms": 0.271905,
+          "work_ms": 0.271905
+        },
+        "activation": {
+          "calls": 160,
+          "solo_ms": 37.682205,
+          "work_ms": 37.682205
+        },
+        "copy_cast": {
+          "calls": 1685,
+          "solo_ms": 11.372475,
+          "work_ms": 11.372475
+        },
+        "gemm": {
+          "calls": 400,
+          "solo_ms": 1.798245,
+          "work_ms": 1.798245
+        },
+        "index": {
+          "calls": 250,
+          "solo_ms": 2.15034,
+          "work_ms": 2.15034
+        },
+        "memset": {
+          "bytes": 6322480,
+          "calls": 57,
+          "solo_ms": 0.054848,
+          "work_ms": 0.054848
+        },
+        "other": {
+          "calls": 262,
+          "solo_ms": 1.05469,
+          "work_ms": 1.05469
+        },
+        "pointwise": {
+          "calls": 3700,
+          "solo_ms": 45.205341,
+          "work_ms": 45.205341
+        },
+        "reduce": {
+          "calls": 682,
+          "solo_ms": 120.225464,
+          "work_ms": 120.225464
+        },
+        "softmax": {
+          "calls": 25,
+          "solo_ms": 1.49565,
+          "work_ms": 1.49565
+        }
+      },
+      "top": [
+        {
+          "family": "reduce",
+          "symbol": "43c1ea26cb74c215",
+          "calls": 80,
+          "solo_ms": 102.98677,
+          "work_ms": 102.98677,
+          "shapes": 5,
+          "geometry": [
+            {
+              "grid": [
+                1851981,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 16,
+              "solo_ms": 65.168427,
+              "work_ms": 65.168427
+            },
+            {
+              "grid": [
+                541329,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 16,
+              "solo_ms": 19.19268,
+              "work_ms": 19.19268
+            },
+            {
+              "grid": [
+                96411,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 16,
+              "solo_ms": 3.444778,
+              "work_ms": 3.444778
+            },
+            {
+              "grid": [
+                145638,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 16,
+              "solo_ms": 5.183264,
+              "work_ms": 5.183264
+            }
+          ]
+        },
+        {
+          "family": "activation",
+          "symbol": "a5c6bd88e2d0bda4",
+          "calls": 80,
+          "solo_ms": 37.565661,
+          "work_ms": 37.565661,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                556,
+                1,
+                1
+              ],
+              "block": [
+                512,
+                1,
+                1
+              ],
+              "calls": 80,
+              "solo_ms": 37.565661,
+              "work_ms": 37.565661
+            }
+          ]
+        },
+        {
+          "family": "reduce",
+          "symbol": "0c7972970671603f",
+          "calls": 360,
+          "solo_ms": 12.653084,
+          "work_ms": 12.653084,
+          "shapes": 46,
+          "geometry": [
+            {
+              "grid": [
+                462996,
+                1,
+                1
+              ],
+              "block": [
+                2,
+                256,
+                1
+              ],
+              "calls": 3,
+              "solo_ms": 4.868682,
+              "work_ms": 4.868682
+            },
+            {
+              "grid": [
+                36864,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                16,
+                1
+              ],
+              "calls": 15,
+              "solo_ms": 2.167879,
+              "work_ms": 2.167879
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                1,
+                1,
+                1
+              ],
+              "calls": 130,
+              "solo_ms": 0.246624,
+              "work_ms": 0.246624
+            },
+            {
+              "grid": [
+                3,
+                1,
+                1
+              ],
+              "block": [
+                2,
+                256,
+                1
+              ],
+              "calls": 60,
+              "solo_ms": 0.123104,
+              "work_ms": 0.123104
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "c3bd36e3d4421e57",
+          "calls": 90,
+          "solo_ms": 6.197229,
+          "work_ms": 6.197229,
+          "shapes": 28,
+          "geometry": [
+            {
+              "grid": [
+                1388986,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3,
+              "solo_ms": 2.711782,
+              "work_ms": 2.711782
+            },
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 15,
+              "solo_ms": 1.363267,
+              "work_ms": 1.363267
+            },
+            {
+              "grid": [
+                6912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 25,
+              "solo_ms": 0.150464,
+              "work_ms": 0.150464
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "4f807c08dd33d0bc",
+          "calls": 790,
+          "solo_ms": 4.412393,
+          "work_ms": 4.412393,
+          "shapes": 19,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 15,
+              "solo_ms": 2.434982,
+              "work_ms": 2.434982
+            },
+            {
+              "grid": [
+                48,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 340,
+              "solo_ms": 0.797282,
+              "work_ms": 0.797282
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 405,
+              "solo_ms": 0.559009,
+              "work_ms": 0.559009
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "2b2162e4aa38b1df",
+          "calls": 550,
+          "solo_ms": 1.27898,
+          "work_ms": 1.27898,
+          "shapes": 7,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 540,
+              "solo_ms": 1.253572,
+              "work_ms": 1.253572
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.007424,
+              "work_ms": 0.007424
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0aea3b5baf7b3b8b",
+          "calls": 450,
+          "solo_ms": 0.667136,
+          "work_ms": 0.667136,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 450,
+              "solo_ms": 0.667136,
+              "work_ms": 0.667136
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "026ddc63b6d87b81",
+          "calls": 425,
+          "solo_ms": 1.097699,
+          "work_ms": 1.097699,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 425,
+              "solo_ms": 1.097699,
+              "work_ms": 1.097699
+            }
+          ]
+        }
+      ]
+    },
+    "msa_module": {
+      "busy_ms": 322.313684,
+      "calls": 7969,
+      "gap_ms": 6.338557,
+      "gaps": 1983,
+      "host_ms": 328.652241,
+      "kernel_api_ms": 36.256981,
+      "kernels": 6630,
+      "max_gap_ms": 0.426665,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 955.409129,
+      "solo_ms": 1277.678973,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 1277.678973,
+      "families": {
+        "DtoD": {
+          "bytes": 3925868544,
+          "calls": 39,
+          "solo_ms": 2.549446,
+          "work_ms": 2.549446
+        },
+        "activation": {
+          "calls": 234,
+          "solo_ms": 44.245593,
+          "work_ms": 44.245593
+        },
+        "attention": {
+          "calls": 208,
+          "solo_ms": 248.948398,
+          "work_ms": 248.948398
+        },
+        "copy_cast": {
+          "calls": 2132,
+          "solo_ms": 155.669743,
+          "work_ms": 155.669743
+        },
+        "dropout": {
+          "calls": 247,
+          "solo_ms": 0.521536,
+          "work_ms": 0.521536
+        },
+        "gemm": {
+          "calls": 1456,
+          "solo_ms": 273.061804,
+          "work_ms": 273.061804
+        },
+        "layer_norm": {
+          "calls": 325,
+          "solo_ms": 203.41458,
+          "work_ms": 203.41458
+        },
+        "memset": {
+          "bytes": 5200,
+          "calls": 1300,
+          "solo_ms": 1.299074,
+          "work_ms": 1.299074
+        },
+        "pointwise": {
+          "calls": 1781,
+          "solo_ms": 209.894423,
+          "work_ms": 209.894423
+        },
+        "softmax": {
+          "calls": 39,
+          "solo_ms": 0.474626,
+          "work_ms": 0.474626
+        },
+        "triangle_multiplication": {
+          "calls": 208,
+          "solo_ms": 137.59975,
+          "work_ms": 137.59975
+        }
+      },
+      "top": [
+        {
+          "family": "attention",
+          "symbol": "613f534927740d9d",
+          "calls": 104,
+          "solo_ms": 216.087477,
+          "work_ms": 216.087477,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                4,
+                768
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 104,
+              "solo_ms": 216.087477,
+              "work_ms": 216.087477
+            }
+          ]
+        },
+        {
+          "family": "layer_norm",
+          "symbol": "1eb555b4a349d3bb",
+          "calls": 169,
+          "solo_ms": 186.052681,
+          "work_ms": 186.052681,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                786432,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 130,
+              "solo_ms": 151.931742,
+              "work_ms": 151.931742
+            },
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 39,
+              "solo_ms": 34.120939,
+              "work_ms": 34.120939
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "b6bd650f349a7a79",
+          "calls": 325,
+          "solo_ms": 104.909343,
+          "work_ms": 104.909343,
+          "shapes": 5,
+          "geometry": [
+            {
+              "grid": [
+                1179648,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 52,
+              "solo_ms": 88.437566,
+              "work_ms": 88.437566
+            },
+            {
+              "grid": [
+                98304,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 78,
+              "solo_ms": 14.059327,
+              "work_ms": 14.059327
+            },
+            {
+              "grid": [
+                4608,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 104,
+              "solo_ms": 1.502592,
+              "work_ms": 1.502592
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "b198d4296523aa29",
+          "calls": 104,
+          "solo_ms": 93.246629,
+          "work_ms": 93.246629,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                66,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 104,
+              "solo_ms": 93.246629,
+              "work_ms": 93.246629
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "6d64df327b5ffa7c",
+          "calls": 1430,
+          "solo_ms": 20.48404,
+          "work_ms": 20.48404,
+          "shapes": 8,
+          "geometry": [
+            {
+              "grid": [
+                49152,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 130,
+              "solo_ms": 12.743133,
+              "work_ms": 12.743133
+            },
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 39,
+              "solo_ms": 5.72049,
+              "work_ms": 5.72049
+            },
+            {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 637,
+              "solo_ms": 1.006208,
+              "work_ms": 1.006208
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 195,
+              "solo_ms": 0.303232,
+              "work_ms": 0.303232
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "169d0879a088f68f",
+          "calls": 572,
+          "solo_ms": 67.186616,
+          "work_ms": 67.186616,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                66,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 572,
+              "solo_ms": 67.186616,
+              "work_ms": 67.186616
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0fc33ee9d9febd54",
+          "calls": 481,
+          "solo_ms": 77.451668,
+          "work_ms": 77.451668,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 260,
+              "solo_ms": 50.911968,
+              "work_ms": 50.911968
+            },
+            {
+              "grid": [
+                98304,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 117,
+              "solo_ms": 19.421253,
+              "work_ms": 19.421253
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "4f807c08dd33d0bc",
+          "calls": 377,
+          "solo_ms": 30.27636,
+          "work_ms": 30.27636,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                98304,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 130,
+              "solo_ms": 20.258225,
+              "work_ms": 20.258225
+            },
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 39,
+              "solo_ms": 9.072467,
+              "work_ms": 9.072467
+            },
+            {
+              "grid": [
+                1152,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 208,
+              "solo_ms": 0.945668,
+              "work_ms": 0.945668
+            }
+          ]
+        }
+      ]
+    },
+    "pairformer_stack": {
+      "busy_ms": 9056.463972,
+      "calls": 88608,
+      "gap_ms": 146.501533,
+      "gaps": 81691,
+      "host_ms": 9202.965505,
+      "kernel_api_ms": 5638.490304,
+      "kernels": 78624,
+      "max_gap_ms": 0.004416,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 1383.134125,
+      "solo_ms": 9488.372541,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 9488.372541,
+      "families": {
+        "activation": {
+          "calls": 3120,
+          "solo_ms": 377.655579,
+          "work_ms": 377.655579
+        },
+        "attention": {
+          "calls": 2496,
+          "solo_ms": 2998.154009,
+          "work_ms": 2998.154009
+        },
+        "copy_cast": {
+          "calls": 26832,
+          "solo_ms": 313.732098,
+          "work_ms": 313.732098
+        },
+        "dropout": {
+          "calls": 2496,
+          "solo_ms": 5.347943,
+          "work_ms": 5.347943
+        },
+        "gemm": {
+          "calls": 17472,
+          "solo_ms": 1572.968478,
+          "work_ms": 1572.968478
+        },
+        "layer_norm": {
+          "calls": 3744,
+          "solo_ms": 764.98514,
+          "work_ms": 764.98514
+        },
+        "memset": {
+          "bytes": 39936,
+          "calls": 9984,
+          "solo_ms": 10.10322,
+          "work_ms": 10.10322
+        },
+        "pointwise": {
+          "calls": 19344,
+          "solo_ms": 1751.147868,
+          "work_ms": 1751.147868
+        },
+        "softmax": {
+          "calls": 624,
+          "solo_ms": 28.064888,
+          "work_ms": 28.064888
+        },
+        "triangle_multiplication": {
+          "calls": 2496,
+          "solo_ms": 1666.213318,
+          "work_ms": 1666.213318
+        }
+      },
+      "top": [
+        {
+          "family": "attention",
+          "symbol": "613f534927740d9d",
+          "calls": 1248,
+          "solo_ms": 2604.538173,
+          "work_ms": 2604.538173,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                4,
+                768
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1248,
+              "solo_ms": 2604.538173,
+              "work_ms": 2604.538173
+            }
+          ]
+        },
+        {
+          "family": "triangle_multiplication",
+          "symbol": "4d498aae7f20099c",
+          "calls": 1248,
+          "solo_ms": 956.650363,
+          "work_ms": 956.650363,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                4,
+                66,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1248,
+              "solo_ms": 956.650363,
+              "work_ms": 956.650363
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "169d0879a088f68f",
+          "calls": 6864,
+          "solo_ms": 806.592104,
+          "work_ms": 806.592104,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                66,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 6864,
+              "solo_ms": 806.592104,
+              "work_ms": 806.592104
+            }
+          ]
+        },
+        {
+          "family": "triangle_multiplication",
+          "symbol": "43ebf00558dfedb7",
+          "calls": 1248,
+          "solo_ms": 709.562955,
+          "work_ms": 709.562955,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                264,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1248,
+              "solo_ms": 709.562955,
+              "work_ms": 709.562955
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "6d64df327b5ffa7c",
+          "calls": 18096,
+          "solo_ms": 122.109132,
+          "work_ms": 122.109132,
+          "shapes": 8,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 624,
+              "solo_ms": 91.402415,
+              "work_ms": 91.402415
+            },
+            {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6240,
+              "solo_ms": 9.831894,
+              "work_ms": 9.831894
+            },
+            {
+              "grid": [
+                144,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3120,
+              "solo_ms": 5.853638,
+              "work_ms": 5.853638
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "4f807c08dd33d0bc",
+          "calls": 6240,
+          "solo_ms": 167.63054,
+          "work_ms": 167.63054,
+          "shapes": 3,
+          "geometry": [
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 624,
+              "solo_ms": 145.729756,
+              "work_ms": 145.729756
+            },
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3120,
+              "solo_ms": 11.075675,
+              "work_ms": 11.075675
+            },
+            {
+              "grid": [
+                1152,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 2496,
+              "solo_ms": 10.825109,
+              "work_ms": 10.825109
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0fc33ee9d9febd54",
+          "calls": 4368,
+          "solo_ms": 617.66794,
+          "work_ms": 617.66794,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3120,
+              "solo_ms": 613.893335,
+              "work_ms": 613.893335
+            },
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1248,
+              "solo_ms": 3.774605,
+              "work_ms": 3.774605
+            }
+          ]
+        }
+      ]
+    },
+    "reset_accumulator": {
+      "busy_ms": 21.054744,
+      "calls": 20735,
+      "gap_ms": 121.642271,
+      "gaps": 20740,
+      "host_ms": 142.697015,
+      "kernel_api_ms": 73.904124,
+      "kernels": 20735,
+      "max_gap_ms": 0.077056,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 21.054744,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 21.054744,
+      "families": {
+        "pointwise": {
+          "calls": 20735,
+          "solo_ms": 21.054744,
+          "work_ms": 21.054744
+        }
+      },
+      "top": [
+        {
+          "family": "pointwise",
+          "symbol": "3b6f8f6e8c6b690e",
+          "calls": 20735,
+          "solo_ms": 21.054744,
+          "work_ms": 21.054744,
+          "shapes": 24,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 8225,
+              "solo_ms": 8.112703,
+              "work_ms": 8.112703
+            },
+            {
+              "grid": [
+                16,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6795,
+              "solo_ms": 6.254636,
+              "work_ms": 6.254636
+            }
+          ]
+        }
+      ]
+    },
+    "run_trunk": {
+      "busy_ms": 958.037847,
+      "calls": 3989,
+      "gap_ms": 140.891649,
+      "gaps": 11214,
+      "host_ms": 1098.929496,
+      "kernel_api_ms": 22.436108,
+      "kernels": 3719,
+      "max_gap_ms": 11.536247,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 33.674546,
+      "solo_ms": 117.286622,
+      "sync_api_ms": 926.724361,
+      "sync_calls": 44,
+      "work_ms": 117.286622,
+      "families": {
+        "DtoD": {
+          "bytes": 110145992,
+          "calls": 95,
+          "solo_ms": 0.322881,
+          "work_ms": 0.322881
+        },
+        "DtoH": {
+          "bytes": 213,
+          "calls": 44,
+          "solo_ms": 0.105792,
+          "work_ms": 0.105792
+        },
+        "activation": {
+          "calls": 105,
+          "solo_ms": 0.321186,
+          "work_ms": 0.321186
+        },
+        "copy_cast": {
+          "calls": 614,
+          "solo_ms": 50.35633,
+          "work_ms": 50.35633
+        },
+        "gemm": {
+          "calls": 441,
+          "solo_ms": 9.190809,
+          "work_ms": 9.190809
+        },
+        "index": {
+          "calls": 170,
+          "solo_ms": 8.286706,
+          "work_ms": 8.286706
+        },
+        "layer_norm": {
+          "calls": 121,
+          "solo_ms": 18.623143,
+          "work_ms": 18.623143
+        },
+        "memset": {
+          "bytes": 209324,
+          "calls": 131,
+          "solo_ms": 0.12496,
+          "work_ms": 0.12496
+        },
+        "other": {
+          "calls": 138,
+          "solo_ms": 0.505187,
+          "work_ms": 0.505187
+        },
+        "pointwise": {
+          "calls": 1956,
+          "solo_ms": 25.423186,
+          "work_ms": 25.423186
+        },
+        "reduce": {
+          "calls": 127,
+          "solo_ms": 3.756329,
+          "work_ms": 3.756329
+        },
+        "softmax": {
+          "calls": 15,
+          "solo_ms": 0.190241,
+          "work_ms": 0.190241
+        },
+        "split_k_reduce": {
+          "calls": 32,
+          "solo_ms": 0.079872,
+          "work_ms": 0.079872
+        }
+      },
+      "top": [
+        {
+          "family": "copy_cast",
+          "symbol": "f2c91acf97d25e8b",
+          "calls": 18,
+          "solo_ms": 28.278267,
+          "work_ms": 28.278267,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                4224,
+                3,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 24.553938,
+              "work_ms": 24.553938
+            },
+            {
+              "grid": [
+                4224,
+                4,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 3.724329,
+              "work_ms": 3.724329
+            }
+          ]
+        },
+        {
+          "family": "layer_norm",
+          "symbol": "1eb555b4a349d3bb",
+          "calls": 121,
+          "solo_ms": 18.623143,
+          "work_ms": 18.623143,
+          "shapes": 22,
+          "geometry": [
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 11.817018,
+              "work_ms": 11.817018
+            },
+            {
+              "grid": [
+                1396736,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 1,
+              "solo_ms": 2.105092,
+              "work_ms": 2.105092
+            },
+            {
+              "grid": [
+                768,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 0.050592,
+              "work_ms": 0.050592
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "4f807c08dd33d0bc",
+          "calls": 137,
+          "solo_ms": 16.76378,
+          "work_ms": 16.76378,
+          "shapes": 31,
+          "geometry": [
+            {
+              "grid": [
+                393216,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6,
+              "solo_ms": 5.091498,
+              "work_ms": 5.091498
+            },
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 18,
+              "solo_ms": 4.208201,
+              "work_ms": 4.208201
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 45,
+              "solo_ms": 0.078752,
+              "work_ms": 0.078752
+            },
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 18,
+              "solo_ms": 0.071552,
+              "work_ms": 0.071552
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "1991bf629193ab18",
+          "calls": 44,
+          "solo_ms": 7.072492,
+          "work_ms": 7.072492,
+          "shapes": 8,
+          "geometry": [
+            {
+              "grid": [
+                196608,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 6,
+              "solo_ms": 2.931622,
+              "work_ms": 2.931622
+            },
+            {
+              "grid": [
+                168984,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 4,
+              "solo_ms": 1.678147,
+              "work_ms": 1.678147
+            },
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 0.012928,
+              "work_ms": 0.012928
+            },
+            {
+              "grid": [
+                38016,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 10,
+              "solo_ms": 0.938497,
+              "work_ms": 0.938497
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "6d64df327b5ffa7c",
+          "calls": 201,
+          "solo_ms": 3.73159,
+          "work_ms": 3.73159,
+          "shapes": 15,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 1.908578,
+              "work_ms": 1.908578
+            },
+            {
+              "grid": [
+                80064,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.796289,
+              "work_ms": 0.796289
+            },
+            {
+              "grid": [
+                337,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 28,
+              "solo_ms": 0.05424,
+              "work_ms": 0.05424
+            },
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 26,
+              "solo_ms": 0.074624,
+              "work_ms": 0.074624
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "3b6f8f6e8c6b690e",
+          "calls": 140,
+          "solo_ms": 0.16896,
+          "work_ms": 0.16896,
+          "shapes": 16,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 50,
+              "solo_ms": 0.052384,
+              "work_ms": 0.052384
+            },
+            {
+              "grid": [
+                3,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 18,
+              "solo_ms": 0.017568,
+              "work_ms": 0.017568
+            }
+          ]
+        }
+      ]
+    },
+    "sample_diffusion": {
+      "busy_ms": 2806.576489,
+      "calls": 212940,
+      "gap_ms": 2608.169215,
+      "gaps": 217945,
+      "host_ms": 5414.745704,
+      "kernel_api_ms": 954.849704,
+      "kernels": 205310,
+      "max_gap_ms": 0.640577,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 2277.602634,
+      "sync_api_ms": 606.723401,
+      "sync_calls": 405,
+      "work_ms": 2277.602634,
+      "families": {
+        "DtoD": {
+          "bytes": 3575443792,
+          "calls": 3110,
+          "solo_ms": 9.567349,
+          "work_ms": 9.567349
+        },
+        "DtoH": {
+          "bytes": 1405,
+          "calls": 405,
+          "solo_ms": 0.917537,
+          "work_ms": 0.917537
+        },
+        "activation": {
+          "calls": 18810,
+          "solo_ms": 50.659668,
+          "work_ms": 50.659668
+        },
+        "copy_cast": {
+          "calls": 12790,
+          "solo_ms": 68.977502,
+          "work_ms": 68.977502
+        },
+        "gemm": {
+          "calls": 55280,
+          "solo_ms": 871.329823,
+          "work_ms": 871.329823
+        },
+        "index": {
+          "calls": 3430,
+          "solo_ms": 33.04038,
+          "work_ms": 33.04038
+        },
+        "layer_norm": {
+          "calls": 14425,
+          "solo_ms": 434.595385,
+          "work_ms": 434.595385
+        },
+        "memset": {
+          "bytes": 16460,
+          "calls": 4115,
+          "solo_ms": 3.391754,
+          "work_ms": 3.391754
+        },
+        "other": {
+          "calls": 300,
+          "solo_ms": 0.466499,
+          "work_ms": 0.466499
+        },
+        "pointwise": {
+          "calls": 94250,
+          "solo_ms": 720.383102,
+          "work_ms": 720.383102
+        },
+        "reduce": {
+          "calls": 2425,
+          "solo_ms": 11.161885,
+          "work_ms": 11.161885
+        },
+        "softmax": {
+          "calls": 3000,
+          "solo_ms": 71.562052,
+          "work_ms": 71.562052
+        },
+        "split_k_reduce": {
+          "calls": 600,
+          "solo_ms": 1.549698,
+          "work_ms": 1.549698
+        }
+      },
+      "top": [
+        {
+          "family": "pointwise",
+          "symbol": "c3bd36e3d4421e57",
+          "calls": 6500,
+          "solo_ms": 459.927698,
+          "work_ms": 459.927698,
+          "shapes": 22,
+          "geometry": [
+            {
+              "grid": [
+                36864,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 4800,
+              "solo_ms": 441.689379,
+              "work_ms": 441.689379
+            },
+            {
+              "grid": [
+                21824,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 240,
+              "solo_ms": 5.353067,
+              "work_ms": 5.353067
+            },
+            {
+              "grid": [
+                4992,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 240,
+              "solo_ms": 1.474595,
+              "work_ms": 1.474595
+            }
+          ]
+        },
+        {
+          "family": "layer_norm",
+          "symbol": "1eb555b4a349d3bb",
+          "calls": 14215,
+          "solo_ms": 413.924135,
+          "work_ms": 413.924135,
+          "shapes": 23,
+          "geometry": [
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 115,
+              "solo_ms": 102.081756,
+              "work_ms": 102.081756
+            },
+            {
+              "grid": [
+                1396736,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 40,
+              "solo_ms": 84.749178,
+              "work_ms": 84.749178
+            },
+            {
+              "grid": [
+                768,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 10100,
+              "solo_ms": 39.153749,
+              "work_ms": 39.153749
+            },
+            {
+              "grid": [
+                2484,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 260,
+              "solo_ms": 1.508546,
+              "work_ms": 1.508546
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "f6ebc4526716ac28",
+          "calls": 10885,
+          "solo_ms": 393.93072,
+          "work_ms": 393.93072,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                15,
+                8,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 3185,
+              "solo_ms": 325.839989,
+              "work_ms": 325.839989
+            },
+            {
+              "grid": [
+                72,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 7700,
+              "solo_ms": 68.090731,
+              "work_ms": 68.090731
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "cb371397dd577426",
+          "calls": 22600,
+          "solo_ms": 189.62681,
+          "work_ms": 189.62681,
+          "shapes": 5,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                8,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 12000,
+              "solo_ms": 98.042263,
+              "work_ms": 98.042263
+            },
+            {
+              "grid": [
+                18,
+                4,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 9600,
+              "solo_ms": 84.162313,
+              "work_ms": 84.162313
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "4a2d2d2f9cddf4a9",
+          "calls": 15910,
+          "solo_ms": 45.554311,
+          "work_ms": 45.554311,
+          "shapes": 22,
+          "geometry": [
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 9800,
+              "solo_ms": 19.842155,
+              "work_ms": 19.842155
+            },
+            {
+              "grid": [
+                1152,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 2400,
+              "solo_ms": 6.765457,
+              "work_ms": 6.765457
+            }
+          ]
+        },
+        {
+          "family": "activation",
+          "symbol": "8dbb28154064f496",
+          "calls": 15600,
+          "solo_ms": 37.161526,
+          "work_ms": 37.161526,
+          "shapes": 15,
+          "geometry": [
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 12000,
+              "solo_ms": 26.839518,
+              "work_ms": 26.839518
+            },
+            {
+              "grid": [
+                736,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 600,
+              "solo_ms": 1.466661,
+              "work_ms": 1.466661
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "333c8ef7d2dea123",
+          "calls": 14735,
+          "solo_ms": 62.757304,
+          "work_ms": 62.757304,
+          "shapes": 28,
+          "geometry": [
+            {
+              "grid": [
+                576,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 9700,
+              "solo_ms": 24.136553,
+              "work_ms": 24.136553
+            },
+            {
+              "grid": [
+                21824,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 100,
+              "solo_ms": 8.758003,
+              "work_ms": 8.758003
+            },
+            {
+              "grid": [
+                736,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 620,
+              "solo_ms": 1.720387,
+              "work_ms": 1.720387
+            }
+          ]
+        }
+      ]
+    },
+    "template": {
+      "busy_ms": 1340.908435,
+      "calls": 12987,
+      "gap_ms": 27.382902,
+      "gaps": 13709,
+      "host_ms": 1368.291337,
+      "kernel_api_ms": 59.422366,
+      "kernels": 11206,
+      "max_gap_ms": 0.1736,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 866.414607,
+      "solo_ms": 1325.915396,
+      "sync_api_ms": 893.467411,
+      "sync_calls": 13,
+      "work_ms": 1325.915396,
+      "families": {
+        "DtoD": {
+          "bytes": 7851737088,
+          "calls": 104,
+          "solo_ms": 5.305834,
+          "work_ms": 5.305834
+        },
+        "HtoD": {
+          "bytes": 52,
+          "calls": 13,
+          "solo_ms": 0.01216,
+          "work_ms": 0.01216
+        },
+        "activation": {
+          "calls": 312,
+          "solo_ms": 21.435624,
+          "work_ms": 21.435624
+        },
+        "copy_cast": {
+          "calls": 3380,
+          "solo_ms": 107.623648,
+          "work_ms": 107.623648
+        },
+        "dropout": {
+          "calls": 416,
+          "solo_ms": 0.857536,
+          "work_ms": 0.857536
+        },
+        "gemm": {
+          "calls": 2106,
+          "solo_ms": 134.187962,
+          "work_ms": 134.187962
+        },
+        "index": {
+          "calls": 13,
+          "solo_ms": 0.049665,
+          "work_ms": 0.049665
+        },
+        "layer_norm": {
+          "calls": 338,
+          "solo_ms": 333.138636,
+          "work_ms": 333.138636
+        },
+        "memset": {
+          "bytes": 6656,
+          "calls": 1664,
+          "solo_ms": 1.62666,
+          "work_ms": 1.62666
+        },
+        "other": {
+          "calls": 416,
+          "solo_ms": 378.818412,
+          "work_ms": 378.818412
+        },
+        "pointwise": {
+          "calls": 3783,
+          "solo_ms": 179.118013,
+          "work_ms": 179.118013
+        },
+        "reduce": {
+          "calls": 26,
+          "solo_ms": 2.972746,
+          "work_ms": 2.972746
+        },
+        "triangle_multiplication": {
+          "calls": 416,
+          "solo_ms": 160.7685,
+          "work_ms": 160.7685
+        }
+      },
+      "top": [
+        {
+          "family": "other",
+          "symbol": "8f3233a73565b809",
+          "calls": 208,
+          "solo_ms": 344.255654,
+          "work_ms": 344.255654,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                12,
+                4,
+                768
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 208,
+              "solo_ms": 344.255654,
+              "work_ms": 344.255654
+            }
+          ]
+        },
+        {
+          "family": "layer_norm",
+          "symbol": "1eb555b4a349d3bb",
+          "calls": 338,
+          "solo_ms": 333.138636,
+          "work_ms": 333.138636,
+          "shapes": 2,
+          "geometry": [
+            {
+              "grid": [
+                589824,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 325,
+              "solo_ms": 287.550411,
+              "work_ms": 287.550411
+            },
+            {
+              "grid": [
+                2359296,
+                1,
+                1
+              ],
+              "block": [
+                32,
+                4,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 45.588225,
+              "work_ms": 45.588225
+            }
+          ]
+        },
+        {
+          "family": "triangle_multiplication",
+          "symbol": "43ebf00558dfedb7",
+          "calls": 208,
+          "solo_ms": 83.682229,
+          "work_ms": 83.682229,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                264,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 208,
+              "solo_ms": 83.682229,
+              "work_ms": 83.682229
+            }
+          ]
+        },
+        {
+          "family": "triangle_multiplication",
+          "symbol": "4d498aae7f20099c",
+          "calls": 208,
+          "solo_ms": 77.086271,
+          "work_ms": 77.086271,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                132,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 208,
+              "solo_ms": 77.086271,
+              "work_ms": 77.086271
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "6d64df327b5ffa7c",
+          "calls": 2132,
+          "solo_ms": 35.058199,
+          "work_ms": 35.058199,
+          "shapes": 11,
+          "geometry": [
+            {
+              "grid": [
+                36864,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 325,
+              "solo_ms": 24.035459,
+              "work_ms": 24.035459
+            },
+            {
+              "grid": [
+                147456,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 3.796903,
+              "work_ms": 3.796903
+            },
+            {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1040,
+              "solo_ms": 1.547074,
+              "work_ms": 1.547074
+            },
+            {
+              "grid": [
+                8,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 338,
+              "solo_ms": 0.52733,
+              "work_ms": 0.52733
+            }
+          ]
+        },
+        {
+          "family": "gemm",
+          "symbol": "bd6b7d2344b56e02",
+          "calls": 1040,
+          "solo_ms": 51.7389,
+          "work_ms": 51.7389,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                2,
+                66,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 1040,
+              "solo_ms": 51.7389,
+              "work_ms": 51.7389
+            }
+          ]
+        },
+        {
+          "family": "copy_cast",
+          "symbol": "4f807c08dd33d0bc",
+          "calls": 780,
+          "solo_ms": 51.24506,
+          "work_ms": 51.24506,
+          "shapes": 6,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 312,
+              "solo_ms": 36.776644,
+              "work_ms": 36.776644
+            },
+            {
+              "grid": [
+                294912,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 13,
+              "solo_ms": 6.029709,
+              "work_ms": 6.029709
+            },
+            {
+              "grid": [
+                1152,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 416,
+              "solo_ms": 1.87082,
+              "work_ms": 1.87082
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "0fc33ee9d9febd54",
+          "calls": 520,
+          "solo_ms": 52.212398,
+          "work_ms": 52.212398,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                73728,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 520,
+              "solo_ms": 52.212398,
+              "work_ms": 52.212398
+            }
+          ]
+        }
+      ]
+    },
+    "transfer": {
+      "busy_ms": 56.827681,
+      "calls": 3087,
+      "gap_ms": 57.395607,
+      "gaps": 3092,
+      "host_ms": 114.223288,
+      "kernel_api_ms": 0.0,
+      "kernels": 0,
+      "max_gap_ms": 0.314101,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 56.827681,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 56.827681,
+      "families": {
+        "HtoD": {
+          "bytes": 409622220,
+          "calls": 3087,
+          "solo_ms": 56.827681,
+          "work_ms": 56.827681
+        }
+      },
+      "top": []
+    },
+    "unassigned": {
+      "busy_ms": 351.297033,
+      "calls": 162158,
+      "gap_ms": 2029.120228,
+      "gaps": 162254,
+      "host_ms": 2380.417261,
+      "kernel_api_ms": 447.205153,
+      "kernels": 110823,
+      "max_gap_ms": 20.545234,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 339.797029,
+      "sync_api_ms": 237.448953,
+      "sync_calls": 28095,
+      "work_ms": 339.797029,
+      "families": {
+        "DtoD": {
+          "bytes": 8423983508,
+          "calls": 23076,
+          "solo_ms": 36.800395,
+          "work_ms": 36.800395
+        },
+        "DtoH": {
+          "bytes": 419515,
+          "calls": 27830,
+          "solo_ms": 62.507882,
+          "work_ms": 62.507882
+        },
+        "HtoD": {
+          "bytes": 225621,
+          "calls": 265,
+          "solo_ms": 0.225056,
+          "work_ms": 0.225056
+        },
+        "copy_cast": {
+          "calls": 5805,
+          "solo_ms": 13.389249,
+          "work_ms": 13.389249
+        },
+        "gemm": {
+          "calls": 135,
+          "solo_ms": 0.422306,
+          "work_ms": 0.422306
+        },
+        "index": {
+          "calls": 17363,
+          "solo_ms": 33.994004,
+          "work_ms": 33.994004
+        },
+        "memset": {
+          "bytes": 66492,
+          "calls": 164,
+          "solo_ms": 0.135168,
+          "work_ms": 0.135168
+        },
+        "nccl": {
+          "calls": 5,
+          "solo_ms": 0.539104,
+          "work_ms": 0.539104
+        },
+        "other": {
+          "calls": 28125,
+          "solo_ms": 47.792676,
+          "work_ms": 47.792676
+        },
+        "pointwise": {
+          "calls": 33888,
+          "solo_ms": 83.62737,
+          "work_ms": 83.62737
+        },
+        "reduce": {
+          "calls": 25496,
+          "solo_ms": 60.348651,
+          "work_ms": 60.348651
+        },
+        "split_k_reduce": {
+          "calls": 6,
+          "solo_ms": 0.015168,
+          "work_ms": 0.015168
+        }
+      },
+      "top": [
+        {
+          "family": "other",
+          "symbol": "3251aadaf477cae0",
+          "calls": 13137,
+          "solo_ms": 25.280377,
+          "work_ms": 25.280377,
+          "shapes": 9,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 11710,
+              "solo_ms": 20.071243,
+              "work_ms": 20.071243
+            },
+            {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                384,
+                1,
+                1
+              ],
+              "calls": 1234,
+              "solo_ms": 3.244906,
+              "work_ms": 3.244906
+            }
+          ]
+        },
+        {
+          "family": "reduce",
+          "symbol": "29b39ba3e9e6c8d8",
+          "calls": 11710,
+          "solo_ms": 21.435059,
+          "work_ms": 21.435059,
+          "shapes": 1,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 11710,
+              "solo_ms": 21.435059,
+              "work_ms": 21.435059
+            }
+          ]
+        },
+        {
+          "family": "pointwise",
+          "symbol": "6d008688052593e5",
+          "calls": 11442,
+          "solo_ms": 21.241413,
+          "work_ms": 21.241413,
+          "shapes": 15,
+          "geometry": [
+            {
+              "grid": [
+                5,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 4410,
+              "solo_ms": 8.193359,
+              "work_ms": 8.193359
+            },
+            {
+              "grid": [
+                4,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 2215,
+              "solo_ms": 4.176005,
+              "work_ms": 4.176005
+            }
+          ]
+        },
+        {
+          "family": "index",
+          "symbol": "5751090897ec32e8",
+          "calls": 7493,
+          "solo_ms": 16.30179,
+          "work_ms": 16.30179,
+          "shapes": 32,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 7024,
+              "solo_ms": 12.265685,
+              "work_ms": 12.265685
+            },
+            {
+              "grid": [
+                113884,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1,
+              "solo_ms": 0.791426,
+              "work_ms": 0.791426
+            },
+            {
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 188,
+              "solo_ms": 0.648643,
+              "work_ms": 0.648643
+            }
+          ]
+        },
+        {
+          "family": "other",
+          "symbol": "80fab529f33a8a7d",
+          "calls": 13137,
+          "solo_ms": 12.927585,
+          "work_ms": 12.927585,
+          "shapes": 6,
+          "geometry": [
+            {
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 13118,
+              "solo_ms": 12.908225,
+              "work_ms": 12.908225
+            },
+            {
+              "grid": [
+                65,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.005056,
+              "work_ms": 0.005056
+            },
+            {
+              "grid": [
+                12,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 5,
+              "solo_ms": 0.004896,
+              "work_ms": 0.004896
+            }
+          ]
+        }
+      ]
+    },
+    "wait": {
+      "busy_ms": 0.0,
+      "calls": 0,
+      "gap_ms": 827.14962,
+      "gaps": 5,
+      "host_ms": 827.14962,
+      "kernel_api_ms": 0.0,
+      "kernels": 0,
+      "max_gap_ms": 227.316769,
+      "off_thread_calls": 0,
+      "off_thread_work_ms": 0.0,
+      "overlap_ms": 0.0,
+      "past_phase_ms": 0.0,
+      "solo_ms": 0.0,
+      "sync_api_ms": 0.0,
+      "sync_calls": 0,
+      "work_ms": 0.0,
+      "families": {},
+      "top": []
+    }
+  }
+}

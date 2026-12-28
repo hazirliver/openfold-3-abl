@@ -1,0 +1,75 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "norm_sha256": "90318dc7720bebb98a86ec56e4c425090e506ce16a83a672e2220610e704653a",
+  "direct_sha256": "199808ca39f00dfc8b15c32b65bf154ee0a8d84cd3916ba10460af82d849acd2",
+  "experiment": "pair-bf16",
+  "changes": {
+    "openfold3/core/model/latent/base_blocks.py": [
+      "2b65093dd223fe6f6f6d826790dbda92b104b90588137e7c59526ed3ad9b5aee",
+      "67e37a6df7d0c1f62392c638f8816b09843e45cf5ce3cc582be38f83e5c92bb6"
+    ]
+  },
+  "patch_sha256": "7eb91c86d7e38d3f974be6bee27a50c68a0772301e880d955d76d17658b655bf",
+  "manifests": {
+    "baseline/core": "571c247798f8a1cdd954cc33fee3bb7a0562e5049e53d4fe8f3dd6f974496592",
+    "baseline/helpers": "1db44936f7ea271bd5c61cbd39df8acf4d4eaa1c8c947b19ef66ab23c9107641",
+    "candidate/core": "771dd274565fcb5004d7d08526e62755b11aa2c42389025df12fcb0a054217b4",
+    "candidate/helpers": "1db44936f7ea271bd5c61cbd39df8acf4d4eaa1c8c947b19ef66ab23c9107641"
+  },
+  "launcher_sha256": "b0e17154d8915de21fe58bc0c8364ca0fae52ebdfec3a377741fd1cc871f3f25",
+  "name": "pair-bf16",
+  "expected_calls": [
+    "openfold3.core.model.latent.base_blocks:_PairLayerNorm._fused",
+    "openfold3.core.model.latent.base_blocks:_PairLayerNorm._direct"
+  ],
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "turbo",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

@@ -1,0 +1,396 @@
+{
+  "experiment": "sr-counters",
+  "job_id": 9414,
+  "capture_job": 8138,
+  "crop": 768,
+  "input_sha256": "db4f4dd51ee6a700971a9a02d51a229f767140e712bd7c93ff676feb486312b6",
+  "manifest_sha256": "a404c8b58ce35e48f46defafbb89f8b909c6f1a32e106bd938f2038967071fb7",
+  "sha256": {
+    "input.sha256": "6e431ce5d3ba2661ba993d30aebee3373a7a9670cef54567a0035475de4c6c4a",
+    "requested.txt": "9a68651ce381b4fbf66ba68377b1d767f1e90961fec3b74bfc5cbd768f9cb641",
+    "ncu.version": "2d9d5b790a56200c6f276274de256d1ef993da377405dd41fba702d892ba88f0",
+    "stock.csv": "f2f81a46f338dde0f80269ac9e6daec098d4a9720a440037fb55efd1a41929a8",
+    "stock.ncu.log": "9116842115c9f29a61eba860d9eeb18cec0bcecb835873ecab082a1fbae22039",
+    "stock.ncu-rep": "b2e8eea472b29a7275edae4aecbe0920c406b3ad20cacce1902f3cee28e7055d",
+    "banks.csv": "4328352fc885328b648d98641ab858b8d3f13109809c32837fdcda3bada0655e",
+    "banks.ncu.log": "975fcebbb48ae4cf94b4b1015e2d046c5c106f34fc3e95553042be77adc09eb9",
+    "banks.ncu-rep": "eeeddb33b64a31cfa32759b14c38317d75defb9e447c47fe917dba1eaaaa6b48"
+  },
+  "acquisition": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "driver": "580.173.02",
+    "power_limit_w": 700,
+    "ncu_version": "2025.3.1.0",
+    "replay_mode": "kernel",
+    "cache_control": "all",
+    "clock_control": "none",
+    "kernel": "turbopairformer_sr_leaf_kernel",
+    "metrics": {
+      "load_conflicts": "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum",
+      "store_conflicts": "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum",
+      "load_wavefronts": "l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum",
+      "store_wavefronts": "l1tex__data_pipe_lsu_wavefronts_mem_shared_op_st.sum",
+      "local_loads": "smsp__sass_inst_executed_op_local_ld.sum",
+      "local_stores": "smsp__sass_inst_executed_op_local_st.sum",
+      "hbm_bytes": "dram__bytes.sum",
+      "registers_per_thread": "launch__registers_per_thread",
+      "occupancy_pct": "sm__warps_active.avg.pct_of_peak_sustained_active",
+      "tensor_pct": "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+      "hbm_pct": "dram__throughput.avg.pct_of_peak_sustained_elapsed",
+      "dynamic_shared_bytes": "launch__shared_mem_per_block_dynamic"
+    },
+    "source_sha256": {
+      "hopper.sbatch": "6262788e8031abcd81b1a93f6d9a5f8b3d1116c121b654261911ae26f101545d",
+      "hopper_attention.py": "387886934502b7164238fca37a08efb13fdc9e664fa37dce06bbe286505eee1b",
+      "tpf_tune_sr.py": "2098f873e1070a2fca65f82b22efefe5ec61212c417b1c680b27b72ccd9dc839",
+      "tpf_tune_banks.py": "135cc6cd8c49bef0ffc695d720135bed7a32efb0e7ca9c2393f7c5f183ddc4c5",
+      "sr_counters.sh": "d9c00f16b26fad69c8f67e3b94249e8338d37469abe2a6c5f46cc3cc21816ba7"
+    }
+  },
+  "profiles": {
+    "stock": {
+      "proof": {
+        "input_sha256": "db4f4dd51ee6a700971a9a02d51a229f767140e712bd7c93ff676feb486312b6",
+        "crop": 768,
+        "step": 236,
+        "tpf": "0.1.3.post1",
+        "torch": "2.10.0+cu128",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "build": {
+          "arch": "sm_90a",
+          "nvcc": "13.0.88",
+          "cxx11_abi": true,
+          "source_sha256": {
+            "stock": "94a621875e72833592e2990635725d01ccf334ca766980f4491ef2f759bf6db9",
+            "banks": "813e89ea402699ea971c3bb81333bc6eb64edb6c5b4d8e738430acb8e998af39"
+          },
+          "binary_sha256": {
+            "wheel": "e0d6a608780f013c15ce1e5fb0bba5ffac5a41c780e78c4377cf763b3346a037",
+            "stock": "469664b5283d8782352727afe703c5b667f43842f45b54914d8b00c5746f9a44",
+            "banks": "76b80e9abeeaed583ca51715ba8a4f34637f70e93fd4a60c0932bb0f026cd166"
+          }
+        },
+        "exact_bitwise_parity": [
+          "output",
+          "dq",
+          "dk",
+          "dv",
+          "dbias"
+        ],
+        "sr_dispatch_verified": [
+          "wheel",
+          "stock",
+          "banks"
+        ],
+        "rng_unchanged": true,
+        "scratch_words": [
+          65,
+          68
+        ],
+        "profile": "stock"
+      },
+      "entries": [
+        {
+          "ordinal": 0,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 30228253,
+            "store_conflicts": 51801965,
+            "load_wavefronts": 135588913,
+            "store_wavefronts": 94491988,
+            "local_loads": 2580480,
+            "local_stores": 107520,
+            "hbm_bytes": 1129300480,
+            "registers_per_thread": 128,
+            "occupancy_pct": 24.45,
+            "tensor_pct": 11.54,
+            "hbm_pct": 17.26,
+            "dynamic_shared_bytes": 110848
+          }
+        },
+        {
+          "ordinal": 1,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 30185867,
+            "store_conflicts": 51806966,
+            "load_wavefronts": 135601515,
+            "store_wavefronts": 94479545,
+            "local_loads": 2580480,
+            "local_stores": 107520,
+            "hbm_bytes": 1128140800,
+            "registers_per_thread": 128,
+            "occupancy_pct": 24.46,
+            "tensor_pct": 11.52,
+            "hbm_pct": 17.14,
+            "dynamic_shared_bytes": 110848
+          }
+        },
+        {
+          "ordinal": 2,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 30239117,
+            "store_conflicts": 51821885,
+            "load_wavefronts": 135632750,
+            "store_wavefronts": 94540754,
+            "local_loads": 2580480,
+            "local_stores": 107520,
+            "hbm_bytes": 1129548288,
+            "registers_per_thread": 128,
+            "occupancy_pct": 24.45,
+            "tensor_pct": 11.5,
+            "hbm_pct": 17.15,
+            "dynamic_shared_bytes": 110848
+          }
+        },
+        {
+          "ordinal": 3,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            24,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 12925691,
+            "store_conflicts": 22097864,
+            "load_wavefronts": 58041561,
+            "store_wavefronts": 40329511,
+            "local_loads": 1105920,
+            "local_stores": 46080,
+            "hbm_bytes": 466393344,
+            "registers_per_thread": 128,
+            "occupancy_pct": 23.57,
+            "tensor_pct": 11.16,
+            "hbm_pct": 16.07,
+            "dynamic_shared_bytes": 110848
+          }
+        }
+      ],
+      "summary": {
+        "load_conflicts": 103578928,
+        "store_conflicts": 177528680,
+        "load_wavefronts": 464864739,
+        "store_wavefronts": 323841798,
+        "local_loads": 8847360,
+        "local_stores": 368640,
+        "hbm_bytes": 3853382912,
+        "registers_per_thread": 128,
+        "occupancy_pct": 24.2325,
+        "tensor_pct": 11.43,
+        "hbm_pct": 16.905,
+        "dynamic_shared_bytes": 110848
+      }
+    },
+    "banks": {
+      "proof": {
+        "input_sha256": "db4f4dd51ee6a700971a9a02d51a229f767140e712bd7c93ff676feb486312b6",
+        "crop": 768,
+        "step": 236,
+        "tpf": "0.1.3.post1",
+        "torch": "2.10.0+cu128",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "build": {
+          "arch": "sm_90a",
+          "nvcc": "13.0.88",
+          "cxx11_abi": true,
+          "source_sha256": {
+            "stock": "94a621875e72833592e2990635725d01ccf334ca766980f4491ef2f759bf6db9",
+            "banks": "813e89ea402699ea971c3bb81333bc6eb64edb6c5b4d8e738430acb8e998af39"
+          },
+          "binary_sha256": {
+            "wheel": "e0d6a608780f013c15ce1e5fb0bba5ffac5a41c780e78c4377cf763b3346a037",
+            "stock": "af1b8c7fb9f33cf8b73c5c6a3eccebf0dd63bececacceea5921729ab7e31cb98",
+            "banks": "b8e8ff02c5f5c6323a549746ebd1882a38ac7ab56b05f7f50751146090dcb889"
+          }
+        },
+        "exact_bitwise_parity": [
+          "output",
+          "dq",
+          "dk",
+          "dv",
+          "dbias"
+        ],
+        "sr_dispatch_verified": [
+          "wheel",
+          "stock",
+          "banks"
+        ],
+        "rng_unchanged": true,
+        "scratch_words": [
+          65,
+          68
+        ],
+        "profile": "banks"
+      },
+      "entries": [
+        {
+          "ordinal": 0,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 5170615,
+            "store_conflicts": 1876223,
+            "load_wavefronts": 110372097,
+            "store_wavefronts": 42671456,
+            "local_loads": 2580480,
+            "local_stores": 107520,
+            "hbm_bytes": 1131439360,
+            "registers_per_thread": 128,
+            "occupancy_pct": 24.42,
+            "tensor_pct": 11.93,
+            "hbm_pct": 17.93,
+            "dynamic_shared_bytes": 111616
+          }
+        },
+        {
+          "ordinal": 1,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 5114737,
+            "store_conflicts": 1866172,
+            "load_wavefronts": 110359980,
+            "store_wavefronts": 42638754,
+            "local_loads": 2580480,
+            "local_stores": 107520,
+            "hbm_bytes": 1129826560,
+            "registers_per_thread": 128,
+            "occupancy_pct": 24.43,
+            "tensor_pct": 11.86,
+            "hbm_pct": 17.79,
+            "dynamic_shared_bytes": 111616
+          }
+        },
+        {
+          "ordinal": 2,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 5177896,
+            "store_conflicts": 1864510,
+            "load_wavefronts": 110378478,
+            "store_wavefronts": 42658195,
+            "local_loads": 2580480,
+            "local_stores": 107520,
+            "hbm_bytes": 1131067904,
+            "registers_per_thread": 128,
+            "occupancy_pct": 24.42,
+            "tensor_pct": 11.94,
+            "hbm_pct": 17.95,
+            "dynamic_shared_bytes": 111616
+          }
+        },
+        {
+          "ordinal": 3,
+          "passes": 4,
+          "geometry": [
+            12,
+            4,
+            24,
+            256,
+            1,
+            1
+          ],
+          "metrics": {
+            "load_conflicts": 2152321,
+            "store_conflicts": 719122,
+            "load_wavefronts": 47181891,
+            "store_wavefronts": 18155992,
+            "local_loads": 1105920,
+            "local_stores": 46080,
+            "hbm_bytes": 466198272,
+            "registers_per_thread": 128,
+            "occupancy_pct": 23.53,
+            "tensor_pct": 11.48,
+            "hbm_pct": 16.6,
+            "dynamic_shared_bytes": 111616
+          }
+        }
+      ],
+      "summary": {
+        "load_conflicts": 17615569,
+        "store_conflicts": 6326027,
+        "load_wavefronts": 378292446,
+        "store_wavefronts": 146124397,
+        "local_loads": 8847360,
+        "local_stores": 368640,
+        "hbm_bytes": 3858532096,
+        "registers_per_thread": 128,
+        "occupancy_pct": 24.200000000000003,
+        "tensor_pct": 11.8025,
+        "hbm_pct": 17.5675,
+        "dynamic_shared_bytes": 111616
+      }
+    }
+  },
+  "comparison": {
+    "banks_minus_stock": {
+      "load_conflicts": -85963359,
+      "store_conflicts": -171202653,
+      "load_wavefronts": -86572293,
+      "store_wavefronts": -177717401,
+      "local_loads": 0,
+      "local_stores": 0,
+      "hbm_bytes": 5149184,
+      "registers_per_thread": 0,
+      "occupancy_pct": -0.03249999999999886,
+      "tensor_pct": 0.3725000000000005,
+      "hbm_pct": 0.6624999999999979,
+      "dynamic_shared_bytes": 768
+    },
+    "binary_matches": {
+      "stock": false,
+      "banks": false
+    }
+  }
+}

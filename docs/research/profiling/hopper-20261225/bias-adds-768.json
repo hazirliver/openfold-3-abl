@@ -1,0 +1,1517 @@
+{
+  "job_id": 9505,
+  "manifest_sha256": "5a74253537d9f601cf029adf13a2fef3b42569f10f99866df94bc0d479572f46",
+  "experiment": "bias-adds",
+  "crop": 768,
+  "records": [
+    {
+      "scope": "synthetic fp32 broadcast bias",
+      "device": "NVIDIA H100 80GB HBM3",
+      "tokens": 768,
+      "samples": 32,
+      "heads": 16,
+      "head_width": 48,
+      "pair_channels": 128,
+      "seed": 42,
+      "valid_tokens": 767,
+      "use_reentrant": false,
+      "layout": {
+        "qkv_shape": [
+          1,
+          32,
+          16,
+          768,
+          48
+        ],
+        "qkv_stride": [
+          18874368,
+          589824,
+          48,
+          768,
+          1
+        ],
+        "scores_shape": [
+          1,
+          32,
+          16,
+          768,
+          768
+        ],
+        "scores_stride": [
+          301989888,
+          9437184,
+          589824,
+          768,
+          1
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          1,
+          768
+        ],
+        "bias_shape": [
+          1,
+          1,
+          16,
+          768,
+          768
+        ],
+        "bias_stride": {
+          "strided": [
+            9437184,
+            9437184,
+            1,
+            12288,
+            16
+          ],
+          "contiguous": [
+            9437184,
+            9437184,
+            589824,
+            768,
+            1
+          ]
+        }
+      },
+      "version": 1,
+      "torch": "2.10.0+cu128",
+      "matmul": "high",
+      "kernel": "ordered_fp32_adds",
+      "checks": {
+        "calls": {
+          "plain": {
+            "strided": 1,
+            "contiguous": 1,
+            "fused": 1
+          },
+          "checkpoint": {
+            "strided": 2,
+            "contiguous": 2,
+            "fused": 2
+          }
+        },
+        "audited": [
+          "logits",
+          "probabilities",
+          "output",
+          "grad_input",
+          "grad_pair",
+          "grad_pair_weight",
+          "grad_q",
+          "grad_q_bias",
+          "grad_k",
+          "grad_v",
+          "grad_gate",
+          "grad_out",
+          "bias_grad",
+          "mask_grad"
+        ],
+        "timed_comparisons": [
+          "output",
+          "grad_input",
+          "grad_pair",
+          "grad_pair_weight",
+          "grad_q",
+          "grad_q_bias",
+          "grad_k",
+          "grad_v",
+          "grad_gate",
+          "grad_out"
+        ],
+        "byte_equal": true,
+        "inputs_unchanged": true,
+        "finite": true,
+        "rng_equal": true,
+        "ordered_rounding": true,
+        "timed_mask_requires_grad": false
+      },
+      "cases": {
+        "plain": {
+          "pairs": [
+            {
+              "order": [
+                "strided",
+                "contiguous",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "strided": 8.166943550109863,
+                "contiguous": 5.348480224609375,
+                "fused": 3.821536064147949
+              },
+              "backward_ms": {
+                "strided": 13.26524829864502,
+                "contiguous": 13.253631591796875,
+                "fused": 7.304384231567383
+              },
+              "block_ms": {
+                "strided": 21.432191848754883,
+                "contiguous": 18.60211181640625,
+                "fused": 11.125920295715332
+              },
+              "wall_ms": {
+                "strided": 22.959784,
+                "contiguous": 18.631841,
+                "fused": 11.156893
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "contiguous": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "fused",
+                "contiguous"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "strided": 8.134464263916016,
+                "fused": 3.8092479705810547,
+                "contiguous": 5.349120140075684
+              },
+              "backward_ms": {
+                "strided": 13.26591968536377,
+                "fused": 7.314080238342285,
+                "contiguous": 13.270112037658691
+              },
+              "block_ms": {
+                "strided": 21.4003849029541,
+                "fused": 11.12332820892334,
+                "contiguous": 18.619232177734375
+              },
+              "wall_ms": {
+                "strided": 21.426845,
+                "fused": 11.152327,
+                "contiguous": 18.649482
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "fused": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "strided",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "contiguous": 5.3388800621032715,
+                "strided": 8.156479835510254,
+                "fused": 3.850656032562256
+              },
+              "backward_ms": {
+                "contiguous": 13.267104148864746,
+                "strided": 13.270303726196289,
+                "fused": 7.31990385055542
+              },
+              "block_ms": {
+                "contiguous": 18.60598373413086,
+                "strided": 21.42678451538086,
+                "fused": 11.170559883117676
+              },
+              "wall_ms": {
+                "contiguous": 18.6351,
+                "strided": 21.456971,
+                "fused": 11.22518
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "strided": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "fused",
+                "strided"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "contiguous": 5.343232154846191,
+                "fused": 3.8263680934906006,
+                "strided": 8.153311729431152
+              },
+              "backward_ms": {
+                "contiguous": 13.274016380310059,
+                "fused": 7.320479869842529,
+                "strided": 13.267168045043945
+              },
+              "block_ms": {
+                "contiguous": 18.61724853515625,
+                "fused": 11.14684772491455,
+                "strided": 21.420480728149414
+              },
+              "wall_ms": {
+                "contiguous": 18.646741,
+                "fused": 11.176077,
+                "strided": 21.452677
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "fused": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "strided",
+                "contiguous"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 3.8147199153900146,
+                "strided": 8.165023803710938,
+                "contiguous": 5.344064235687256
+              },
+              "backward_ms": {
+                "fused": 7.330175876617432,
+                "strided": 13.263327598571777,
+                "contiguous": 13.27558422088623
+              },
+              "block_ms": {
+                "fused": 11.144895553588867,
+                "strided": 21.42835235595703,
+                "contiguous": 18.619647979736328
+              },
+              "wall_ms": {
+                "fused": 11.17486,
+                "strided": 21.459141,
+                "contiguous": 18.651072
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "strided": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "contiguous",
+                "strided"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 3.8176000118255615,
+                "contiguous": 5.3438720703125,
+                "strided": 8.148736000061035
+              },
+              "backward_ms": {
+                "fused": 7.329408168792725,
+                "contiguous": 13.261280059814453,
+                "strided": 13.274463653564453
+              },
+              "block_ms": {
+                "fused": 11.147007942199707,
+                "contiguous": 18.605152130126953,
+                "strided": 21.423200607299805
+              },
+              "wall_ms": {
+                "fused": 11.17809,
+                "contiguous": 18.635448,
+                "strided": 21.450857
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "contiguous": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "contiguous",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.144831657409668,
+                "contiguous": 5.359424114227295,
+                "fused": 3.822175979614258
+              },
+              "backward_ms": {
+                "strided": 13.273792266845703,
+                "contiguous": 13.263423919677734,
+                "fused": 7.321375846862793
+              },
+              "block_ms": {
+                "strided": 21.418624877929688,
+                "contiguous": 18.622848510742188,
+                "fused": 11.14355182647705
+              },
+              "wall_ms": {
+                "strided": 21.449629,
+                "contiguous": 18.654321,
+                "fused": 11.173108
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "contiguous": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "fused",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.153504371643066,
+                "fused": 3.808864116668701,
+                "contiguous": 5.344511985778809
+              },
+              "backward_ms": {
+                "strided": 13.275263786315918,
+                "fused": 7.323232173919678,
+                "contiguous": 13.279359817504883
+              },
+              "block_ms": {
+                "strided": 21.428768157958984,
+                "fused": 11.132096290588379,
+                "contiguous": 18.623872756958008
+              },
+              "wall_ms": {
+                "strided": 21.460238,
+                "fused": 11.16085,
+                "contiguous": 18.652218
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "fused": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "strided",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.35097599029541,
+                "strided": 8.154784202575684,
+                "fused": 3.819103956222534
+              },
+              "backward_ms": {
+                "contiguous": 13.274656295776367,
+                "strided": 13.267231941223145,
+                "fused": 7.322720050811768
+              },
+              "block_ms": {
+                "contiguous": 18.62563133239746,
+                "strided": 21.422016143798828,
+                "fused": 11.141823768615723
+              },
+              "wall_ms": {
+                "contiguous": 18.657604,
+                "strided": 21.451549,
+                "fused": 11.170162
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "strided": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "fused",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.3506879806518555,
+                "fused": 3.813215970993042,
+                "strided": 8.155200004577637
+              },
+              "backward_ms": {
+                "contiguous": 13.26467227935791,
+                "fused": 7.315296173095703,
+                "strided": 13.270048141479492
+              },
+              "block_ms": {
+                "contiguous": 18.615360260009766,
+                "fused": 11.128512382507324,
+                "strided": 21.425247192382812
+              },
+              "wall_ms": {
+                "contiguous": 18.645821,
+                "fused": 11.16943,
+                "strided": 21.455318
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "fused": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "strided",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 3.8295040130615234,
+                "strided": 8.148832321166992,
+                "contiguous": 5.347519874572754
+              },
+              "backward_ms": {
+                "fused": 7.326623916625977,
+                "strided": 13.265567779541016,
+                "contiguous": 13.27558422088623
+              },
+              "block_ms": {
+                "fused": 11.1561279296875,
+                "strided": 21.414400100708008,
+                "contiguous": 18.623104095458984
+              },
+              "wall_ms": {
+                "fused": 11.188268,
+                "strided": 21.443166,
+                "contiguous": 18.651217
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "strided": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "contiguous",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 3.810976028442383,
+                "contiguous": 5.345600128173828,
+                "strided": 8.157695770263672
+              },
+              "backward_ms": {
+                "fused": 7.326655864715576,
+                "contiguous": 13.262944221496582,
+                "strided": 13.274080276489258
+              },
+              "block_ms": {
+                "fused": 11.137632369995117,
+                "contiguous": 18.608543395996094,
+                "strided": 21.43177604675293
+              },
+              "wall_ms": {
+                "fused": 11.166797,
+                "contiguous": 18.636753,
+                "strided": 21.461647
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "contiguous": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "contiguous",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.15129566192627,
+                "contiguous": 5.3467841148376465,
+                "fused": 3.8236160278320312
+              },
+              "backward_ms": {
+                "strided": 13.271072387695312,
+                "contiguous": 13.261759757995605,
+                "fused": 7.322847843170166
+              },
+              "block_ms": {
+                "strided": 21.422367095947266,
+                "contiguous": 18.608543395996094,
+                "fused": 11.146464347839355
+              },
+              "wall_ms": {
+                "strided": 21.451603,
+                "contiguous": 18.637217,
+                "fused": 11.177999
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "contiguous": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "fused",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.174464225769043,
+                "fused": 3.8220479488372803,
+                "contiguous": 5.351647853851318
+              },
+              "backward_ms": {
+                "strided": 13.277695655822754,
+                "fused": 7.317599773406982,
+                "contiguous": 13.270400047302246
+              },
+              "block_ms": {
+                "strided": 21.452159881591797,
+                "fused": 11.1396484375,
+                "contiguous": 18.622047424316406
+              },
+              "wall_ms": {
+                "strided": 21.507808,
+                "fused": 11.171566,
+                "contiguous": 18.651928
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "fused": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "strided",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.344992160797119,
+                "strided": 8.135904312133789,
+                "fused": 3.815392017364502
+              },
+              "backward_ms": {
+                "contiguous": 13.273311614990234,
+                "strided": 13.261183738708496,
+                "fused": 7.330687999725342
+              },
+              "block_ms": {
+                "contiguous": 18.618303298950195,
+                "strided": 21.39708709716797,
+                "fused": 11.146080017089844
+              },
+              "wall_ms": {
+                "contiguous": 18.649372,
+                "strided": 21.426973,
+                "fused": 11.174813
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "strided": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "fused",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.341472148895264,
+                "fused": 3.8193600177764893,
+                "strided": 8.15839958190918
+              },
+              "backward_ms": {
+                "contiguous": 13.273183822631836,
+                "fused": 7.319647789001465,
+                "strided": 13.270527839660645
+              },
+              "block_ms": {
+                "contiguous": 18.614656448364258,
+                "fused": 11.139007568359375,
+                "strided": 21.42892837524414
+              },
+              "wall_ms": {
+                "contiguous": 18.643984,
+                "fused": 11.169611,
+                "strided": 21.457911
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "fused": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "strided",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 3.814271926879883,
+                "strided": 8.14352035522461,
+                "contiguous": 5.359488010406494
+              },
+              "backward_ms": {
+                "fused": 7.327712059020996,
+                "strided": 13.263936042785645,
+                "contiguous": 13.279423713684082
+              },
+              "block_ms": {
+                "fused": 11.141983985900879,
+                "strided": 21.407455444335938,
+                "contiguous": 18.638912200927734
+              },
+              "wall_ms": {
+                "fused": 11.170963,
+                "strided": 21.436671,
+                "contiguous": 18.667666
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "strided": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "contiguous",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 3.811487913131714,
+                "contiguous": 5.364480018615723,
+                "strided": 8.155872344970703
+              },
+              "backward_ms": {
+                "fused": 7.323359966278076,
+                "contiguous": 13.266719818115234,
+                "strided": 13.282431602478027
+              },
+              "block_ms": {
+                "fused": 11.134847640991211,
+                "contiguous": 18.631200790405273,
+                "strided": 21.438304901123047
+              },
+              "wall_ms": {
+                "fused": 11.164387,
+                "contiguous": 18.660605,
+                "strided": 21.474278
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "contiguous": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "strided": 8.154144287109375,
+              "contiguous": 5.349103927612305,
+              "fused": 3.817247986793518
+            },
+            "backward_ms": {
+              "strided": 13.270800113677979,
+              "contiguous": 13.271791934967041,
+              "fused": 7.323040008544922
+            },
+            "block_ms": {
+              "strided": 21.42380714416504,
+              "contiguous": 18.622447967529297,
+              "fused": 11.140736103057861
+            },
+            "wall_ms": {
+              "strided": 21.4534605,
+              "contiguous": 18.6515725,
+              "fused": 11.170562499999999
+            }
+          },
+          "median_paired_saved_ms": {
+            "strided": {
+              "forward_ms": 4.33735990524292,
+              "backward_ms": 5.949552297592163,
+              "block_ms": 10.285056591033936,
+              "wall_ms": 10.2836375
+            },
+            "contiguous": {
+              "forward_ms": 1.5332480669021606,
+              "backward_ms": 5.9491682052612305,
+              "block_ms": 7.4808478355407715,
+              "wall_ms": 7.478376500000001
+            }
+          },
+          "wins": {
+            "strided": {
+              "forward_ms": 12,
+              "backward_ms": 12,
+              "block_ms": 12,
+              "wall_ms": 12
+            },
+            "contiguous": {
+              "forward_ms": 12,
+              "backward_ms": 12,
+              "block_ms": 12,
+              "wall_ms": 12
+            }
+          },
+          "max_extra_peak_mib": {
+            "strided": 4972.5,
+            "contiguous": 4972.5,
+            "fused": 4972.5
+          }
+        },
+        "checkpoint": {
+          "pairs": [
+            {
+              "order": [
+                "strided",
+                "contiguous",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "strided": 8.469632148742676,
+                "contiguous": 5.620639801025391,
+                "fused": 4.067232131958008
+              },
+              "backward_ms": {
+                "strided": 21.248287200927734,
+                "contiguous": 18.45564842224121,
+                "fused": 10.973088264465332
+              },
+              "block_ms": {
+                "strided": 29.717920303344727,
+                "contiguous": 24.0762882232666,
+                "fused": 15.04032039642334
+              },
+              "wall_ms": {
+                "strided": 29.754889,
+                "contiguous": 24.106262,
+                "fused": 15.092152
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "contiguous": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "fused",
+                "contiguous"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "strided": 8.563360214233398,
+                "fused": 4.067967891693115,
+                "contiguous": 5.687424182891846
+              },
+              "backward_ms": {
+                "strided": 21.263168334960938,
+                "fused": 10.964384078979492,
+                "contiguous": 18.441280364990234
+              },
+              "block_ms": {
+                "strided": 29.826528549194336,
+                "fused": 15.032352447509766,
+                "contiguous": 24.128704071044922
+              },
+              "wall_ms": {
+                "strided": 29.870061,
+                "fused": 15.061641,
+                "contiguous": 24.162645
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "fused": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "strided",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "contiguous": 5.586239814758301,
+                "strided": 8.396063804626465,
+                "fused": 4.061535835266113
+              },
+              "backward_ms": {
+                "contiguous": 18.45631980895996,
+                "strided": 21.263328552246094,
+                "fused": 10.980031967163086
+              },
+              "block_ms": {
+                "contiguous": 24.042560577392578,
+                "strided": 29.659391403198242,
+                "fused": 15.0415678024292
+              },
+              "wall_ms": {
+                "contiguous": 24.071824,
+                "strided": 29.689647,
+                "fused": 15.072534
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "strided": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "fused",
+                "strided"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "contiguous": 5.592160224914551,
+                "fused": 4.077919960021973,
+                "strided": 8.433119773864746
+              },
+              "backward_ms": {
+                "contiguous": 18.463552474975586,
+                "fused": 10.974016189575195,
+                "strided": 21.259199142456055
+              },
+              "block_ms": {
+                "contiguous": 24.05571174621582,
+                "fused": 15.051936149597168,
+                "strided": 29.692319869995117
+              },
+              "wall_ms": {
+                "contiguous": 24.08516,
+                "fused": 15.083116,
+                "strided": 29.723016
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "fused": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "strided",
+                "contiguous"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 4.0562238693237305,
+                "strided": 8.405599594116211,
+                "contiguous": 5.588064193725586
+              },
+              "backward_ms": {
+                "fused": 10.974431991577148,
+                "strided": 21.26563262939453,
+                "contiguous": 18.442655563354492
+              },
+              "block_ms": {
+                "fused": 15.030655860900879,
+                "strided": 29.671232223510742,
+                "contiguous": 24.030719757080078
+              },
+              "wall_ms": {
+                "fused": 15.060184,
+                "strided": 29.701364,
+                "contiguous": 24.059169
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "strided": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "contiguous",
+                "strided"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 4.077568054199219,
+                "contiguous": 5.589888095855713,
+                "strided": 8.3985595703125
+              },
+              "backward_ms": {
+                "fused": 10.984992027282715,
+                "contiguous": 18.461376190185547,
+                "strided": 21.257951736450195
+              },
+              "block_ms": {
+                "fused": 15.062560081481934,
+                "contiguous": 24.0512638092041,
+                "strided": 29.656511306762695
+              },
+              "wall_ms": {
+                "fused": 15.097832,
+                "contiguous": 24.081653,
+                "strided": 29.687906
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "contiguous": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "contiguous",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.391039848327637,
+                "contiguous": 5.616032123565674,
+                "fused": 4.070784091949463
+              },
+              "backward_ms": {
+                "strided": 21.251264572143555,
+                "contiguous": 18.456960678100586,
+                "fused": 10.973024368286133
+              },
+              "block_ms": {
+                "strided": 29.642303466796875,
+                "contiguous": 24.0729923248291,
+                "fused": 15.043807983398438
+              },
+              "wall_ms": {
+                "strided": 29.67006,
+                "contiguous": 24.108952,
+                "fused": 15.072956
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "contiguous": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "fused",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.407327651977539,
+                "fused": 4.100287914276123,
+                "contiguous": 5.609407901763916
+              },
+              "backward_ms": {
+                "strided": 21.25654411315918,
+                "fused": 10.973440170288086,
+                "contiguous": 18.453311920166016
+              },
+              "block_ms": {
+                "strided": 29.66387176513672,
+                "fused": 15.07372760772705,
+                "contiguous": 24.062719345092773
+              },
+              "wall_ms": {
+                "strided": 29.693325,
+                "fused": 15.103649,
+                "contiguous": 24.105031
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "fused": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "strided",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.580607891082764,
+                "strided": 8.40345573425293,
+                "fused": 4.064288139343262
+              },
+              "backward_ms": {
+                "contiguous": 18.456928253173828,
+                "strided": 21.26425552368164,
+                "fused": 10.968223571777344
+              },
+              "block_ms": {
+                "contiguous": 24.03753662109375,
+                "strided": 29.66771125793457,
+                "fused": 15.032511711120605
+              },
+              "wall_ms": {
+                "contiguous": 24.066609,
+                "strided": 29.699911,
+                "fused": 15.064583
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "strided": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "fused",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.593376159667969,
+                "fused": 4.04252815246582,
+                "strided": 8.429183959960938
+              },
+              "backward_ms": {
+                "contiguous": 18.45142364501953,
+                "fused": 10.977472305297852,
+                "strided": 21.246431350708008
+              },
+              "block_ms": {
+                "contiguous": 24.0447998046875,
+                "fused": 15.020000457763672,
+                "strided": 29.675615310668945
+              },
+              "wall_ms": {
+                "contiguous": 24.073324,
+                "fused": 15.048686,
+                "strided": 29.705
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "fused": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "strided",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 4.046463966369629,
+                "strided": 8.408448219299316,
+                "contiguous": 5.593183994293213
+              },
+              "backward_ms": {
+                "fused": 10.967391967773438,
+                "strided": 21.257984161376953,
+                "contiguous": 18.464351654052734
+              },
+              "block_ms": {
+                "fused": 15.013855934143066,
+                "strided": 29.666431427001953,
+                "contiguous": 24.05753517150879
+              },
+              "wall_ms": {
+                "fused": 15.04342,
+                "strided": 29.695186,
+                "contiguous": 24.08639
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "strided": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "contiguous",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 4.061984062194824,
+                "contiguous": 5.611999988555908,
+                "strided": 8.387264251708984
+              },
+              "backward_ms": {
+                "fused": 10.976991653442383,
+                "contiguous": 18.45568084716797,
+                "strided": 21.261119842529297
+              },
+              "block_ms": {
+                "fused": 15.038975715637207,
+                "contiguous": 24.06768035888672,
+                "strided": 29.64838409423828
+              },
+              "wall_ms": {
+                "fused": 15.068114,
+                "contiguous": 24.098371,
+                "strided": 29.679173
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "contiguous": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "contiguous",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.40777587890625,
+                "contiguous": 5.631584167480469,
+                "fused": 4.064159870147705
+              },
+              "backward_ms": {
+                "strided": 21.248319625854492,
+                "contiguous": 18.45427131652832,
+                "fused": 10.969120025634766
+              },
+              "block_ms": {
+                "strided": 29.656095504760742,
+                "contiguous": 24.08585548400879,
+                "fused": 15.033280372619629
+              },
+              "wall_ms": {
+                "strided": 29.686467,
+                "contiguous": 24.11659,
+                "fused": 15.061124
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "contiguous": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "strided",
+                "fused",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "strided": 8.405632019042969,
+                "fused": 4.084928035736084,
+                "contiguous": 5.5978240966796875
+              },
+              "backward_ms": {
+                "strided": 21.27020835876465,
+                "fused": 10.972895622253418,
+                "contiguous": 18.454111099243164
+              },
+              "block_ms": {
+                "strided": 29.675840377807617,
+                "fused": 15.05782413482666,
+                "contiguous": 24.05193519592285
+              },
+              "wall_ms": {
+                "strided": 29.706998,
+                "fused": 15.089791,
+                "contiguous": 24.08093
+              },
+              "extra_peak_mib": {
+                "strided": 4972.5,
+                "fused": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "strided",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.590911865234375,
+                "strided": 8.391200065612793,
+                "fused": 4.067264080047607
+              },
+              "backward_ms": {
+                "contiguous": 18.452415466308594,
+                "strided": 21.251487731933594,
+                "fused": 10.971199989318848
+              },
+              "block_ms": {
+                "contiguous": 24.04332733154297,
+                "strided": 29.642688751220703,
+                "fused": 15.038463592529297
+              },
+              "wall_ms": {
+                "contiguous": 24.07303,
+                "strided": 29.672079,
+                "fused": 15.072248
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "strided": 4972.5,
+                "fused": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "contiguous",
+                "fused",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "contiguous": 5.576767921447754,
+                "fused": 4.061888217926025,
+                "strided": 8.3985595703125
+              },
+              "backward_ms": {
+                "contiguous": 18.471424102783203,
+                "fused": 10.968544006347656,
+                "strided": 21.265119552612305
+              },
+              "block_ms": {
+                "contiguous": 24.04819107055664,
+                "fused": 15.030431747436523,
+                "strided": 29.663679122924805
+              },
+              "wall_ms": {
+                "contiguous": 24.077487,
+                "fused": 15.05994,
+                "strided": 29.691784
+              },
+              "extra_peak_mib": {
+                "contiguous": 4972.5,
+                "fused": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "strided",
+                "contiguous"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 4.0788798332214355,
+                "strided": 8.449728012084961,
+                "contiguous": 5.594207763671875
+              },
+              "backward_ms": {
+                "fused": 10.98198413848877,
+                "strided": 21.253376007080078,
+                "contiguous": 18.450592041015625
+              },
+              "block_ms": {
+                "fused": 15.060864448547363,
+                "strided": 29.70310401916504,
+                "contiguous": 24.0447998046875
+              },
+              "wall_ms": {
+                "fused": 15.091406,
+                "strided": 29.733262,
+                "contiguous": 24.075688
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "strided": 4972.5,
+                "contiguous": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "contiguous",
+                "strided"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 4.067584037780762,
+                "contiguous": 5.59449577331543,
+                "strided": 8.419743537902832
+              },
+              "backward_ms": {
+                "fused": 10.978400230407715,
+                "contiguous": 18.47148895263672,
+                "strided": 21.258176803588867
+              },
+              "block_ms": {
+                "fused": 15.045984268188477,
+                "contiguous": 24.06598472595215,
+                "strided": 29.677919387817383
+              },
+              "wall_ms": {
+                "fused": 15.075137,
+                "contiguous": 24.097668,
+                "strided": 29.718826
+              },
+              "extra_peak_mib": {
+                "fused": 4972.5,
+                "contiguous": 4972.5,
+                "strided": 4972.5
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "strided": 8.406479835510254,
+              "contiguous": 5.594351768493652,
+              "fused": 4.065776109695435
+            },
+            "backward_ms": {
+              "strided": 21.257264137268066,
+              "contiguous": 18.454976081848145,
+              "fused": 10.972959995269775
+            },
+            "block_ms": {
+              "strided": 29.665151596069336,
+              "contiguous": 24.05473518371582,
+              "fused": 15.038719654083252
+            },
+            "wall_ms": {
+              "strided": 29.6942555,
+              "contiguous": 24.083660000000002,
+              "fused": 15.070181
+            }
+          },
+          "median_paired_saved_ms": {
+            "strided": {
+              "forward_ms": 4.337919473648071,
+              "backward_ms": 10.28169584274292,
+              "block_ms": 14.62737512588501,
+              "wall_ms": 14.628593500000001
+            },
+            "contiguous": {
+              "forward_ms": 1.5252797603607178,
+              "backward_ms": 7.4825758934021,
+              "block_ms": 9.018879890441895,
+              "wall_ms": 9.020039
+            }
+          },
+          "wins": {
+            "strided": {
+              "forward_ms": 12,
+              "backward_ms": 12,
+              "block_ms": 12,
+              "wall_ms": 12
+            },
+            "contiguous": {
+              "forward_ms": 12,
+              "backward_ms": 12,
+              "block_ms": 12,
+              "wall_ms": 12
+            }
+          },
+          "max_extra_peak_mib": {
+            "strided": 4972.5,
+            "contiguous": 4972.5,
+            "fused": 4972.5
+          }
+        }
+      },
+      "checkpoint_floor_ms": {
+        "strided": 6.0,
+        "contiguous": 1.0
+      },
+      "speed_credit": true
+    }
+  ]
+}

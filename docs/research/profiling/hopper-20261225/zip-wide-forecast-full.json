@@ -1,0 +1,219 @@
+{
+  "cpu_window": [
+    221,
+    400
+  ],
+  "training_window": [
+    221,
+    400
+  ],
+  "extrapolated": false,
+  "service_reduction": {
+    "elapsed": [
+      0.22473852143855977,
+      0.24065594765173115,
+      0.18545710791742454,
+      0.21810899209268597,
+      0.20188425870717885,
+      0.23160825495407278,
+      0.21896936600179562,
+      0.2308096444712504
+    ],
+    "elapsed_pooled": 0.21827728182688932,
+    "cpu": [
+      0.22455701523365845,
+      0.24067492729531637,
+      0.18507467925111787,
+      0.2180511339399166,
+      0.2015444872816008,
+      0.23133443717591717,
+      0.2184504830885149,
+      0.23069756814910358
+    ],
+    "cpu_pooled": 0.2180531826979336
+  },
+  "worker_service_ms": [
+    {
+      "rank": 0,
+      "recorded": 4128.061811111112,
+      "msa": 2015.5270666666665,
+      "projected": 3675.095238229047
+    },
+    {
+      "rank": 1,
+      "recorded": 3855.8564055555557,
+      "msa": 1834.1518944444445,
+      "projected": 3414.4568432608103
+    },
+    {
+      "rank": 2,
+      "recorded": 4261.542305555556,
+      "msa": 2075.4837222222222,
+      "projected": 3876.6290969025313
+    },
+    {
+      "rank": 3,
+      "recorded": 4277.840388888889,
+      "msa": 2110.5418555555557,
+      "projected": 3817.512232004239
+    },
+    {
+      "rank": 4,
+      "recorded": 4004.8041055555555,
+      "msa": 1979.798738888889,
+      "projected": 3605.1139047655647
+    },
+    {
+      "rank": 5,
+      "recorded": 3625.384255555555,
+      "msa": 1650.320222222222,
+      "projected": 3243.156468771248
+    },
+    {
+      "rank": 6,
+      "recorded": 3632.650411111111,
+      "msa": 1629.2789111111113,
+      "projected": 3275.8882409050157
+    },
+    {
+      "rank": 7,
+      "recorded": 4051.8718888888893,
+      "msa": 1934.1711944444444,
+      "projected": 3605.4465231526333
+    }
+  ],
+  "depth_only": {
+    "model_ms": 225.3269499999995,
+    "measured_ms": [
+      152.31563467273634,
+      203.3394152945327,
+      146.78089289874308
+    ]
+  },
+  "depths": {
+    "8": {
+      "clean_median_s": 4.619721621404299,
+      "clean_range_s": [
+        4.616146704150984,
+        4.623999048016655
+      ],
+      "scenarios_ms": {
+        "elapsed": 300.44188923307166,
+        "elapsed_pooled": 316.0466858464979,
+        "cpu": 300.2289554597784,
+        "cpu_pooled": 315.81607878919976
+      },
+      "saved_ms": 300.44188923307166,
+      "projected_s": 4.3192797321712275,
+      "throughput_pct": 6.955833098636672,
+      "sensitivity_ms": [
+        195.57302913141694,
+        316.0466858464979
+      ],
+      "sensitivity_s": [
+        4.300100018304486,
+        4.428426018885238
+      ],
+      "sensitivity_pct": [
+        4.41631018103015,
+        7.349751970911457
+      ],
+      "gpu_sensitivity": [
+        {
+          "before_reduction_ms": 100,
+          "gpu_alone_ms": 31.666666666666668,
+          "gpu_after_decoder_ms": 58.88888888888886,
+          "combined_ms": 359.3307781219605,
+          "combined_s": 4.260390843282338
+        },
+        {
+          "before_reduction_ms": 300,
+          "gpu_alone_ms": 80.48856111110977,
+          "gpu_after_decoder_ms": 153.7167310706928,
+          "combined_ms": 454.15862030376445,
+          "combined_s": 4.1655630011005345
+        },
+        {
+          "before_reduction_ms": 500,
+          "gpu_alone_ms": 116.17967777777618,
+          "gpu_after_decoder_ms": 226.26783352383842,
+          "combined_ms": 526.7097227569101,
+          "combined_s": 4.093011898647389
+        },
+        {
+          "before_reduction_ms": 800,
+          "gpu_alone_ms": 159.60827222222062,
+          "gpu_after_decoder_ms": 295.27232710575464,
+          "combined_ms": 595.7142163388263,
+          "combined_s": 4.024007405065473
+        }
+      ]
+    },
+    "12": {
+      "clean_median_s": 4.463831069478248,
+      "clean_range_s": [
+        4.420659632722122,
+        4.472940728505556
+      ],
+      "scenarios_ms": {
+        "elapsed": 148.60614541746133,
+        "elapsed_pooled": 166.02100722735372,
+        "cpu": 148.40322320278239,
+        "cpu_pooled": 165.90209696888792
+      },
+      "saved_ms": 148.60614541746133,
+      "projected_s": 4.315224924060787,
+      "throughput_pct": 3.443763605203167,
+      "sensitivity_ms": [
+        96.67178120839922,
+        166.02100722735372
+      ],
+      "sensitivity_s": [
+        4.254638625494769,
+        4.376268947297157
+      ],
+      "sensitivity_pct": [
+        2.209000003715609,
+        3.902117708247132
+      ],
+      "gpu_sensitivity": [
+        {
+          "before_reduction_ms": 100,
+          "gpu_alone_ms": 9.938799999998992,
+          "gpu_after_decoder_ms": 76.11111111111109,
+          "combined_ms": 224.71725652857242,
+          "combined_s": 4.239113812949675
+        },
+        {
+          "before_reduction_ms": 300,
+          "gpu_alone_ms": 26.605466666665677,
+          "gpu_after_decoder_ms": 226.16248333800985,
+          "combined_ms": 374.7686287554712,
+          "combined_s": 4.089062440722777
+        },
+        {
+          "before_reduction_ms": 500,
+          "gpu_alone_ms": 43.272133333332306,
+          "gpu_after_decoder_ms": 305.6545040211427,
+          "combined_ms": 454.26064943860405,
+          "combined_s": 4.009570420039644
+        },
+        {
+          "before_reduction_ms": 800,
+          "gpu_alone_ms": 58.36739444444345,
+          "gpu_after_decoder_ms": 348.76353927184886,
+          "combined_ms": 497.3696846893102,
+          "combined_s": 3.966461384788938
+        }
+      ]
+    }
+  },
+  "assumptions": [
+    "Scale MSA time by rank wall ratios. Hold GPU work and handoff fixed.",
+    "GPU scenarios remove equal time before the first gradient reduction.",
+    "Worker times span feature work through collation, excluding handoff.",
+    "Ranges assume the measured fractions persist through update 400.",
+    "Stress rank or pooled wall/CPU results with measured/model depth ratios.",
+    "Use three clean runs per depth. No confidence or cold-start estimate."
+  ]
+}

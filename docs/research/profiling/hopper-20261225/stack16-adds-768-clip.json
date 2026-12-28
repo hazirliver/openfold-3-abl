@@ -1,0 +1,53 @@
+{
+  "left": 9955,
+  "right": 9954,
+  "threshold": 10.0,
+  "matched_samples": 3200,
+  "timing_sha256": "9283c8c2a740030ec124c38bd9f921f35329a1d22fc3097c84b121c613a2e0aa",
+  "groups": {
+    "neither": {
+      "count": 3187,
+      "original": 2879.5705772936344,
+      "fused": 2906.5768377929926,
+      "norm": 434.83867828547955,
+      "capped": 434.83867828547955,
+      "loss": 14.1532501578331,
+      "maximum": 7.597200989723206
+    },
+    "original_only": {
+      "count": 6,
+      "original": 243.05760955810547,
+      "fused": 20.124310612678528,
+      "norm": 222.93329894542694,
+      "capped": 39.87568938732147,
+      "loss": 0.2624068260192871,
+      "maximum": 75.41714096069336
+    },
+    "fused_only": {
+      "count": 6,
+      "original": 17.75612163543701,
+      "fused": 297.21400451660156,
+      "norm": 279.45788288116455,
+      "capped": 42.24387836456299,
+      "loss": 0.20509660243988037,
+      "maximum": 85.29691857099533
+    },
+    "both": {
+      "count": 1,
+      "original": 10.140596389770508,
+      "fused": 10.061095237731934,
+      "norm": 0.07950115203857422,
+      "capped": 0.0,
+      "loss": 0.004045248031616211,
+      "maximum": 0.07950115203857422
+    }
+  },
+  "both_clipped": 1,
+  "shared_unclipped": 3187,
+  "clip_disagreements": 12,
+  "mean_abs_rank_preclip_delta": 0.29290917539503425,
+  "mean_abs_rank_capped_delta": 0.16154945188667624,
+  "mean_abs_rank_loss_delta": 0.004570249635726213,
+  "mean_abs_mean_loss_delta": 0.0019891399703919886,
+  "max_abs_mean_loss_delta": 0.017473943531513214
+}

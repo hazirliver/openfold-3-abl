@@ -1,0 +1,77 @@
+{
+  "job_id": 9135,
+  "input_experiment": "pack-readinto",
+  "ranks": 8,
+  "updates": 200,
+  "audited_batches_per_arm": 1600,
+  "matched_batches": 1600,
+  "different_batches": 0,
+  "baseline": {
+    "depth": 8,
+    "tensors": 608956,
+    "max_rank_rss_kib": 1169324,
+    "max_worker_rss_kib": 7588056,
+    "min_sampled_node_shm_free_bytes": 1543083712512,
+    "elapsed_s_by_rank": [
+      898.4934160700068,
+      849.8194667277858,
+      910.5009928145446,
+      937.9345620446838,
+      897.2034882251173,
+      774.9398644180037,
+      778.3826979240403,
+      879.6572977239266
+    ],
+    "worker_cpu_s_by_rank": [
+      900.91,
+      851.49,
+      911.88,
+      938.21,
+      898.94,
+      776.54,
+      779.96,
+      880.98
+    ],
+    "median_next_s": 2.655494657345116,
+    "p95_next_s": 13.908691924368032,
+    "p99_next_s": 16.656508884606883,
+    "permutation_tensors": 504956,
+    "permutation_storages": 504956,
+    "multi_tensor_batches": 1600,
+    "multi_storage_batches": 1600
+  },
+  "candidate": {
+    "depth": 8,
+    "tensors": 608956,
+    "max_rank_rss_kib": 1167352,
+    "max_worker_rss_kib": 7587556,
+    "min_sampled_node_shm_free_bytes": 1543085486080,
+    "elapsed_s_by_rank": [
+      805.3686093878932,
+      772.7194153452292,
+      851.8815049617551,
+      868.0564134498127,
+      805.0772545798682,
+      710.8951587863266,
+      699.8229321162216,
+      792.446593245957
+    ],
+    "worker_cpu_s_by_rank": [
+      799.84,
+      766.59,
+      845.85,
+      861.23,
+      799.14,
+      705.13,
+      694.16,
+      786.23
+    ],
+    "median_next_s": 2.467104245442897,
+    "p95_next_s": 11.991881146957166,
+    "p99_next_s": 14.573593259491027,
+    "permutation_tensors": 504956,
+    "permutation_storages": 1600,
+    "multi_tensor_batches": 1600,
+    "multi_storage_batches": 0
+  }
+}

@@ -1,0 +1,4682 @@
+{
+  "depth": 12,
+  "crop": 384,
+  "world_size": 8,
+  "updates": 200,
+  "timed_updates": 180,
+  "cpu_job": 9330,
+  "candidate_traffic_per_run": {
+    "201_400": {
+      "fallback_input_bytes": 0,
+      "fallback_members": 0,
+      "fallback_output_bytes": 0,
+      "native_input_bytes": 18600234420,
+      "native_members": 15488,
+      "native_output_bytes": 641109687234
+    },
+    "221_244": {
+      "fallback_input_bytes": 0,
+      "fallback_members": 0,
+      "fallback_output_bytes": 0,
+      "native_input_bytes": 2103311994,
+      "native_members": 1784,
+      "native_output_bytes": 72495984047
+    },
+    "221_400": {
+      "fallback_input_bytes": 0,
+      "fallback_members": 0,
+      "fallback_output_bytes": 0,
+      "native_input_bytes": 17050409521,
+      "native_members": 14093,
+      "native_output_bytes": 590244456386
+    }
+  },
+  "control": {
+    "job": 9609,
+    "gc_boundaries": [
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            642982872
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14690299904,
+          "peak_allocated_bytes": 23247248384,
+          "peak_reserved_bytes": 24301797376
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            637648183
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14693625856,
+          "peak_allocated_bytes": 23444211712,
+          "peak_reserved_bytes": 24427626496
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            741703878
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14696919040,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            632770082
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14697938944,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            670180170
+          ],
+          "collected": [
+            20
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14699786240,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            639882251
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14701334528,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            707711265
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14702727168,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            707738355
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14702202880,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            621959132
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14703607808,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            697701242
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14703656960,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            653232980
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14705180672,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            680392597
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14705795072,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            679847608
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14705025024,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            728857665
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14705766400,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            678829129
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14707122176,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25853689856
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            625010459,
+            628418386
+          ],
+          "collected": [
+            15,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14707810304,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25853689856
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            642982603
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14722027520,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            641065298
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14727208960,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            629559852
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14726561792,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            744561901
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14727155712,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            654317881
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14728978432,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            831842030
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14730874880,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            836852206
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14731042816,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            820157613
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14732812288,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            650827159
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14732185600,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            829541539
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14734675968,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            650466363
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14736539648,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            832612611
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14736613376,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            821032659
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14736855040,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            813886182
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14738087936,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            656486478
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14739316736,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            634276965,
+            749857666
+          ],
+          "collected": [
+            5,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14740721664,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            637017400
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14680559616,
+          "peak_allocated_bytes": 21869871616,
+          "peak_reserved_bytes": 22829596672
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            685711766
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14683197440,
+          "peak_allocated_bytes": 21869871616,
+          "peak_reserved_bytes": 22831693824
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            641481561
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14687481856,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            643664872
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14687367168,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            675494159
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14689140736,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            663007152
+          ],
+          "collected": [
+            20
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14691119104,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            652690009
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14692737024,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            635072797
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14692696064,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            624647638
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14694498304,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            662554183
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14695518208,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            671919018
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14695456768,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            673266691
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14695694336,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            671672205
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14696894464,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            668626521
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14699249664,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            632776391
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14699438080,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            644409395,
+            607006121
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14701756416,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            634994413
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14666272768,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            636725160
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14668259328,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            668991482
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14670082048,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            643490342
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14672367616,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            628715402
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14674546688,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            693895649
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14673293312,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            678365883
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14676094976,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            687368496
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14676320256,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            669273168
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14680039424,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            640077276
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14682021888,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            644810436
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14682980352,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            675269773
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14682910720,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            673492984
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14684143616,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26837254144
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            657584252
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14684459008,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26837254144
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            672109819
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14685126656,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26837254144
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            596231550,
+            599030778
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14687363072,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26837254144
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            613180286
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14655397888,
+          "peak_allocated_bytes": 22278234112,
+          "peak_reserved_bytes": 23290970112
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            630763180
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14658494464,
+          "peak_allocated_bytes": 22278234112,
+          "peak_reserved_bytes": 23290970112
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            613135999
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14662365184,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25451036672
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            667916885
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14663536640,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            770698645
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14665465856,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            666353517
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14667100160,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            694854773
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14666481664,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            691896017
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14668091392,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            633925143
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14667206656,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            668050880
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14668722176,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            674300536
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14671273984,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            630681985
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14692794368,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            673430560
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14693371904,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            683806460
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14693027840,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            683746772
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14692220928,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            744919225,
+            678673621
+          ],
+          "collected": [
+            10,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14692646912,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            730957110
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14690267136,
+          "peak_allocated_bytes": 21561541120,
+          "peak_reserved_bytes": 22621978624
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            629645474
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14693593088,
+          "peak_allocated_bytes": 21561541120,
+          "peak_reserved_bytes": 22624075776
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            612415887
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14696361984,
+          "peak_allocated_bytes": 22361828352,
+          "peak_reserved_bytes": 23379050496
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            740261333
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14697050112,
+          "peak_allocated_bytes": 22361828352,
+          "peak_reserved_bytes": 23379050496
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            656021086
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14696865792,
+          "peak_allocated_bytes": 22361828352,
+          "peak_reserved_bytes": 23379050496
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            666535802
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14697639936,
+          "peak_allocated_bytes": 22670589952,
+          "peak_reserved_bytes": 23588765696
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            662960016
+          ],
+          "collected": [
+            20
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14700204032,
+          "peak_allocated_bytes": 22670589952,
+          "peak_reserved_bytes": 23588765696
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            693406206
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14701449216,
+          "peak_allocated_bytes": 22670589952,
+          "peak_reserved_bytes": 23588765696
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            635646922
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14702981120,
+          "peak_allocated_bytes": 24543569408,
+          "peak_reserved_bytes": 25581060096
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            717820807
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14703063040,
+          "peak_allocated_bytes": 24543569408,
+          "peak_reserved_bytes": 25581060096
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            667426877
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14704009216,
+          "peak_allocated_bytes": 24543569408,
+          "peak_reserved_bytes": 25581060096
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            656502552
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14704930816,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            641508030
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14704246784,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            686272043
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14703722496,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            685290252
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14706368512,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            631868533,
+            612327117
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14707290112,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            737087207
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14676721664,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            638915142
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14679748608,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            620507848
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14681808896,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            740346091
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14684393472,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            653035434
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14684475392,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            782631670
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14687031296,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            808891874
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14687916032,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            810870413
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14689505280,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            614169098
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14689796096,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            785776287
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14691610624,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            784297519
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14693302272,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            749669264
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14693163008,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            729415692
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14693253120,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            744439762
+          ],
+          "collected": [
+            20
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14693666816,
+          "peak_allocated_bytes": 24665817088,
+          "peak_reserved_bytes": 25748832256
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            643812950
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14696521728,
+          "peak_allocated_bytes": 24665817088,
+          "peak_reserved_bytes": 25748832256
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            816228205,
+            730958927
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14696345600,
+          "peak_allocated_bytes": 24665817088,
+          "peak_reserved_bytes": 25748832256
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            617837116
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14687547392,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 232,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            652840310
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14687137792,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 244,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            604726146
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 14,
+          "gen2_after": 15,
+          "rss_bytes": 14691397632,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 256,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            644080709
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 15,
+          "gen2_after": 16,
+          "rss_bytes": 14694494208,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 268,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            625930142
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 16,
+          "gen2_after": 17,
+          "rss_bytes": 14696570880,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 280,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            664585521
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 17,
+          "gen2_after": 18,
+          "rss_bytes": 14698082304,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 292,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            686559191
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14698389504,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 304,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            632297388
+          ],
+          "collected": [
+            15
+          ],
+          "gen2_before": 19,
+          "gen2_after": 20,
+          "rss_bytes": 14698450944,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 316,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            648562388
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 20,
+          "gen2_after": 21,
+          "rss_bytes": 14699028480,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 328,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            737775523
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 21,
+          "gen2_after": 22,
+          "rss_bytes": 14699495424,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 340,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            668722570
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 22,
+          "gen2_after": 23,
+          "rss_bytes": 14698926080,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 352,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            660935888
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14699798528,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 364,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            640684408
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 24,
+          "gen2_after": 25,
+          "rss_bytes": 14702026752,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 376,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            680726039
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 25,
+          "gen2_after": 26,
+          "rss_bytes": 14701498368,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 388,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            675617166
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 26,
+          "gen2_after": 27,
+          "rss_bytes": 14701871104,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 400,
+          "before": 0,
+          "after": 0,
+          "transition_ns": 0,
+          "collect_ns": [
+            643318936,
+            605349668
+          ],
+          "collected": [
+            5,
+            0
+          ],
+          "gen2_before": 27,
+          "gen2_after": 29,
+          "rss_bytes": 14703616000,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        }
+      ]
+    ],
+    "gc_wall": {
+      "warmup_ms": 657.129875875,
+      "intermediate_ms": 682.4153255892858,
+      "terminal_ms": 1318.485694,
+      "timed_ms_per_rank_update": 60.40166806805556,
+      "peak_sampled_rss_bytes": 14740721664,
+      "peak_rank_rss_growth_bytes": 37974016
+    },
+    "gen2": {
+      "explicit": 128,
+      "total": 128,
+      "residual": 0
+    },
+    "worker_peak_kib": 7588464,
+    "archive_elapsed_s": 2103.570366474,
+    "archive_cpu_s": 2092.056960749,
+    "median_worker_elapsed_s": 266.379765423,
+    "max_worker_elapsed_s": 299.539259679,
+    "resources": {
+      "max_open_fds": 4788,
+      "min_fd_limit": 1048576,
+      "min_free_shm_gib": 1434.0911254882812,
+      "peak_trainer_gib": 13.81341552734375
+    },
+    "receiver": {
+      "warmup": {
+        "deliveries": 160,
+        "unpinned": 60822,
+        "ready": 152,
+        "wait_ms": 101.31421440625,
+        "median_wait_ms": 0.0519625,
+        "p95_wait_ms": 31.088221100000005,
+        "median_ready_minus_request_ms": -21452.117385,
+        "max_wait_ms": 3403.109021
+      },
+      "timed": {
+        "deliveries": 1440,
+        "unpinned": 548134,
+        "ready": 1438,
+        "wait_ms": 4.989969038888889,
+        "median_wait_ms": 0.0528905,
+        "p95_wait_ms": 0.0803114,
+        "median_ready_minus_request_ms": -36456.493063999995,
+        "max_wait_ms": 6552.593208
+      }
+    },
+    "loss": {
+      "mean": 1.2444547776132822,
+      "first20": 1.2343757059425116,
+      "last20": 1.2706365082412958,
+      "p95": 1.4616033416241407,
+      "maximum": 1.8984606713056564
+    },
+    "preclip": {
+      "count": 1600,
+      "mean": 1.1212635254207999,
+      "median": 0.8272454142570496,
+      "p95": 2.73474543094635,
+      "maximum": 21.71536636352539,
+      "threshold": 10,
+      "above_threshold": 3,
+      "mean_capped": 1.1106113993469626
+    },
+    "first_update_seconds": 21.13206573529169,
+    "warmup_seconds": 101.53527055121958,
+    "all_updates_seconds": 817.2335678660311,
+    "timed_seconds": 715.9349790513515,
+    "seconds_per_update": 3.9774165502852865,
+    "p50_max_rank_seconds": 3.949922255706042,
+    "p95_max_rank_seconds": 4.864395081996918,
+    "crops_per_second": 2.011355838358491,
+    "peak_allocated_bytes": 26093960704,
+    "peak_reserved_bytes": 27235713024,
+    "timed_valid_tokens": 494281,
+    "valid_tokens_per_second": 690.3992882914398,
+    "telemetry": {
+      "watts": 385.8714147865194,
+      "temp": 45.95347743667852,
+      "gpu": 81.57947272599459,
+      "memory": 41.07437827785248,
+      "used_gib": 26.41652362811979,
+      "sm_mhz": 1980.0,
+      "mem_mhz": 2619.0,
+      "limited": 0.0,
+      "cpu": 11.978011700804991,
+      "ram_gib": 154.9995660255234,
+      "read_mib_s": 0.32774682673571776,
+      "write_mib_s": 0.31781388746532724,
+      "peak_temp": 55,
+      "joules": 2200223.885785888,
+      "j_update": 12223.466032143822,
+      "gpu_spread": 2.4209286025188703,
+      "tokens_j": 0.2246503199938901
+    },
+    "power": {
+      "limit_w": 700.0,
+      "samples": 2852,
+      "full_activity": 1242,
+      "full_and_90pct": 0,
+      "intervals": 2844,
+      "intervals_90pct": 0,
+      "max_rank_update_w": 458.7775578330561
+    }
+  },
+  "scheduled": {
+    "job": 9610,
+    "gc_boundaries": [
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3742431,
+          "transition_ns": 2241,
+          "collect_ns": [
+            645351558
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14694993920,
+          "peak_allocated_bytes": 23247248384,
+          "peak_reserved_bytes": 24301797376
+        },
+        {
+          "step": 232,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            6074834
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14696599552,
+          "peak_allocated_bytes": 23444211712,
+          "peak_reserved_bytes": 24427626496
+        },
+        {
+          "step": 244,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            7070853
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14700892160,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 256,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            7971122
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14701756416,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 268,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            9423253
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14703955968,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 280,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            5527408
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14703730688,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 292,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            7421712
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14705070080,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 304,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            8544400
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14704791552,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 316,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            7091432
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14705967104,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 328,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            5085109
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14705385472,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 340,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            5821482
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14706577408,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 352,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            7632443
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14707208192,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 364,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            7326113
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14708002816,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 376,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            5521537
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14709313536,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25832718336
+        },
+        {
+          "step": 388,
+          "before": 3725590,
+          "after": 3725590,
+          "transition_ns": 0,
+          "collect_ns": [
+            5981478
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14710194176,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25853689856
+        },
+        {
+          "step": 400,
+          "before": 3723984,
+          "after": 0,
+          "transition_ns": 1840,
+          "collect_ns": [
+            645681110,
+            604779416
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14710509568,
+          "peak_allocated_bytes": 24771099136,
+          "peak_reserved_bytes": 25853689856
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3750083,
+          "transition_ns": 2360,
+          "collect_ns": [
+            639788606
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14719807488,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 232,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            5088063
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14724644864,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 244,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            6621461
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14724812800,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 256,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            8434759
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14726086656,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 268,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            6636980
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14725877760,
+          "peak_allocated_bytes": 23672682496,
+          "peak_reserved_bytes": 24677187584
+        },
+        {
+          "step": 280,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            5198317
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14728286208,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 292,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            4127724
+          ],
+          "collected": [
+            10
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14730235904,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 304,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            5512629
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14729625600,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 316,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            7264522
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14730899456,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 328,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            7572027
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14731440128,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 340,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            7734012
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14733885440,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 352,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            5833871
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14734757888,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 364,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            8546579
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14736183296,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 376,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            7375089
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14737764352,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 388,
+          "before": 3725345,
+          "after": 3725345,
+          "transition_ns": 0,
+          "collect_ns": [
+            7679279
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14737477632,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        },
+        {
+          "step": 400,
+          "before": 3723739,
+          "after": 0,
+          "transition_ns": 2141,
+          "collect_ns": [
+            876559572,
+            688350949
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14739243008,
+          "peak_allocated_bytes": 24208322560,
+          "peak_reserved_bytes": 25287458816
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3756278,
+          "transition_ns": 3255,
+          "collect_ns": [
+            635360974
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14684229632,
+          "peak_allocated_bytes": 21869871616,
+          "peak_reserved_bytes": 22831693824
+        },
+        {
+          "step": 232,
+          "before": 3731424,
+          "after": 3731424,
+          "transition_ns": 0,
+          "collect_ns": [
+            5956931
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14687313920,
+          "peak_allocated_bytes": 21869871616,
+          "peak_reserved_bytes": 22831693824
+        },
+        {
+          "step": 244,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            3678215
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14692179968,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 256,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            3898684
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14692577280,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 268,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            2681517
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14693445632,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 280,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            3371443
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14695043072,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 292,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5922196
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14697201664,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 304,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            6572941
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14698438656,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 316,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5302768
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14700105728,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 328,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            4330378
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14699712512,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 340,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5261775
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14699937792,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 352,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            7929725
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14700556288,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 364,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            7035785
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14702739456,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 376,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5839961
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14704222208,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 388,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            6942289
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14704574464,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        },
+        {
+          "step": 400,
+          "before": 3723976,
+          "after": 0,
+          "transition_ns": 2371,
+          "collect_ns": [
+            641346931,
+            598858274
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14704713728,
+          "peak_allocated_bytes": 25360066560,
+          "peak_reserved_bytes": 26438795264
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3741493,
+          "transition_ns": 3331,
+          "collect_ns": [
+            632864235
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14654488576,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 232,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            4295831
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14656704512,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 244,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            5744157
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14658125824,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 256,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            5549999
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14660509696,
+          "peak_allocated_bytes": 23968659968,
+          "peak_reserved_bytes": 25012731904
+        },
+        {
+          "step": 268,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            6618128
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14664048640,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 280,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            6262448
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14665543680,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 292,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            4987613
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14666092544,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 304,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            6411451
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14667030528,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 316,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7534516
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14687330304,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 328,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            5965538
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14687698944,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 340,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7549075
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14686793728,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 25998393344
+        },
+        {
+          "step": 352,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7661922
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14688452608,
+          "peak_allocated_bytes": 24820578816,
+          "peak_reserved_bytes": 26000490496
+        },
+        {
+          "step": 364,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            5058087
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14689636352,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26839351296
+        },
+        {
+          "step": 376,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            4013579
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14690041856,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26839351296
+        },
+        {
+          "step": 388,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            3478454
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14691835904,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26839351296
+        },
+        {
+          "step": 400,
+          "before": 3723979,
+          "after": 0,
+          "transition_ns": 1819,
+          "collect_ns": [
+            850293690,
+            712760439
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14691942400,
+          "peak_allocated_bytes": 25746662400,
+          "peak_reserved_bytes": 26839351296
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3746042,
+          "transition_ns": 3058,
+          "collect_ns": [
+            620592984
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14658846720,
+          "peak_allocated_bytes": 22278234112,
+          "peak_reserved_bytes": 23290970112
+        },
+        {
+          "step": 232,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6616990
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14664519680,
+          "peak_allocated_bytes": 22278234112,
+          "peak_reserved_bytes": 23290970112
+        },
+        {
+          "step": 244,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            7541661
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14668029952,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 256,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6402458
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14669385728,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 268,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6611957
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14670663680,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 280,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6460213
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14671454208,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 292,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            5909642
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14672162816,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 304,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6149034
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14673432576,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 316,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6644686
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14672592896,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 328,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            7437453
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14674493440,
+          "peak_allocated_bytes": 24430526976,
+          "peak_reserved_bytes": 25453133824
+        },
+        {
+          "step": 340,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6756163
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14675963904,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 352,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6611581
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14696312832,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 364,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            7915589
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14698246144,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 376,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            6813871
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14699384832,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 388,
+          "before": 3725513,
+          "after": 3725513,
+          "transition_ns": 0,
+          "collect_ns": [
+            7254690
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14699139072,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        },
+        {
+          "step": 400,
+          "before": 3723907,
+          "after": 0,
+          "transition_ns": 2617,
+          "collect_ns": [
+            742835330,
+            598820850
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14699118592,
+          "peak_allocated_bytes": 25120883712,
+          "peak_reserved_bytes": 26208108544
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3754886,
+          "transition_ns": 1837,
+          "collect_ns": [
+            746065693
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14683152384,
+          "peak_allocated_bytes": 21561541120,
+          "peak_reserved_bytes": 22619881472
+        },
+        {
+          "step": 232,
+          "before": 3729541,
+          "after": 3729541,
+          "transition_ns": 0,
+          "collect_ns": [
+            5902816
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14685696000,
+          "peak_allocated_bytes": 21561541120,
+          "peak_reserved_bytes": 22624075776
+        },
+        {
+          "step": 244,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7743205
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14689124352,
+          "peak_allocated_bytes": 22361828352,
+          "peak_reserved_bytes": 23379050496
+        },
+        {
+          "step": 256,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            8238764
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14690598912,
+          "peak_allocated_bytes": 22361828352,
+          "peak_reserved_bytes": 23379050496
+        },
+        {
+          "step": 268,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            8130374
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14691672064,
+          "peak_allocated_bytes": 22361828352,
+          "peak_reserved_bytes": 23379050496
+        },
+        {
+          "step": 280,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7261072
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14691905536,
+          "peak_allocated_bytes": 22670589952,
+          "peak_reserved_bytes": 23588765696
+        },
+        {
+          "step": 292,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7179582
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14692429824,
+          "peak_allocated_bytes": 22670589952,
+          "peak_reserved_bytes": 23588765696
+        },
+        {
+          "step": 304,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7024364
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14692438016,
+          "peak_allocated_bytes": 22670589952,
+          "peak_reserved_bytes": 23588765696
+        },
+        {
+          "step": 316,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            6491513
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14694916096,
+          "peak_allocated_bytes": 24543569408,
+          "peak_reserved_bytes": 25581060096
+        },
+        {
+          "step": 328,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7366675
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14695374848,
+          "peak_allocated_bytes": 24543569408,
+          "peak_reserved_bytes": 25581060096
+        },
+        {
+          "step": 340,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7643381
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14697926656,
+          "peak_allocated_bytes": 24543569408,
+          "peak_reserved_bytes": 25581060096
+        },
+        {
+          "step": 352,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            6920910
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14698287104,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 364,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7773066
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14697963520,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 376,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            7905256
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14698823680,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 388,
+          "before": 3725585,
+          "after": 3725585,
+          "transition_ns": 0,
+          "collect_ns": [
+            6709706
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14700630016,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        },
+        {
+          "step": 400,
+          "before": 3723979,
+          "after": 0,
+          "transition_ns": 2262,
+          "collect_ns": [
+            677423068,
+            599965600
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14700220416,
+          "peak_allocated_bytes": 25086440960,
+          "peak_reserved_bytes": 26168262656
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3753183,
+          "transition_ns": 2244,
+          "collect_ns": [
+            750888858
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14677659648,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 232,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            7359381
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14681722880,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 244,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            7408966
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14682042368,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 256,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            6873616
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14684377088,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 268,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            6775983
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14684397568,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 280,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            7179592
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14686904320,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 292,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            6467097
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14688964608,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 304,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            8115357
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14690582528,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 316,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            8453996
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14690803712,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23628611584
+        },
+        {
+          "step": 328,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            6771204
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14692126720,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 340,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            7515181
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14694637568,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 352,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            7504418
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14695211008,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 364,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            6668691
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14695157760,
+          "peak_allocated_bytes": 22656249856,
+          "peak_reserved_bytes": 23630708736
+        },
+        {
+          "step": 376,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            6856291
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14694744064,
+          "peak_allocated_bytes": 24665817088,
+          "peak_reserved_bytes": 25748832256
+        },
+        {
+          "step": 388,
+          "before": 3725514,
+          "after": 3725514,
+          "transition_ns": 0,
+          "collect_ns": [
+            6830013
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14697496576,
+          "peak_allocated_bytes": 24665817088,
+          "peak_reserved_bytes": 25748832256
+        },
+        {
+          "step": 400,
+          "before": 3723908,
+          "after": 0,
+          "transition_ns": 3190,
+          "collect_ns": [
+            800518520,
+            723934629
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14698692608,
+          "peak_allocated_bytes": 24665817088,
+          "peak_reserved_bytes": 25748832256
+        }
+      ],
+      [
+        {
+          "step": 220,
+          "before": 0,
+          "after": 3744342,
+          "transition_ns": 2778,
+          "collect_ns": [
+            789321256
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 12,
+          "gen2_after": 13,
+          "rss_bytes": 14694088704,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 232,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5797401
+          ],
+          "collected": [
+            5
+          ],
+          "gen2_before": 13,
+          "gen2_after": 14,
+          "rss_bytes": 14695985152,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 244,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            7238812
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 18,
+          "gen2_after": 19,
+          "rss_bytes": 14698254336,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 256,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            6654009
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 23,
+          "gen2_after": 24,
+          "rss_bytes": 14701395968,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 268,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            4719460
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 28,
+          "gen2_after": 29,
+          "rss_bytes": 14702936064,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 280,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            4941928
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 33,
+          "gen2_after": 34,
+          "rss_bytes": 14705008640,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 292,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5466941
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 38,
+          "gen2_after": 39,
+          "rss_bytes": 14706544640,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 304,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5737717
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 43,
+          "gen2_after": 44,
+          "rss_bytes": 14705610752,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 316,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            6774066
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 48,
+          "gen2_after": 49,
+          "rss_bytes": 14707650560,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 328,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            5764976
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 53,
+          "gen2_after": 54,
+          "rss_bytes": 14706745344,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 340,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            6226214
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 58,
+          "gen2_after": 59,
+          "rss_bytes": 14706753536,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 352,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            8292302
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 63,
+          "gen2_after": 64,
+          "rss_bytes": 14707761152,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 364,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            7928282
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 68,
+          "gen2_after": 69,
+          "rss_bytes": 14706872320,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 376,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            7196226
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 73,
+          "gen2_after": 74,
+          "rss_bytes": 14708961280,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 388,
+          "before": 3725582,
+          "after": 3725582,
+          "transition_ns": 0,
+          "collect_ns": [
+            6996923
+          ],
+          "collected": [
+            0
+          ],
+          "gen2_before": 78,
+          "gen2_after": 79,
+          "rss_bytes": 14708211712,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        },
+        {
+          "step": 400,
+          "before": 3723976,
+          "after": 0,
+          "transition_ns": 2054,
+          "collect_ns": [
+            742947599,
+            597973839
+          ],
+          "collected": [
+            0,
+            0
+          ],
+          "gen2_before": 83,
+          "gen2_after": 85,
+          "rss_bytes": 14710235136,
+          "peak_allocated_bytes": 26093960704,
+          "peak_reserved_bytes": 27235713024
+        }
+      ]
+    ],
+    "gc_wall": {
+      "warmup_ms": 682.5319085,
+      "intermediate_ms": 6.552728651785714,
+      "terminal_ms": 1387.88351375,
+      "timed_ms_per_rank_update": 8.220120638194444,
+      "peak_sampled_rss_bytes": 14739243008,
+      "peak_rank_rss_growth_bytes": 40538112
+    },
+    "gen2": {
+      "explicit": 128,
+      "total": 576,
+      "residual": 0
+    },
+    "worker_peak_kib": 7594280,
+    "archive_elapsed_s": 2112.440162648,
+    "archive_cpu_s": 2100.940125739,
+    "median_worker_elapsed_s": 271.953691101,
+    "max_worker_elapsed_s": 294.441892476,
+    "resources": {
+      "max_open_fds": 4788,
+      "min_fd_limit": 1048576,
+      "min_free_shm_gib": 1434.0911254882812,
+      "peak_trainer_gib": 13.810436248779297
+    },
+    "receiver": {
+      "warmup": {
+        "deliveries": 160,
+        "unpinned": 60822,
+        "ready": 152,
+        "wait_ms": 126.41103931875,
+        "median_wait_ms": 0.0530225,
+        "p95_wait_ms": 69.5423136,
+        "median_ready_minus_request_ms": -21567.9793885,
+        "max_wait_ms": 4251.127061
+      },
+      "timed": {
+        "deliveries": 1440,
+        "unpinned": 548134,
+        "ready": 1439,
+        "wait_ms": 2.8299566062499997,
+        "median_wait_ms": 0.052610000000000004,
+        "p95_wait_ms": 0.0835118,
+        "median_ready_minus_request_ms": -34710.4139945,
+        "max_wait_ms": 3986.368529
+      }
+    },
+    "loss": {
+      "mean": 1.2438883997499943,
+      "first20": 1.233194689825177,
+      "last20": 1.2719316456466914,
+      "p95": 1.4770540773868561,
+      "maximum": 1.888823390007019
+    },
+    "preclip": {
+      "count": 1600,
+      "mean": 1.1047890335414559,
+      "median": 0.8289423286914825,
+      "p95": 2.6815086007118225,
+      "maximum": 23.413454055786133,
+      "threshold": 10,
+      "above_threshold": 2,
+      "mean_capped": 1.0941106653306634
+    },
+    "first_update_seconds": 21.789171811193228,
+    "warmup_seconds": 101.39057480590418,
+    "all_updates_seconds": 810.7630455610342,
+    "timed_seconds": 709.5034703840502,
+    "seconds_per_update": 3.9416859465780565,
+    "p50_max_rank_seconds": 3.905936578521505,
+    "p95_max_rank_seconds": 4.679301287047565,
+    "crops_per_second": 2.02958838132326,
+    "peak_allocated_bytes": 26093960704,
+    "peak_reserved_bytes": 27235713024,
+    "timed_valid_tokens": 494281,
+    "valid_tokens_per_second": 696.657621325585,
+    "telemetry": {
+      "watts": 394.14254111305235,
+      "temp": 46.13879083883081,
+      "gpu": 83.56775807755382,
+      "memory": 43.03110005257038,
+      "used_gib": 26.41904591440509,
+      "sm_mhz": 1980.0,
+      "mem_mhz": 2619.0,
+      "limited": 0.0,
+      "cpu": 12.069371691758779,
+      "ram_gib": 154.07917812656046,
+      "read_mib_s": 0.004010377613383206,
+      "write_mib_s": 0.14621505985115338,
+      "peak_temp": 55,
+      "joules": 2192101.2869465393,
+      "j_update": 12178.340483036329,
+      "gpu_spread": 3.673691089929406,
+      "tokens_j": 0.2254827379297344
+    },
+    "power": {
+      "limit_w": 700.0,
+      "samples": 2824,
+      "full_activity": 1262,
+      "full_and_90pct": 0,
+      "intervals": 2816,
+      "intervals_90pct": 0,
+      "max_rank_update_w": 454.39313704190437
+    }
+  },
+  "gc_freeze_384": true,
+  "comparison": {
+    "matched_samples": 1600,
+    "lr_updates": 200,
+    "throughput_pct": 0.906480226773243,
+    "speedup": 1.0090648022677324,
+    "seconds_saved_per_update": 0.035730603707230024,
+    "p95_saved_s": 0.18509379494935274,
+    "all_updates_saved_s": 6.470522304996848,
+    "mean_abs_mean_loss_delta": 0.0039231466501951215,
+    "max_abs_mean_loss_delta": 0.08312906324863434,
+    "worst_step": 281,
+    "worst_mean_loss_delta": 0.08312906324863434,
+    "worst_step_largest_rank_delta": 0.6692054271697998,
+    "mean_capped_norm_delta": -0.016500734016299257
+  }
+}

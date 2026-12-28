@@ -1,0 +1,233 @@
+{
+  "reference_worst_steps": [
+    351,
+    252,
+    253,
+    222,
+    354,
+    243,
+    226,
+    391,
+    251
+  ],
+  "candidate_worst_steps": [
+    351,
+    252,
+    253,
+    354,
+    226,
+    222,
+    391,
+    251,
+    243
+  ],
+  "worst_overlap": 9,
+  "overall": {
+    "reference": {
+      "mean_max_rank_s": 5.230318265408277,
+      "mean_min_gpu_pct": 50.35089532758531,
+      "mean_median_gpu_pct": 76.81503315038455,
+      "mean_max_gpu_pct": 92.39459511514019,
+      "mean_gpu_spread_pp": 42.04369978755488,
+      "mean_node_cpu_pct": 11.442067041999199,
+      "updates": 180,
+      "samples": 7440,
+      "full_gpu": 3329,
+      "full_under_200w": 687,
+      "fraction_under_200w_given_full": 0.2063682787623911
+    },
+    "candidate": {
+      "mean_max_rank_s": 5.141265434520837,
+      "mean_min_gpu_pct": 51.54701157950732,
+      "mean_median_gpu_pct": 77.44831478424234,
+      "mean_max_gpu_pct": 93.24895058726264,
+      "mean_gpu_spread_pp": 41.70193900775531,
+      "mean_node_cpu_pct": 5.877307669733535,
+      "updates": 180,
+      "samples": 7312,
+      "full_gpu": 3273,
+      "full_under_200w": 581,
+      "fraction_under_200w_given_full": 0.17751298502902535
+    }
+  },
+  "reference_worst9": {
+    "reference": {
+      "mean_max_rank_s": 11.092842146340343,
+      "mean_min_gpu_pct": 25.95250920372199,
+      "mean_median_gpu_pct": 87.66584523372173,
+      "mean_max_gpu_pct": 96.5088317535946,
+      "mean_gpu_spread_pp": 70.55632254987262,
+      "mean_node_cpu_pct": 10.311590316664162,
+      "updates": 9,
+      "samples": 790,
+      "full_gpu": 552,
+      "full_under_200w": 430,
+      "fraction_under_200w_given_full": 0.7789855072463768,
+      "least_active_ranks": [
+        3,
+        8,
+        8,
+        9,
+        3,
+        8,
+        9,
+        10,
+        8
+      ]
+    },
+    "candidate": {
+      "mean_max_rank_s": 10.470250343076057,
+      "mean_min_gpu_pct": 27.138096244097433,
+      "mean_median_gpu_pct": 90.24454419551041,
+      "mean_max_gpu_pct": 96.89648741579703,
+      "mean_gpu_spread_pp": 69.75839117169959,
+      "mean_node_cpu_pct": 5.5102311647459405,
+      "updates": 9,
+      "samples": 761,
+      "full_gpu": 533,
+      "full_under_200w": 408,
+      "fraction_under_200w_given_full": 0.7654784240150094,
+      "least_active_ranks": [
+        3,
+        8,
+        8,
+        9,
+        3,
+        8,
+        9,
+        10,
+        8
+      ]
+    }
+  },
+  "reference_other171": {
+    "reference": {
+      "mean_max_rank_s": 4.921764376938169,
+      "mean_min_gpu_pct": 51.635020913051804,
+      "mean_median_gpu_pct": 76.24393777757732,
+      "mean_max_gpu_pct": 92.17805634469524,
+      "mean_gpu_spread_pp": 40.54303543164342,
+      "mean_node_cpu_pct": 11.501565817016832,
+      "updates": 171,
+      "samples": 6650,
+      "full_gpu": 2777,
+      "full_under_200w": 257,
+      "fraction_under_200w_given_full": 0.09254591285559957
+    },
+    "candidate": {
+      "mean_max_rank_s": 4.860792544596878,
+      "mean_min_gpu_pct": 52.83169133400257,
+      "mean_median_gpu_pct": 76.77482902575454,
+      "mean_max_gpu_pct": 93.05697496470819,
+      "mean_gpu_spread_pp": 40.225283630705604,
+      "mean_node_cpu_pct": 5.8966274857855145,
+      "updates": 171,
+      "samples": 6551,
+      "full_gpu": 2740,
+      "full_under_200w": 173,
+      "fraction_under_200w_given_full": 0.06313868613138686
+    }
+  },
+  "candidate_worst9": {
+    "reference": {
+      "mean_max_rank_s": 11.092842146340343,
+      "mean_min_gpu_pct": 25.95250920372199,
+      "mean_median_gpu_pct": 87.66584523372173,
+      "mean_max_gpu_pct": 96.5088317535946,
+      "mean_gpu_spread_pp": 70.55632254987262,
+      "mean_node_cpu_pct": 10.311590316664162,
+      "updates": 9,
+      "samples": 790,
+      "full_gpu": 552,
+      "full_under_200w": 430,
+      "fraction_under_200w_given_full": 0.7789855072463768,
+      "least_active_ranks": [
+        3,
+        8,
+        8,
+        3,
+        9,
+        9,
+        10,
+        8,
+        8
+      ]
+    },
+    "candidate": {
+      "mean_max_rank_s": 10.470250343076057,
+      "mean_min_gpu_pct": 27.138096244097433,
+      "mean_median_gpu_pct": 90.24454419551041,
+      "mean_max_gpu_pct": 96.89648741579703,
+      "mean_gpu_spread_pp": 69.75839117169959,
+      "mean_node_cpu_pct": 5.5102311647459405,
+      "updates": 9,
+      "samples": 761,
+      "full_gpu": 533,
+      "full_under_200w": 408,
+      "fraction_under_200w_given_full": 0.7654784240150094,
+      "least_active_ranks": [
+        3,
+        8,
+        8,
+        3,
+        9,
+        9,
+        10,
+        8,
+        8
+      ]
+    }
+  },
+  "candidate_other171": {
+    "reference": {
+      "mean_max_rank_s": 4.921764376938169,
+      "mean_min_gpu_pct": 51.635020913051804,
+      "mean_median_gpu_pct": 76.24393777757732,
+      "mean_max_gpu_pct": 92.17805634469524,
+      "mean_gpu_spread_pp": 40.54303543164342,
+      "mean_node_cpu_pct": 11.501565817016832,
+      "updates": 171,
+      "samples": 6650,
+      "full_gpu": 2777,
+      "full_under_200w": 257,
+      "fraction_under_200w_given_full": 0.09254591285559957
+    },
+    "candidate": {
+      "mean_max_rank_s": 4.860792544596878,
+      "mean_min_gpu_pct": 52.83169133400257,
+      "mean_median_gpu_pct": 76.77482902575454,
+      "mean_max_gpu_pct": 93.05697496470819,
+      "mean_gpu_spread_pp": 40.225283630705604,
+      "mean_node_cpu_pct": 5.8966274857855145,
+      "updates": 171,
+      "samples": 6551,
+      "full_gpu": 2740,
+      "full_under_200w": 173,
+      "fraction_under_200w_given_full": 0.06313868613138686
+    }
+  },
+  "comparison": {
+    "same_rank_placement": 0,
+    "matched_samples": 3200,
+    "lr_updates": 200,
+    "max_abs_mean_loss_delta": 0.041803307831287384,
+    "mean_abs_mean_loss_delta": 0.002245372235774994,
+    "worst_step": 321,
+    "all_updates_ratio": 1.0169789898112709,
+    "cross_node_ratio": 1.0172385800083188
+  },
+  "reference": {
+    "nodes": 2,
+    "per_node": 8,
+    "seconds_per_update": 5.187746561916234,
+    "p50_max_rank_seconds": 4.871820802567527,
+    "p95_max_rank_seconds": 6.983046806883067
+  },
+  "candidate": {
+    "nodes": 4,
+    "per_node": 4,
+    "seconds_per_update": 5.099832688093496,
+    "p50_max_rank_seconds": 4.821155206067488,
+    "p95_max_rank_seconds": 6.5207320540212095
+  }
+}

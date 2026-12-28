@@ -1,0 +1,217 @@
+{
+  "ranks": 8,
+  "updates": 44,
+  "audited_batches_per_arm": 352,
+  "matched_batches": 352,
+  "different_batches": 0,
+  "baseline": {
+    "depth": 8,
+    "tensors": 133415,
+    "max_rank_rss_kib": 1168324,
+    "max_worker_rss_kib": 7372484,
+    "min_sampled_node_shm_free_bytes": 1543094775808,
+    "elapsed_s_by_rank": [
+      169.4256846131757,
+      177.2763450029306,
+      185.47454737918451,
+      187.7386407838203,
+      172.93249971792102,
+      135.82092022895813,
+      136.40190950594842,
+      183.2338082981296
+    ],
+    "worker_cpu_s_by_rank": [
+      169.17,
+      176.73,
+      184.73,
+      187.44,
+      172.56,
+      135.46,
+      136.08,
+      182.73
+    ],
+    "median_next_s": 2.5693793611135334,
+    "p95_next_s": 11.069469914538786,
+    "p99_next_s": 13.778758415407502
+  },
+  "candidate": {
+    "depth": 8,
+    "tensors": 133415,
+    "max_rank_rss_kib": 1169124,
+    "max_worker_rss_kib": 7387980,
+    "min_sampled_node_shm_free_bytes": 1543105282048,
+    "elapsed_s_by_rank": [
+      151.56149957189336,
+      160.92124349391088,
+      167.54870549822226,
+      166.73174759419635,
+      155.5929533080198,
+      123.13645049883053,
+      124.68316937284544,
+      166.0723684602417
+    ],
+    "worker_cpu_s_by_rank": [
+      151.76,
+      160.95,
+      167.48,
+      167.0,
+      155.74,
+      123.12,
+      124.78,
+      166.04
+    ],
+    "median_next_s": 2.329479606123641,
+    "p95_next_s": 9.418051225901582,
+    "p99_next_s": 12.250182865220122
+  },
+  "limits_mib": {
+    "output": 768,
+    "compressed": 64,
+    "disk": 512,
+    "inflated": 1280
+  },
+  "stream": {
+    "201_244": {
+      "baseline": {
+        "total": {
+          "cpu_ns": 568750933512,
+          "elapsed_ns": 571788810319,
+          "fallback_input_bytes": 0,
+          "fallback_members": 0,
+          "fallback_ns": 0,
+          "fallback_output_bytes": 0,
+          "native_input_bytes": 0,
+          "native_members": 0,
+          "native_ns": 0,
+          "native_output_bytes": 0
+        },
+        "elapsed_s_by_rank": [
+          74.806010932,
+          73.306412686,
+          80.741685308,
+          91.418903806,
+          75.378752589,
+          47.848736655,
+          45.623834697,
+          82.664473646
+        ],
+        "cpu_s_by_rank": [
+          74.418597901,
+          72.919884985,
+          80.312470405,
+          91.037519487,
+          74.97676542,
+          47.533478986,
+          45.283529663,
+          82.268686665
+        ]
+      },
+      "candidate": {
+        "total": {
+          "cpu_ns": 446707325642,
+          "elapsed_ns": 448537325598,
+          "fallback_input_bytes": 0,
+          "fallback_members": 0,
+          "fallback_ns": 0,
+          "fallback_output_bytes": 0,
+          "native_input_bytes": 3653136893,
+          "native_members": 3179,
+          "native_ns": 100604759262,
+          "native_output_bytes": 123361214895
+        },
+        "elapsed_s_by_rank": [
+          57.996037363,
+          57.925421987,
+          63.917490698,
+          71.455813104,
+          59.331317783,
+          37.480860636,
+          34.885474901,
+          65.544909126
+        ],
+        "cpu_s_by_rank": [
+          57.765954798,
+          57.664276535,
+          63.65457429,
+          71.225563427,
+          59.107311428,
+          37.288545212,
+          34.689752012,
+          65.31134794
+        ]
+      }
+    },
+    "221_244": {
+      "baseline": {
+        "total": {
+          "cpu_ns": 329517233446,
+          "elapsed_ns": 331171944096,
+          "fallback_input_bytes": 0,
+          "fallback_members": 0,
+          "fallback_ns": 0,
+          "fallback_output_bytes": 0,
+          "native_input_bytes": 0,
+          "native_members": 0,
+          "native_ns": 0,
+          "native_output_bytes": 0
+        },
+        "elapsed_s_by_rank": [
+          48.274508572,
+          41.907802967,
+          49.723461095,
+          50.818046739,
+          35.763135564,
+          28.140104261,
+          26.258819465,
+          50.286065433
+        ],
+        "cpu_s_by_rank": [
+          48.044860623,
+          41.705888671,
+          49.464510347,
+          50.63871973,
+          35.558123819,
+          27.961216415,
+          26.065516913,
+          50.078396928
+        ]
+      },
+      "candidate": {
+        "total": {
+          "cpu_ns": 260961924927,
+          "elapsed_ns": 262006146423,
+          "fallback_input_bytes": 0,
+          "fallback_members": 0,
+          "fallback_ns": 0,
+          "fallback_output_bytes": 0,
+          "native_input_bytes": 2103311994,
+          "native_members": 1784,
+          "native_ns": 58235729494,
+          "native_output_bytes": 72495984047
+        },
+        "elapsed_s_by_rank": [
+          37.396564507,
+          33.219454212,
+          40.592992406,
+          39.74610721,
+          27.628528439,
+          22.981118542,
+          19.912876606,
+          40.528504501
+        ],
+        "cpu_s_by_rank": [
+          37.259476373,
+          33.068756066,
+          40.422531242,
+          39.624597891,
+          27.520959021,
+          22.864747378,
+          19.799897233,
+          40.400959723
+        ]
+      }
+    }
+  },
+  "job": 9316,
+  "manifest_sha256": "c13898ee0e371a33babfc259b1b7aa6d0e671f81207f1bb8a06978b312c62313"
+}

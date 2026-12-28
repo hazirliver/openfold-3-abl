@@ -1,0 +1,56 @@
+{
+  "job_id": 9711,
+  "manifest_sha256": "cfa4e226dc31a5c8a71fe6dc57306ac6cf541d8ad5ab1cae8a18991bccd2a497",
+  "experiment": "tpf-tri-build",
+  "arch": "sm_90a",
+  "copies": 2,
+  "crop": 768,
+  "machine": {
+    "input": {
+      "HGMMA": 0,
+      "HMMA": 160,
+      "LDGSTS": 0,
+      "LDL": 0,
+      "STL": 0,
+      "local": 0,
+      "registers": 128,
+      "stack": 0,
+      "static_shared": 1024
+    },
+    "output": {
+      "HGMMA": 0,
+      "HMMA": 128,
+      "LDGSTS": 2,
+      "LDL": 0,
+      "STL": 0,
+      "local": 0,
+      "registers": 125,
+      "stack": 0,
+      "static_shared": 1024
+    }
+  },
+  "matching_9708_elf": {
+    "input": 0,
+    "output": 0
+  },
+  "pinned": 0,
+  "reference_sha256": "01de9588256d86c0f1eb53920e1b4c8c0a647e3d6aa9d3a91a2d0a02ba040b4b",
+  "replica_sha256": {
+    "input": "702421ec70ce5674798e28ed4257ca18c549e22851f5acdb36ece24fe5790ce7",
+    "output": "45ceaaf5a1b03b878c4fe7d1c571a45c6600b4484e00e9f855897dd83414dc94"
+  },
+  "source_job": 9708,
+  "source_sha256": {
+    "input": "c07669f97e4af6946e9a8e574806474061de2a63c3ef0c72973f2aad2f026210",
+    "output": "ca04126d204ed5a43b3830e011d34737141ad852306d3feaeacb836708cac12e"
+  },
+  "text_sha256": {
+    "input": "702421ec70ce5674798e28ed4257ca18c549e22851f5acdb36ece24fe5790ce7",
+    "output": "45ceaaf5a1b03b878c4fe7d1c571a45c6600b4484e00e9f855897dd83414dc94"
+  },
+  "tools": {
+    "cuobjdump": "13.0.85",
+    "nvcc": "13.0.88"
+  },
+  "version": 1
+}

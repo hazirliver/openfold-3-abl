@@ -1,0 +1,309 @@
+{
+  "ranks": 8,
+  "updates": 200,
+  "timed_updates": 180,
+  "samples_per_run": 1600,
+  "threshold": 10.0,
+  "distinct_rank_placements": 5,
+  "instrumentation_versions": 2,
+  "timing_range_pct": 0.45090147851647444,
+  "controls": [
+    {
+      "job": 9095,
+      "seconds_per_update": 11.553603972217793,
+      "p95_max_rank_seconds": 13.909281882923096,
+      "all_updates_seconds": 2329.8821365400217,
+      "mean_loss": 1.2135903725773096,
+      "preclip": {
+        "mean": 0.9910289534367621,
+        "median": 0.7258265912532806,
+        "p95": 2.5230915546417236,
+        "maximum": 16.790042877197266,
+        "above_threshold": 2,
+        "mean_capped": 0.9867692455090582
+      }
+    },
+    {
+      "job": 9199,
+      "seconds_per_update": 11.570812858977458,
+      "p95_max_rank_seconds": 13.925123328343034,
+      "all_updates_seconds": 2332.937027344946,
+      "mean_loss": 1.2131321761757135,
+      "preclip": {
+        "mean": 1.0306768627744167,
+        "median": 0.7360198795795441,
+        "p95": 2.758897936344147,
+        "maximum": 15.550747871398926,
+        "above_threshold": 3,
+        "mean_capped": 1.0239604534488171
+      }
+    },
+    {
+      "job": 9234,
+      "seconds_per_update": 11.554437261977647,
+      "p95_max_rank_seconds": 13.897987704258412,
+      "all_updates_seconds": 2328.596355027985,
+      "mean_loss": 1.2129018004983663,
+      "preclip": {
+        "mean": 0.9781367058679461,
+        "median": 0.7260406911373138,
+        "p95": 2.5155651926994325,
+        "maximum": 12.419546127319336,
+        "above_threshold": 1,
+        "mean_capped": 0.9766244895383716
+      }
+    },
+    {
+      "job": 9280,
+      "seconds_per_update": 11.547191170916065,
+      "p95_max_rank_seconds": 13.97214872064069,
+      "all_updates_seconds": 2327.9136338518,
+      "mean_loss": 1.2129374977201224,
+      "preclip": {
+        "mean": 1.0615331286750733,
+        "median": 0.7362772822380066,
+        "p95": 2.7516161441802978,
+        "maximum": 34.31452560424805,
+        "above_threshold": 6,
+        "mean_capped": 1.014018034990877
+      }
+    },
+    {
+      "job": 9302,
+      "seconds_per_update": 11.59925762663285,
+      "p95_max_rank_seconds": 13.888380681164563,
+      "all_updates_seconds": 2338.25427418435,
+      "mean_loss": 1.2127644417062402,
+      "preclip": {
+        "mean": 0.9804847337771208,
+        "median": 0.7355360090732574,
+        "p95": 2.5451106071472167,
+        "maximum": 15.70998477935791,
+        "above_threshold": 1,
+        "mean_capped": 0.976915993290022
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "jobs": [
+        9095,
+        9199
+      ],
+      "absolute_seconds_per_update_gap": 0.01720888675966492,
+      "absolute_update_loss_gap": {
+        "mean": 0.003033981993794441,
+        "median": 0.0014402158558368683,
+        "p95": 0.012306095287203788,
+        "maximum": 0.031787991523742676
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.19908415694721043,
+        "median": 0.04286870360374451,
+        "p95": 0.5965436577796936,
+        "maximum": 13.709425687789917
+      },
+      "absolute_mean_norm_gap": 0.03964790933765461,
+      "absolute_mean_capped_gap": 0.03719120793975894,
+      "threshold_crossings": 5
+    },
+    {
+      "jobs": [
+        9095,
+        9234
+      ],
+      "absolute_seconds_per_update_gap": 0.0008332897598535283,
+      "absolute_update_loss_gap": {
+        "mean": 0.0031696680933237078,
+        "median": 0.0016804039478302002,
+        "p95": 0.010382454469799995,
+        "maximum": 0.047535330057144165
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.1434615495428443,
+        "median": 0.038375675678253174,
+        "p95": 0.5036559939384461,
+        "maximum": 5.825282335281372
+      },
+      "absolute_mean_norm_gap": 0.012892247568816018,
+      "absolute_mean_capped_gap": 0.010144755970686647,
+      "threshold_crossings": 1
+    },
+    {
+      "jobs": [
+        9095,
+        9280
+      ],
+      "absolute_seconds_per_update_gap": 0.006412801301728166,
+      "absolute_update_loss_gap": {
+        "mean": 0.0026650381088256835,
+        "median": 0.0015690773725509644,
+        "p95": 0.008463264256715775,
+        "maximum": 0.027765333652496338
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.22944295842200518,
+        "median": 0.03893357515335083,
+        "p95": 0.6628514528274536,
+        "maximum": 33.58796238899231
+      },
+      "absolute_mean_norm_gap": 0.0705041752383112,
+      "absolute_mean_capped_gap": 0.027248789481818747,
+      "threshold_crossings": 6
+    },
+    {
+      "jobs": [
+        9095,
+        9302
+      ],
+      "absolute_seconds_per_update_gap": 0.04565365441505698,
+      "absolute_update_loss_gap": {
+        "mean": 0.0027889769151806833,
+        "median": 0.0016377940773963928,
+        "p95": 0.011743025854229927,
+        "maximum": 0.020396381616592407
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.147838637502864,
+        "median": 0.03896969556808472,
+        "p95": 0.5537176162004471,
+        "maximum": 9.131109237670898
+      },
+      "absolute_mean_norm_gap": 0.010544219659641363,
+      "absolute_mean_capped_gap": 0.009853252219036213,
+      "threshold_crossings": 1
+    },
+    {
+      "jobs": [
+        9199,
+        9234
+      ],
+      "absolute_seconds_per_update_gap": 0.016375596999811393,
+      "absolute_update_loss_gap": {
+        "mean": 0.0027783966809511187,
+        "median": 0.0016766414046287537,
+        "p95": 0.008834982663393021,
+        "maximum": 0.03744536638259888
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.1826231876667589,
+        "median": 0.03925742208957672,
+        "p95": 0.5933809161186219,
+        "maximum": 14.522428035736084
+      },
+      "absolute_mean_norm_gap": 0.052540156906470625,
+      "absolute_mean_capped_gap": 0.04733596391044559,
+      "threshold_crossings": 4
+    },
+    {
+      "jobs": [
+        9199,
+        9280
+      ],
+      "absolute_seconds_per_update_gap": 0.023621688061393087,
+      "absolute_update_loss_gap": {
+        "mean": 0.0022968529164791108,
+        "median": 0.0012529082596302032,
+        "p95": 0.007272237166762352,
+        "maximum": 0.02621494233608246
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.24786843764595687,
+        "median": 0.03902733325958252,
+        "p95": 0.6151981472969055,
+        "maximum": 33.6408856511116
+      },
+      "absolute_mean_norm_gap": 0.0308562659006566,
+      "absolute_mean_capped_gap": 0.009942418457940194,
+      "threshold_crossings": 9
+    },
+    {
+      "jobs": [
+        9199,
+        9302
+      ],
+      "absolute_seconds_per_update_gap": 0.028444767655392056,
+      "absolute_update_loss_gap": {
+        "mean": 0.0027458762004971505,
+        "median": 0.0014933943748474121,
+        "p95": 0.00893775150179863,
+        "maximum": 0.05032864212989807
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.19144093902781606,
+        "median": 0.040270641446113586,
+        "p95": 0.6762081176042557,
+        "maximum": 14.630185842514038
+      },
+      "absolute_mean_norm_gap": 0.05019212899729597,
+      "absolute_mean_capped_gap": 0.047044460158795154,
+      "threshold_crossings": 4
+    },
+    {
+      "jobs": [
+        9234,
+        9280
+      ],
+      "absolute_seconds_per_update_gap": 0.007246091061581694,
+      "absolute_update_loss_gap": {
+        "mean": 0.0025603168457746504,
+        "median": 0.0013925358653068542,
+        "p95": 0.0075874462723732,
+        "maximum": 0.02559979259967804
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.20955521311610936,
+        "median": 0.03916043043136597,
+        "p95": 0.5228579491376877,
+        "maximum": 33.63412028551102
+      },
+      "absolute_mean_norm_gap": 0.08339642280712722,
+      "absolute_mean_capped_gap": 0.037393545452505395,
+      "threshold_crossings": 5
+    },
+    {
+      "jobs": [
+        9234,
+        9302
+      ],
+      "absolute_seconds_per_update_gap": 0.04482036465520345,
+      "absolute_update_loss_gap": {
+        "mean": 0.0029653291031718253,
+        "median": 0.0014996491372585297,
+        "p95": 0.008757687732577324,
+        "maximum": 0.04971349239349365
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.14087116138078273,
+        "median": 0.03920423984527588,
+        "p95": 0.5069426417350769,
+        "maximum": 5.910222232341766
+      },
+      "absolute_mean_norm_gap": 0.0023480279091746548,
+      "absolute_mean_capped_gap": 0.00029150375165043485,
+      "threshold_crossings": 0
+    },
+    {
+      "jobs": [
+        9280,
+        9302
+      ],
+      "absolute_seconds_per_update_gap": 0.05206645571678514,
+      "absolute_update_loss_gap": {
+        "mean": 0.0024715234711766244,
+        "median": 0.0014345645904541016,
+        "p95": 0.007759452611207962,
+        "maximum": 0.024113699793815613
+      },
+      "absolute_sample_norm_gap": {
+        "mean": 0.21663654903881252,
+        "median": 0.039436280727386475,
+        "p95": 0.5603442817926407,
+        "maximum": 33.30550920963287
+      },
+      "absolute_mean_norm_gap": 0.08104839489795257,
+      "absolute_mean_capped_gap": 0.03710204170085496,
+      "threshold_crossings": 5
+    }
+  ]
+}

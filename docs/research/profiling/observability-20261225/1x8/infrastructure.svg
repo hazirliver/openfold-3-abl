@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1642" width="920" height="1642">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Steady state   /   updates 221–400</text>
+<text x="24" y="71" font-size="18">GPU energy per update · joules, all ranks</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="101" font-size="16">23896</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="441.19" fill="#157b80"/>
+<text x="756" y="131" font-size="16">18177</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="383.63" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">15805</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="439.59" fill="#996b04"/>
+<text x="756" y="191" font-size="16">18111</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="521.03" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">21466</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="381.51" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">15718</text>
+<text x="32" y="281" font-size="16">torch.compile</text>
+<rect x="158" y="266" height="18" rx="3" width="497.75" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">20507</text>
+<text x="24" y="333" font-size="18">Valid tokens per GPU joule · higher is better</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="381.51" fill="#425671"/>
+<text x="756" y="363" font-size="16">0.11492</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="501.54" fill="#157b80"/>
+<text x="756" y="393" font-size="16">0.15107</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="576.80" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">0.17374</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="503.37" fill="#996b04"/>
+<text x="756" y="453" font-size="16">0.15162</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="424.69" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">0.12792</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">0.1747</text>
+<text x="32" y="543" font-size="16">torch.compile</text>
+<rect x="158" y="528" height="18" rx="3" width="444.55" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">0.13391</text>
+<text x="24" y="595" font-size="18">Average power per GPU · watts</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="625" font-size="16">368.66</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="483.33" fill="#157b80"/>
+<text x="756" y="655" font-size="16">307.22</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="434.23" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">276.01</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="484.48" fill="#996b04"/>
+<text x="756" y="715" font-size="16">307.95</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="555.21" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">352.91</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="429.98" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">273.31</text>
+<text x="32" y="805" font-size="16">torch.compile</text>
+<rect x="158" y="790" height="18" rx="3" width="539.05" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">342.63</text>
+<text x="24" y="857" font-size="18">GPU active time · %</text>
+<text x="32" y="887" font-size="16">Native</text>
+<rect x="158" y="872" height="18" rx="3" width="577.38" fill="#425671"/>
+<text x="756" y="887" font-size="16">82.912</text>
+<text x="32" y="917" font-size="16">Triton</text>
+<rect x="158" y="902" height="18" rx="3" width="569.98" fill="#157b80"/>
+<text x="756" y="917" font-size="16">81.851</text>
+<text x="32" y="947" font-size="16">cuEq</text>
+<rect x="158" y="932" height="18" rx="3" width="549.26" fill="#7452aa"/>
+<text x="756" y="947" font-size="16">78.875</text>
+<text x="32" y="977" font-size="16">TPF attention</text>
+<rect x="158" y="962" height="18" rx="3" width="558.42" fill="#996b04"/>
+<text x="756" y="977" font-size="16">80.19</text>
+<text x="32" y="1007" font-size="16">TPF multiply</text>
+<rect x="158" y="992" height="18" rx="3" width="577.97" fill="#416cd0"/>
+<text x="756" y="1007" font-size="16">82.997</text>
+<text x="32" y="1037" font-size="16">TPF both</text>
+<rect x="158" y="1022" height="18" rx="3" width="546.85" fill="#ba235b"/>
+<text x="756" y="1037" font-size="16">78.529</text>
+<text x="32" y="1067" font-size="16">torch.compile</text>
+<rect x="158" y="1052" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="1067" font-size="16">83.289</text>
+<text x="24" y="1119" font-size="18">Memory read/write activity · % of time</text>
+<text x="32" y="1149" font-size="16">Native</text>
+<rect x="158" y="1134" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="1149" font-size="16">37.997</text>
+<text x="32" y="1179" font-size="16">Triton</text>
+<rect x="158" y="1164" height="18" rx="3" width="398.12" fill="#157b80"/>
+<text x="756" y="1179" font-size="16">26.082</text>
+<text x="32" y="1209" font-size="16">cuEq</text>
+<rect x="158" y="1194" height="18" rx="3" width="354.52" fill="#7452aa"/>
+<text x="756" y="1209" font-size="16">23.225</text>
+<text x="32" y="1239" font-size="16">TPF attention</text>
+<rect x="158" y="1224" height="18" rx="3" width="430.74" fill="#996b04"/>
+<text x="756" y="1239" font-size="16">28.219</text>
+<text x="32" y="1269" font-size="16">TPF multiply</text>
+<rect x="158" y="1254" height="18" rx="3" width="557.32" fill="#416cd0"/>
+<text x="756" y="1269" font-size="16">36.511</text>
+<text x="32" y="1299" font-size="16">TPF both</text>
+<rect x="158" y="1284" height="18" rx="3" width="358.87" fill="#ba235b"/>
+<text x="756" y="1299" font-size="16">23.51</text>
+<text x="32" y="1329" font-size="16">torch.compile</text>
+<rect x="158" y="1314" height="18" rx="3" width="472.55" fill="#ca551a"/>
+<text x="756" y="1329" font-size="16">30.958</text>
+<text x="24" y="1381" font-size="18">Peak sampled GPU temperature · °C</text>
+<text x="32" y="1411" font-size="16">Native</text>
+<rect x="158" y="1396" height="18" rx="3" width="571.59" fill="#425671"/>
+<text x="756" y="1411" font-size="16">68</text>
+<text x="32" y="1441" font-size="16">Triton</text>
+<rect x="158" y="1426" height="18" rx="3" width="571.59" fill="#157b80"/>
+<text x="756" y="1441" font-size="16">68</text>
+<text x="32" y="1471" font-size="16">cuEq</text>
+<rect x="158" y="1456" height="18" rx="3" width="563.19" fill="#7452aa"/>
+<text x="756" y="1471" font-size="16">67</text>
+<text x="32" y="1501" font-size="16">TPF attention</text>
+<rect x="158" y="1486" height="18" rx="3" width="563.19" fill="#996b04"/>
+<text x="756" y="1501" font-size="16">67</text>
+<text x="32" y="1531" font-size="16">TPF multiply</text>
+<rect x="158" y="1516" height="18" rx="3" width="580.00" fill="#416cd0"/>
+<text x="756" y="1531" font-size="16">69</text>
+<text x="32" y="1561" font-size="16">TPF both</text>
+<rect x="158" y="1546" height="18" rx="3" width="554.78" fill="#ba235b"/>
+<text x="756" y="1561" font-size="16">66</text>
+<text x="32" y="1591" font-size="16">torch.compile</text>
+<rect x="158" y="1576" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="1591" font-size="16">69</text>
+</g></svg>

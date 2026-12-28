@@ -1,0 +1,71 @@
+{
+  "jobs": [
+    9052,
+    9051
+  ],
+  "ranks": 8,
+  "updates": 200,
+  "control": {
+    "count": 1600,
+    "mean": 1.1062640783470123,
+    "median": 0.8318801522254944,
+    "p95": 2.642073225975037,
+    "maximum": 15.118807792663574,
+    "above_threshold": 2,
+    "mean_capped": 1.10085597964935
+  },
+  "candidate": {
+    "count": 1600,
+    "mean": 1.1309037231002004,
+    "median": 0.8323886096477509,
+    "p95": 2.6830584526062013,
+    "maximum": 29.048349380493164,
+    "above_threshold": 2,
+    "mean_capped": 1.1111939929518848
+  },
+  "threshold": 10.0,
+  "largest_changes": [
+    {
+      "step": 287,
+      "rank": 7,
+      "control": 0.865463376045227,
+      "candidate": 29.048349380493164,
+      "mean_contribution": 0.01761430375277996
+    },
+    {
+      "step": 246,
+      "rank": 3,
+      "control": 0.7117161154747009,
+      "candidate": 22.487218856811523,
+      "mean_contribution": 0.013609689213335514
+    },
+    {
+      "step": 365,
+      "rank": 3,
+      "control": 15.118807792663574,
+      "candidate": 1.1570463180541992,
+      "mean_contribution": -0.008726100921630859
+    },
+    {
+      "step": 279,
+      "rank": 2,
+      "control": 13.534150123596191,
+      "candidate": 2.016169548034668,
+      "mean_contribution": -0.007198737859725952
+    },
+    {
+      "step": 241,
+      "rank": 4,
+      "control": 0.8841238617897034,
+      "candidate": 9.08183479309082,
+      "mean_contribution": 0.005123569332063198
+    }
+  ],
+  "mean_absolute_loss_delta": 0.0034172851592302322,
+  "worst_update": {
+    "step": 281,
+    "loss_delta": -0.07528916001319885,
+    "largest_rank": 5,
+    "rank_loss_delta": -0.5988852977752686
+  }
+}

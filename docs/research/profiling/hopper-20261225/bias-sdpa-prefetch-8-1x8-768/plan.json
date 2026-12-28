@@ -1,0 +1,74 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "bias_sdpa_sha256": "87a5c5e1ac5607333ef0562e7206252b3c81628e7c37c0d1b6a6a37f8e64e846",
+  "bias_observer_sha256": "24f3074de11cf58a5ed194e729112c1e0a72d08162c96a9e0989d6fb263b2cef",
+  "experiment": "bias-sdpa",
+  "changes": {
+    "openfold3/core/model/primitives/attention.py": [
+      "30fe5433982ee73e3d7ce5341fa6b510b1ea332dbde072d56129632cc53f0746",
+      "87a5c5e1ac5607333ef0562e7206252b3c81628e7c37c0d1b6a6a37f8e64e846"
+    ]
+  },
+  "patch_sha256": "d76389ce543b66708aca78bb4389bf5baaf2598173154f73602c88587c487285",
+  "manifests": {
+    "baseline/core": "571c247798f8a1cdd954cc33fee3bb7a0562e5049e53d4fe8f3dd6f974496592",
+    "baseline/helpers": "8c94173f1383b2741ff4725474b4a532c1696d0d7fa5c9fa6c4d7f7d986413af",
+    "candidate/core": "02b441224a2b8f88af8917cd1d59ccf5e0755423e7ec3731cc7b94d3fefee251",
+    "candidate/helpers": "8c94173f1383b2741ff4725474b4a532c1696d0d7fa5c9fa6c4d7f7d986413af"
+  },
+  "launcher_sha256": "002a56ffab3d9dd33e2b00f8843b77ddf9a950440973bb072980b623a674e20c",
+  "name": "bias-sdpa",
+  "expected_calls": [
+    "openfold3.core.model.primitives.attention:_shared_sdpa"
+  ],
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "turbo",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

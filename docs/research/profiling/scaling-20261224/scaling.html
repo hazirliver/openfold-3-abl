@@ -1,0 +1,189 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFold3 comparison</title><style>body{margin:3% auto;max-width:950px;font:16px/1.5 system-ui;color:#1a2e46;padding:0 1em}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.45em;text-align:right;border-bottom:1px solid #cbd5e1}td:first-child,th:first-child{text-align:left}th{background:#e7edf4}tr:nth-child(4n+1){background:#f5f7fb}div{overflow:auto}</style>
+<h1>OpenFold3 · H100 scaling</h1>
+<p>Each cell uses its own native reference. Training speed covers updates 221–400. Fixed batch splits eight ranks across two hosts. Weak scaling doubles ranks and global batch, using an independently trained parent. Efficiency is the ratio of single-node to two-node seconds per update. Different hosts and samples can affect these ratios.</p>
+<p>Selection score differences use round 1 EMA checkpoints and matched evaluation seeds. Four validation targets can flag regressions but cannot establish equivalent accuracy. One timing round per configuration is exploratory.</p>
+<h2>384 tokens</h2>
+<p>Candidate repeats native with identical source and dispatch.</p>
+<div><table>
+<tr><th>Arm</th><th>1×8 speed</th><th>2×4 speed</th><th>2×8 speed</th><th>Fixed batch vs 1×8</th><th>16 vs 8 crops/s</th><th>Efficiency</th></tr>
+<tr><td>Native</td><td>1.000×</td><td>1.000×</td><td>1.000×</td><td>+3.9%</td><td>1.896×</td><td>94.8%</td></tr>
+<tr><td>Triton</td><td>1.074×</td><td>1.074×</td><td>1.054×</td><td>+3.9%</td><td>1.860×</td><td>93.0%</td></tr>
+<tr><td>cuEq</td><td>1.112×</td><td>1.126×</td><td>1.086×</td><td>+5.2%</td><td>1.851×</td><td>92.5%</td></tr>
+<tr><td>TPF attention</td><td>1.082×</td><td>1.087×</td><td>1.062×</td><td>+4.4%</td><td>1.861×</td><td>93.0%</td></tr>
+<tr><td>TPF multiply</td><td>1.048×</td><td>1.051×</td><td>1.035×</td><td>+4.2%</td><td>1.873×</td><td>93.6%</td></tr>
+<tr><td>TPF both</td><td>1.109×</td><td>1.122×</td><td>1.093×</td><td>+5.1%</td><td>1.868×</td><td>93.4%</td></tr>
+<tr><td>Native repeat</td><td>1.000×</td><td>1.010×</td><td>0.998×</td><td>+5.0%</td><td>1.891×</td><td>94.6%</td></tr>
+</table></div>
+<div><table>
+<tr><th>EMA selection Δ vs native</th><th>1×8</th><th>2×4</th><th>2×8</th></tr>
+<tr><td>Native</td><td>+0.00000</td><td>+0.00000</td><td>+0.00000</td></tr>
+<tr><td>Triton</td><td>-0.00004</td><td>-0.00184</td><td>-0.00059</td></tr>
+<tr><td>cuEq</td><td>-0.00159</td><td>+0.00008</td><td>+0.00002</td></tr>
+<tr><td>TPF attention</td><td>-0.00099</td><td>-0.00145</td><td>-0.00139</td></tr>
+<tr><td>TPF multiply</td><td>-0.00207</td><td>-0.00000</td><td>-0.00137</td></tr>
+<tr><td>TPF both</td><td>-0.00143</td><td>-0.00059</td><td>-0.00218</td></tr>
+<tr><td>Candidate</td><td>-0.00005</td><td>-0.00074</td><td>-0.00067</td></tr>
+</table></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 856" width="920" height="856">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Throughput   /   384 tokens</text>
+<text x="24" y="71" font-size="18">1x8 H100 · training crops per second</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="521.52" fill="#425671"/>
+<text x="756" y="101" font-size="16">1.0069</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="560.33" fill="#157b80"/>
+<text x="756" y="131" font-size="16">1.0819</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">1.1198</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="564.09" fill="#996b04"/>
+<text x="756" y="191" font-size="16">1.0891</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="546.31" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">1.0548</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="578.59" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">1.1171</text>
+<text x="32" y="281" font-size="16">Candidate</text>
+<rect x="158" y="266" height="18" rx="3" width="521.63" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">1.0071</text>
+<text x="24" y="333" font-size="18">2x4 H100 · training crops per second</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="515.23" fill="#425671"/>
+<text x="756" y="363" font-size="16">1.0464</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="553.51" fill="#157b80"/>
+<text x="756" y="393" font-size="16">1.1241</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">1.1779</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="560.12" fill="#996b04"/>
+<text x="756" y="453" font-size="16">1.1375</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="541.37" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">1.0995</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="577.89" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">1.1736</text>
+<text x="32" y="543" font-size="16">Candidate</text>
+<rect x="158" y="528" height="18" rx="3" width="520.54" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">1.0572</text>
+<text x="24" y="595" font-size="18">2x8 H100 · training crops per second</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="530.63" fill="#425671"/>
+<text x="756" y="625" font-size="16">1.9088</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="559.26" fill="#157b80"/>
+<text x="756" y="655" font-size="16">2.0118</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="576.10" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">2.0724</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="563.44" fill="#996b04"/>
+<text x="756" y="715" font-size="16">2.0268</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="549.10" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">1.9752</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">2.0864</text>
+<text x="32" y="805" font-size="16">Candidate</text>
+<rect x="158" y="790" height="18" rx="3" width="529.49" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">1.9047</text>
+</g></svg>
+<h2>640 tokens</h2>
+<p>Candidate repeats native with identical source and dispatch.</p>
+<div><table>
+<tr><th>Arm</th><th>1×8 speed</th><th>2×4 speed</th><th>2×8 speed</th><th>Fixed batch vs 1×8</th><th>16 vs 8 crops/s</th><th>Efficiency</th></tr>
+<tr><td>Native</td><td>1.000×</td><td>1.000×</td><td>1.000×</td><td>+0.2%</td><td>1.933×</td><td>96.7%</td></tr>
+<tr><td>Triton</td><td>1.455×</td><td>1.462×</td><td>1.451×</td><td>+0.7%</td><td>1.928×</td><td>96.4%</td></tr>
+<tr><td>cuEq</td><td>1.913×</td><td>1.946×</td><td>1.838×</td><td>+1.9%</td><td>1.857×</td><td>92.9%</td></tr>
+<tr><td>TPF attention</td><td>1.559×</td><td>1.569×</td><td>1.545×</td><td>+0.8%</td><td>1.916×</td><td>95.8%</td></tr>
+<tr><td>TPF multiply</td><td>1.224×</td><td>1.228×</td><td>1.221×</td><td>+0.5%</td><td>1.929×</td><td>96.5%</td></tr>
+<tr><td>TPF both</td><td>1.940×</td><td>1.972×</td><td>1.862×</td><td>+1.9%</td><td>1.855×</td><td>92.8%</td></tr>
+<tr><td>Native repeat</td><td>0.999×</td><td>1.000×</td><td>0.999×</td><td>+0.3%</td><td>1.934×</td><td>96.7%</td></tr>
+</table></div>
+<div><table>
+<tr><th>EMA selection Δ vs native</th><th>1×8</th><th>2×4</th><th>2×8</th></tr>
+<tr><td>Native</td><td>+0.00000</td><td>+0.00000</td><td>+0.00000</td></tr>
+<tr><td>Triton</td><td>+0.00138</td><td>+0.00121</td><td>+0.00153</td></tr>
+<tr><td>cuEq</td><td>+0.00136</td><td>+0.00095</td><td>+0.00068</td></tr>
+<tr><td>TPF attention</td><td>+0.00288</td><td>+0.00025</td><td>+0.00119</td></tr>
+<tr><td>TPF multiply</td><td>+0.00070</td><td>-0.00008</td><td>+0.00204</td></tr>
+<tr><td>TPF both</td><td>+0.00234</td><td>+0.00092</td><td>-0.00011</td></tr>
+<tr><td>Candidate</td><td>+0.00194</td><td>+0.00109</td><td>+0.00258</td></tr>
+</table></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 856" width="920" height="856">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Throughput   /   640 tokens</text>
+<text x="24" y="71" font-size="18">1x8 H100 · training crops per second</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="299.02" fill="#425671"/>
+<text x="756" y="101" font-size="16">0.411</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="434.96" fill="#157b80"/>
+<text x="756" y="131" font-size="16">0.59784</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="572.05" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">0.78628</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="466.16" fill="#996b04"/>
+<text x="756" y="191" font-size="16">0.64074</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="366.01" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">0.50307</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">0.7972</text>
+<text x="32" y="281" font-size="16">Candidate</text>
+<rect x="158" y="266" height="18" rx="3" width="298.64" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">0.41048</text>
+<text x="24" y="333" font-size="18">2x4 H100 · training crops per second</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="294.05" fill="#425671"/>
+<text x="756" y="363" font-size="16">0.41174</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="429.92" fill="#157b80"/>
+<text x="756" y="393" font-size="16">0.60199</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="572.21" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">0.80123</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="461.45" fill="#996b04"/>
+<text x="756" y="453" font-size="16">0.64614</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="361.03" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">0.50553</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">0.81214</text>
+<text x="32" y="543" font-size="16">Candidate</text>
+<rect x="158" y="528" height="18" rx="3" width="294.10" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">0.41181</text>
+<text x="24" y="595" font-size="18">2x8 H100 · training crops per second</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="311.56" fill="#425671"/>
+<text x="756" y="625" font-size="16">0.79455</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="451.93" fill="#157b80"/>
+<text x="756" y="655" font-size="16">1.1525</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="572.67" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">1.4605</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="481.40" fill="#996b04"/>
+<text x="756" y="715" font-size="16">1.2277</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="380.53" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">0.97044</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">1.4791</text>
+<text x="32" y="805" font-size="16">Candidate</text>
+<rect x="158" y="790" height="18" rx="3" width="311.37" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">0.79406</text>
+</g></svg>

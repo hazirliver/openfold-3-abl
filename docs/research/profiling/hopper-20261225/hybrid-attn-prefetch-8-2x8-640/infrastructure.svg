@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1102" width="920" height="1102">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Steady state   /   updates 221–400</text>
+<text x="24" y="71" font-size="18">GPU energy per update · joules, all ranks</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="101" font-size="16">1.5686e+05</text>
+<text x="32" y="131" font-size="16">cuEq</text>
+<rect x="158" y="116" height="18" rx="3" width="254.40" fill="#7452aa"/>
+<text x="756" y="131" font-size="16">68801</text>
+<text x="32" y="161" font-size="16">TPF both</text>
+<rect x="158" y="146" height="18" rx="3" width="247.60" fill="#ba235b"/>
+<text x="756" y="161" font-size="16">66961</text>
+<text x="32" y="191" font-size="16">hybrid-attn</text>
+<rect x="158" y="176" height="18" rx="3" width="231.76" fill="#ca551a"/>
+<text x="756" y="191" font-size="16">62678</text>
+<text x="24" y="243" font-size="18">Valid tokens per GPU joule · higher is better</text>
+<text x="32" y="273" font-size="16">Native</text>
+<rect x="158" y="258" height="18" rx="3" width="231.76" fill="#425671"/>
+<text x="756" y="273" font-size="16">0.051129</text>
+<text x="32" y="303" font-size="16">cuEq</text>
+<rect x="158" y="288" height="18" rx="3" width="528.38" fill="#7452aa"/>
+<text x="756" y="303" font-size="16">0.11657</text>
+<text x="32" y="333" font-size="16">TPF both</text>
+<rect x="158" y="318" height="18" rx="3" width="542.90" fill="#ba235b"/>
+<text x="756" y="333" font-size="16">0.11977</text>
+<text x="32" y="363" font-size="16">hybrid-attn</text>
+<rect x="158" y="348" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="363" font-size="16">0.12795</text>
+<text x="24" y="415" font-size="18">Average power per GPU · watts</text>
+<text x="32" y="445" font-size="16">Native</text>
+<rect x="158" y="430" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="445" font-size="16">485.06</text>
+<text x="32" y="475" font-size="16">cuEq</text>
+<rect x="158" y="460" height="18" rx="3" width="529.77" fill="#7452aa"/>
+<text x="756" y="475" font-size="16">443.05</text>
+<text x="32" y="505" font-size="16">TPF both</text>
+<rect x="158" y="490" height="18" rx="3" width="534.64" fill="#ba235b"/>
+<text x="756" y="505" font-size="16">447.12</text>
+<text x="32" y="535" font-size="16">hybrid-attn</text>
+<rect x="158" y="520" height="18" rx="3" width="526.27" fill="#ca551a"/>
+<text x="756" y="535" font-size="16">440.12</text>
+<text x="24" y="587" font-size="18">GPU active time · %</text>
+<text x="32" y="617" font-size="16">Native</text>
+<rect x="158" y="602" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="617" font-size="16">94.861</text>
+<text x="32" y="647" font-size="16">cuEq</text>
+<rect x="158" y="632" height="18" rx="3" width="540.20" fill="#7452aa"/>
+<text x="756" y="647" font-size="16">88.352</text>
+<text x="32" y="677" font-size="16">TPF both</text>
+<rect x="158" y="662" height="18" rx="3" width="537.83" fill="#ba235b"/>
+<text x="756" y="677" font-size="16">87.964</text>
+<text x="32" y="707" font-size="16">hybrid-attn</text>
+<rect x="158" y="692" height="18" rx="3" width="536.68" fill="#ca551a"/>
+<text x="756" y="707" font-size="16">87.776</text>
+<text x="24" y="759" font-size="18">Memory read/write activity · % of time</text>
+<text x="32" y="789" font-size="16">Native</text>
+<rect x="158" y="774" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="789" font-size="16">63.009</text>
+<text x="32" y="819" font-size="16">cuEq</text>
+<rect x="158" y="804" height="18" rx="3" width="405.48" fill="#7452aa"/>
+<text x="756" y="819" font-size="16">44.05</text>
+<text x="32" y="849" font-size="16">TPF both</text>
+<rect x="158" y="834" height="18" rx="3" width="473.04" fill="#ba235b"/>
+<text x="756" y="849" font-size="16">51.389</text>
+<text x="32" y="879" font-size="16">hybrid-attn</text>
+<rect x="158" y="864" height="18" rx="3" width="443.23" fill="#ca551a"/>
+<text x="756" y="879" font-size="16">48.151</text>
+<text x="24" y="931" font-size="18">Peak sampled GPU temperature · °C</text>
+<text x="32" y="961" font-size="16">Native</text>
+<rect x="158" y="946" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="961" font-size="16">72</text>
+<text x="32" y="991" font-size="16">cuEq</text>
+<rect x="158" y="976" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="991" font-size="16">72</text>
+<text x="32" y="1021" font-size="16">TPF both</text>
+<rect x="158" y="1006" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="1021" font-size="16">72</text>
+<text x="32" y="1051" font-size="16">hybrid-attn</text>
+<rect x="158" y="1036" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="1051" font-size="16">72</text>
+</g></svg>

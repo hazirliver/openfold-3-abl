@@ -1,0 +1,79 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "stack_norm_sha256": "80a9399f6eff521f209ecf4fb0acc85dc647dc38b51278c6b149407ac0e3e019",
+  "chunk_sha256": "bae038354b28c60665db05b9114dff9c89197fc9457106cd9c8344280870a210",
+  "chunk_dispatch_sha256": "f3ceba50ab57c27cd6038bebcc1f7f89b309b2b616bddc7235dfe2b848c61f8d",
+  "norm_sha256": "90318dc7720bebb98a86ec56e4c425090e506ce16a83a672e2220610e704653a",
+  "direct_sha256": "199808ca39f00dfc8b15c32b65bf154ee0a8d84cd3916ba10460af82d849acd2",
+  "grad_sha256": "7f2e0adcfc7471e588d3d8a4e6899c3f69a07528f3610709373f3188fd484ec8",
+  "experiment": "stack-compile",
+  "changes": {
+    "openfold3/core/loss/diffusion.py": [
+      "892c4f53e3dff5e7824d390c696f33baa2a30221357fe5ee05696d7f40731f04",
+      "353ffa2d75cfdb83dfc295437307f7b8dfe63d65d163f07470496a1daa8f2c8e"
+    ]
+  },
+  "patch_sha256": "d7c4ce789273bcee881b15895ed573fd3b8ee79ee81c6c818dd7cd9ad32b5fdd",
+  "manifests": {
+    "baseline/core": "4d0522c20049facab515c8c5e4cb4f0be8bf25e0518e4e03cff6a964bd9be98a",
+    "baseline/helpers": "4fef157c647e2d69d42991d5e342c28feede7363384389549952f9b4c5e4ea30",
+    "candidate/core": "5f35067e12feffe1d8c22815502890ec3f8689eb3f919dd5c69f0945163bd925",
+    "candidate/helpers": "4fef157c647e2d69d42991d5e342c28feede7363384389549952f9b4c5e4ea30"
+  },
+  "launcher_sha256": "d177e7fd9f697c92b7e5e3a63c81ad28c1c4bdc73d2577dcf559b28b504b7bba",
+  "name": "stack-compile",
+  "expected_calls": [
+    "openfold3.core.loss.diffusion:_prepare_lddt_reuse",
+    "openfold3.core.loss.diffusion:_compiled_lddt_chunk"
+  ],
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "turbo",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

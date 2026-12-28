@@ -1,0 +1,535 @@
+{
+  "ranks": 8,
+  "depth": 8,
+  "first": 221,
+  "last": 244,
+  "audited_batches": 352,
+  "profile": {
+    "ranks": 8,
+    "first_update": 221,
+    "last_update": 244,
+    "receipts": 384,
+    "structure": {
+      "samples": 192,
+      "total_s": 413.486906857,
+      "mean_ms": 2153.577639880208,
+      "calls": 76553055,
+      "diagnostics": {
+        "rows": 112303,
+        "other_thread_events": 53151647,
+        "other_thread_samples": 192,
+        "zero_call_rows": 0,
+        "self_gt_inclusive_rows": 0,
+        "self_gt_inclusive_ns": 0,
+        "anomalous_samples": 0,
+        "profile_window_s": 413.515016641
+      },
+      "top_self": [
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "_thread._ThreadHandle.join",
+          "calls": 120226,
+          "self_s": 246.909941201,
+          "inclusive_s": 246.909941201,
+          "self_ms_per_sample": 1285.9892770885417,
+          "inclusive_ms_per_sample": 1285.9892770885417
+        },
+        {
+          "file": "atoms.py",
+          "line": 219,
+          "function": "_subarray",
+          "calls": 43975,
+          "self_s": 14.112808648,
+          "inclusive_s": 14.164767057,
+          "self_ms_per_sample": 73.50421170833333,
+          "inclusive_ms_per_sample": 73.774828421875
+        },
+        {
+          "file": "conformer.py",
+          "line": 34,
+          "function": "featurize_reference_conformers_of3",
+          "calls": 192,
+          "self_s": 8.357611568,
+          "inclusive_s": 20.596924424,
+          "self_ms_per_sample": 43.529226916666666,
+          "inclusive_ms_per_sample": 107.27564804166667
+        },
+        {
+          "file": "_arraysetops_impl.py",
+          "line": 806,
+          "function": "_isin",
+          "calls": 235475,
+          "self_s": 8.16272027,
+          "inclusive_s": 10.258398254,
+          "self_ms_per_sample": 42.51416807291667,
+          "inclusive_ms_per_sample": 53.429157572916665
+        },
+        {
+          "file": "conformer.py",
+          "line": 83,
+          "function": "get_processed_reference_conformer",
+          "calls": 60113,
+          "self_s": 5.99626962,
+          "inclusive_s": 305.198357589,
+          "self_ms_per_sample": 31.2305709375,
+          "inclusive_ms_per_sample": 1589.574779109375
+        },
+        {
+          "file": "conformer.py",
+          "line": 171,
+          "function": "multistrategy_compute_conformer",
+          "calls": 60113,
+          "self_s": 5.447628177,
+          "inclusive_s": 272.7304243,
+          "self_ms_per_sample": 28.373063421875,
+          "inclusive_ms_per_sample": 1420.4709598958334
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "zlib.Decompress.decompress",
+          "calls": 16739,
+          "self_s": 4.594025313,
+          "inclusive_s": 4.594025313,
+          "self_ms_per_sample": 23.927215171875,
+          "inclusive_ms_per_sample": 23.927215171875
+        },
+        {
+          "file": "component.py",
+          "line": 327,
+          "function": "safe_remove_all_hs",
+          "calls": 60113,
+          "self_s": 4.477318987,
+          "inclusive_s": 4.477318987,
+          "self_ms_per_sample": 23.319369723958335,
+          "inclusive_ms_per_sample": 23.319369723958335
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "_thread.lock.acquire",
+          "calls": 240452,
+          "self_s": 4.468623371,
+          "inclusive_s": 4.468623371,
+          "self_ms_per_sample": 23.274080057291666,
+          "inclusive_ms_per_sample": 23.274080057291666
+        },
+        {
+          "file": "labels.py",
+          "line": 539,
+          "function": "uniquify_ids",
+          "calls": 402516,
+          "self_s": 4.446801722,
+          "inclusive_s": 6.19664468,
+          "self_ms_per_sample": 23.160425635416665,
+          "inclusive_ms_per_sample": 32.27419104166667
+        },
+        {
+          "file": "conformer.py",
+          "line": 75,
+          "function": "_compute_conformer",
+          "calls": 60113,
+          "self_s": 3.810444958,
+          "inclusive_s": 266.728504778,
+          "self_ms_per_sample": 19.846067489583334,
+          "inclusive_ms_per_sample": 1389.2109623854167
+        },
+        {
+          "file": "atoms.py",
+          "line": 332,
+          "function": "__getattr__",
+          "calls": 3300604,
+          "self_s": 3.61067289,
+          "inclusive_s": 3.61067289,
+          "self_ms_per_sample": 18.80558796875,
+          "inclusive_ms_per_sample": 18.80558796875
+        }
+      ],
+      "top_inclusive": [
+        {
+          "file": "logging_utils.py",
+          "line": 249,
+          "function": "wrapper",
+          "calls": 63761,
+          "self_s": 1.431474628,
+          "inclusive_s": 413.486906857,
+          "self_ms_per_sample": 7.455597020833333,
+          "inclusive_ms_per_sample": 2153.577639880208
+        },
+        {
+          "file": "base_of3.py",
+          "line": 187,
+          "function": "create_structure_features",
+          "calls": 192,
+          "self_s": 0.050409186,
+          "inclusive_s": 412.849790264,
+          "self_ms_per_sample": 0.26254784375,
+          "inclusive_ms_per_sample": 2150.259324291667
+        },
+        {
+          "file": "conformer.py",
+          "line": 217,
+          "function": "get_reference_conformer_data_of3",
+          "calls": 192,
+          "self_s": 1.276479806,
+          "inclusive_s": 320.255355336,
+          "self_ms_per_sample": 6.648332322916667,
+          "inclusive_ms_per_sample": 1667.996642375
+        },
+        {
+          "file": "conformer.py",
+          "line": 83,
+          "function": "get_processed_reference_conformer",
+          "calls": 60113,
+          "self_s": 5.99626962,
+          "inclusive_s": 305.198357589,
+          "self_ms_per_sample": 31.2305709375,
+          "inclusive_ms_per_sample": 1589.574779109375
+        },
+        {
+          "file": "conformer.py",
+          "line": 171,
+          "function": "multistrategy_compute_conformer",
+          "calls": 60113,
+          "self_s": 5.447628177,
+          "inclusive_s": 272.7304243,
+          "self_ms_per_sample": 28.373063421875,
+          "inclusive_ms_per_sample": 1420.4709598958334
+        },
+        {
+          "file": "conformer.py",
+          "line": 75,
+          "function": "_compute_conformer",
+          "calls": 60113,
+          "self_s": 3.810444958,
+          "inclusive_s": 266.728504778,
+          "self_ms_per_sample": 19.846067489583334,
+          "inclusive_ms_per_sample": 1389.2109623854167
+        },
+        {
+          "file": "dafunc.py",
+          "line": 33,
+          "function": "func_timeout",
+          "calls": 60113,
+          "self_s": 0.50942607,
+          "inclusive_s": 257.980853616,
+          "self_ms_per_sample": 2.65326078125,
+          "inclusive_ms_per_sample": 1343.65027925
+        },
+        {
+          "file": "threading.py",
+          "line": 1098,
+          "function": "join",
+          "calls": 120226,
+          "self_s": 0.323984725,
+          "inclusive_s": 247.473164882,
+          "self_ms_per_sample": 1.6874204427083332,
+          "inclusive_ms_per_sample": 1288.9227337604166
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "_thread._ThreadHandle.join",
+          "calls": 120226,
+          "self_s": 246.909941201,
+          "inclusive_s": 246.909941201,
+          "self_ms_per_sample": 1285.9892770885417,
+          "inclusive_ms_per_sample": 1285.9892770885417
+        },
+        {
+          "file": "structure.py",
+          "line": 53,
+          "function": "process_target_structure_of3",
+          "calls": 192,
+          "self_s": 0.02202873,
+          "inclusive_s": 48.545127174,
+          "self_ms_per_sample": 0.11473296875,
+          "inclusive_ms_per_sample": 252.83920403125
+        },
+        {
+          "file": "mol_labels.py",
+          "line": 727,
+          "function": "separate_cropped_and_gt",
+          "calls": 192,
+          "self_s": 1.818699359,
+          "inclusive_s": 22.329082481,
+          "self_ms_per_sample": 9.472392494791666,
+          "inclusive_ms_per_sample": 116.29730458854166
+        },
+        {
+          "file": "conformer.py",
+          "line": 34,
+          "function": "featurize_reference_conformers_of3",
+          "calls": 192,
+          "self_s": 8.357611568,
+          "inclusive_s": 20.596924424,
+          "self_ms_per_sample": 43.529226916666666,
+          "inclusive_ms_per_sample": 107.27564804166667
+        }
+      ]
+    },
+    "msa": {
+      "samples": 192,
+      "total_s": 363.957247673,
+      "mean_ms": 1895.6106649635417,
+      "calls": 57149547,
+      "diagnostics": {
+        "rows": 95119,
+        "other_thread_events": 0,
+        "other_thread_samples": 0,
+        "zero_call_rows": 0,
+        "self_gt_inclusive_rows": 0,
+        "self_gt_inclusive_ns": 0,
+        "anomalous_samples": 0,
+        "profile_window_s": 363.983630973
+      },
+      "top_self": [
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "zlib.Decompress.decompress",
+          "calls": 79354,
+          "self_s": 93.10292517,
+          "inclusive_s": 93.10292517,
+          "self_ms_per_sample": 484.91106859375,
+          "inclusive_ms_per_sample": 484.91106859375
+        },
+        {
+          "file": "msa.py",
+          "line": 298,
+          "function": "create_main",
+          "calls": 188,
+          "self_s": 25.177835589,
+          "inclusive_s": 88.469980589,
+          "self_ms_per_sample": 131.134560359375,
+          "inclusive_ms_per_sample": 460.78114890104166
+        },
+        {
+          "file": "msa.py",
+          "line": 160,
+          "function": "map_msas_to_tokens",
+          "calls": 652,
+          "self_s": 22.448954604,
+          "inclusive_s": 25.626223689,
+          "self_ms_per_sample": 116.9216385625,
+          "inclusive_ms_per_sample": 133.469915046875
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "_io._BufferedIOBase.readinto",
+          "calls": 71561,
+          "self_s": 21.612508474,
+          "inclusive_s": 131.916812371,
+          "self_ms_per_sample": 112.56514830208333,
+          "inclusive_ms_per_sample": 687.0667310989584
+        },
+        {
+          "file": "_arraysetops_impl.py",
+          "line": 350,
+          "function": "_unique1d",
+          "calls": 1189,
+          "self_s": 15.476565576,
+          "inclusive_s": 27.453230621,
+          "self_ms_per_sample": 80.607112375,
+          "inclusive_ms_per_sample": 142.98557615104167
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "zlib.crc32",
+          "calls": 82922,
+          "self_s": 14.367528693,
+          "inclusive_s": 14.367528693,
+          "self_ms_per_sample": 74.830878609375,
+          "inclusive_ms_per_sample": 74.830878609375
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "re.Pattern.split",
+          "calls": 6032373,
+          "self_s": 14.214477228,
+          "inclusive_s": 14.214477228,
+          "self_ms_per_sample": 74.0337355625,
+          "inclusive_ms_per_sample": 74.0337355625
+        },
+        {
+          "file": "msa.py",
+          "line": 1225,
+          "function": "calculate_profile",
+          "calls": 462,
+          "self_s": 13.097978495,
+          "inclusive_s": 24.456107441,
+          "self_ms_per_sample": 68.21863799479166,
+          "inclusive_ms_per_sample": 127.37555958854166
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "numpy.ndarray.copy",
+          "calls": 4070,
+          "self_s": 9.459941501,
+          "inclusive_s": 9.459941501,
+          "self_ms_per_sample": 49.270528651041666,
+          "inclusive_ms_per_sample": 49.270528651041666
+        },
+        {
+          "file": "residues.py",
+          "line": 336,
+          "function": "map_str_array_to_idx_array",
+          "calls": 1114,
+          "self_s": 8.75729015,
+          "inclusive_s": 10.304333315,
+          "self_ms_per_sample": 45.61088619791666,
+          "inclusive_ms_per_sample": 53.66840268229166
+        },
+        {
+          "file": "msa.py",
+          "line": 148,
+          "function": "concatenate",
+          "calls": 1014,
+          "self_s": 8.659707313,
+          "inclusive_s": 9.291254321,
+          "self_ms_per_sample": 45.10264225520833,
+          "inclusive_ms_per_sample": 48.391949588541664
+        },
+        {
+          "file": "msa.py",
+          "line": 221,
+          "function": "multi_concatenate",
+          "calls": 276,
+          "self_s": 7.445905309,
+          "inclusive_s": 7.449799338,
+          "self_ms_per_sample": 38.78075681770834,
+          "inclusive_ms_per_sample": 38.80103821875
+        }
+      ],
+      "top_inclusive": [
+        {
+          "file": "logging_utils.py",
+          "line": 249,
+          "function": "wrapper",
+          "calls": 4600,
+          "self_s": 0.589961776,
+          "inclusive_s": 363.957247673,
+          "self_ms_per_sample": 3.072717583333333,
+          "inclusive_ms_per_sample": 1895.6106649635417
+        },
+        {
+          "file": "base_of3.py",
+          "line": 259,
+          "function": "create_msa_features",
+          "calls": 192,
+          "self_s": 0.006991083,
+          "inclusive_s": 363.833622894,
+          "self_ms_per_sample": 0.036411890625,
+          "inclusive_ms_per_sample": 1894.96678590625
+        },
+        {
+          "file": "msa.py",
+          "line": 529,
+          "function": "__call__",
+          "calls": 192,
+          "self_s": 0.004119773,
+          "inclusive_s": 303.760154937,
+          "self_ms_per_sample": 0.021457151041666667,
+          "inclusive_ms_per_sample": 1582.084140296875
+        },
+        {
+          "file": "msa.py",
+          "line": 521,
+          "function": "__call__",
+          "calls": 192,
+          "self_s": 0.002312477,
+          "inclusive_s": 148.152928947,
+          "self_ms_per_sample": 0.012044151041666666,
+          "inclusive_ms_per_sample": 771.629838265625
+        },
+        {
+          "file": "msa.py",
+          "line": 569,
+          "function": "parse_msas",
+          "calls": 192,
+          "self_s": 0.065620904,
+          "inclusive_s": 148.140548305,
+          "self_ms_per_sample": 0.3417755416666667,
+          "inclusive_ms_per_sample": 771.5653557552083
+        },
+        {
+          "file": "msa.py",
+          "line": 403,
+          "function": "parse_msas_preparsed",
+          "calls": 462,
+          "self_s": 0.292397682,
+          "inclusive_s": 147.772725762,
+          "self_ms_per_sample": 1.52290459375,
+          "inclusive_ms_per_sample": 769.64961334375
+        },
+        {
+          "file": "_npyio_impl.py",
+          "line": 239,
+          "function": "__getitem__",
+          "calls": 1784,
+          "self_s": 0.025497152,
+          "inclusive_s": 133.986548624,
+          "self_ms_per_sample": 0.13279766666666667,
+          "inclusive_ms_per_sample": 697.8466074166666
+        },
+        {
+          "file": "_format_impl.py",
+          "line": 780,
+          "function": "read_array",
+          "calls": 1784,
+          "self_s": 0.016014243,
+          "inclusive_s": 133.677638258,
+          "self_ms_per_sample": 0.083407515625,
+          "inclusive_ms_per_sample": 696.2376992604167
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "_pickle.load",
+          "calls": 1784,
+          "self_s": 0.177840705,
+          "inclusive_s": 133.451457479,
+          "self_ms_per_sample": 0.926253671875,
+          "inclusive_ms_per_sample": 695.0596743697917
+        },
+        {
+          "file": "msa.py",
+          "line": 375,
+          "function": "readinto",
+          "calls": 4511,
+          "self_s": 0.156492239,
+          "inclusive_s": 132.108624799,
+          "self_ms_per_sample": 0.8150637447916667,
+          "inclusive_ms_per_sample": 688.0657541614584
+        },
+        {
+          "file": "builtin",
+          "line": 0,
+          "function": "_io._BufferedIOBase.readinto",
+          "calls": 71561,
+          "self_s": 21.612508474,
+          "inclusive_s": 131.916812371,
+          "self_ms_per_sample": 112.56514830208333,
+          "inclusive_ms_per_sample": 687.0667310989584
+        },
+        {
+          "file": "__init__.py",
+          "line": 1090,
+          "function": "read",
+          "calls": 92229,
+          "self_s": 0.635595152,
+          "inclusive_s": 111.530365412,
+          "self_ms_per_sample": 3.3103914166666666,
+          "inclusive_ms_per_sample": 580.8873198541667
+        }
+      ]
+    }
+  },
+  "job_id": 9186,
+  "manifest_sha256": "22b725f05b06741a0bcb992816c52b2981603f7e85594d6204d8e0b42aac7cf3"
+}

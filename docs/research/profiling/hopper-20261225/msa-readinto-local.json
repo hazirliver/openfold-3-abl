@@ -1,0 +1,82 @@
+{
+  "stock": [
+    {
+      "arm": "stock",
+      "synthetic": true,
+      "shape": [
+        6144,
+        768
+      ],
+      "fraction": 0.1,
+      "numpy": "2.4.6",
+      "python": "3.14.11",
+      "compressed_bytes": 1269494,
+      "inflated_bytes": 57213468,
+      "repeats": 5,
+      "median_parse_ms": 170.4002899932675,
+      "median_parse_main_ms": 226.10845300368965,
+      "median_cpu_ms": 226.07649600000013,
+      "median_minor_faults": 42561,
+      "output_sha256": "f11badbb03576c148153bca81e521e90a25c831222a5c431fae405d02a50e430"
+    },
+    {
+      "arm": "stock",
+      "synthetic": true,
+      "shape": [
+        6144,
+        768
+      ],
+      "fraction": 0.75,
+      "numpy": "2.4.6",
+      "python": "3.14.11",
+      "compressed_bytes": 3824809,
+      "inflated_bytes": 57213468,
+      "repeats": 5,
+      "median_parse_ms": 187.70112900529057,
+      "median_parse_main_ms": 242.6728520076722,
+      "median_cpu_ms": 242.63521600000004,
+      "median_minor_faults": 43417,
+      "output_sha256": "6b0375c96d52422927771878bd2d476be2ce2ffcc7d3fc881edfc6d3fb5a60b2"
+    }
+  ],
+  "candidate": [
+    {
+      "arm": "candidate",
+      "synthetic": true,
+      "shape": [
+        6144,
+        768
+      ],
+      "fraction": 0.1,
+      "numpy": "2.4.6",
+      "python": "3.14.11",
+      "compressed_bytes": 1269494,
+      "inflated_bytes": 57213468,
+      "repeats": 5,
+      "median_parse_ms": 112.75861703325063,
+      "median_parse_main_ms": 169.90503598935902,
+      "median_cpu_ms": 169.88261700000072,
+      "median_minor_faults": 18926,
+      "output_sha256": "f11badbb03576c148153bca81e521e90a25c831222a5c431fae405d02a50e430"
+    },
+    {
+      "arm": "candidate",
+      "synthetic": true,
+      "shape": [
+        6144,
+        768
+      ],
+      "fraction": 0.75,
+      "numpy": "2.4.6",
+      "python": "3.14.11",
+      "compressed_bytes": 3824809,
+      "inflated_bytes": 57213468,
+      "repeats": 5,
+      "median_parse_ms": 128.6346050328575,
+      "median_parse_main_ms": 184.4940650044009,
+      "median_cpu_ms": 184.32149100000038,
+      "median_minor_faults": 18926,
+      "output_sha256": "6b0375c96d52422927771878bd2d476be2ce2ffcc7d3fc881edfc6d3fb5a60b2"
+    }
+  ]
+}

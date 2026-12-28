@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 742" width="920" height="742">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Nsight replay   /   mean milliseconds per update</text>
+<text x="24" y="71" font-size="18">Idle gaps · ms</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="503.77" fill="#425671"/>
+<text x="756" y="101" font-size="16">2923.5</text>
+<text x="32" y="131" font-size="16">torch.compile</text>
+<rect x="158" y="116" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="131" font-size="16">3365.9</text>
+<text x="24" y="183" font-size="18">Input waits in idle gaps · ms</text>
+<text x="32" y="213" font-size="16">Native</text>
+<rect x="158" y="198" height="18" rx="3" width="479.78" fill="#425671"/>
+<text x="756" y="213" font-size="16">919.68</text>
+<text x="32" y="243" font-size="16">torch.compile</text>
+<rect x="158" y="228" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="243" font-size="16">1111.8</text>
+<text x="24" y="295" font-size="18">NCCL alone · ms</text>
+<text x="32" y="325" font-size="16">Native</text>
+<rect x="158" y="310" height="18" rx="3" width="25.39" fill="#425671"/>
+<text x="756" y="325" font-size="16">9.5344</text>
+<text x="32" y="355" font-size="16">torch.compile</text>
+<rect x="158" y="340" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="355" font-size="16">217.76</text>
+<text x="24" y="407" font-size="18">NCCL overlapping other GPU activity · ms</text>
+<text x="32" y="437" font-size="16">Native</text>
+<rect x="158" y="422" height="18" rx="3" width="0.00" fill="#425671"/>
+<text x="756" y="437" font-size="16">0</text>
+<text x="32" y="467" font-size="16">torch.compile</text>
+<rect x="158" y="452" height="18" rx="3" width="0.00" fill="#ca551a"/>
+<text x="756" y="467" font-size="16">0</text>
+<text x="24" y="519" font-size="18">Host CUDA synchronization · ms</text>
+<text x="32" y="549" font-size="16">Native</text>
+<rect x="158" y="534" height="18" rx="3" width="496.90" fill="#425671"/>
+<text x="756" y="549" font-size="16">541.26</text>
+<text x="32" y="579" font-size="16">torch.compile</text>
+<rect x="158" y="564" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="579" font-size="16">631.78</text>
+<text x="24" y="631" font-size="18">Host runtime launch APIs · ms</text>
+<text x="32" y="661" font-size="16">Native</text>
+<rect x="158" y="646" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="661" font-size="16">2412.7</text>
+<text x="32" y="691" font-size="16">torch.compile</text>
+<rect x="158" y="676" height="18" rx="3" width="343.83" fill="#ca551a"/>
+<text x="756" y="691" font-size="16">1430.3</text>
+</g></svg>

@@ -1,0 +1,39 @@
+diff --git a/baseline/src/openfold3/core/data/io/structure/pdb.py b/candidate/src/openfold3/core/data/io/structure/pdb.py
+old mode 100755
+new mode 100644
+diff --git a/baseline/src/openfold3/core/data/pipelines/preprocessing/caches/RNA_monomer.py b/candidate/src/openfold3/core/data/pipelines/preprocessing/caches/RNA_monomer.py
+old mode 100755
+new mode 100644
+diff --git a/baseline/src/openfold3/core/data/pipelines/preprocessing/structure.py b/candidate/src/openfold3/core/data/pipelines/preprocessing/structure.py
+old mode 100755
+new mode 100644
+diff --git a/baseline/src/openfold3/core/data/primitives/caches/format.py b/candidate/src/openfold3/core/data/primitives/caches/format.py
+old mode 100755
+new mode 100644
+diff --git a/baseline/src/openfold3/core/model/layers/triangular_attention.py b/candidate/src/openfold3/core/model/layers/triangular_attention.py
+index 65a24bb..074863a 100644
+--- a/baseline/src/openfold3/core/model/layers/triangular_attention.py
++++ b/candidate/src/openfold3/core/model/layers/triangular_attention.py
+@@ -102,6 +102,7 @@ class TriangleAttention(nn.Module):
+             _out=x if inplace_safe else None,
+         )
+ 
++    @torch.compile
+     def forward(
+         self,
+         x: torch.Tensor,
+diff --git a/baseline/src/openfold3/core/model/layers/triangular_multiplicative_update.py b/candidate/src/openfold3/core/model/layers/triangular_multiplicative_update.py
+index 42575ec..b01fb1c 100644
+--- a/baseline/src/openfold3/core/model/layers/triangular_multiplicative_update.py
++++ b/candidate/src/openfold3/core/model/layers/triangular_multiplicative_update.py
+@@ -1111,6 +1111,7 @@ class TriangleMultiplicativeUpdate(BaseTriangleMultiplicativeUpdate):
+ 
+         return z
+ 
++    @torch.compile
+     def forward(
+         self,
+         z: torch.Tensor,
+diff --git a/baseline/src/openfold3/projects/of3_all_atom/config/dataset_configs.py b/candidate/src/openfold3/projects/of3_all_atom/config/dataset_configs.py
+old mode 100755
+new mode 100644

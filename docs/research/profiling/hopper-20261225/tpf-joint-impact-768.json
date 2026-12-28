@@ -1,0 +1,46 @@
+{
+  "replay_job": 9553,
+  "schedule_job": 9310,
+  "trace_job": 9359,
+  "updates": 180,
+  "extra_recycles": 254,
+  "forwards": 63856,
+  "backwards": 18720,
+  "trace_forward_ms_per_call": 2.0829162756410255,
+  "trace_leaf_ms_per_backward": 6.6658709961538465,
+  "reference_ms_per_update": 10160.810017813412,
+  "projected": {
+    "wheel_to_pv_dkv": {
+      "paired_rounds": 24,
+      "wins": 24,
+      "median_ms_saved": 81.22544470893013,
+      "p25_ms_saved": 78.17274930212233,
+      "p75_ms_saved": 92.12432964642842,
+      "projected_throughput_pct": 0.8058411943451053
+    },
+    "wheel_to_joint": {
+      "paired_rounds": 24,
+      "wins": 24,
+      "median_ms_saved": 110.85733902189466,
+      "p25_ms_saved": 108.32006104257371,
+      "p75_ms_saved": 118.17380520502726,
+      "projected_throughput_pct": 1.1030632935798559
+    },
+    "stock_to_joint": {
+      "paired_rounds": 24,
+      "wins": 24,
+      "median_ms_saved": 116.42866795857748,
+      "p25_ms_saved": 100.49764987627665,
+      "p75_ms_saved": 129.755052169164,
+      "projected_throughput_pct": 1.1591422498137245
+    },
+    "pv_dkv_to_joint": {
+      "paired_rounds": 24,
+      "wins": 24,
+      "median_ms_saved": 30.997373252444795,
+      "p25_ms_saved": 27.986472368240356,
+      "p75_ms_saved": 38.21388878292508,
+      "projected_throughput_pct": 0.30600144681933794
+    }
+  }
+}

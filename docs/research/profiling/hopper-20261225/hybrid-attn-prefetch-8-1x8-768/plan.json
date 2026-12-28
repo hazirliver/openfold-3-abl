@@ -1,0 +1,75 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "cueq-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "experiment": "hybrid-attn",
+  "changes": {
+    "openfold3/core/model/heads/prediction_heads.py": [
+      "779ac41da67add7f3a8f961dda9d422e268c90ff607fa4f37300d313dd0db5d7",
+      "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572"
+    ]
+  },
+  "patch_sha256": "72bb793ca19cdc4f331b4fd8306827ba0f9aa647ab36ba71e6350007a217ef69",
+  "manifests": {
+    "baseline/core": "d097b18f853eb6de387d0a09c3e14f9e8280c435f62398e1fc3ac246c8daf5bd",
+    "baseline/helpers": "26b317ac704e8e1abad6ffb433db00ea91a61a775f2102bdc1572d0534251845",
+    "candidate/core": "571c247798f8a1cdd954cc33fee3bb7a0562e5049e53d4fe8f3dd6f974496592",
+    "candidate/helpers": "26b317ac704e8e1abad6ffb433db00ea91a61a775f2102bdc1572d0534251845"
+  },
+  "launcher_sha256": "84dcf2f730baa16fc2f54ea6b54272369dadd74f9c1e14998ed8533d0d8e7565",
+  "name": "hybrid-attn",
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "cueq",
+    "turbo",
+    "candidate"
+  ],
+  "also_cueq": true,
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

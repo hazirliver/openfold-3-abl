@@ -1,0 +1,1647 @@
+{
+  "job": 9394,
+  "step": 203,
+  "rank": 0,
+  "observer_sha256": "f662c096f68d036117065b27e18d7e1c344e64b7947754a5dacf4b6271da5594",
+  "matched_draws": 40,
+  "observation": {
+    "version": 1,
+    "crop": 768,
+    "sites": [
+      {
+        "block": 0,
+        "swapped": false,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      },
+      {
+        "block": 0,
+        "swapped": true,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      },
+      {
+        "block": 1,
+        "swapped": false,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      },
+      {
+        "block": 1,
+        "swapped": true,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      },
+      {
+        "block": 2,
+        "swapped": false,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      },
+      {
+        "block": 2,
+        "swapped": true,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      },
+      {
+        "block": 3,
+        "swapped": false,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      },
+      {
+        "block": 3,
+        "swapped": true,
+        "visits": [
+          {
+            "phase": "forward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": true,
+            "upstream": null
+          },
+          {
+            "phase": "recompute",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "float32"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "float32"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": null
+          },
+          {
+            "phase": "backward",
+            "calls": [
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ],
+              [
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    98304,
+                    128
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    1,
+                    128,
+                    98304
+                  ],
+                  "dtype": "bfloat16"
+                },
+                {
+                  "shape": [
+                    128,
+                    768,
+                    768
+                  ],
+                  "stride": [
+                    589824,
+                    768,
+                    1
+                  ],
+                  "dtype": "bfloat16"
+                }
+              ]
+            ],
+            "hooked": false,
+            "upstream": {
+              "shape": [
+                128,
+                768,
+                768
+              ],
+              "stride": [
+                1,
+                98304,
+                128
+              ],
+              "dtype": "float32"
+            }
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "sites": 8,
+      "matched_sites": 8,
+      "matches": true,
+      "forward": 8,
+      "recompute": 8,
+      "backward": 16,
+      "no_grad": 0,
+      "deviations": {}
+    }
+  }
+}

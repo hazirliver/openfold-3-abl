@@ -1,0 +1,3971 @@
+{
+  "job_id": 9315,
+  "manifest_sha256": "f20d154b4d76e0fb67ea3b4b304cd5d23fa3bfd8cff825d10529bc843146645a",
+  "experiment": "residual-bf16",
+  "crop": 768,
+  "records": [
+    {
+      "scope": "synthetic row-shared dropout and BF16 residual",
+      "tokens": 768,
+      "device": "NVIDIA H100 80GB HBM3",
+      "torch": "2.10.0+cu128",
+      "seed": 42,
+      "simulated": false,
+      "dropout": 0.25,
+      "mask_shape": [
+        1,
+        1,
+        768,
+        128
+      ],
+      "shape": [
+        1,
+        768,
+        768,
+        128
+      ],
+      "use_reentrant": false,
+      "checkpoint_early_stop": false,
+      "cases": [
+        {
+          "mode": "no_grad",
+          "layout": "dense",
+          "update_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "residual_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "output_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "upstream_stride": null,
+          "checks": {
+            "calls_per_arm": 1,
+            "exact": true,
+            "gradients": 0,
+            "inputs_unchanged": true,
+            "rng_equal": true,
+            "finite": true
+          },
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.5291839838027954,
+                "fused": 0.3688960075378418
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.5291839838027954,
+                "fused": 0.3688960075378418
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.2543039917945862,
+                "native": 0.3883199989795685
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.2543039917945862,
+                "native": 0.3883199989795685
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.3834879994392395,
+                "fused": 0.24876800179481506
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.3834879994392395,
+                "fused": 0.24876800179481506
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.253248006105423,
+                "native": 0.384799987077713
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.253248006105423,
+                "native": 0.384799987077713
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.39180800318717957,
+                "fused": 0.2932800054550171
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.39180800318717957,
+                "fused": 0.2932800054550171
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2516480088233948,
+                "native": 0.3930239975452423
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.2516480088233948,
+                "native": 0.3930239975452423
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.39241600036621094,
+                "fused": 0.2624000012874603
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.39241600036621094,
+                "fused": 0.2624000012874603
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.25571200251579285,
+                "native": 0.38652798533439636
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.25571200251579285,
+                "native": 0.38652798533439636
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.3770880103111267,
+                "fused": 0.2534080147743225
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.3770880103111267,
+                "fused": 0.2534080147743225
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2314240038394928,
+                "native": 0.38144001364707947
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.2314240038394928,
+                "native": 0.38144001364707947
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.3800640106201172,
+                "fused": 0.2471040040254593
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.3800640106201172,
+                "fused": 0.2471040040254593
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.21942399442195892,
+                "native": 0.38524800539016724
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.21942399442195892,
+                "native": 0.38524800539016724
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.37363201379776,
+                "fused": 0.305759996175766
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.37363201379776,
+                "fused": 0.305759996175766
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2423039972782135,
+                "native": 0.38995200395584106
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.2423039972782135,
+                "native": 0.38995200395584106
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.37811198830604553,
+                "fused": 0.22844800353050232
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.37811198830604553,
+                "fused": 0.22844800353050232
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.227743998169899,
+                "native": 0.37932801246643066
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.227743998169899,
+                "native": 0.37932801246643066
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.37721601128578186,
+                "fused": 0.2481600046157837
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.37721601128578186,
+                "fused": 0.2481600046157837
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.24092799425125122,
+                "native": 0.3816959857940674
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.24092799425125122,
+                "native": 0.3816959857940674
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.37670400738716125,
+                "fused": 0.22787199914455414
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.37670400738716125,
+                "fused": 0.22787199914455414
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.22179199755191803,
+                "native": 0.3761279881000519
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.22179199755191803,
+                "native": 0.3761279881000519
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.3768320083618164,
+                "fused": 0.3267520070075989
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.3768320083618164,
+                "fused": 0.3267520070075989
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.24371199309825897,
+                "native": 0.4032000005245209
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.24371199309825897,
+                "native": 0.4032000005245209
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.37785598635673523,
+                "fused": 0.24937599897384644
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.37785598635673523,
+                "fused": 0.24937599897384644
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.26393601298332214,
+                "native": 0.38598400354385376
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.26393601298332214,
+                "native": 0.38598400354385376
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "native": 0.3807520121335983,
+              "fused": 0.2476320043206215
+            },
+            "backward_ms": {
+              "native": 0.0,
+              "fused": 0.0
+            },
+            "total_ms": {
+              "native": 0.3807520121335983,
+              "fused": 0.2476320043206215
+            }
+          },
+          "median_paired_saved_ms": 0.13686399906873703,
+          "wins": 20,
+          "max_extra_peak_mib": {
+            "native": 288.1875,
+            "fused": 144.1875
+          }
+        },
+        {
+          "mode": "plain",
+          "layout": "dense",
+          "update_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "residual_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "output_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "upstream_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "checks": {
+            "calls_per_arm": 1,
+            "exact": true,
+            "gradients": 2,
+            "inputs_unchanged": true,
+            "rng_equal": true,
+            "finite": true
+          },
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.4488320052623749,
+                "fused": 0.3182080090045929
+              },
+              "backward_ms": {
+                "native": 0.19616000354290009,
+                "fused": 0.19542400538921356
+              },
+              "total_ms": {
+                "native": 0.6449919939041138,
+                "fused": 0.5136319994926453
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.2789439857006073,
+                "native": 0.4296320080757141
+              },
+              "backward_ms": {
+                "fused": 0.19568000733852386,
+                "native": 0.1958719938993454
+              },
+              "total_ms": {
+                "fused": 0.47462400794029236,
+                "native": 0.6255040168762207
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.42153599858283997,
+                "fused": 0.30156800150871277
+              },
+              "backward_ms": {
+                "native": 0.19564799964427948,
+                "fused": 0.19568000733852386
+              },
+              "total_ms": {
+                "native": 0.6171839833259583,
+                "fused": 0.49724799394607544
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.2850880026817322,
+                "native": 0.4169600009918213
+              },
+              "backward_ms": {
+                "fused": 0.19580799341201782,
+                "native": 0.195360004901886
+              },
+              "total_ms": {
+                "fused": 0.48089599609375,
+                "native": 0.6123200058937073
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.40675199031829834,
+                "fused": 0.3104960024356842
+              },
+              "backward_ms": {
+                "native": 0.19644799828529358,
+                "fused": 0.19660800695419312
+              },
+              "total_ms": {
+                "native": 0.6032000184059143,
+                "fused": 0.5071039795875549
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.27721598744392395,
+                "native": 0.4128960072994232
+              },
+              "backward_ms": {
+                "fused": 0.19644799828529358,
+                "native": 0.19564799964427948
+              },
+              "total_ms": {
+                "fused": 0.47366398572921753,
+                "native": 0.6085439920425415
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.405023992061615,
+                "fused": 0.3072640001773834
+              },
+              "backward_ms": {
+                "native": 0.1955839991569519,
+                "fused": 0.19548800587654114
+              },
+              "total_ms": {
+                "native": 0.6006079912185669,
+                "fused": 0.5027520060539246
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2800000011920929,
+                "native": 0.447519987821579
+              },
+              "backward_ms": {
+                "fused": 0.1953279972076416,
+                "native": 0.1960960030555725
+              },
+              "total_ms": {
+                "fused": 0.4753279983997345,
+                "native": 0.6436160206794739
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.39980798959732056,
+                "fused": 0.27059200406074524
+              },
+              "backward_ms": {
+                "native": 0.1971839964389801,
+                "fused": 0.1966399997472763
+              },
+              "total_ms": {
+                "native": 0.596992015838623,
+                "fused": 0.46723198890686035
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2657279968261719,
+                "native": 0.40934398770332336
+              },
+              "backward_ms": {
+                "fused": 0.19702400267124176,
+                "native": 0.19590400159358978
+              },
+              "total_ms": {
+                "fused": 0.46275201439857483,
+                "native": 0.605247974395752
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4145280122756958,
+                "fused": 0.27900800108909607
+              },
+              "backward_ms": {
+                "native": 0.19539199769496918,
+                "fused": 0.1947840005159378
+              },
+              "total_ms": {
+                "native": 0.6099200248718262,
+                "fused": 0.4737919867038727
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.27164798974990845,
+                "native": 0.412447988986969
+              },
+              "backward_ms": {
+                "fused": 0.19542400538921356,
+                "native": 0.19539199769496918
+              },
+              "total_ms": {
+                "fused": 0.4670720100402832,
+                "native": 0.6078400015830994
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.39980798959732056,
+                "fused": 0.2911680042743683
+              },
+              "backward_ms": {
+                "native": 0.19606399536132812,
+                "fused": 0.1963520050048828
+              },
+              "total_ms": {
+                "native": 0.5958719849586487,
+                "fused": 0.4875200092792511
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.26976001262664795,
+                "native": 0.41043201088905334
+              },
+              "backward_ms": {
+                "fused": 0.1966720074415207,
+                "native": 0.1955520063638687
+              },
+              "total_ms": {
+                "fused": 0.46643200516700745,
+                "native": 0.6059839725494385
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4073599874973297,
+                "fused": 0.29155200719833374
+              },
+              "backward_ms": {
+                "native": 0.19577600061893463,
+                "fused": 0.1955520063638687
+              },
+              "total_ms": {
+                "native": 0.6031360030174255,
+                "fused": 0.48710399866104126
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2850880026817322,
+                "native": 0.46246400475502014
+              },
+              "backward_ms": {
+                "fused": 0.1956160068511963,
+                "native": 0.19526399672031403
+              },
+              "total_ms": {
+                "fused": 0.48070400953292847,
+                "native": 0.6577280163764954
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4051840007305145,
+                "fused": 0.2756800055503845
+              },
+              "backward_ms": {
+                "native": 0.19596800208091736,
+                "fused": 0.1966399997472763
+              },
+              "total_ms": {
+                "native": 0.6011520028114319,
+                "fused": 0.47231999039649963
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2632960081100464,
+                "native": 0.4208959937095642
+              },
+              "backward_ms": {
+                "fused": 0.19619199633598328,
+                "native": 0.19545599818229675
+              },
+              "total_ms": {
+                "fused": 0.45948800444602966,
+                "native": 0.6163520216941833
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.3964479863643646,
+                "fused": 0.26416000723838806
+              },
+              "backward_ms": {
+                "native": 0.1953279972076416,
+                "fused": 0.19571200013160706
+              },
+              "total_ms": {
+                "native": 0.5917760133743286,
+                "fused": 0.4598720073699951
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2587200105190277,
+                "native": 0.42508798837661743
+              },
+              "backward_ms": {
+                "fused": 0.19542400538921356,
+                "native": 0.1953279972076416
+              },
+              "total_ms": {
+                "fused": 0.4541440010070801,
+                "native": 0.620415985584259
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.3928320109844208,
+                "fused": 0.25974398851394653
+              },
+              "backward_ms": {
+                "native": 0.19631999731063843,
+                "fused": 0.19625599682331085
+              },
+              "total_ms": {
+                "native": 0.5891519784927368,
+                "fused": 0.4560000002384186
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2653439939022064,
+                "native": 0.40668800473213196
+              },
+              "backward_ms": {
+                "fused": 0.19606399536132812,
+                "native": 0.1956160068511963
+              },
+              "total_ms": {
+                "fused": 0.46140798926353455,
+                "native": 0.6023039817810059
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.39478400349617004,
+                "fused": 0.2616640031337738
+              },
+              "backward_ms": {
+                "native": 0.19443200528621674,
+                "fused": 0.19497600197792053
+              },
+              "total_ms": {
+                "native": 0.5892159938812256,
+                "fused": 0.45664000511169434
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.3081279993057251,
+                "native": 0.41993600130081177
+              },
+              "backward_ms": {
+                "fused": 0.19542400538921356,
+                "native": 0.19519999623298645
+              },
+              "total_ms": {
+                "fused": 0.5035520195960999,
+                "native": 0.6151360273361206
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "native": 0.40835198760032654,
+              "fused": 0.2736639976501465
+            },
+            "backward_ms": {
+              "native": 0.1956000030040741,
+              "fused": 0.1958879977464676
+            },
+            "total_ms": {
+              "native": 0.6042239964008331,
+              "fused": 0.46977598965168
+            }
+          },
+          "median_paired_saved_ms": 0.1340159922838211,
+          "wins": 20,
+          "max_extra_peak_mib": {
+            "native": 288.1875,
+            "fused": 288.1875
+          }
+        },
+        {
+          "mode": "checkpoint",
+          "layout": "dense",
+          "update_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "residual_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "output_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "upstream_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "checks": {
+            "calls_per_arm": 2,
+            "exact": true,
+            "gradients": 2,
+            "inputs_unchanged": true,
+            "rng_equal": true,
+            "finite": true
+          },
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.6193600296974182,
+                "fused": 0.442656010389328
+              },
+              "backward_ms": {
+                "native": 0.5395200252532959,
+                "fused": 0.47200000286102295
+              },
+              "total_ms": {
+                "native": 1.1588799953460693,
+                "fused": 0.9146559834480286
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.40803200006484985,
+                "native": 0.5695040225982666
+              },
+              "backward_ms": {
+                "fused": 0.48185598850250244,
+                "native": 0.5388799905776978
+              },
+              "total_ms": {
+                "fused": 0.8898879885673523,
+                "native": 1.1083840131759644
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.5699840188026428,
+                "fused": 0.4212160110473633
+              },
+              "backward_ms": {
+                "native": 0.5396479964256287,
+                "fused": 0.4440639913082123
+              },
+              "total_ms": {
+                "native": 1.1096320152282715,
+                "fused": 0.8652799725532532
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.41142401099205017,
+                "native": 0.562720000743866
+              },
+              "backward_ms": {
+                "fused": 0.4868159890174866,
+                "native": 0.5400320291519165
+              },
+              "total_ms": {
+                "fused": 0.8982399702072144,
+                "native": 1.1027519702911377
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6004800200462341,
+                "fused": 0.4159359931945801
+              },
+              "backward_ms": {
+                "native": 0.5399360060691833,
+                "fused": 0.4587840139865875
+              },
+              "total_ms": {
+                "native": 1.1404160261154175,
+                "fused": 0.8747199773788452
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4212160110473633,
+                "native": 0.5729920268058777
+              },
+              "backward_ms": {
+                "fused": 0.4567039906978607,
+                "native": 0.5396159887313843
+              },
+              "total_ms": {
+                "fused": 0.8779199719429016,
+                "native": 1.1126079559326172
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5726720094680786,
+                "fused": 0.42713600397109985
+              },
+              "backward_ms": {
+                "native": 0.5396479964256287,
+                "fused": 0.4370560050010681
+              },
+              "total_ms": {
+                "native": 1.1123199462890625,
+                "fused": 0.864192008972168
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.40700799226760864,
+                "native": 0.5877760052680969
+              },
+              "backward_ms": {
+                "fused": 0.4556480050086975,
+                "native": 0.5396479964256287
+              },
+              "total_ms": {
+                "fused": 0.8626559972763062,
+                "native": 1.1274240016937256
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5844799876213074,
+                "fused": 0.4108479917049408
+              },
+              "backward_ms": {
+                "native": 0.5405759811401367,
+                "fused": 0.4443199932575226
+              },
+              "total_ms": {
+                "native": 1.1250560283660889,
+                "fused": 0.8551679849624634
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.44121599197387695,
+                "native": 0.5945280194282532
+              },
+              "backward_ms": {
+                "fused": 0.4570559859275818,
+                "native": 0.540831983089447
+              },
+              "total_ms": {
+                "fused": 0.8982719779014587,
+                "native": 1.1353600025177002
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5728960037231445,
+                "fused": 0.42265599966049194
+              },
+              "backward_ms": {
+                "native": 0.539903998374939,
+                "fused": 0.4307520091533661
+              },
+              "total_ms": {
+                "native": 1.1128000020980835,
+                "fused": 0.8534079790115356
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4620479941368103,
+                "native": 0.6038720011711121
+              },
+              "backward_ms": {
+                "fused": 0.44576001167297363,
+                "native": 0.5416960120201111
+              },
+              "total_ms": {
+                "fused": 0.9078080058097839,
+                "native": 1.1455680131912231
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5803200006484985,
+                "fused": 0.4089280068874359
+              },
+              "backward_ms": {
+                "native": 0.5404800176620483,
+                "fused": 0.4485760033130646
+              },
+              "total_ms": {
+                "native": 1.1208000183105469,
+                "fused": 0.8575040102005005
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4318079948425293,
+                "native": 0.5823360085487366
+              },
+              "backward_ms": {
+                "fused": 0.46406400203704834,
+                "native": 0.5393919944763184
+              },
+              "total_ms": {
+                "fused": 0.8958719968795776,
+                "native": 1.1217279434204102
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5601279735565186,
+                "fused": 0.4152959883213043
+              },
+              "backward_ms": {
+                "native": 0.539903998374939,
+                "fused": 0.42236799001693726
+              },
+              "total_ms": {
+                "native": 1.1000319719314575,
+                "fused": 0.837664008140564
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.3954879939556122,
+                "native": 0.5808960199356079
+              },
+              "backward_ms": {
+                "fused": 0.4471679925918579,
+                "native": 0.5415359735488892
+              },
+              "total_ms": {
+                "fused": 0.8426560163497925,
+                "native": 1.122431993484497
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5772160291671753,
+                "fused": 0.4389120042324066
+              },
+              "backward_ms": {
+                "native": 0.5403519868850708,
+                "fused": 0.4540480077266693
+              },
+              "total_ms": {
+                "native": 1.117568016052246,
+                "fused": 0.8929600119590759
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4299840033054352,
+                "native": 0.5723199844360352
+              },
+              "backward_ms": {
+                "fused": 0.47887998819351196,
+                "native": 0.5394560098648071
+              },
+              "total_ms": {
+                "fused": 0.9088640213012695,
+                "native": 1.1117759943008423
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5678399801254272,
+                "fused": 0.4827840030193329
+              },
+              "backward_ms": {
+                "native": 0.5407999753952026,
+                "fused": 0.47228801250457764
+              },
+              "total_ms": {
+                "native": 1.1086399555206299,
+                "fused": 0.9550719857215881
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4256640076637268,
+                "native": 0.5775039792060852
+              },
+              "backward_ms": {
+                "fused": 0.479775995016098,
+                "native": 0.5412160158157349
+              },
+              "total_ms": {
+                "fused": 0.9054399728775024,
+                "native": 1.1187200546264648
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5525439977645874,
+                "fused": 0.39926400780677795
+              },
+              "backward_ms": {
+                "native": 0.5410879850387573,
+                "fused": 0.42108801007270813
+              },
+              "total_ms": {
+                "native": 1.0936319828033447,
+                "fused": 0.8203520178794861
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4123840034008026,
+                "native": 0.5555840134620667
+              },
+              "backward_ms": {
+                "fused": 0.45478400588035583,
+                "native": 0.5408639907836914
+              },
+              "total_ms": {
+                "fused": 0.8671680092811584,
+                "native": 1.0964479446411133
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.5555840134620667,
+                "fused": 0.44038400053977966
+              },
+              "backward_ms": {
+                "native": 0.5399360060691833,
+                "fused": 0.44329598546028137
+              },
+              "total_ms": {
+                "native": 1.09552001953125,
+                "fused": 0.883679986000061
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.3975679874420166,
+                "native": 0.5619519948959351
+              },
+              "backward_ms": {
+                "fused": 0.43904000520706177,
+                "native": 0.5406720042228699
+              },
+              "total_ms": {
+                "fused": 0.8366079926490784,
+                "native": 1.1026240587234497
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "native": 0.5751040279865265,
+              "fused": 0.4219360053539276
+            },
+            "backward_ms": {
+              "native": 0.5404160022735596,
+              "fused": 0.45131200551986694
+            },
+            "total_ms": {
+              "native": 1.1151840090751648,
+              "fused": 0.8709439933300018
+            }
+          },
+          "median_paired_saved_ms": 0.24294397234916687,
+          "wins": 20,
+          "max_extra_peak_mib": {
+            "native": 432.1875,
+            "fused": 288.1875
+          }
+        },
+        {
+          "mode": "no_grad",
+          "layout": "transposed",
+          "update_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "residual_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "output_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "upstream_stride": null,
+          "checks": {
+            "calls_per_arm": 1,
+            "exact": true,
+            "gradients": 0,
+            "inputs_unchanged": true,
+            "rng_equal": true,
+            "finite": true
+          },
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.49772799015045166,
+                "fused": 0.29625600576400757
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.49772799015045166,
+                "fused": 0.29625600576400757
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.28915199637413025,
+                "native": 0.4735040068626404
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.28915199637413025,
+                "native": 0.4735040068626404
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.46399998664855957,
+                "fused": 0.24806399643421173
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.46399998664855957,
+                "fused": 0.24806399643421173
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.24799999594688416,
+                "native": 0.4713599979877472
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.24799999594688416,
+                "native": 0.4713599979877472
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4615679979324341,
+                "fused": 0.23638400435447693
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.4615679979324341,
+                "fused": 0.23638400435447693
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.24006399512290955,
+                "native": 0.47593599557876587
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.24006399512290955,
+                "native": 0.47593599557876587
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4601599872112274,
+                "fused": 0.24358400702476501
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.4601599872112274,
+                "fused": 0.24358400702476501
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.23315200209617615,
+                "native": 0.46908798813819885
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.23315200209617615,
+                "native": 0.46908798813819885
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.46377599239349365,
+                "fused": 0.39350399374961853
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.46377599239349365,
+                "fused": 0.39350399374961853
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2831999957561493,
+                "native": 0.47753599286079407
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.2831999957561493,
+                "native": 0.47753599286079407
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.46726399660110474,
+                "fused": 0.247871994972229
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.46726399660110474,
+                "fused": 0.247871994972229
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.23590399324893951,
+                "native": 0.48339200019836426
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.23590399324893951,
+                "native": 0.48339200019836426
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4594239890575409,
+                "fused": 0.24313600361347198
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.4594239890575409,
+                "fused": 0.24313600361347198
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.24003200232982635,
+                "native": 0.4641599953174591
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.24003200232982635,
+                "native": 0.4641599953174591
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4625279903411865,
+                "fused": 0.2892799973487854
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.4625279903411865,
+                "fused": 0.2892799973487854
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.27452799677848816,
+                "native": 0.48230400681495667
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.27452799677848816,
+                "native": 0.48230400681495667
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.46902400255203247,
+                "fused": 0.3022080063819885
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.46902400255203247,
+                "fused": 0.3022080063819885
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2738879919052124,
+                "native": 0.4731520116329193
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.2738879919052124,
+                "native": 0.4731520116329193
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.47071999311447144,
+                "fused": 0.2688640058040619
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.47071999311447144,
+                "fused": 0.2688640058040619
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.24540799856185913,
+                "native": 0.482015997171402
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.24540799856185913,
+                "native": 0.482015997171402
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4684160053730011,
+                "fused": 0.2534720003604889
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.4684160053730011,
+                "fused": 0.2534720003604889
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.24476799368858337,
+                "native": 0.4699839949607849
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.24476799368858337,
+                "native": 0.4699839949607849
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.46112000942230225,
+                "fused": 0.2491839975118637
+              },
+              "backward_ms": {
+                "native": 0.0,
+                "fused": 0.0
+              },
+              "total_ms": {
+                "native": 0.46112000942230225,
+                "fused": 0.2491839975118637
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 144.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2516480088233948,
+                "native": 0.46457600593566895
+              },
+              "backward_ms": {
+                "fused": 0.0,
+                "native": 0.0
+              },
+              "total_ms": {
+                "fused": 0.2516480088233948,
+                "native": 0.46457600593566895
+              },
+              "extra_peak_mib": {
+                "fused": 144.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "native": 0.4687200039625168,
+              "fused": 0.24852799624204636
+            },
+            "backward_ms": {
+              "native": 0.0,
+              "fused": 0.0
+            },
+            "total_ms": {
+              "native": 0.4687200039625168,
+              "fused": 0.24852799624204636
+            }
+          },
+          "median_paired_saved_ms": 0.21561599522829056,
+          "wins": 20,
+          "max_extra_peak_mib": {
+            "native": 288.1875,
+            "fused": 144.1875
+          }
+        },
+        {
+          "mode": "plain",
+          "layout": "transposed",
+          "update_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "residual_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "output_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "upstream_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "checks": {
+            "calls_per_arm": 1,
+            "exact": true,
+            "gradients": 2,
+            "inputs_unchanged": true,
+            "rng_equal": true,
+            "finite": true
+          },
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.49696001410484314,
+                "fused": 0.3293440043926239
+              },
+              "backward_ms": {
+                "native": 0.2120320051908493,
+                "fused": 0.21193599700927734
+              },
+              "total_ms": {
+                "native": 0.7089920043945312,
+                "fused": 0.5412799715995789
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.29315200448036194,
+                "native": 0.49670401215553284
+              },
+              "backward_ms": {
+                "fused": 0.21196800470352173,
+                "native": 0.2112639993429184
+              },
+              "total_ms": {
+                "fused": 0.5051199793815613,
+                "native": 0.70796799659729
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.48371198773384094,
+                "fused": 0.2911039888858795
+              },
+              "backward_ms": {
+                "native": 0.2126079946756363,
+                "fused": 0.21276800334453583
+              },
+              "total_ms": {
+                "native": 0.6963199973106384,
+                "fused": 0.5038719773292542
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.29023998975753784,
+                "native": 0.49027198553085327
+              },
+              "backward_ms": {
+                "fused": 0.21296000480651855,
+                "native": 0.2115200012922287
+              },
+              "total_ms": {
+                "fused": 0.5031999945640564,
+                "native": 0.7017920017242432
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.48214399814605713,
+                "fused": 0.2871679961681366
+              },
+              "backward_ms": {
+                "native": 0.2110079973936081,
+                "fused": 0.21174399554729462
+              },
+              "total_ms": {
+                "native": 0.6931520104408264,
+                "fused": 0.4989120066165924
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2812800109386444,
+                "native": 0.4864639937877655
+              },
+              "backward_ms": {
+                "fused": 0.212351992726326,
+                "native": 0.21142399311065674
+              },
+              "total_ms": {
+                "fused": 0.4936319887638092,
+                "native": 0.6978880167007446
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.47708800435066223,
+                "fused": 0.2744959890842438
+              },
+              "backward_ms": {
+                "native": 0.21196800470352173,
+                "fused": 0.2138880044221878
+              },
+              "total_ms": {
+                "native": 0.6890559792518616,
+                "fused": 0.4883840084075928
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.26627200841903687,
+                "native": 0.4849280118942261
+              },
+              "backward_ms": {
+                "fused": 0.21296000480651855,
+                "native": 0.2115200012922287
+              },
+              "total_ms": {
+                "fused": 0.4792320132255554,
+                "native": 0.696448028087616
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.47443199157714844,
+                "fused": 0.3227840065956116
+              },
+              "backward_ms": {
+                "native": 0.21129600703716278,
+                "fused": 0.21193599700927734
+              },
+              "total_ms": {
+                "native": 0.6857280135154724,
+                "fused": 0.5347200036048889
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2696000039577484,
+                "native": 0.4909439980983734
+              },
+              "backward_ms": {
+                "fused": 0.21187199652194977,
+                "native": 0.2112639993429184
+              },
+              "total_ms": {
+                "fused": 0.481471985578537,
+                "native": 0.7022079825401306
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4736959934234619,
+                "fused": 0.27852800488471985
+              },
+              "backward_ms": {
+                "native": 0.2122880071401596,
+                "fused": 0.21273599565029144
+              },
+              "total_ms": {
+                "native": 0.6859840154647827,
+                "fused": 0.4912639856338501
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2569600045681,
+                "native": 0.48553600907325745
+              },
+              "backward_ms": {
+                "fused": 0.21296000480651855,
+                "native": 0.21129600703716278
+              },
+              "total_ms": {
+                "fused": 0.46992000937461853,
+                "native": 0.696832001209259
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4716799855232239,
+                "fused": 0.274944007396698
+              },
+              "backward_ms": {
+                "native": 0.21091200411319733,
+                "fused": 0.2118079960346222
+              },
+              "total_ms": {
+                "native": 0.68259197473526,
+                "fused": 0.4867520034313202
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.254720002412796,
+                "native": 0.4833280146121979
+              },
+              "backward_ms": {
+                "fused": 0.2128639966249466,
+                "native": 0.21119999885559082
+              },
+              "total_ms": {
+                "fused": 0.4675840139389038,
+                "native": 0.6945279836654663
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.4702720046043396,
+                "fused": 0.2863360047340393
+              },
+              "backward_ms": {
+                "native": 0.21216000616550446,
+                "fused": 0.21379199624061584
+              },
+              "total_ms": {
+                "native": 0.6824319958686829,
+                "fused": 0.5001279711723328
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.263839989900589,
+                "native": 0.49110400676727295
+              },
+              "backward_ms": {
+                "fused": 0.21276800334453583,
+                "native": 0.21119999885559082
+              },
+              "total_ms": {
+                "fused": 0.476608008146286,
+                "native": 0.7023040056228638
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.49612799286842346,
+                "fused": 0.28627198934555054
+              },
+              "backward_ms": {
+                "native": 0.21119999885559082,
+                "fused": 0.21222400665283203
+              },
+              "total_ms": {
+                "native": 0.7073280215263367,
+                "fused": 0.49849599599838257
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2796800136566162,
+                "native": 0.4928959906101227
+              },
+              "backward_ms": {
+                "fused": 0.21184000372886658,
+                "native": 0.21148799359798431
+              },
+              "total_ms": {
+                "fused": 0.4915199875831604,
+                "native": 0.7043840289115906
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.48236799240112305,
+                "fused": 0.28780800104141235
+              },
+              "backward_ms": {
+                "native": 0.21251200139522552,
+                "fused": 0.21279999613761902
+              },
+              "total_ms": {
+                "native": 0.6948800086975098,
+                "fused": 0.5006080269813538
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.26864001154899597,
+                "native": 0.4878399968147278
+              },
+              "backward_ms": {
+                "fused": 0.21276800334453583,
+                "native": 0.2112639993429184
+              },
+              "total_ms": {
+                "fused": 0.4814079999923706,
+                "native": 0.6991040110588074
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.47708800435066223,
+                "fused": 0.2770560085773468
+              },
+              "backward_ms": {
+                "native": 0.21116800606250763,
+                "fused": 0.21196800470352173
+              },
+              "total_ms": {
+                "native": 0.688256025314331,
+                "fused": 0.48902401328086853
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.2643199861049652,
+                "native": 0.4830400049686432
+              },
+              "backward_ms": {
+                "fused": 0.21184000372886658,
+                "native": 0.2112639993429184
+              },
+              "total_ms": {
+                "fused": 0.4761599898338318,
+                "native": 0.6943039894104004
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.47839999198913574,
+                "fused": 0.27456000447273254
+              },
+              "backward_ms": {
+                "native": 0.21196800470352173,
+                "fused": 0.21270400285720825
+              },
+              "total_ms": {
+                "native": 0.6903679966926575,
+                "fused": 0.4872640073299408
+              },
+              "extra_peak_mib": {
+                "native": 288.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.26396799087524414,
+                "native": 0.4867520034313202
+              },
+              "backward_ms": {
+                "fused": 0.21273599565029144,
+                "native": 0.21091200411319733
+              },
+              "total_ms": {
+                "fused": 0.4767040014266968,
+                "native": 0.6976640224456787
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "native": 0.48318400979042053,
+              "fused": 0.27475200593471527
+            },
+            "backward_ms": {
+              "native": 0.2112800031900406,
+              "fused": 0.21271999925374985
+            },
+            "total_ms": {
+              "native": 0.694703996181488,
+              "fused": 0.4878240078687668
+            }
+          },
+          "median_paired_saved_ms": 0.20654402673244476,
+          "wins": 20,
+          "max_extra_peak_mib": {
+            "native": 288.1875,
+            "fused": 288.1875
+          }
+        },
+        {
+          "mode": "checkpoint",
+          "layout": "transposed",
+          "update_stride": [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "residual_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "output_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "upstream_stride": [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "checks": {
+            "calls_per_arm": 2,
+            "exact": true,
+            "gradients": 2,
+            "inputs_unchanged": true,
+            "rng_equal": true,
+            "finite": true
+          },
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.6501759886741638,
+                "fused": 0.4368320107460022
+              },
+              "backward_ms": {
+                "native": 0.6387199759483337,
+                "fused": 0.4883520007133484
+              },
+              "total_ms": {
+                "native": 1.2888959646224976,
+                "fused": 0.9251840114593506
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.44332799315452576,
+                "native": 0.6579840183258057
+              },
+              "backward_ms": {
+                "fused": 0.4800960123538971,
+                "native": 0.6380800008773804
+              },
+              "total_ms": {
+                "fused": 0.9234240055084229,
+                "native": 1.296064019203186
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "native": 0.6462720036506653,
+                "fused": 0.4313279986381531
+              },
+              "backward_ms": {
+                "native": 0.6390720009803772,
+                "fused": 0.49535998702049255
+              },
+              "total_ms": {
+                "native": 1.2853440046310425,
+                "fused": 0.926688015460968
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": true,
+              "forward_ms": {
+                "fused": 0.4143039882183075,
+                "native": 0.6341120004653931
+              },
+              "backward_ms": {
+                "fused": 0.4763840138912201,
+                "native": 0.6373119950294495
+              },
+              "total_ms": {
+                "fused": 0.8906880021095276,
+                "native": 1.2714240550994873
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6569920182228088,
+                "fused": 0.43718400597572327
+              },
+              "backward_ms": {
+                "native": 0.6382399797439575,
+                "fused": 0.4715839922428131
+              },
+              "total_ms": {
+                "native": 1.2952320575714111,
+                "fused": 0.9087679982185364
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.41017600893974304,
+                "native": 0.6546880006790161
+              },
+              "backward_ms": {
+                "fused": 0.45952001214027405,
+                "native": 0.6372159719467163
+              },
+              "total_ms": {
+                "fused": 0.8696960210800171,
+                "native": 1.2919039726257324
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6485120058059692,
+                "fused": 0.44630399346351624
+              },
+              "backward_ms": {
+                "native": 0.6381120085716248,
+                "fused": 0.4997119903564453
+              },
+              "total_ms": {
+                "native": 1.2866239547729492,
+                "fused": 0.9460160136222839
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.5123199820518494,
+                "native": 0.6512320041656494
+              },
+              "backward_ms": {
+                "fused": 0.5024319887161255,
+                "native": 0.637440025806427
+              },
+              "total_ms": {
+                "fused": 1.0147520303726196,
+                "native": 1.2886719703674316
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6685439944267273,
+                "fused": 0.4233599901199341
+              },
+              "backward_ms": {
+                "native": 0.6402879953384399,
+                "fused": 0.4543040096759796
+              },
+              "total_ms": {
+                "native": 1.308832049369812,
+                "fused": 0.8776640295982361
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4329279959201813,
+                "native": 0.6720960140228271
+              },
+              "backward_ms": {
+                "fused": 0.47865599393844604,
+                "native": 0.6393920183181763
+              },
+              "total_ms": {
+                "fused": 0.9115840196609497,
+                "native": 1.3114880323410034
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6571840047836304,
+                "fused": 0.4270400106906891
+              },
+              "backward_ms": {
+                "native": 0.6394240260124207,
+                "fused": 0.4816319942474365
+              },
+              "total_ms": {
+                "native": 1.2966079711914062,
+                "fused": 0.9086719751358032
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.44179201126098633,
+                "native": 0.6579200029373169
+              },
+              "backward_ms": {
+                "fused": 0.46857601404190063,
+                "native": 0.6389439702033997
+              },
+              "total_ms": {
+                "fused": 0.910368025302887,
+                "native": 1.2968640327453613
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6496319770812988,
+                "fused": 0.4326399862766266
+              },
+              "backward_ms": {
+                "native": 0.6403840184211731,
+                "fused": 0.47145599126815796
+              },
+              "total_ms": {
+                "native": 1.2900160551071167,
+                "fused": 0.9040960073471069
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.413536012172699,
+                "native": 0.656063973903656
+              },
+              "backward_ms": {
+                "fused": 0.4903999865055084,
+                "native": 0.6394879817962646
+              },
+              "total_ms": {
+                "fused": 0.9039360284805298,
+                "native": 1.2955520153045654
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.644320011138916,
+                "fused": 0.45983999967575073
+              },
+              "backward_ms": {
+                "native": 0.6401919722557068,
+                "fused": 0.4768959879875183
+              },
+              "total_ms": {
+                "native": 1.2845120429992676,
+                "fused": 0.936735987663269
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4509440064430237,
+                "native": 0.6446719765663147
+              },
+              "backward_ms": {
+                "fused": 0.4759039878845215,
+                "native": 0.6393280029296875
+              },
+              "total_ms": {
+                "fused": 0.9268479943275452,
+                "native": 1.284000039100647
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6438720226287842,
+                "fused": 0.43296000361442566
+              },
+              "backward_ms": {
+                "native": 0.6401280164718628,
+                "fused": 0.46956801414489746
+              },
+              "total_ms": {
+                "native": 1.284000039100647,
+                "fused": 0.9025279879570007
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.43347200751304626,
+                "native": 0.6402559876441956
+              },
+              "backward_ms": {
+                "fused": 0.47964799404144287,
+                "native": 0.6398400068283081
+              },
+              "total_ms": {
+                "fused": 0.9131199717521667,
+                "native": 1.2800960540771484
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6381120085716248,
+                "fused": 0.4373440146446228
+              },
+              "backward_ms": {
+                "native": 0.6407039761543274,
+                "fused": 0.4642240107059479
+              },
+              "total_ms": {
+                "native": 1.2788159847259521,
+                "fused": 0.9015679955482483
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4307839870452881,
+                "native": 0.6494079828262329
+              },
+              "backward_ms": {
+                "fused": 0.49139198660850525,
+                "native": 0.6387839913368225
+              },
+              "total_ms": {
+                "fused": 0.9221760034561157,
+                "native": 1.2881920337677002
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6539520025253296,
+                "fused": 0.43001601099967957
+              },
+              "backward_ms": {
+                "native": 0.6401600241661072,
+                "fused": 0.4710400104522705
+              },
+              "total_ms": {
+                "native": 1.294111967086792,
+                "fused": 0.9010559916496277
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.44780799746513367,
+                "native": 0.6584320068359375
+              },
+              "backward_ms": {
+                "fused": 0.5066239833831787,
+                "native": 0.6391680240631104
+              },
+              "total_ms": {
+                "fused": 0.9544320106506348,
+                "native": 1.2976000308990479
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "native",
+                "fused"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "native": 0.6781759858131409,
+                "fused": 0.43542400002479553
+              },
+              "backward_ms": {
+                "native": 0.6410880088806152,
+                "fused": 0.4832319915294647
+              },
+              "total_ms": {
+                "native": 1.3192640542984009,
+                "fused": 0.9186559915542603
+              },
+              "extra_peak_mib": {
+                "native": 432.1875,
+                "fused": 288.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            },
+            {
+              "order": [
+                "fused",
+                "native"
+              ],
+              "warmup": false,
+              "forward_ms": {
+                "fused": 0.4177280068397522,
+                "native": 0.6401919722557068
+              },
+              "backward_ms": {
+                "fused": 0.49487999081611633,
+                "native": 0.6394240260124207
+              },
+              "total_ms": {
+                "fused": 0.9126080274581909,
+                "native": 1.2796159982681274
+              },
+              "extra_peak_mib": {
+                "fused": 288.1875,
+                "native": 432.1875
+              },
+              "exact": true,
+              "rng_equal": true
+            }
+          ],
+          "median_ms": {
+            "forward_ms": {
+              "native": 0.6525920033454895,
+              "fused": 0.43321600556373596
+            },
+            "backward_ms": {
+              "native": 0.6394240260124207,
+              "fused": 0.4777759909629822
+            },
+            "total_ms": {
+              "native": 1.2909600138664246,
+              "fused": 0.9109760224819183
+            }
+          },
+          "median_paired_saved_ms": 0.383696049451828,
+          "wins": 20,
+          "max_extra_peak_mib": {
+            "native": 432.1875,
+            "fused": 288.1875
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "depth": 12,
+  "analysis_job": 9342,
+  "cpu_job": 9330,
+  "matched_draws_per_run": 1600,
+  "timed_updates_per_run": 180,
+  "faster_pairs": 3,
+  "candidate_traffic_per_run": {
+    "201_400": {
+      "native_members": 15488,
+      "native_input_bytes": 18600234420,
+      "native_output_bytes": 641109687234,
+      "fallback_members": 0,
+      "fallback_input_bytes": 0,
+      "fallback_output_bytes": 0
+    },
+    "221_244": {
+      "native_members": 1784,
+      "native_input_bytes": 2103311994,
+      "native_output_bytes": 72495984047,
+      "fallback_members": 0,
+      "fallback_input_bytes": 0,
+      "fallback_output_bytes": 0
+    },
+    "221_400": {
+      "native_members": 14093,
+      "native_input_bytes": 17050409521,
+      "native_output_bytes": 590244456386,
+      "fallback_members": 0,
+      "fallback_input_bytes": 0,
+      "fallback_output_bytes": 0
+    }
+  },
+  "pairs": [
+    {
+      "baseline": {
+        "job": 9336,
+        "seconds_per_update": 4.46257661526971,
+        "p50_max_rank_seconds": 4.160371554782614,
+        "p95_max_rank_seconds": 5.538038325961679,
+        "first_update_seconds": 21.273275175131857,
+        "warmup_seconds": 102.03078396199271,
+        "all_updates_seconds": 905.291236539837,
+        "peak_allocated_bytes": 26093960704,
+        "peak_reserved_bytes": 27235713024,
+        "tokens_s": 615.3408204039522,
+        "telemetry": {
+          "gpu": 79.33600276791852,
+          "memory": 36.026451401796834,
+          "used_gib": 26.43424528976347,
+          "watts": 360.9485894350431,
+          "limited": 0.0,
+          "sm_mhz": 1980.0,
+          "peak_temp": 68,
+          "cpu": 11.785240623673754,
+          "ram_gib": 151.80348560166206,
+          "read_mib_s": 0.007562055684906597,
+          "write_mib_s": 0.1427143597431738,
+          "j_update": 12993.55620926159,
+          "tokens_j": 0.21133595078445488
+        },
+        "power": {
+          "limit_w": 700.0,
+          "samples": 3200,
+          "full_activity": 1472,
+          "full_and_90pct": 0,
+          "intervals": 3192,
+          "intervals_90pct": 0,
+          "max_rank_update_w": 463.5670411309762
+        },
+        "worker_peak_kib": 7773104,
+        "archive_elapsed_s": 2758.913212895,
+        "archive_cpu_s": 2800.402008401,
+        "archive_elapsed_s_per_worker": {
+          "min": 287.470165682,
+          "median": 350.2980011495,
+          "max": 399.778925355
+        },
+        "archive_cpu_s_per_worker": {
+          "min": 292.072817734,
+          "median": 356.8598318455,
+          "max": 402.715634363
+        }
+      },
+      "candidate": {
+        "job": 9337,
+        "seconds_per_update": 4.1717970360562,
+        "p50_max_rank_seconds": 4.156982524553314,
+        "p95_max_rank_seconds": 4.983861215412617,
+        "first_update_seconds": 20.66494829999283,
+        "warmup_seconds": 102.57810927089304,
+        "all_updates_seconds": 853.4858290799893,
+        "peak_allocated_bytes": 26093960704,
+        "peak_reserved_bytes": 27235713024,
+        "tokens_s": 658.2308611426328,
+        "telemetry": {
+          "gpu": 79.06472307870447,
+          "memory": 35.58564884611241,
+          "used_gib": 26.417298997066332,
+          "watts": 376.346806971113,
+          "limited": 0.0,
+          "sm_mhz": 1980.0,
+          "peak_temp": 68,
+          "cpu": 11.510609621307367,
+          "ram_gib": 154.07965938442365,
+          "read_mib_s": 0.00483242511039424,
+          "write_mib_s": 0.14543094977757393,
+          "j_update": 12683.451317065928,
+          "tokens_j": 0.21650302326313425
+        },
+        "power": {
+          "limit_w": 700.0,
+          "samples": 2991,
+          "full_activity": 1283,
+          "full_and_90pct": 0,
+          "intervals": 2983,
+          "intervals_90pct": 0,
+          "max_rank_update_w": 478.1145683380591
+        },
+        "worker_peak_kib": 7835996,
+        "archive_elapsed_s": 2099.744161801,
+        "archive_cpu_s": 2135.88684301,
+        "archive_elapsed_s_per_worker": {
+          "min": 216.719253583,
+          "median": 268.0083830715,
+          "max": 299.528025318
+        },
+        "archive_cpu_s_per_worker": {
+          "min": 220.313481166,
+          "median": 272.760077877,
+          "max": 304.369955225
+        }
+      },
+      "candidate_first": 0,
+      "throughput_pct": 6.970127662020631,
+      "seconds_saved_per_update": 0.2907795792135106,
+      "all_updates_saved_s": 51.80540745984763,
+      "p95_saved_s": 0.5541771105490625,
+      "archive_elapsed_saved_pct": 23.892344565718215,
+      "archive_cpu_saved_pct": 23.72927756077532,
+      "faster_workers": 8,
+      "archive_elapsed_saved_s_per_worker": {
+        "min": 70.750912099,
+        "median": 80.426549797,
+        "max": 100.25090003700001
+      }
+    },
+    {
+      "baseline": {
+        "job": 9339,
+        "seconds_per_update": 4.423371458172591,
+        "p50_max_rank_seconds": 4.174059927696362,
+        "p95_max_rank_seconds": 5.582818778697401,
+        "first_update_seconds": 21.897682844195515,
+        "warmup_seconds": 103.37551274709404,
+        "all_updates_seconds": 899.5609029601328,
+        "peak_allocated_bytes": 26093960704,
+        "peak_reserved_bytes": 27235713024,
+        "tokens_s": 620.794699590977,
+        "telemetry": {
+          "gpu": 80.82537464144912,
+          "memory": 35.438035856182076,
+          "used_gib": 26.433284426919208,
+          "watts": 374.5823965010275,
+          "limited": 0.0,
+          "sm_mhz": 1980.0,
+          "peak_temp": 68,
+          "cpu": 11.846358771852273,
+          "ram_gib": 152.00412075936998,
+          "read_mib_s": 0.008718323899740959,
+          "write_mib_s": 0.1438687636909575,
+          "j_update": 12938.399259608532,
+          "tokens_j": 0.21223688498530996
+        },
+        "power": {
+          "limit_w": 700.0,
+          "samples": 3175,
+          "full_activity": 1458,
+          "full_and_90pct": 0,
+          "intervals": 3167,
+          "intervals_90pct": 0,
+          "max_rank_update_w": 463.12233104594236
+        },
+        "worker_peak_kib": 7754448,
+        "archive_elapsed_s": 2759.306223293,
+        "archive_cpu_s": 2802.061282021,
+        "archive_elapsed_s_per_worker": {
+          "min": 286.752839891,
+          "median": 353.159553038,
+          "max": 395.951011657
+        },
+        "archive_cpu_s_per_worker": {
+          "min": 291.203026033,
+          "median": 359.30733608549997,
+          "max": 399.727740668
+        }
+      },
+      "candidate": {
+        "job": 9338,
+        "seconds_per_update": 4.175550077138986,
+        "p50_max_rank_seconds": 4.199893263867125,
+        "p95_max_rank_seconds": 4.911113991867751,
+        "first_update_seconds": 20.56542984675616,
+        "warmup_seconds": 102.51485076500103,
+        "all_updates_seconds": 854.1007093610242,
+        "peak_allocated_bytes": 26093960704,
+        "peak_reserved_bytes": 27235713024,
+        "tokens_s": 657.6392343106733,
+        "telemetry": {
+          "gpu": 79.29344999748317,
+          "memory": 37.461738539241395,
+          "used_gib": 26.416711202211793,
+          "watts": 374.6021890461462,
+          "limited": 0.0,
+          "sm_mhz": 1980.0,
+          "peak_temp": 68,
+          "cpu": 11.511559262398762,
+          "ram_gib": 154.3208254809793,
+          "read_mib_s": 0.31422839520899865,
+          "write_mib_s": 0.31096655507969373,
+          "j_update": 12682.548110794292,
+          "tokens_j": 0.21651844184359076
+        },
+        "power": {
+          "limit_w": 700.0,
+          "samples": 2992,
+          "full_activity": 1295,
+          "full_and_90pct": 0,
+          "intervals": 2984,
+          "intervals_90pct": 0,
+          "max_rank_update_w": 456.2422081367747
+        },
+        "worker_peak_kib": 7825780,
+        "archive_elapsed_s": 2121.581890253,
+        "archive_cpu_s": 2160.620781213,
+        "archive_elapsed_s_per_worker": {
+          "min": 221.048394696,
+          "median": 271.9505864785,
+          "max": 294.62087814
+        },
+        "archive_cpu_s_per_worker": {
+          "min": 225.430009789,
+          "median": 277.1022586115,
+          "max": 299.9042938
+        }
+      },
+      "candidate_first": 1,
+      "throughput_pct": 5.935059488100025,
+      "seconds_saved_per_update": 0.24782138103360474,
+      "all_updates_saved_s": 45.46019359910861,
+      "p95_saved_s": 0.6717047868296504,
+      "archive_elapsed_saved_pct": 23.1117636620603,
+      "archive_cpu_saved_pct": 22.89173705527803,
+      "faster_workers": 8,
+      "archive_elapsed_saved_s_per_worker": {
+        "min": 65.704445195,
+        "median": 80.87853235450001,
+        "max": 101.33013351699998
+      }
+    },
+    {
+      "baseline": {
+        "job": 9340,
+        "seconds_per_update": 4.3482072649057955,
+        "p50_max_rank_seconds": 4.171536774840206,
+        "p95_max_rank_seconds": 5.628783800173551,
+        "first_update_seconds": 21.425931822974235,
+        "warmup_seconds": 102.49467013729736,
+        "all_updates_seconds": 885.1520634740591,
+        "peak_allocated_bytes": 26093960704,
+        "peak_reserved_bytes": 27235713024,
+        "tokens_s": 631.5259113148664,
+        "telemetry": {
+          "gpu": 82.12988928697008,
+          "memory": 38.76623589935981,
+          "used_gib": 26.425483924398915,
+          "watts": 374.00281511834044,
+          "limited": 0.0,
+          "sm_mhz": 1980.0,
+          "peak_temp": 68,
+          "cpu": 11.899475907085378,
+          "ram_gib": 151.74345129694188,
+          "read_mib_s": 0.0034638055632175545,
+          "write_mib_s": 0.14625199360962776,
+          "j_update": 12820.003490510144,
+          "tokens_j": 0.21419694289383412
+        },
+        "power": {
+          "limit_w": 700.0,
+          "samples": 3112,
+          "full_activity": 1515,
+          "full_and_90pct": 0,
+          "intervals": 3104,
+          "intervals_90pct": 0,
+          "max_rank_update_w": 447.2920101396529
+        },
+        "worker_peak_kib": 7751764,
+        "archive_elapsed_s": 2718.873433973,
+        "archive_cpu_s": 2762.475449352,
+        "archive_elapsed_s_per_worker": {
+          "min": 281.389169101,
+          "median": 349.8651219375,
+          "max": 379.289988942
+        },
+        "archive_cpu_s_per_worker": {
+          "min": 285.039860968,
+          "median": 356.29795578,
+          "max": 384.04834082
+        }
+      },
+      "candidate": {
+        "job": 9341,
+        "seconds_per_update": 4.1832917040550255,
+        "p50_max_rank_seconds": 4.1853018461260945,
+        "p95_max_rank_seconds": 4.9780001803301275,
+        "first_update_seconds": 21.074763159733266,
+        "warmup_seconds": 102.52747933799401,
+        "all_updates_seconds": 855.5002394509502,
+        "peak_allocated_bytes": 26093960704,
+        "peak_reserved_bytes": 27235713024,
+        "tokens_s": 656.4222028537353,
+        "telemetry": {
+          "gpu": 79.03209163113169,
+          "memory": 38.525892296357014,
+          "used_gib": 26.417003437127367,
+          "watts": 378.22600668913054,
+          "limited": 0.0,
+          "sm_mhz": 1979.9950050967013,
+          "peak_temp": 76,
+          "cpu": 11.515064656618957,
+          "ram_gib": 154.2749235425121,
+          "read_mib_s": 0.3322044014166725,
+          "write_mib_s": 0.30837662639827423,
+          "j_update": 12749.237773017652,
+          "tokens_j": 0.21538586105650737
+        },
+        "power": {
+          "limit_w": 700.0,
+          "samples": 2999,
+          "full_activity": 1318,
+          "full_and_90pct": 0,
+          "intervals": 2991,
+          "intervals_90pct": 0,
+          "max_rank_update_w": 471.19264441874884
+        },
+        "worker_peak_kib": 7820584,
+        "archive_elapsed_s": 2119.612987835,
+        "archive_cpu_s": 2156.741259637,
+        "archive_elapsed_s_per_worker": {
+          "min": 220.396870949,
+          "median": 270.5321244195,
+          "max": 300.53340778
+        },
+        "archive_cpu_s_per_worker": {
+          "min": 224.268501445,
+          "median": 275.6343509385,
+          "max": 305.745662028
+        }
+      },
+      "candidate_first": 0,
+      "throughput_pct": 3.942243871994666,
+      "seconds_saved_per_update": 0.16491556085076997,
+      "all_updates_saved_s": 29.65182402310893,
+      "p95_saved_s": 0.6507836198434234,
+      "archive_elapsed_saved_pct": 22.04076286340113,
+      "archive_cpu_saved_pct": 21.927224361653185,
+      "faster_workers": 8,
+      "archive_elapsed_saved_s_per_worker": {
+        "min": 60.99229815199999,
+        "median": 78.67219156899998,
+        "max": 80.855354686
+      }
+    }
+  ],
+  "variation": {
+    "baseline": {
+      "seconds_per_update": {
+        "min": 4.3482072649057955,
+        "median": 4.423371458172591,
+        "max": 4.46257661526971
+      },
+      "p95_max_rank_seconds": {
+        "min": 5.538038325961679,
+        "median": 5.582818778697401,
+        "max": 5.628783800173551
+      },
+      "all_updates_seconds": {
+        "min": 885.1520634740591,
+        "median": 899.5609029601328,
+        "max": 905.291236539837
+      }
+    },
+    "candidate": {
+      "seconds_per_update": {
+        "min": 4.1717970360562,
+        "median": 4.175550077138986,
+        "max": 4.1832917040550255
+      },
+      "p95_max_rank_seconds": {
+        "min": 4.911113991867751,
+        "median": 4.9780001803301275,
+        "max": 4.983861215412617
+      },
+      "all_updates_seconds": {
+        "min": 853.4858290799893,
+        "median": 854.1007093610242,
+        "max": 855.5002394509502
+      }
+    },
+    "paired": {
+      "throughput_pct": {
+        "min": 3.942243871994666,
+        "median": 5.935059488100025,
+        "max": 6.970127662020631
+      },
+      "seconds_saved_per_update": {
+        "min": 0.16491556085076997,
+        "median": 0.24782138103360474,
+        "max": 0.2907795792135106
+      },
+      "all_updates_saved_s": {
+        "min": 29.65182402310893,
+        "median": 45.46019359910861,
+        "max": 51.80540745984763
+      },
+      "p95_saved_s": {
+        "min": 0.5541771105490625,
+        "median": 0.6507836198434234,
+        "max": 0.6717047868296504
+      },
+      "archive_elapsed_saved_pct": {
+        "min": 22.04076286340113,
+        "median": 23.1117636620603,
+        "max": 23.892344565718215
+      },
+      "archive_cpu_saved_pct": {
+        "min": 21.927224361653185,
+        "median": 22.89173705527803,
+        "max": 23.72927756077532
+      }
+    }
+  }
+}

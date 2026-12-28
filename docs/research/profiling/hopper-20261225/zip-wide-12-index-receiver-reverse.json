@@ -1,0 +1,212 @@
+{
+  "crop": 384,
+  "depth": 12,
+  "world_size": 8,
+  "matched_samples": 1600,
+  "timed_updates": 180,
+  "cpu_job": 9330,
+  "baseline": {
+    "job": 9465,
+    "first_batch_group_calls": 0,
+    "resources": {
+      "max_open_fds": 4788,
+      "min_fd_limit": 1048576,
+      "min_free_shm_gib": 1434.0911254882812,
+      "peak_trainer_gib": 13.812885284423828
+    },
+    "receiver": {
+      "warmup": {
+        "deliveries": 160,
+        "unpinned": 60822,
+        "ready": 152,
+        "wait_ms": 115.34663033125,
+        "median_wait_ms": 0.0503835,
+        "p95_wait_ms": 44.59680415,
+        "median_ready_minus_request_ms": -21781.992137,
+        "max_wait_ms": 4385.336222
+      },
+      "timed": {
+        "deliveries": 1440,
+        "unpinned": 548134,
+        "ready": 1439,
+        "wait_ms": 2.494518242361111,
+        "median_wait_ms": 0.0507145,
+        "p95_wait_ms": 0.07854654999999999,
+        "median_ready_minus_request_ms": -38047.9399325,
+        "max_wait_ms": 3506.714054
+      }
+    },
+    "loss": {
+      "mean": 1.2439147623628377,
+      "first20": 1.2330701638013124,
+      "last20": 1.2696500819176435,
+      "p95": 1.4724792372435331,
+      "maximum": 1.9075355231761932
+    },
+    "preclip": {
+      "count": 1600,
+      "mean": 1.1157538378052414,
+      "median": 0.8233232796192169,
+      "p95": 2.719812786579132,
+      "maximum": 15.22178840637207,
+      "threshold": 10,
+      "above_threshold": 5,
+      "mean_capped": 1.1046323847584427
+    },
+    "first_update_seconds": 21.342756039928645,
+    "warmup_seconds": 100.82377829402685,
+    "all_updates_seconds": 829.469777608756,
+    "timed_seconds": 728.6675149770454,
+    "seconds_per_update": 4.048152860983586,
+    "p50_max_rank_seconds": 4.023471910506487,
+    "p95_max_rank_seconds": 4.802958645392209,
+    "crops_per_second": 1.9762099591407793,
+    "peak_allocated_bytes": 26093960704,
+    "peak_reserved_bytes": 27235713024,
+    "worker_peak_kib": 7579848,
+    "archive_elapsed_s": 2131.262373072,
+    "archive_cpu_s": 2119.997939606,
+    "median_worker_elapsed_s": 272.7396985535,
+    "max_worker_elapsed_s": 304.669014392,
+    "hardware": {
+      "timed": {
+        "watts": 384.01508982775545,
+        "temp": 54.11567393465094,
+        "gpu": 82.89864088043542,
+        "memory": 40.37115927340558,
+        "used_gib": 26.417711691931483,
+        "sm_mhz": 1980.0,
+        "mem_mhz": 2619.0,
+        "limited": 0.0,
+        "cpu": 11.926138274261987,
+        "ram_gib": 154.65475532657743,
+        "read_mib_s": 0.06136661053871962,
+        "write_mib_s": 0.15365593634467367,
+        "peak_temp": 68,
+        "joules": 2257755.7499211864,
+        "j_update": 12543.087499562147,
+        "gpu_spread": 2.5259820008467813,
+        "tokens_j": 0.21892580719471286
+      },
+      "tokens_s": 678.3354408430997,
+      "limit_w": 700.0,
+      "samples": 2903,
+      "full_activity": 1296,
+      "full_and_90pct": 0,
+      "intervals": 2895,
+      "intervals_90pct": 0,
+      "max_rank_update_w": 463.8555060110515
+    },
+    "mean_capped_norm": 1.1046323847584427,
+    "peak_preclip_norm": 15.22178840637207
+  },
+  "candidate": {
+    "job": 9464,
+    "first_batch_group_calls": 8,
+    "resources": {
+      "max_open_fds": 4788,
+      "min_fd_limit": 1048576,
+      "min_free_shm_gib": 1434.2584381103516,
+      "peak_trainer_gib": 13.817264556884766
+    },
+    "receiver": {
+      "warmup": {
+        "deliveries": 160,
+        "unpinned": 60822,
+        "ready": 152,
+        "wait_ms": 106.07871476875,
+        "median_wait_ms": 0.0505815,
+        "p95_wait_ms": 22.7724344,
+        "median_ready_minus_request_ms": -21705.709762500002,
+        "max_wait_ms": 4416.121468
+      },
+      "timed": {
+        "deliveries": 1440,
+        "unpinned": 548134,
+        "ready": 1437,
+        "wait_ms": 4.778269042361111,
+        "median_wait_ms": 0.050325499999999995,
+        "p95_wait_ms": 0.08086975,
+        "median_ready_minus_request_ms": -37758.697610999996,
+        "max_wait_ms": 5762.767995
+      }
+    },
+    "loss": {
+      "mean": 1.2442818597704173,
+      "first20": 1.2331087920814752,
+      "last20": 1.2682636655867099,
+      "p95": 1.4751693315804004,
+      "maximum": 1.898438736796379
+    },
+    "preclip": {
+      "count": 1600,
+      "mean": 1.165076545458287,
+      "median": 0.8314692378044128,
+      "p95": 2.6910903453826904,
+      "maximum": 53.811439514160156,
+      "threshold": 10,
+      "above_threshold": 6,
+      "mean_capped": 1.114009565692395
+    },
+    "first_update_seconds": 21.254712005145848,
+    "warmup_seconds": 99.84493197780102,
+    "all_updates_seconds": 823.2882579769939,
+    "timed_seconds": 723.4433259991929,
+    "seconds_per_update": 4.019129588884405,
+    "p50_max_rank_seconds": 3.99121992662549,
+    "p95_max_rank_seconds": 4.849314720835537,
+    "crops_per_second": 1.9904807304858687,
+    "peak_allocated_bytes": 26093960704,
+    "peak_reserved_bytes": 27235713024,
+    "worker_peak_kib": 7599272,
+    "archive_elapsed_s": 2107.418888007,
+    "archive_cpu_s": 2096.359521808,
+    "median_worker_elapsed_s": 260.92504418149997,
+    "max_worker_elapsed_s": 302.486369057,
+    "hardware": {
+      "timed": {
+        "watts": 386.6107356694891,
+        "temp": 54.21696459990032,
+        "gpu": 82.36418019914439,
+        "memory": 40.059610977729065,
+        "used_gib": 26.419793943766923,
+        "sm_mhz": 1980.0,
+        "mem_mhz": 2619.0,
+        "limited": 0.0,
+        "cpu": 11.931179081010878,
+        "ram_gib": 154.2470121188468,
+        "read_mib_s": 0.02782014552393696,
+        "write_mib_s": 0.14064492863786301,
+        "peak_temp": 68,
+        "joules": 2254186.9909761213,
+        "j_update": 12523.261060978451,
+        "gpu_spread": 3.9753478436157508,
+        "tokens_j": 0.21927240374409382
+      },
+      "tokens_s": 683.2338930175596,
+      "limit_w": 700.0,
+      "samples": 2887,
+      "full_activity": 1304,
+      "full_and_90pct": 0,
+      "intervals": 2879,
+      "intervals_90pct": 0,
+      "max_rank_update_w": 468.01545809984674
+    },
+    "mean_capped_norm": 1.114009565692395,
+    "peak_preclip_norm": 53.811439514160156
+  },
+  "comparison": {
+    "baseline": 4.048152860983586,
+    "candidate": 4.019129588884405,
+    "throughput_pct": 0.7221282981133337,
+    "max_loss_delta": 0.031219542026519775,
+    "seconds_saved_per_update": 0.029023272099180986,
+    "p95_saved_s": -0.04635607544332743,
+    "all_updates_saved_s": 6.1815196317620575,
+    "mean_abs_mean_loss_delta": 0.0029835057258605956,
+    "mean_capped_norm_delta": 0.009377180933952234
+  },
+  "index_first": true,
+  "index_smoke_job": 9157,
+  "index_receiver_384": true
+}

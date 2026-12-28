@@ -1,0 +1,343 @@
+{
+  "crop": 384,
+  "depth": 12,
+  "world_size": 16,
+  "nodes": 2,
+  "per_node": 8,
+  "updates": 200,
+  "timed_updates": 180,
+  "matched_samples": 3200,
+  "cpu_job": 9372,
+  "baseline": {
+    "job": 9392,
+    "stream": {
+      "201_400": {
+        "cpu_ns": 5983554773011,
+        "elapsed_ns": 5899564167035,
+        "fallback_input_bytes": 0,
+        "fallback_members": 0,
+        "fallback_ns": 0,
+        "fallback_output_bytes": 0,
+        "native_input_bytes": 0,
+        "native_members": 0,
+        "native_ns": 0,
+        "native_output_bytes": 0
+      },
+      "221_244": {
+        "cpu_ns": 684011286920,
+        "elapsed_ns": 675582322276,
+        "fallback_input_bytes": 0,
+        "fallback_members": 0,
+        "fallback_ns": 0,
+        "fallback_output_bytes": 0,
+        "native_input_bytes": 0,
+        "native_members": 0,
+        "native_ns": 0,
+        "native_output_bytes": 0
+      },
+      "221_400": {
+        "cpu_ns": 5369678026703,
+        "elapsed_ns": 5288809501623,
+        "fallback_input_bytes": 0,
+        "fallback_members": 0,
+        "fallback_ns": 0,
+        "fallback_output_bytes": 0,
+        "native_input_bytes": 0,
+        "native_members": 0,
+        "native_ns": 0,
+        "native_output_bytes": 0
+      }
+    },
+    "worker_peak_kib": 7663572,
+    "archive_elapsed_s": 5288.809501623,
+    "archive_cpu_s": 5369.678026703,
+    "median_worker_elapsed_s": 320.578754156,
+    "max_worker_elapsed_s": 405.717221631,
+    "first_update_seconds": 28.71327636996284,
+    "warmup_seconds": 121.71886009071022,
+    "all_updates_seconds": 927.255557870958,
+    "timed_seconds": 805.5683149010874,
+    "seconds_per_update": 4.475379527228264,
+    "p50_max_rank_seconds": 4.270298318937421,
+    "p95_max_rank_seconds": 6.018869426567107,
+    "crops_per_second": 3.575115786863618,
+    "peak_allocated_bytes": 27066566144,
+    "peak_reserved_bytes": 28244443136,
+    "timed_valid_tokens": 989196,
+    "valid_tokens_per_second": 1227.9479985772025,
+    "telemetry": {
+      "watts": 361.3917706987485,
+      "temp": 49.055496338223875,
+      "gpu": 80.58926818505915,
+      "memory": 34.22550541354754,
+      "used_gib": 26.63300653016687,
+      "sm_mhz": 1980.0,
+      "mem_mhz": 2619.0,
+      "limited": 0.0,
+      "cpu": 11.686759367860494,
+      "ram_gib": 151.9705816971404,
+      "read_mib_s": 0.007797752082960695,
+      "write_mib_s": 0.1483746444536884,
+      "peak_temp": 66,
+      "joules": 4633008.679594369,
+      "j_update": 25738.937108857604,
+      "gpu_spread": 4.827945569061072,
+      "tokens_j": 0.21351050006809105
+    },
+    "node_telemetry": [
+      {
+        "watts": 351.52733360111455,
+        "temp": 43.883357585514744,
+        "gpu": 81.0426594045438,
+        "memory": 34.469963921460824,
+        "used_gib": 26.487588784123258,
+        "sm_mhz": 1980.0,
+        "mem_mhz": 2619.0,
+        "limited": 0.0,
+        "cpu": 11.520967733477894,
+        "ram_gib": 151.93814834269327,
+        "read_mib_s": 0.007574842267085643,
+        "write_mib_s": 0.14380656615752824,
+        "peak_temp": 54,
+        "joules": 2278249.254613966,
+        "j_update": 12656.940303410924,
+        "gpu_spread": 2.7179969169261256
+      },
+      {
+        "watts": 371.2562077963824,
+        "temp": 54.22763509093301,
+        "gpu": 80.13587696557451,
+        "memory": 33.98104690563426,
+        "used_gib": 26.778424276210487,
+        "sm_mhz": 1980.0,
+        "mem_mhz": 2619.0,
+        "limited": 0.0,
+        "cpu": 11.852551002243095,
+        "ram_gib": 152.00301505158754,
+        "read_mib_s": 0.008020661898835747,
+        "write_mib_s": 0.15294272274984855,
+        "peak_temp": 66,
+        "joules": 2354759.4249804025,
+        "j_update": 13081.99680544668,
+        "gpu_spread": 4.144440425849481
+      }
+    ],
+    "power": {
+      "limit_w": 700.0,
+      "samples": 6416,
+      "full_activity": 2956,
+      "full_and_90pct": 0,
+      "intervals": 6400,
+      "intervals_90pct": 0,
+      "max_rank_update_w": 452.9758387835403
+    },
+    "loss": {
+      "mean": 1.223626669999212,
+      "first20": 1.2419327525421977,
+      "last20": 1.2134209781885148,
+      "maximum": 1.8380323499441147
+    },
+    "preclip": {
+      "count": 3200,
+      "mean": 1.072374813305214,
+      "median": 0.784917026758194,
+      "p95": 2.466885709762573,
+      "maximum": 48.424503326416016,
+      "above_threshold": 8,
+      "mean_capped": 1.0396911162603646
+    }
+  },
+  "candidate": {
+    "job": 9393,
+    "stream": {
+      "201_400": {
+        "cpu_ns": 4636941440939,
+        "elapsed_ns": 4566708373285,
+        "fallback_input_bytes": 0,
+        "fallback_members": 0,
+        "fallback_ns": 0,
+        "fallback_output_bytes": 0,
+        "native_input_bytes": 36293562436,
+        "native_members": 30254,
+        "native_ns": 1031244912796,
+        "native_output_bytes": 1258262591336
+      },
+      "221_244": {
+        "cpu_ns": 527554730175,
+        "elapsed_ns": 521129462897,
+        "fallback_input_bytes": 0,
+        "fallback_members": 0,
+        "fallback_ns": 0,
+        "fallback_output_bytes": 0,
+        "native_input_bytes": 4133567075,
+        "native_members": 3734,
+        "native_ns": 111362803672,
+        "native_output_bytes": 139565947499
+      },
+      "221_400": {
+        "cpu_ns": 4153787566039,
+        "elapsed_ns": 4086851255157,
+        "fallback_input_bytes": 0,
+        "fallback_members": 0,
+        "fallback_ns": 0,
+        "fallback_output_bytes": 0,
+        "native_input_bytes": 32667380085,
+        "native_members": 27049,
+        "native_ns": 923192202481,
+        "native_output_bytes": 1132509105686
+      }
+    },
+    "worker_peak_kib": 7768260,
+    "archive_elapsed_s": 4086.851255157,
+    "archive_cpu_s": 4153.787566039,
+    "median_worker_elapsed_s": 247.268019382,
+    "max_worker_elapsed_s": 319.527154153,
+    "first_update_seconds": 27.066995788831264,
+    "warmup_seconds": 114.36605667695403,
+    "all_updates_seconds": 886.8565849759616,
+    "timed_seconds": 772.5119214463048,
+    "seconds_per_update": 4.291732896923915,
+    "p50_max_rank_seconds": 4.2444200669415295,
+    "p95_max_rank_seconds": 5.384476873092353,
+    "crops_per_second": 3.7280978067083215,
+    "peak_allocated_bytes": 27066566144,
+    "peak_reserved_bytes": 28244443136,
+    "timed_valid_tokens": 989196,
+    "valid_tokens_per_second": 1280.4928604182794,
+    "telemetry": {
+      "watts": 370.3540761327215,
+      "temp": 49.65686764519895,
+      "gpu": 80.92603444539047,
+      "memory": 37.398447416143945,
+      "used_gib": 26.643463127283137,
+      "sm_mhz": 1980.0,
+      "mem_mhz": 2619.0,
+      "limited": 0.0,
+      "cpu": 11.305625591101737,
+      "ram_gib": 154.157540661879,
+      "read_mib_s": 0.006743227947936669,
+      "write_mib_s": 0.13708553500232612,
+      "peak_temp": 66,
+      "joules": 4566862.389279175,
+      "j_update": 25371.457718217636,
+      "gpu_spread": 5.115151710469448,
+      "tokens_j": 0.21660297939394074
+    },
+    "node_telemetry": [
+      {
+        "watts": 361.6096629411771,
+        "temp": 44.6656624987133,
+        "gpu": 81.51247896993478,
+        "memory": 37.47772295155004,
+        "used_gib": 26.501102364992647,
+        "sm_mhz": 1980.0,
+        "mem_mhz": 2619.0,
+        "limited": 0.0,
+        "cpu": 11.125444493034987,
+        "ram_gib": 154.4895446895771,
+        "read_mib_s": 0.010164151937947731,
+        "write_mib_s": 0.13758104096305362,
+        "peak_temp": 54,
+        "joules": 2247595.0945374854,
+        "j_update": 12486.63941409714,
+        "gpu_spread": 3.3763715468840303
+      },
+      {
+        "watts": 379.0984893242659,
+        "temp": 54.6480727916846,
+        "gpu": 80.33958992084615,
+        "memory": 37.319171880737855,
+        "used_gib": 26.785823889573628,
+        "sm_mhz": 1980.0,
+        "mem_mhz": 2619.0,
+        "limited": 0.0,
+        "cpu": 11.485806689168488,
+        "ram_gib": 153.82553663418093,
+        "read_mib_s": 0.0033223039579256073,
+        "write_mib_s": 0.1365900290415986,
+        "peak_temp": 66,
+        "joules": 2319267.2947416888,
+        "j_update": 12884.818304120494,
+        "gpu_spread": 4.190065088806449
+      }
+    ],
+    "power": {
+      "limit_w": 700.0,
+      "samples": 6160,
+      "full_activity": 2878,
+      "full_and_90pct": 0,
+      "intervals": 6144,
+      "intervals_90pct": 0,
+      "max_rank_update_w": 453.4389620401311
+    },
+    "loss": {
+      "mean": 1.2232811229676008,
+      "first20": 1.24186036195606,
+      "last20": 1.2159216431900859,
+      "maximum": 1.8379349634051323
+    },
+    "preclip": {
+      "count": 3200,
+      "mean": 1.049833281687461,
+      "median": 0.781326562166214,
+      "p95": 2.4285938024520872,
+      "maximum": 31.640186309814453,
+      "above_threshold": 7,
+      "mean_capped": 1.033038572720252
+    }
+  },
+  "comparison": {
+    "baseline": 4.475379527228264,
+    "candidate": 4.291732896923915,
+    "throughput_pct": 4.27907874779383,
+    "max_loss_delta": 0.04829908534884453,
+    "seconds_saved_per_update": 0.1836466303043487,
+    "p95_saved_s": 0.6343925534747541,
+    "all_updates_saved_s": 40.398972894996405,
+    "mean_abs_mean_loss_delta": 0.0023190235532820225,
+    "worst_update": {
+      "step": 398,
+      "loss_delta": 0.04829908534884453,
+      "largest_rank": 12,
+      "rank_loss_delta": 0.7849249839782715
+    },
+    "largest_changes": [
+      {
+        "step": 392,
+        "rank": 3,
+        "control": 36.83933639526367,
+        "candidate": 2.9053995609283447,
+        "mean_contribution": -0.01060435526072979
+      },
+      {
+        "step": 379,
+        "rank": 3,
+        "control": 0.6599351167678833,
+        "candidate": 31.640186309814453,
+        "mean_contribution": 0.009681328497827053
+      },
+      {
+        "step": 381,
+        "rank": 5,
+        "control": 27.453279495239258,
+        "candidate": 2.6496808528900146,
+        "mean_contribution": -0.007751124575734138
+      },
+      {
+        "step": 303,
+        "rank": 4,
+        "control": 48.424503326416016,
+        "candidate": 28.313488006591797,
+        "mean_contribution": -0.006284692287445068
+      },
+      {
+        "step": 279,
+        "rank": 2,
+        "control": 18.346498489379883,
+        "candidate": 0.47889843583106995,
+        "mean_contribution": -0.005583625016734004
+      }
+    ],
+    "mean_capped_norm_delta": -0.0066525435401125765
+  }
+}

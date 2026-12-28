@@ -1,0 +1,127 @@
+{
+  "provisional": false,
+  "stock_depth_assumed": 2,
+  "candidate_depth_verified": 4,
+  "pairs": [
+    {
+      "baseline": {
+        "warmup_seconds": 146.53036235831678,
+        "timed_seconds": 1248.6043461821973,
+        "all_updates_seconds": 1395.1128667951562,
+        "seconds_per_update": 6.936690812123318,
+        "p50_max_rank_seconds": 5.486708825221285,
+        "p95_max_rank_seconds": 12.855182435829192,
+        "mean_preclip_grad_norm": 1.1207703334838153,
+        "peak_allocated_bytes": 25980908544,
+        "srun_seconds": 1535.0
+      },
+      "candidate": {
+        "warmup_seconds": 120.11267977487296,
+        "timed_seconds": 1003.6618168707937,
+        "all_updates_seconds": 1123.7631596098654,
+        "seconds_per_update": 5.575898982615521,
+        "p50_max_rank_seconds": 4.966951173963025,
+        "p95_max_rank_seconds": 10.068045790772885,
+        "mean_preclip_grad_norm": 1.083279489642009,
+        "peak_allocated_bytes": 25980908544,
+        "srun_seconds": 1262.0
+      },
+      "throughput_pct": 24.40488670527319,
+      "all_updates_saved_seconds": 271.34970718529075,
+      "p95_saved_seconds": 2.7871366450563073,
+      "srun_saved_seconds": 273.0,
+      "max_loss_delta": 0.02747240662574768
+    }
+  ],
+  "median_throughput_pct": 24.40488670527319,
+  "diagnostic_233_237": {
+    "baseline": {
+      "all_rank_host": {
+        "steps": [
+          {
+            "step": 233,
+            "last_rank": 3,
+            "last_wait_ms": 1271.339018,
+            "arrival_spread_ms": 1220.402818
+          },
+          {
+            "step": 234,
+            "last_rank": 0,
+            "last_wait_ms": 81.072039,
+            "arrival_spread_ms": 2152.468022
+          },
+          {
+            "step": 235,
+            "last_rank": 0,
+            "last_wait_ms": 136.563413,
+            "arrival_spread_ms": 1766.323753
+          },
+          {
+            "step": 236,
+            "last_rank": 0,
+            "last_wait_ms": 6042.68245,
+            "arrival_spread_ms": 8051.124214
+          },
+          {
+            "step": 237,
+            "last_rank": 0,
+            "last_wait_ms": 87.006815,
+            "arrival_spread_ms": 1769.279809
+          }
+        ],
+        "mean_last_wait_ms": 1523.732747,
+        "mean_arrival_spread_ms": 2991.9197231999997
+      },
+      "rank0_wall_ms": 7503.8969438,
+      "rank0_gpu_busy_pct": 41.06762284823478,
+      "rank0_busy_excluding_nccl_alone_pct": 39.64289212764122,
+      "rank0_input_gap_ms": 1282.675596,
+      "rank0_nccl_alone_ms": 106.91032499999999,
+      "all_gpu_replay_mean_w_including_startup_export": 221.9051930894309
+    },
+    "candidate": {
+      "all_rank_host": {
+        "steps": [
+          {
+            "step": 233,
+            "last_rank": 0,
+            "last_wait_ms": 192.770983,
+            "arrival_spread_ms": 889.427758
+          },
+          {
+            "step": 234,
+            "last_rank": 0,
+            "last_wait_ms": 448.608654,
+            "arrival_spread_ms": 2349.273256
+          },
+          {
+            "step": 235,
+            "last_rank": 0,
+            "last_wait_ms": 131.407246,
+            "arrival_spread_ms": 1643.480408
+          },
+          {
+            "step": 236,
+            "last_rank": 0,
+            "last_wait_ms": 209.17309,
+            "arrival_spread_ms": 2415.09561
+          },
+          {
+            "step": 237,
+            "last_rank": 0,
+            "last_wait_ms": 208.612947,
+            "arrival_spread_ms": 2049.911161
+          }
+        ],
+        "mean_last_wait_ms": 238.114584,
+        "mean_arrival_spread_ms": 1869.4376386
+      },
+      "rank0_wall_ms": 6333.734299199999,
+      "rank0_gpu_busy_pct": 47.090632835304206,
+      "rank0_busy_excluding_nccl_alone_pct": 46.965022918244614,
+      "rank0_input_gap_ms": 238.22518159999998,
+      "rank0_nccl_alone_ms": 7.955798400000001,
+      "all_gpu_replay_mean_w_including_startup_export": 231.35288594470046
+    }
+  }
+}

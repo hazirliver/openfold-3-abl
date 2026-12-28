@@ -1,0 +1,131 @@
+{
+  "ranks": 8,
+  "depth": 8,
+  "first": 221,
+  "last": 244,
+  "audited_batches": 352,
+  "profile": {
+    "ranks": 8,
+    "first_update": 221,
+    "last_update": 244,
+    "samples": 192,
+    "libdeflate_ranks": 8,
+    "zero_member_samples": 4,
+    "multi_file_samples": 87,
+    "max_entries": 8,
+    "totals": {
+      "files": 462,
+      "members": 1784,
+      "compressed_bytes": 2103311994,
+      "inflated_bytes": 72495984047,
+      "read_ns": 130024111713,
+      "read_calls": 25179,
+      "readinto_calls": 4511,
+      "readinto_ns": 128889786402,
+      "seek_ns": 6654546,
+      "open_ns": 96040280,
+      "feature_ns": 333778113940
+    },
+    "layouts": {
+      "other": 1784
+    },
+    "other_reasons": {
+      "zip64_duplicate_sizes": 1784
+    },
+    "compression": {
+      "deflated": 1784
+    },
+    "classes": {
+      "within_64": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "extra_128": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "extra_256": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "format": {
+        "members": 1784,
+        "compressed_bytes": 2103311994,
+        "inflated_bytes": 72495984047,
+        "read_ns": 130024111713
+      },
+      "archive_cap": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "member_cap": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      }
+    },
+    "coverage": [
+      {
+        "member_mib": 64,
+        "archive_mib": 128,
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      {
+        "member_mib": 128,
+        "archive_mib": 256,
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      {
+        "member_mib": 256,
+        "archive_mib": 512,
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      }
+    ],
+    "size_only": [
+      {
+        "member_mib": 64,
+        "archive_mib": 128,
+        "members": 1157,
+        "compressed_bytes": 361549038,
+        "inflated_bytes": 10496933213,
+        "read_ns": 17089846910
+      },
+      {
+        "member_mib": 128,
+        "archive_mib": 256,
+        "members": 1442,
+        "compressed_bytes": 722360991,
+        "inflated_bytes": 21785090995,
+        "read_ns": 35941237103
+      },
+      {
+        "member_mib": 256,
+        "archive_mib": 512,
+        "members": 1640,
+        "compressed_bytes": 1242774244,
+        "inflated_bytes": 37991801667,
+        "read_ns": 64758482858
+      }
+    ]
+  },
+  "job_id": 9232,
+  "manifest_sha256": "593df8425bf047054768e018ffaa192d75078f06744f70ec09d3c8f193535e34"
+}

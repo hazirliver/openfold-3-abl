@@ -1,0 +1,2983 @@
+{
+  "job_id": 9507,
+  "manifest_sha256": "2838cb5a974853b1869102da883ccedda23d554b202f69ca10aaa0164853a5e0",
+  "experiment": "bias-out",
+  "crop": 768,
+  "records": [
+    {
+      "scope": "synthetic fp32 broadcast bias",
+      "device": "NVIDIA H100 80GB HBM3",
+      "tokens": 768,
+      "samples": 32,
+      "heads": 16,
+      "head_width": 48,
+      "pair_channels": 128,
+      "seed": 42,
+      "valid_tokens": 767,
+      "use_reentrant": false,
+      "layout": {
+        "qkv_shape": [
+          1,
+          32,
+          16,
+          768,
+          48
+        ],
+        "qkv_stride": [
+          18874368,
+          589824,
+          48,
+          768,
+          1
+        ],
+        "scores_shape": [
+          1,
+          32,
+          16,
+          768,
+          768
+        ],
+        "scores_stride": [
+          301989888,
+          9437184,
+          589824,
+          768,
+          1
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          1,
+          768
+        ],
+        "bias_shape": [
+          1,
+          1,
+          16,
+          768,
+          768
+        ],
+        "bias_stride": {
+          "strided": [
+            9437184,
+            9437184,
+            1,
+            12288,
+            16
+          ],
+          "contiguous": [
+            9437184,
+            9437184,
+            589824,
+            768,
+            1
+          ]
+        }
+      },
+      "version": 1,
+      "torch": "2.10.0+cu128",
+      "matmul": "high",
+      "kernel": "out_of_place_fp32_adds",
+      "checks": {
+        "calls": {
+          "mutation": {
+            "plain": {
+              "inplace": 1,
+              "native": 1,
+              "fused": 1
+            },
+            "checkpoint": {
+              "inplace": 2,
+              "native": 2,
+              "fused": 2
+            }
+          },
+          "layout": {
+            "plain": {
+              "native": 1,
+              "contiguous": 1,
+              "fused": 1
+            },
+            "checkpoint": {
+              "native": 2,
+              "contiguous": 2,
+              "fused": 2
+            }
+          }
+        },
+        "audited": [
+          "logits",
+          "probabilities",
+          "output",
+          "grad_input",
+          "grad_pair",
+          "grad_pair_weight",
+          "grad_q",
+          "grad_q_bias",
+          "grad_k",
+          "grad_v",
+          "grad_gate",
+          "grad_out",
+          "bias_grad",
+          "mask_grad"
+        ],
+        "timed_comparisons": [
+          "output",
+          "grad_input",
+          "grad_pair",
+          "grad_pair_weight",
+          "grad_q",
+          "grad_q_bias",
+          "grad_k",
+          "grad_v",
+          "grad_gate",
+          "grad_out"
+        ],
+        "byte_equal": true,
+        "inputs_unchanged": true,
+        "finite": true,
+        "rng_equal": true,
+        "ordered_rounding": true,
+        "timed_mask_requires_grad": false,
+        "score_path": {
+          "inplace": {
+            "copy_slices": 2,
+            "native_adds": 0,
+            "fused_adds": 0
+          },
+          "native": {
+            "copy_slices": 0,
+            "native_adds": 2,
+            "fused_adds": 0
+          },
+          "contiguous": {
+            "copy_slices": 0,
+            "native_adds": 2,
+            "fused_adds": 0
+          },
+          "fused": {
+            "copy_slices": 0,
+            "native_adds": 0,
+            "fused_adds": 1
+          }
+        }
+      },
+      "panels": {
+        "mutation": {
+          "plain": {
+            "pairs": [
+              {
+                "order": [
+                  "inplace",
+                  "native",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "inplace": 8.211104393005371,
+                  "native": 8.61900806427002,
+                  "fused": 3.823647975921631
+                },
+                "backward_ms": {
+                  "inplace": 13.256896018981934,
+                  "native": 7.314976215362549,
+                  "fused": 7.313759803771973
+                },
+                "block_ms": {
+                  "inplace": 21.468000411987305,
+                  "native": 15.93398380279541,
+                  "fused": 11.137408256530762
+                },
+                "wall_ms": {
+                  "inplace": 22.83352,
+                  "native": 15.966622,
+                  "fused": 11.170846
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "fused",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "inplace": 8.159903526306152,
+                  "fused": 3.815392017364502,
+                  "native": 8.627103805541992
+                },
+                "backward_ms": {
+                  "inplace": 13.25823974609375,
+                  "fused": 7.320608139038086,
+                  "native": 7.3163838386535645
+                },
+                "block_ms": {
+                  "inplace": 21.41814422607422,
+                  "fused": 11.13599967956543,
+                  "native": 15.943488121032715
+                },
+                "wall_ms": {
+                  "inplace": 21.448008,
+                  "fused": 11.168018,
+                  "native": 15.984807
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "inplace",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.616671562194824,
+                  "inplace": 8.162528038024902,
+                  "fused": 3.8285439014434814
+                },
+                "backward_ms": {
+                  "native": 7.323135852813721,
+                  "inplace": 13.2576322555542,
+                  "fused": 7.309599876403809
+                },
+                "block_ms": {
+                  "native": 15.939807891845703,
+                  "inplace": 21.4201602935791,
+                  "fused": 11.138143539428711
+                },
+                "wall_ms": {
+                  "native": 15.974209,
+                  "inplace": 21.454355,
+                  "fused": 11.174967
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "inplace": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "inplace"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.617247581481934,
+                  "fused": 3.821471929550171,
+                  "inplace": 8.169759750366211
+                },
+                "backward_ms": {
+                  "native": 7.326848030090332,
+                  "fused": 7.321184158325195,
+                  "inplace": 13.24345588684082
+                },
+                "block_ms": {
+                  "native": 15.944095611572266,
+                  "fused": 11.142656326293945,
+                  "inplace": 21.41321563720703
+                },
+                "wall_ms": {
+                  "native": 15.97569,
+                  "fused": 11.176095,
+                  "inplace": 21.44638
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "inplace",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 3.8230719566345215,
+                  "inplace": 8.154496192932129,
+                  "native": 8.643327713012695
+                },
+                "backward_ms": {
+                  "fused": 7.319808006286621,
+                  "inplace": 13.257599830627441,
+                  "native": 7.3127360343933105
+                },
+                "block_ms": {
+                  "fused": 11.1428804397583,
+                  "inplace": 21.41209602355957,
+                  "native": 15.956064224243164
+                },
+                "wall_ms": {
+                  "fused": 11.174554,
+                  "inplace": 21.442404,
+                  "native": 15.989394
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "inplace": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "inplace"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 3.8130240440368652,
+                  "native": 8.617759704589844,
+                  "inplace": 8.161760330200195
+                },
+                "backward_ms": {
+                  "fused": 7.3089280128479,
+                  "native": 7.316160202026367,
+                  "inplace": 13.258367538452148
+                },
+                "block_ms": {
+                  "fused": 11.121952056884766,
+                  "native": 15.933919906616211,
+                  "inplace": 21.420127868652344
+                },
+                "wall_ms": {
+                  "fused": 11.154035,
+                  "native": 15.966133,
+                  "inplace": 21.450141
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.167584419250488,
+                  "native": 8.62713623046875,
+                  "fused": 3.830847978591919
+                },
+                "backward_ms": {
+                  "inplace": 13.264415740966797,
+                  "native": 7.321887969970703,
+                  "fused": 7.3133440017700195
+                },
+                "block_ms": {
+                  "inplace": 21.43199920654297,
+                  "native": 15.949024200439453,
+                  "fused": 11.14419174194336
+                },
+                "wall_ms": {
+                  "inplace": 21.462935,
+                  "native": 15.981072,
+                  "fused": 11.173388
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.152671813964844,
+                  "fused": 3.809760093688965,
+                  "native": 8.644831657409668
+                },
+                "backward_ms": {
+                  "inplace": 13.262687683105469,
+                  "fused": 7.315711975097656,
+                  "native": 7.305088043212891
+                },
+                "block_ms": {
+                  "inplace": 21.415359497070312,
+                  "fused": 11.125472068786621,
+                  "native": 15.949919700622559
+                },
+                "wall_ms": {
+                  "inplace": 21.445052,
+                  "fused": 11.15768,
+                  "native": 15.990294
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "inplace",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.632287979125977,
+                  "inplace": 8.160191535949707,
+                  "fused": 3.8357439041137695
+                },
+                "backward_ms": {
+                  "native": 7.3218560218811035,
+                  "inplace": 13.262528419494629,
+                  "fused": 7.309120178222656
+                },
+                "block_ms": {
+                  "native": 15.954143524169922,
+                  "inplace": 21.422719955444336,
+                  "fused": 11.144864082336426
+                },
+                "wall_ms": {
+                  "native": 15.98725,
+                  "inplace": 21.454141,
+                  "fused": 11.176005
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "inplace": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.628095626831055,
+                  "fused": 3.814879894256592,
+                  "inplace": 8.15772819519043
+                },
+                "backward_ms": {
+                  "native": 7.32044792175293,
+                  "fused": 7.317823886871338,
+                  "inplace": 13.259488105773926
+                },
+                "block_ms": {
+                  "native": 15.948543548583984,
+                  "fused": 11.13270378112793,
+                  "inplace": 21.41721534729004
+                },
+                "wall_ms": {
+                  "native": 15.979986,
+                  "fused": 11.165984,
+                  "inplace": 21.446847
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "inplace",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.8264319896698,
+                  "inplace": 8.16425609588623,
+                  "native": 8.634623527526855
+                },
+                "backward_ms": {
+                  "fused": 7.315839767456055,
+                  "inplace": 13.26956844329834,
+                  "native": 7.315904140472412
+                },
+                "block_ms": {
+                  "fused": 11.142271995544434,
+                  "inplace": 21.43382453918457,
+                  "native": 15.950528144836426
+                },
+                "wall_ms": {
+                  "fused": 11.174866,
+                  "inplace": 21.466227,
+                  "native": 15.981874
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "inplace": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.8171839714050293,
+                  "native": 8.633279800415039,
+                  "inplace": 8.15123176574707
+                },
+                "backward_ms": {
+                  "fused": 7.315455913543701,
+                  "native": 7.312096118927002,
+                  "inplace": 13.251615524291992
+                },
+                "block_ms": {
+                  "fused": 11.13263988494873,
+                  "native": 15.9453763961792,
+                  "inplace": 21.402847290039062
+                },
+                "wall_ms": {
+                  "fused": 11.163286,
+                  "native": 15.976134,
+                  "inplace": 21.433223
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.166336059570312,
+                  "native": 8.624735832214355,
+                  "fused": 3.8135359287261963
+                },
+                "backward_ms": {
+                  "inplace": 13.25830364227295,
+                  "native": 7.314911842346191,
+                  "fused": 7.3133440017700195
+                },
+                "block_ms": {
+                  "inplace": 21.424640655517578,
+                  "native": 15.939647674560547,
+                  "fused": 11.126879692077637
+                },
+                "wall_ms": {
+                  "inplace": 21.454581,
+                  "native": 15.971529,
+                  "fused": 11.157636
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.159392356872559,
+                  "fused": 3.8131520748138428,
+                  "native": 8.613183975219727
+                },
+                "backward_ms": {
+                  "inplace": 13.26921558380127,
+                  "fused": 7.31820821762085,
+                  "native": 7.308320045471191
+                },
+                "block_ms": {
+                  "inplace": 21.428607940673828,
+                  "fused": 11.131360054016113,
+                  "native": 15.921504020690918
+                },
+                "wall_ms": {
+                  "inplace": 21.460119,
+                  "fused": 11.162657,
+                  "native": 15.95131
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "inplace",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.624768257141113,
+                  "inplace": 8.153120040893555,
+                  "fused": 3.8234879970550537
+                },
+                "backward_ms": {
+                  "native": 7.323008060455322,
+                  "inplace": 13.271039962768555,
+                  "fused": 7.3118720054626465
+                },
+                "block_ms": {
+                  "native": 15.947775840759277,
+                  "inplace": 21.42416000366211,
+                  "fused": 11.135359764099121
+                },
+                "wall_ms": {
+                  "native": 15.980959,
+                  "inplace": 21.455643,
+                  "fused": 11.168107
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "inplace": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.628735542297363,
+                  "fused": 3.809664011001587,
+                  "inplace": 8.157279968261719
+                },
+                "backward_ms": {
+                  "native": 7.328192234039307,
+                  "fused": 7.305215835571289,
+                  "inplace": 13.250752449035645
+                },
+                "block_ms": {
+                  "native": 15.956928253173828,
+                  "fused": 11.114879608154297,
+                  "inplace": 21.408031463623047
+                },
+                "wall_ms": {
+                  "native": 15.988096,
+                  "fused": 11.144246,
+                  "inplace": 21.43918
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "inplace",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.8234241008758545,
+                  "inplace": 8.149663925170898,
+                  "native": 8.628928184509277
+                },
+                "backward_ms": {
+                  "fused": 7.3087358474731445,
+                  "inplace": 13.263775825500488,
+                  "native": 7.314623832702637
+                },
+                "block_ms": {
+                  "fused": 11.132160186767578,
+                  "inplace": 21.413440704345703,
+                  "native": 15.943552017211914
+                },
+                "wall_ms": {
+                  "fused": 11.164331,
+                  "inplace": 21.44364,
+                  "native": 15.995005
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "inplace": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.871648073196411,
+                  "native": 8.657600402832031,
+                  "inplace": 8.175583839416504
+                },
+                "backward_ms": {
+                  "fused": 7.314367771148682,
+                  "native": 7.323455810546875,
+                  "inplace": 13.25436782836914
+                },
+                "block_ms": {
+                  "fused": 11.186016082763672,
+                  "native": 15.981056213378906,
+                  "inplace": 21.42995262145996
+                },
+                "wall_ms": {
+                  "fused": 11.233675,
+                  "native": 16.013813,
+                  "inplace": 21.463007
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              }
+            ],
+            "median_ms": {
+              "forward_ms": {
+                "inplace": 8.158560276031494,
+                "native": 8.62883186340332,
+                "fused": 3.820304036140442
+              },
+              "backward_ms": {
+                "inplace": 13.262608051300049,
+                "native": 7.318176031112671,
+                "fused": 7.313855886459351
+              },
+              "block_ms": {
+                "inplace": 21.423439979553223,
+                "native": 15.948783874511719,
+                "fused": 11.13267183303833
+              },
+              "wall_ms": {
+                "inplace": 21.454361,
+                "native": 15.981473,
+                "fused": 11.1651575
+              }
+            },
+            "median_paired_saved_ms": {
+              "inplace_to_native": {
+                "forward_ms": -0.47155189514160156,
+                "backward_ms": 5.942959785461426,
+                "block_ms": 5.469280242919922,
+                "wall_ms": 5.466876000000001
+              },
+              "inplace_to_fused": {
+                "forward_ms": 4.3372802734375,
+                "backward_ms": 5.948991537094116,
+                "block_ms": 10.288303852081299,
+                "wall_ms": 10.287454
+              },
+              "native_to_fused": {
+                "forward_ms": 4.806847810745239,
+                "backward_ms": 0.004256010055541992,
+                "block_ms": 4.811903953552246,
+                "wall_ms": 4.812850000000001
+              }
+            },
+            "wins": {
+              "inplace_to_native": {
+                "forward_ms": 0,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "inplace_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "native_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 9,
+                "block_ms": 12,
+                "wall_ms": 12
+              }
+            },
+            "max_extra_peak_mib": {
+              "inplace": 4972.5,
+              "native": 4972.5,
+              "fused": 4972.5
+            }
+          },
+          "checkpoint": {
+            "pairs": [
+              {
+                "order": [
+                  "inplace",
+                  "native",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "inplace": 8.598272323608398,
+                  "native": 8.899871826171875,
+                  "fused": 4.085824012756348
+                },
+                "backward_ms": {
+                  "inplace": 21.258207321166992,
+                  "native": 15.779999732971191,
+                  "fused": 10.96713638305664
+                },
+                "block_ms": {
+                  "inplace": 29.85647964477539,
+                  "native": 24.679872512817383,
+                  "fused": 15.052960395812988
+                },
+                "wall_ms": {
+                  "inplace": 29.898514,
+                  "native": 24.711223,
+                  "fused": 15.085851
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "fused",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "inplace": 8.400511741638184,
+                  "fused": 4.0641279220581055,
+                  "native": 8.868255615234375
+                },
+                "backward_ms": {
+                  "inplace": 21.25071907043457,
+                  "fused": 10.956095695495605,
+                  "native": 15.768896102905273
+                },
+                "block_ms": {
+                  "inplace": 29.65123176574707,
+                  "fused": 15.020223617553711,
+                  "native": 24.63715171813965
+                },
+                "wall_ms": {
+                  "inplace": 29.683948,
+                  "fused": 15.049949,
+                  "native": 24.668464
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "inplace",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.915616035461426,
+                  "inplace": 8.417471885681152,
+                  "fused": 4.041376113891602
+                },
+                "backward_ms": {
+                  "native": 15.772768020629883,
+                  "inplace": 21.257280349731445,
+                  "fused": 10.9650239944458
+                },
+                "block_ms": {
+                  "native": 24.688383102416992,
+                  "inplace": 29.67475128173828,
+                  "fused": 15.006400108337402
+                },
+                "wall_ms": {
+                  "native": 24.722844,
+                  "inplace": 29.707304,
+                  "fused": 15.035825
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "inplace": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "inplace"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.881952285766602,
+                  "fused": 4.053120136260986,
+                  "inplace": 8.375167846679688
+                },
+                "backward_ms": {
+                  "native": 15.768608093261719,
+                  "fused": 10.973407745361328,
+                  "inplace": 21.24630355834961
+                },
+                "block_ms": {
+                  "native": 24.65056037902832,
+                  "fused": 15.026528358459473,
+                  "inplace": 29.621471405029297
+                },
+                "wall_ms": {
+                  "native": 24.681142,
+                  "fused": 15.056253,
+                  "inplace": 29.650601
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "inplace",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 4.053215980529785,
+                  "inplace": 8.398048400878906,
+                  "native": 8.877535820007324
+                },
+                "backward_ms": {
+                  "fused": 10.96230411529541,
+                  "inplace": 21.245407104492188,
+                  "native": 15.783967971801758
+                },
+                "block_ms": {
+                  "fused": 15.015520095825195,
+                  "inplace": 29.643455505371094,
+                  "native": 24.6615047454834
+                },
+                "wall_ms": {
+                  "fused": 15.045981,
+                  "inplace": 29.681817,
+                  "native": 24.694189
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "inplace": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "inplace"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 4.04636812210083,
+                  "native": 8.90294361114502,
+                  "inplace": 8.39737606048584
+                },
+                "backward_ms": {
+                  "fused": 10.962656021118164,
+                  "native": 15.767168045043945,
+                  "inplace": 21.251712799072266
+                },
+                "block_ms": {
+                  "fused": 15.009023666381836,
+                  "native": 24.67011260986328,
+                  "inplace": 29.64908790588379
+                },
+                "wall_ms": {
+                  "fused": 15.039693,
+                  "native": 24.703231,
+                  "inplace": 29.681411
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.388287544250488,
+                  "native": 8.87996768951416,
+                  "fused": 4.0950398445129395
+                },
+                "backward_ms": {
+                  "inplace": 21.262752532958984,
+                  "native": 15.772704124450684,
+                  "fused": 10.968607902526855
+                },
+                "block_ms": {
+                  "inplace": 29.651039123535156,
+                  "native": 24.652671813964844,
+                  "fused": 15.063648223876953
+                },
+                "wall_ms": {
+                  "inplace": 29.681343,
+                  "native": 24.683051,
+                  "fused": 15.095487
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.421183586120605,
+                  "fused": 4.077087879180908,
+                  "native": 8.886560440063477
+                },
+                "backward_ms": {
+                  "inplace": 21.256511688232422,
+                  "fused": 10.975135803222656,
+                  "native": 15.778112411499023
+                },
+                "block_ms": {
+                  "inplace": 29.677696228027344,
+                  "fused": 15.052224159240723,
+                  "native": 24.6646728515625
+                },
+                "wall_ms": {
+                  "inplace": 29.710486,
+                  "fused": 15.081993,
+                  "native": 24.695343
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "inplace",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.898431777954102,
+                  "inplace": 8.415679931640625,
+                  "fused": 4.0377278327941895
+                },
+                "backward_ms": {
+                  "native": 15.783007621765137,
+                  "inplace": 21.25974464416504,
+                  "fused": 10.97555160522461
+                },
+                "block_ms": {
+                  "native": 24.681440353393555,
+                  "inplace": 29.675424575805664,
+                  "fused": 15.013279914855957
+                },
+                "wall_ms": {
+                  "native": 24.713277,
+                  "inplace": 29.70646,
+                  "fused": 15.043558
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "inplace": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.845279693603516,
+                  "fused": 4.074751853942871,
+                  "inplace": 8.427488327026367
+                },
+                "backward_ms": {
+                  "native": 15.778528213500977,
+                  "fused": 10.966048240661621,
+                  "inplace": 21.248863220214844
+                },
+                "block_ms": {
+                  "native": 24.623807907104492,
+                  "fused": 15.040800094604492,
+                  "inplace": 29.67635154724121
+                },
+                "wall_ms": {
+                  "native": 24.654573,
+                  "fused": 15.072887,
+                  "inplace": 29.708619
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "inplace",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.038976192474365,
+                  "inplace": 8.419232368469238,
+                  "native": 8.880960464477539
+                },
+                "backward_ms": {
+                  "fused": 10.961343765258789,
+                  "inplace": 21.260128021240234,
+                  "native": 15.786879539489746
+                },
+                "block_ms": {
+                  "fused": 15.000320434570312,
+                  "inplace": 29.679359436035156,
+                  "native": 24.66783905029297
+                },
+                "wall_ms": {
+                  "fused": 15.031816,
+                  "inplace": 29.711358,
+                  "native": 24.699782
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "inplace": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.061215877532959,
+                  "native": 8.884096145629883,
+                  "inplace": 8.389056205749512
+                },
+                "backward_ms": {
+                  "fused": 10.970784187316895,
+                  "native": 15.786527633666992,
+                  "inplace": 21.235328674316406
+                },
+                "block_ms": {
+                  "fused": 15.031999588012695,
+                  "native": 24.670623779296875,
+                  "inplace": 29.6243839263916
+                },
+                "wall_ms": {
+                  "fused": 15.064959,
+                  "native": 24.701218,
+                  "inplace": 29.655603
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.38377571105957,
+                  "native": 8.867551803588867,
+                  "fused": 4.054080009460449
+                },
+                "backward_ms": {
+                  "inplace": 21.264671325683594,
+                  "native": 15.768287658691406,
+                  "fused": 10.976351737976074
+                },
+                "block_ms": {
+                  "inplace": 29.648448944091797,
+                  "native": 24.635839462280273,
+                  "fused": 15.030431747436523
+                },
+                "wall_ms": {
+                  "inplace": 29.680244,
+                  "native": 24.66617,
+                  "fused": 15.061161
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "inplace",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "inplace": 8.403840065002441,
+                  "fused": 4.079872131347656,
+                  "native": 8.88486385345459
+                },
+                "backward_ms": {
+                  "inplace": 21.249536514282227,
+                  "fused": 10.959232330322266,
+                  "native": 15.766912460327148
+                },
+                "block_ms": {
+                  "inplace": 29.65337562561035,
+                  "fused": 15.039104461669922,
+                  "native": 24.651775360107422
+                },
+                "wall_ms": {
+                  "inplace": 29.68267,
+                  "fused": 15.070602,
+                  "native": 24.682062
+                },
+                "extra_peak_mib": {
+                  "inplace": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "inplace",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.860320091247559,
+                  "inplace": 8.417759895324707,
+                  "fused": 4.072991847991943
+                },
+                "backward_ms": {
+                  "native": 15.76806354522705,
+                  "inplace": 21.251712799072266,
+                  "fused": 10.970047950744629
+                },
+                "block_ms": {
+                  "native": 24.62838363647461,
+                  "inplace": 29.669471740722656,
+                  "fused": 15.04304027557373
+                },
+                "wall_ms": {
+                  "native": 24.658329,
+                  "inplace": 29.701249,
+                  "fused": 15.075613
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "inplace": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.857343673706055,
+                  "fused": 4.048480033874512,
+                  "inplace": 8.377984046936035
+                },
+                "backward_ms": {
+                  "native": 15.770400047302246,
+                  "fused": 10.96889591217041,
+                  "inplace": 21.24620819091797
+                },
+                "block_ms": {
+                  "native": 24.627744674682617,
+                  "fused": 15.017375946044922,
+                  "inplace": 29.624191284179688
+                },
+                "wall_ms": {
+                  "native": 24.661193,
+                  "fused": 15.047764,
+                  "inplace": 29.664523
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "inplace",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.146912097930908,
+                  "inplace": 8.528127670288086,
+                  "native": 8.911840438842773
+                },
+                "backward_ms": {
+                  "fused": 10.977279663085938,
+                  "inplace": 21.256223678588867,
+                  "native": 15.776864051818848
+                },
+                "block_ms": {
+                  "fused": 15.124192237854004,
+                  "inplace": 29.784351348876953,
+                  "native": 24.688703536987305
+                },
+                "wall_ms": {
+                  "fused": 15.167284,
+                  "inplace": 29.815246,
+                  "native": 24.721347
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "inplace": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "inplace"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.052832126617432,
+                  "native": 8.83407974243164,
+                  "inplace": 8.419168472290039
+                },
+                "backward_ms": {
+                  "fused": 10.969759941101074,
+                  "native": 15.783455848693848,
+                  "inplace": 21.24720001220703
+                },
+                "block_ms": {
+                  "fused": 15.022591590881348,
+                  "native": 24.617536544799805,
+                  "inplace": 29.66636848449707
+                },
+                "wall_ms": {
+                  "fused": 15.054837,
+                  "native": 24.648181,
+                  "inplace": 29.697781
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "inplace": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              }
+            ],
+            "median_ms": {
+              "forward_ms": {
+                "inplace": 8.416719913482666,
+                "native": 8.88046407699585,
+                "fused": 4.067103862762451
+              },
+              "backward_ms": {
+                "inplace": 21.253968238830566,
+                "native": 15.777488231658936,
+                "fused": 10.969903945922852
+              },
+              "block_ms": {
+                "inplace": 29.667920112609863,
+                "native": 24.652223587036133,
+                "fused": 15.035552024841309
+              },
+              "wall_ms": {
+                "inplace": 29.699514999999998,
+                "native": 24.682556499999997,
+                "fused": 15.0677805
+              }
+            },
+            "median_paired_saved_ms": {
+              "inplace_to_native": {
+                "forward_ms": -0.4723682403564453,
+                "backward_ms": 5.47756814956665,
+                "block_ms": 5.0120649337768555,
+                "wall_ms": 5.012824999999999
+              },
+              "inplace_to_fused": {
+                "forward_ms": 4.3444318771362305,
+                "backward_ms": 10.28223991394043,
+                "block_ms": 14.625951766967773,
+                "wall_ms": 14.6270645
+              },
+              "native_to_fused": {
+                "forward_ms": 4.806927680969238,
+                "backward_ms": 4.805776119232178,
+                "block_ms": 9.607888221740723,
+                "wall_ms": 9.6082345
+              }
+            },
+            "wins": {
+              "inplace_to_native": {
+                "forward_ms": 0,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "inplace_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "native_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              }
+            },
+            "max_extra_peak_mib": {
+              "inplace": 4972.5,
+              "native": 4972.5,
+              "fused": 4972.5
+            }
+          }
+        },
+        "layout": {
+          "plain": {
+            "pairs": [
+              {
+                "order": [
+                  "native",
+                  "contiguous",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.626688003540039,
+                  "contiguous": 5.334303855895996,
+                  "fused": 3.8128960132598877
+                },
+                "backward_ms": {
+                  "native": 7.316768169403076,
+                  "contiguous": 7.316256046295166,
+                  "fused": 7.31660795211792
+                },
+                "block_ms": {
+                  "native": 15.943455696105957,
+                  "contiguous": 12.65056037902832,
+                  "fused": 11.129504203796387
+                },
+                "wall_ms": {
+                  "native": 15.977197,
+                  "contiguous": 12.679772,
+                  "fused": 11.159231
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "contiguous": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "contiguous"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.635647773742676,
+                  "fused": 3.81606388092041,
+                  "contiguous": 5.346240043640137
+                },
+                "backward_ms": {
+                  "native": 7.324031829833984,
+                  "fused": 7.320511817932129,
+                  "contiguous": 7.320000171661377
+                },
+                "block_ms": {
+                  "native": 15.95967960357666,
+                  "fused": 11.136575698852539,
+                  "contiguous": 12.666239738464355
+                },
+                "wall_ms": {
+                  "native": 15.994963,
+                  "fused": 11.166882,
+                  "contiguous": 12.69832
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "native",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "contiguous": 5.347040176391602,
+                  "native": 8.629376411437988,
+                  "fused": 3.8139519691467285
+                },
+                "backward_ms": {
+                  "contiguous": 7.309023857116699,
+                  "native": 7.315423965454102,
+                  "fused": 7.3160319328308105
+                },
+                "block_ms": {
+                  "contiguous": 12.6560640335083,
+                  "native": 15.94480037689209,
+                  "fused": 11.129983901977539
+                },
+                "wall_ms": {
+                  "contiguous": 12.687076,
+                  "native": 15.975245,
+                  "fused": 11.162123
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "fused",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "contiguous": 5.3438401222229,
+                  "fused": 3.815135955810547,
+                  "native": 8.641119956970215
+                },
+                "backward_ms": {
+                  "contiguous": 7.316256046295166,
+                  "fused": 7.313632011413574,
+                  "native": 7.322879791259766
+                },
+                "block_ms": {
+                  "contiguous": 12.660096168518066,
+                  "fused": 11.128767967224121,
+                  "native": 15.96399974822998
+                },
+                "wall_ms": {
+                  "contiguous": 12.693967,
+                  "fused": 11.159777,
+                  "native": 15.993805
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "contiguous"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 3.818495988845825,
+                  "native": 8.627264022827148,
+                  "contiguous": 5.346208095550537
+                },
+                "backward_ms": {
+                  "fused": 7.307839870452881,
+                  "native": 7.32041597366333,
+                  "contiguous": 7.3089599609375
+                },
+                "block_ms": {
+                  "fused": 11.126336097717285,
+                  "native": 15.947680473327637,
+                  "contiguous": 12.655167579650879
+                },
+                "wall_ms": {
+                  "fused": 11.158744,
+                  "native": 15.978125,
+                  "contiguous": 12.686672
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "contiguous",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 3.817984104156494,
+                  "contiguous": 5.342976093292236,
+                  "native": 8.623583793640137
+                },
+                "backward_ms": {
+                  "fused": 7.315392017364502,
+                  "contiguous": 7.307839870452881,
+                  "native": 7.3199357986450195
+                },
+                "block_ms": {
+                  "fused": 11.133376121520996,
+                  "contiguous": 12.650815963745117,
+                  "native": 15.943519592285156
+                },
+                "wall_ms": {
+                  "fused": 11.162585,
+                  "contiguous": 12.680529,
+                  "native": 15.978422
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "contiguous": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "contiguous",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.627936363220215,
+                  "contiguous": 5.3467841148376465,
+                  "fused": 3.816960096359253
+                },
+                "backward_ms": {
+                  "native": 7.312543869018555,
+                  "contiguous": 7.319647789001465,
+                  "fused": 7.3056321144104
+                },
+                "block_ms": {
+                  "native": 15.94048023223877,
+                  "contiguous": 12.66643238067627,
+                  "fused": 11.122591972351074
+                },
+                "wall_ms": {
+                  "native": 15.971717,
+                  "contiguous": 12.701294,
+                  "fused": 11.154771
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "contiguous": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.621408462524414,
+                  "fused": 3.8041279315948486,
+                  "contiguous": 5.338079929351807
+                },
+                "backward_ms": {
+                  "native": 7.317759990692139,
+                  "fused": 7.313248157501221,
+                  "contiguous": 7.316351890563965
+                },
+                "block_ms": {
+                  "native": 15.939167976379395,
+                  "fused": 11.117376327514648,
+                  "contiguous": 12.65443229675293
+                },
+                "wall_ms": {
+                  "native": 15.969038,
+                  "fused": 11.148068,
+                  "contiguous": 12.68395
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.326623916625977,
+                  "native": 8.63526439666748,
+                  "fused": 3.825984001159668
+                },
+                "backward_ms": {
+                  "contiguous": 7.314655780792236,
+                  "native": 7.3164801597595215,
+                  "fused": 7.30790376663208
+                },
+                "block_ms": {
+                  "contiguous": 12.641280174255371,
+                  "native": 15.951744079589844,
+                  "fused": 11.133888244628906
+                },
+                "wall_ms": {
+                  "contiguous": 12.666815,
+                  "native": 15.984603,
+                  "fused": 11.166683
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.3559041023254395,
+                  "fused": 3.8129920959472656,
+                  "native": 8.635647773742676
+                },
+                "backward_ms": {
+                  "contiguous": 7.313216209411621,
+                  "fused": 7.309728145599365,
+                  "native": 7.325376033782959
+                },
+                "block_ms": {
+                  "contiguous": 12.669119834899902,
+                  "fused": 11.122719764709473,
+                  "native": 15.961024284362793
+                },
+                "wall_ms": {
+                  "contiguous": 12.699863,
+                  "fused": 11.15794,
+                  "native": 16.001607
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.816704034805298,
+                  "native": 8.628512382507324,
+                  "contiguous": 5.334303855895996
+                },
+                "backward_ms": {
+                  "fused": 7.314176082611084,
+                  "native": 7.317503929138184,
+                  "contiguous": 7.312704086303711
+                },
+                "block_ms": {
+                  "fused": 11.130880355834961,
+                  "native": 15.946016311645508,
+                  "contiguous": 12.647007942199707
+                },
+                "wall_ms": {
+                  "fused": 11.16454,
+                  "native": 15.97574,
+                  "contiguous": 12.677362
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "contiguous",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.8229761123657227,
+                  "contiguous": 5.333471775054932,
+                  "native": 8.639776229858398
+                },
+                "backward_ms": {
+                  "fused": 7.313727855682373,
+                  "contiguous": 7.312128067016602,
+                  "native": 7.322879791259766
+                },
+                "block_ms": {
+                  "fused": 11.136704444885254,
+                  "contiguous": 12.645600318908691,
+                  "native": 15.962656021118164
+                },
+                "wall_ms": {
+                  "fused": 11.167053,
+                  "contiguous": 12.676244,
+                  "native": 15.995307
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "contiguous": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "contiguous",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.598655700683594,
+                  "contiguous": 5.342944145202637,
+                  "fused": 3.8113279342651367
+                },
+                "backward_ms": {
+                  "native": 7.31276798248291,
+                  "contiguous": 7.317376136779785,
+                  "fused": 7.3089919090271
+                },
+                "block_ms": {
+                  "native": 15.911423683166504,
+                  "contiguous": 12.660320281982422,
+                  "fused": 11.120320320129395
+                },
+                "wall_ms": {
+                  "native": 15.943414,
+                  "contiguous": 12.690683,
+                  "fused": 11.149979
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "contiguous": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.622976303100586,
+                  "fused": 3.808511972427368,
+                  "contiguous": 5.36243200302124
+                },
+                "backward_ms": {
+                  "native": 7.328127861022949,
+                  "fused": 7.325888156890869,
+                  "contiguous": 7.320191860198975
+                },
+                "block_ms": {
+                  "native": 15.951104164123535,
+                  "fused": 11.134400367736816,
+                  "contiguous": 12.682623863220215
+                },
+                "wall_ms": {
+                  "native": 15.984371,
+                  "fused": 11.165782,
+                  "contiguous": 12.714214
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.348927974700928,
+                  "native": 8.616959571838379,
+                  "fused": 3.810976028442383
+                },
+                "backward_ms": {
+                  "contiguous": 7.318592071533203,
+                  "native": 7.316864013671875,
+                  "fused": 7.316448211669922
+                },
+                "block_ms": {
+                  "contiguous": 12.667519569396973,
+                  "native": 15.933823585510254,
+                  "fused": 11.127424240112305
+                },
+                "wall_ms": {
+                  "contiguous": 12.700813,
+                  "native": 15.964847,
+                  "fused": 11.157812
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.356736183166504,
+                  "fused": 3.805919885635376,
+                  "native": 8.636223793029785
+                },
+                "backward_ms": {
+                  "contiguous": 7.322015762329102,
+                  "fused": 7.309023857116699,
+                  "native": 7.3290557861328125
+                },
+                "block_ms": {
+                  "contiguous": 12.678751945495605,
+                  "fused": 11.114944458007812,
+                  "native": 15.965279579162598
+                },
+                "wall_ms": {
+                  "contiguous": 12.709313,
+                  "fused": 11.145079,
+                  "native": 16.009165
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.8143041133880615,
+                  "native": 8.621888160705566,
+                  "contiguous": 5.342688083648682
+                },
+                "backward_ms": {
+                  "fused": 7.321983814239502,
+                  "native": 7.318943977355957,
+                  "contiguous": 7.322688102722168
+                },
+                "block_ms": {
+                  "fused": 11.136287689208984,
+                  "native": 15.940832138061523,
+                  "contiguous": 12.665375709533691
+                },
+                "wall_ms": {
+                  "fused": 11.169688,
+                  "native": 15.974989,
+                  "contiguous": 12.701184
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "contiguous",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 3.8210558891296387,
+                  "contiguous": 5.3466877937316895,
+                  "native": 8.619232177734375
+                },
+                "backward_ms": {
+                  "fused": 7.314911842346191,
+                  "contiguous": 7.3124799728393555,
+                  "native": 7.313759803771973
+                },
+                "block_ms": {
+                  "fused": 11.135968208312988,
+                  "contiguous": 12.659168243408203,
+                  "native": 15.932991981506348
+                },
+                "wall_ms": {
+                  "fused": 11.168987,
+                  "contiguous": 12.691657,
+                  "native": 15.965087
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "contiguous": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              }
+            ],
+            "median_ms": {
+              "forward_ms": {
+                "native": 8.6254563331604,
+                "contiguous": 5.344815969467163,
+                "fused": 3.8136481046676636
+              },
+              "backward_ms": {
+                "native": 7.317631959915161,
+                "contiguous": 7.316864013671875,
+                "fused": 7.313488006591797
+              },
+              "block_ms": {
+                "native": 15.943424224853516,
+                "contiguous": 12.662847995758057,
+                "fused": 11.129152297973633
+              },
+              "wall_ms": {
+                "native": 15.975364500000001,
+                "contiguous": 12.69576,
+                "fused": 11.16124
+              }
+            },
+            "median_paired_saved_ms": {
+              "native_to_contiguous": {
+                "forward_ms": 3.279615640640259,
+                "backward_ms": 0.0016162395477294922,
+                "block_ms": 3.2800960540771484,
+                "wall_ms": 3.2794465000000006
+              },
+              "native_to_fused": {
+                "forward_ms": 4.811392307281494,
+                "backward_ms": 0.004143953323364258,
+                "block_ms": 4.817279815673828,
+                "wall_ms": 4.817432999999999
+              },
+              "contiguous_to_fused": {
+                "forward_ms": 1.5307201147079468,
+                "backward_ms": 0.0026237964630126953,
+                "block_ms": 1.5385279655456543,
+                "wall_ms": 1.5382929999999995
+              }
+            },
+            "wins": {
+              "native_to_contiguous": {
+                "forward_ms": 12,
+                "backward_ms": 8,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "native_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 10,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "contiguous_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 8,
+                "block_ms": 12,
+                "wall_ms": 12
+              }
+            },
+            "max_extra_peak_mib": {
+              "native": 4972.5,
+              "contiguous": 4972.5,
+              "fused": 4972.5
+            }
+          },
+          "checkpoint": {
+            "pairs": [
+              {
+                "order": [
+                  "native",
+                  "contiguous",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.983743667602539,
+                  "contiguous": 5.660287857055664,
+                  "fused": 4.067552089691162
+                },
+                "backward_ms": {
+                  "native": 15.760736465454102,
+                  "contiguous": 12.492863655090332,
+                  "fused": 10.958687782287598
+                },
+                "block_ms": {
+                  "native": 24.74448013305664,
+                  "contiguous": 18.153152465820312,
+                  "fused": 15.026240348815918
+                },
+                "wall_ms": {
+                  "native": 24.782234,
+                  "contiguous": 18.184077,
+                  "fused": 15.062072
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "contiguous": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "contiguous"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "native": 8.856127738952637,
+                  "fused": 4.067935943603516,
+                  "contiguous": 5.579520225524902
+                },
+                "backward_ms": {
+                  "native": 15.796319961547852,
+                  "fused": 10.953375816345215,
+                  "contiguous": 12.492447853088379
+                },
+                "block_ms": {
+                  "native": 24.652448654174805,
+                  "fused": 15.02131175994873,
+                  "contiguous": 18.07196807861328
+                },
+                "wall_ms": {
+                  "native": 24.682505,
+                  "fused": 15.051868,
+                  "contiguous": 18.101564
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "native",
+                  "fused"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "contiguous": 5.5944318771362305,
+                  "native": 8.861215591430664,
+                  "fused": 4.073855876922607
+                },
+                "backward_ms": {
+                  "contiguous": 12.4900484085083,
+                  "native": 15.7740478515625,
+                  "fused": 10.970047950744629
+                },
+                "block_ms": {
+                  "contiguous": 18.08448028564453,
+                  "native": 24.635263442993164,
+                  "fused": 15.043904304504395
+                },
+                "wall_ms": {
+                  "contiguous": 18.11556,
+                  "native": 24.665423,
+                  "fused": 15.074648
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "fused",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "contiguous": 5.618368148803711,
+                  "fused": 4.099999904632568,
+                  "native": 8.870335578918457
+                },
+                "backward_ms": {
+                  "contiguous": 12.488415718078613,
+                  "fused": 10.965375900268555,
+                  "native": 15.779199600219727
+                },
+                "block_ms": {
+                  "contiguous": 18.10678482055664,
+                  "fused": 15.065376281738281,
+                  "native": 24.6495361328125
+                },
+                "wall_ms": {
+                  "contiguous": 18.138692,
+                  "fused": 15.097425,
+                  "native": 24.682825
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "contiguous"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 4.072864055633545,
+                  "native": 8.909407615661621,
+                  "contiguous": 5.834688186645508
+                },
+                "backward_ms": {
+                  "fused": 10.972928047180176,
+                  "native": 15.774751663208008,
+                  "contiguous": 12.492799758911133
+                },
+                "block_ms": {
+                  "fused": 15.045791625976562,
+                  "native": 24.684160232543945,
+                  "contiguous": 18.32748794555664
+                },
+                "wall_ms": {
+                  "fused": 15.076556,
+                  "native": 24.741477,
+                  "contiguous": 18.401403
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "contiguous",
+                  "native"
+                ],
+                "warmup": true,
+                "forward_ms": {
+                  "fused": 4.184544086456299,
+                  "contiguous": 5.590303897857666,
+                  "native": 8.871935844421387
+                },
+                "backward_ms": {
+                  "fused": 10.958911895751953,
+                  "contiguous": 12.492544174194336,
+                  "native": 15.771231651306152
+                },
+                "block_ms": {
+                  "fused": 15.14345645904541,
+                  "contiguous": 18.082847595214844,
+                  "native": 24.64316749572754
+                },
+                "wall_ms": {
+                  "fused": 15.175513,
+                  "contiguous": 18.112453,
+                  "native": 24.678311
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "contiguous": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "contiguous",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 9.010720252990723,
+                  "contiguous": 5.640895843505859,
+                  "fused": 4.072735786437988
+                },
+                "backward_ms": {
+                  "native": 15.770879745483398,
+                  "contiguous": 12.494976043701172,
+                  "fused": 10.964991569519043
+                },
+                "block_ms": {
+                  "native": 24.781600952148438,
+                  "contiguous": 18.13587188720703,
+                  "fused": 15.037728309631348
+                },
+                "wall_ms": {
+                  "native": 24.821365,
+                  "contiguous": 18.169942,
+                  "fused": 15.069552
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "contiguous": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.912480354309082,
+                  "fused": 4.1023359298706055,
+                  "contiguous": 5.594783782958984
+                },
+                "backward_ms": {
+                  "native": 15.76473617553711,
+                  "fused": 10.965056419372559,
+                  "contiguous": 12.491744041442871
+                },
+                "block_ms": {
+                  "native": 24.677215576171875,
+                  "fused": 15.067392349243164,
+                  "contiguous": 18.086528778076172
+                },
+                "wall_ms": {
+                  "native": 24.708769,
+                  "fused": 15.098928,
+                  "contiguous": 18.115424
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.58512020111084,
+                  "native": 8.891807556152344,
+                  "fused": 4.034304141998291
+                },
+                "backward_ms": {
+                  "contiguous": 12.491647720336914,
+                  "native": 15.763744354248047,
+                  "fused": 10.96828842163086
+                },
+                "block_ms": {
+                  "contiguous": 18.07676887512207,
+                  "native": 24.65555191040039,
+                  "fused": 15.002592086791992
+                },
+                "wall_ms": {
+                  "contiguous": 18.109114,
+                  "native": 24.687894,
+                  "fused": 15.034227
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.584959983825684,
+                  "fused": 4.089151859283447,
+                  "native": 8.863776206970215
+                },
+                "backward_ms": {
+                  "contiguous": 12.48639965057373,
+                  "fused": 10.965632438659668,
+                  "native": 15.774751663208008
+                },
+                "block_ms": {
+                  "contiguous": 18.071359634399414,
+                  "fused": 15.054783821105957,
+                  "native": 24.63852882385254
+                },
+                "wall_ms": {
+                  "contiguous": 18.105358,
+                  "fused": 15.088762,
+                  "native": 24.674966
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.071616172790527,
+                  "native": 8.866944313049316,
+                  "contiguous": 5.591648101806641
+                },
+                "backward_ms": {
+                  "fused": 10.959648132324219,
+                  "native": 15.75376033782959,
+                  "contiguous": 12.485600471496582
+                },
+                "block_ms": {
+                  "fused": 15.031264305114746,
+                  "native": 24.620704650878906,
+                  "contiguous": 18.077247619628906
+                },
+                "wall_ms": {
+                  "fused": 15.063915,
+                  "native": 24.651042,
+                  "contiguous": 18.108383
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "contiguous",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.068640232086182,
+                  "contiguous": 5.612864017486572,
+                  "native": 8.888128280639648
+                },
+                "backward_ms": {
+                  "fused": 10.96777629852295,
+                  "contiguous": 12.496959686279297,
+                  "native": 15.777312278747559
+                },
+                "block_ms": {
+                  "fused": 15.036416053771973,
+                  "contiguous": 18.10982322692871,
+                  "native": 24.66543960571289
+                },
+                "wall_ms": {
+                  "fused": 15.066403,
+                  "contiguous": 18.13957,
+                  "native": 24.696156
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "contiguous": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "contiguous",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.866944313049316,
+                  "contiguous": 5.614272117614746,
+                  "fused": 4.044159889221191
+                },
+                "backward_ms": {
+                  "native": 15.769856452941895,
+                  "contiguous": 12.489919662475586,
+                  "fused": 10.966431617736816
+                },
+                "block_ms": {
+                  "native": 24.63680076599121,
+                  "contiguous": 18.10419273376465,
+                  "fused": 15.010592460632324
+                },
+                "wall_ms": {
+                  "native": 24.666881,
+                  "contiguous": 18.136088,
+                  "fused": 15.042693
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "contiguous": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "native",
+                  "fused",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "native": 8.863648414611816,
+                  "fused": 4.054624080657959,
+                  "contiguous": 5.583807945251465
+                },
+                "backward_ms": {
+                  "native": 15.778143882751465,
+                  "fused": 10.961952209472656,
+                  "contiguous": 12.487520217895508
+                },
+                "block_ms": {
+                  "native": 24.64179229736328,
+                  "fused": 15.016575813293457,
+                  "contiguous": 18.071327209472656
+                },
+                "wall_ms": {
+                  "native": 24.672335,
+                  "fused": 15.05029,
+                  "contiguous": 18.101267
+                },
+                "extra_peak_mib": {
+                  "native": 4972.5,
+                  "fused": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "native",
+                  "fused"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.574912071228027,
+                  "native": 8.846015930175781,
+                  "fused": 4.046175956726074
+                },
+                "backward_ms": {
+                  "contiguous": 12.492799758911133,
+                  "native": 15.772064208984375,
+                  "fused": 10.969504356384277
+                },
+                "block_ms": {
+                  "contiguous": 18.067712783813477,
+                  "native": 24.618080139160156,
+                  "fused": 15.015680313110352
+                },
+                "wall_ms": {
+                  "contiguous": 18.098056,
+                  "native": 24.651491,
+                  "fused": 15.046493
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "native": 4972.5,
+                  "fused": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "contiguous",
+                  "fused",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "contiguous": 5.601344108581543,
+                  "fused": 4.052896022796631,
+                  "native": 8.879615783691406
+                },
+                "backward_ms": {
+                  "contiguous": 12.501343727111816,
+                  "fused": 10.96448040008545,
+                  "native": 15.7673921585083
+                },
+                "block_ms": {
+                  "contiguous": 18.10268783569336,
+                  "fused": 15.017375946044922,
+                  "native": 24.647008895874023
+                },
+                "wall_ms": {
+                  "contiguous": 18.135687,
+                  "fused": 15.048314,
+                  "native": 24.678059
+                },
+                "extra_peak_mib": {
+                  "contiguous": 4972.5,
+                  "fused": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "native",
+                  "contiguous"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.073696136474609,
+                  "native": 8.895744323730469,
+                  "contiguous": 5.59552001953125
+                },
+                "backward_ms": {
+                  "fused": 10.960672378540039,
+                  "native": 15.792736053466797,
+                  "contiguous": 12.494367599487305
+                },
+                "block_ms": {
+                  "fused": 15.034367561340332,
+                  "native": 24.688480377197266,
+                  "contiguous": 18.089887619018555
+                },
+                "wall_ms": {
+                  "fused": 15.066073,
+                  "native": 24.720722,
+                  "contiguous": 18.121163
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "native": 4972.5,
+                  "contiguous": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              },
+              {
+                "order": [
+                  "fused",
+                  "contiguous",
+                  "native"
+                ],
+                "warmup": false,
+                "forward_ms": {
+                  "fused": 4.064896106719971,
+                  "contiguous": 5.608352184295654,
+                  "native": 8.846495628356934
+                },
+                "backward_ms": {
+                  "fused": 10.96332836151123,
+                  "contiguous": 12.497952461242676,
+                  "native": 15.772671699523926
+                },
+                "block_ms": {
+                  "fused": 15.028223991394043,
+                  "contiguous": 18.106304168701172,
+                  "native": 24.61916732788086
+                },
+                "wall_ms": {
+                  "fused": 15.057933,
+                  "contiguous": 18.137798,
+                  "native": 24.652086
+                },
+                "extra_peak_mib": {
+                  "fused": 4972.5,
+                  "contiguous": 4972.5,
+                  "native": 4972.5
+                },
+                "exact": true,
+                "rng_equal": true
+              }
+            ],
+            "median_ms": {
+              "forward_ms": {
+                "native": 8.873280048370361,
+                "contiguous": 5.595151901245117,
+                "fused": 4.066768169403076
+              },
+              "backward_ms": {
+                "native": 15.771471977233887,
+                "contiguous": 12.492271900177002,
+                "fused": 10.9650239944458
+              },
+              "block_ms": {
+                "native": 24.644400596618652,
+                "contiguous": 18.088208198547363,
+                "fused": 15.029744148254395
+              },
+              "wall_ms": {
+                "native": 24.6765125,
+                "contiguous": 18.1182935,
+                "fused": 15.060924
+              }
+            },
+            "median_paired_saved_ms": {
+              "native_to_contiguous": {
+                "forward_ms": 3.2785439491271973,
+                "backward_ms": 3.2775840759277344,
+                "block_ms": 6.561392784118652,
+                "wall_ms": 6.563097000000001
+              },
+              "native_to_fused": {
+                "forward_ms": 4.814816236495972,
+                "backward_ms": 4.804656505584717,
+                "block_ms": 9.625712394714355,
+                "wall_ms": 9.6231165
+              },
+              "contiguous_to_fused": {
+                "forward_ms": 1.5363199710845947,
+                "backward_ms": 1.526319980621338,
+                "block_ms": 3.0644636154174805,
+                "wall_ms": 3.0641285
+              }
+            },
+            "wins": {
+              "native_to_contiguous": {
+                "forward_ms": 12,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "native_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              },
+              "contiguous_to_fused": {
+                "forward_ms": 12,
+                "backward_ms": 12,
+                "block_ms": 12,
+                "wall_ms": 12
+              }
+            },
+            "max_extra_peak_mib": {
+              "native": 4972.5,
+              "contiguous": 4972.5,
+              "fused": 4972.5
+            }
+          }
+        }
+      },
+      "checkpoint_floor_ms": {
+        "native": 6.0,
+        "contiguous": 1.0
+      },
+      "speed_credit": true
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Rank 0 waited **7.59 seconds for input at update 236 and 0.15 seconds at 237** i
 
 [Download interactive ZIP](visuals/H100-offline.zip) · [Visual briefing](visuals/H100-profiling.pdf) · [Download the guide figures](visuals/H100-plots.zip) · [Report index](index.md)
 
-Extract the ZIP and open **H100-profiling.html** in a browser to search the CPU flamegraphs, filter 269 kernel measurements and explore all 76 figures offline. [HTML source](visuals/H100-profiling.html) · [Counter CSV](exports/counters.csv)
+Extract the ZIP and open **H100-profiling.html** in a browser to search the CPU flamegraphs, filter 269 kernel measurements and explore all 76 figures offline. [Offline explorer](visuals/H100-offline.zip) · [Counter CSV](exports/counters.csv)
 
 ![Aligned host timeline](figures/ranks.svg)
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 758" width="920" height="758">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">OpenFold3   /   640 tokens   /   1 round(s)   /   2 × 8 H100</text>
+<text x="24" y="71" font-size="18">Paired throughput relative to native · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="255.39" fill="#425671"/>
+<text x="756" y="101" font-size="16">1</text>
+<text x="32" y="131" font-size="16">cuEq</text>
+<rect x="158" y="116" height="18" rx="3" width="532.24" fill="#7452aa"/>
+<text x="756" y="131" font-size="16">2.0841</text>
+<text x="32" y="161" font-size="16">TPF both</text>
+<rect x="158" y="146" height="18" rx="3" width="551.69" fill="#ba235b"/>
+<text x="756" y="161" font-size="16">2.1602</text>
+<text x="32" y="191" font-size="16">hybrid-attn</text>
+<rect x="158" y="176" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="191" font-size="16">2.2711</text>
+<text x="24" y="243" font-size="18">Seconds per update · lower is better</text>
+<text x="32" y="273" font-size="16">Native</text>
+<rect x="158" y="258" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="273" font-size="16">20.206</text>
+<text x="32" y="303" font-size="16">cuEq</text>
+<rect x="158" y="288" height="18" rx="3" width="278.30" fill="#7452aa"/>
+<text x="756" y="303" font-size="16">9.6954</text>
+<text x="32" y="333" font-size="16">TPF both</text>
+<rect x="158" y="318" height="18" rx="3" width="268.49" fill="#ba235b"/>
+<text x="756" y="333" font-size="16">9.3535</text>
+<text x="32" y="363" font-size="16">hybrid-attn</text>
+<rect x="158" y="348" height="18" rx="3" width="255.39" fill="#ca551a"/>
+<text x="756" y="363" font-size="16">8.897</text>
+<text x="24" y="415" font-size="18">Valid tokens per second · higher is better</text>
+<text x="32" y="445" font-size="16">Native</text>
+<rect x="158" y="430" height="18" rx="3" width="255.39" fill="#425671"/>
+<text x="756" y="445" font-size="16">396.91</text>
+<text x="32" y="475" font-size="16">cuEq</text>
+<rect x="158" y="460" height="18" rx="3" width="532.24" fill="#7452aa"/>
+<text x="756" y="475" font-size="16">827.18</text>
+<text x="32" y="505" font-size="16">TPF both</text>
+<rect x="158" y="490" height="18" rx="3" width="551.69" fill="#ba235b"/>
+<text x="756" y="505" font-size="16">857.41</text>
+<text x="32" y="535" font-size="16">hybrid-attn</text>
+<rect x="158" y="520" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="535" font-size="16">901.41</text>
+<text x="24" y="587" font-size="18">Peak allocation per GPU in GiB · lower is better</text>
+<text x="32" y="617" font-size="16">Native</text>
+<rect x="158" y="602" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="617" font-size="16">47.233</text>
+<text x="32" y="647" font-size="16">cuEq</text>
+<rect x="158" y="632" height="18" rx="3" width="573.89" fill="#7452aa"/>
+<text x="756" y="647" font-size="16">46.735</text>
+<text x="32" y="677" font-size="16">TPF both</text>
+<rect x="158" y="662" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="677" font-size="16">47.233</text>
+<text x="32" y="707" font-size="16">hybrid-attn</text>
+<rect x="158" y="692" height="18" rx="3" width="573.33" fill="#ca551a"/>
+<text x="756" y="707" font-size="16">46.689</text>
+</g></svg>

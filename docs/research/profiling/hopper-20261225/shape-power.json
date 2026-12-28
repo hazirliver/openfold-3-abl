@@ -1,0 +1,649 @@
+{
+  "job_id": 9331,
+  "manifest_sha256": "25259eb42014eb10bac488ce22fccbc17178e5bd484b88e149bc532c09eca54a",
+  "experiment": "shape-power",
+  "records": [
+    {
+      "scope": "synthetic BF16 shape calibration",
+      "device": "NVIDIA H100 80GB HBM3",
+      "torch": "2.10.0+cu128",
+      "seed": 42,
+      "assignment_verified": true,
+      "eager_warmups": 3,
+      "preflight_graphs": 1,
+      "calls_per_graph": 32,
+      "graphs_per_group": 4,
+      "precondition_ms": 500,
+      "target_ms": 1250,
+      "finite": true,
+      "bitwise_equal": true,
+      "inputs_unchanged": true,
+      "checks_per_shape": 3,
+      "cases": {
+        "mm_384_128_128": {
+          "op": "mm",
+          "a": [
+            147456,
+            128
+          ],
+          "b": [
+            128,
+            128
+          ],
+          "out": [
+            147456,
+            128
+          ],
+          "flops": 4831838208,
+          "minimum_bytes": 75530240
+        },
+        "mm_384_128_512": {
+          "op": "mm",
+          "a": [
+            147456,
+            128
+          ],
+          "b": [
+            512,
+            128
+          ],
+          "out": [
+            147456,
+            512
+          ],
+          "flops": 19327352832,
+          "minimum_bytes": 188874752
+        },
+        "mm_384_512_128": {
+          "op": "mm",
+          "a": [
+            147456,
+            512
+          ],
+          "b": [
+            128,
+            512
+          ],
+          "out": [
+            147456,
+            128
+          ],
+          "flops": 19327352832,
+          "minimum_bytes": 188874752
+        },
+        "bmm_384": {
+          "op": "bmm",
+          "a": [
+            128,
+            384,
+            384
+          ],
+          "b": [
+            128,
+            384,
+            384
+          ],
+          "out": [
+            128,
+            384,
+            384
+          ],
+          "flops": 14495514624,
+          "minimum_bytes": 113246208
+        },
+        "add_384": {
+          "op": "add",
+          "a": [
+            147456,
+            128
+          ],
+          "b": [
+            147456,
+            128
+          ],
+          "out": [
+            147456,
+            128
+          ],
+          "flops": null,
+          "minimum_bytes": 113246208
+        },
+        "mm_768_128_128": {
+          "op": "mm",
+          "a": [
+            589824,
+            128
+          ],
+          "b": [
+            128,
+            128
+          ],
+          "out": [
+            589824,
+            128
+          ],
+          "flops": 19327352832,
+          "minimum_bytes": 302022656
+        },
+        "mm_768_128_512": {
+          "op": "mm",
+          "a": [
+            589824,
+            128
+          ],
+          "b": [
+            512,
+            128
+          ],
+          "out": [
+            589824,
+            512
+          ],
+          "flops": 77309411328,
+          "minimum_bytes": 755105792
+        },
+        "mm_768_512_128": {
+          "op": "mm",
+          "a": [
+            589824,
+            512
+          ],
+          "b": [
+            128,
+            512
+          ],
+          "out": [
+            589824,
+            128
+          ],
+          "flops": 77309411328,
+          "minimum_bytes": 755105792
+        },
+        "bmm_768": {
+          "op": "bmm",
+          "a": [
+            128,
+            768,
+            768
+          ],
+          "b": [
+            128,
+            768,
+            768
+          ],
+          "out": [
+            128,
+            768,
+            768
+          ],
+          "flops": 115964116992,
+          "minimum_bytes": 452984832
+        },
+        "add_768": {
+          "op": "add",
+          "a": [
+            589824,
+            128
+          ],
+          "b": [
+            589824,
+            128
+          ],
+          "out": [
+            589824,
+            128
+          ],
+          "flops": null,
+          "minimum_bytes": 452984832
+        }
+      },
+      "windows": [
+        {
+          "case": "mm_384_128_128",
+          "precondition": {
+            "calls": 16128,
+            "cuda_ms": 502.1708679199219,
+            "wall_ms": 502.204946
+          },
+          "calls": 40320,
+          "cuda_ms": 1253.713623046875,
+          "wall_ms": 1253.745917,
+          "sample_after_ms": 628.838134765625,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 92,
+          "limit_w": 700.0,
+          "energy_ms": 1259.688472,
+          "energy_mj": 808224,
+          "ms_per_call": 0.031094087873186384,
+          "watts": 641.6062526291024,
+          "tflops": 155.39411310941455,
+          "minimum_gb_s": 2429.086851109487
+        },
+        {
+          "case": "mm_384_128_512",
+          "precondition": {
+            "calls": 6784,
+            "cuda_ms": 502.1904296875,
+            "wall_ms": 502.224717
+          },
+          "calls": 16896,
+          "cuda_ms": 1259.3203125,
+          "wall_ms": 1259.38937,
+          "sample_after_ms": 630.9983520507812,
+          "sm_mhz": 1860,
+          "activity_pct": 100,
+          "memory_activity_pct": 97,
+          "limit_w": 700.0,
+          "energy_ms": 1263.885784,
+          "energy_mj": 896359,
+          "ms_per_call": 0.07453363591974432,
+          "watts": 709.2088631325249,
+          "tflops": 259.3104790005299,
+          "minimum_gb_s": 2534.0874582232227
+        },
+        {
+          "case": "mm_384_512_128",
+          "precondition": {
+            "calls": 7424,
+            "cuda_ms": 503.25225830078125,
+            "wall_ms": 503.294038
+          },
+          "calls": 18560,
+          "cuda_ms": 1258.5125732421875,
+          "wall_ms": 1258.547167,
+          "sample_after_ms": 625.9663696289062,
+          "sm_mhz": 1560,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1263.295378,
+          "energy_mj": 846131,
+          "ms_per_call": 0.06780778950658338,
+          "watts": 669.7808087761404,
+          "tflops": 285.0314539470945,
+          "minimum_gb_s": 2785.4432857107427
+        },
+        {
+          "case": "bmm_384",
+          "precondition": {
+            "calls": 11264,
+            "cuda_ms": 504.8045959472656,
+            "wall_ms": 504.847194
+          },
+          "calls": 28160,
+          "cuda_ms": 1254.241455078125,
+          "wall_ms": 1254.271464,
+          "sample_after_ms": 625.5780029296875,
+          "sm_mhz": 1545,
+          "activity_pct": 100,
+          "memory_activity_pct": 96,
+          "limit_w": 700.0,
+          "energy_ms": 1257.138119,
+          "energy_mj": 915748,
+          "ms_per_call": 0.04453982439908114,
+          "watts": 728.4386545596427,
+          "tflops": 325.4506460133023,
+          "minimum_gb_s": 2542.583171978924
+        },
+        {
+          "case": "add_384",
+          "precondition": {
+            "calls": 13056,
+            "cuda_ms": 502.296875,
+            "wall_ms": 502.326251
+          },
+          "calls": 32512,
+          "cuda_ms": 1251.0142822265625,
+          "wall_ms": 1251.035272,
+          "sample_after_ms": 625.5224609375,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1254.34046,
+          "energy_mj": 701374,
+          "ms_per_call": 0.03847853968462606,
+          "watts": 559.1575990461155,
+          "tflops": null,
+          "minimum_gb_s": 2943.1004640034985
+        },
+        {
+          "case": "mm_768_128_128",
+          "precondition": {
+            "calls": 4608,
+            "cuda_ms": 507.6029968261719,
+            "wall_ms": 507.638243
+          },
+          "calls": 11392,
+          "cuda_ms": 1254.7587890625,
+          "wall_ms": 1254.780965,
+          "sample_after_ms": 634.3765258789062,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1259.050062,
+          "energy_mj": 837839,
+          "ms_per_call": 0.11014385437697508,
+          "watts": 665.4532852086068,
+          "tflops": 175.4737288006172,
+          "minimum_gb_s": 2742.0745143556196
+        },
+        {
+          "case": "mm_768_128_512",
+          "precondition": {
+            "calls": 1792,
+            "cuda_ms": 500.8787536621094,
+            "wall_ms": 500.918543
+          },
+          "calls": 4480,
+          "cuda_ms": 1251.640869140625,
+          "wall_ms": 1251.667893,
+          "sample_after_ms": 643.6631469726562,
+          "sm_mhz": 1605,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1254.798022,
+          "energy_mj": 909565,
+          "ms_per_call": 0.27938412257603235,
+          "watts": 724.8696475869963,
+          "tflops": 276.71368943652413,
+          "minimum_gb_s": 2702.7512696055355
+        },
+        {
+          "case": "mm_768_512_128",
+          "precondition": {
+            "calls": 2048,
+            "cuda_ms": 519.8565063476562,
+            "wall_ms": 519.905644
+          },
+          "calls": 4992,
+          "cuda_ms": 1267.4326171875,
+          "wall_ms": 1267.456084,
+          "sample_after_ms": 649.7547607421875,
+          "sm_mhz": 1605,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1270.310637,
+          "energy_mj": 904983,
+          "ms_per_call": 0.2538927518404447,
+          "watts": 712.4107864964685,
+          "tflops": 304.4963307049585,
+          "minimum_gb_s": 2974.113229016225
+        },
+        {
+          "case": "bmm_768",
+          "precondition": {
+            "calls": 2304,
+            "cuda_ms": 500.95477294921875,
+            "wall_ms": 500.995009
+          },
+          "calls": 5760,
+          "cuda_ms": 1254.762939453125,
+          "wall_ms": 1254.793211,
+          "sample_after_ms": 641.9226684570312,
+          "sm_mhz": 1320,
+          "activity_pct": 100,
+          "memory_activity_pct": 79,
+          "limit_w": 700.0,
+          "energy_ms": 1263.451646,
+          "energy_mj": 907235,
+          "ms_per_call": 0.21784078809950086,
+          "watts": 718.0607210986213,
+          "tflops": 532.3342703802205,
+          "minimum_gb_s": 2079.4307436727363
+        },
+        {
+          "case": "add_768",
+          "precondition": {
+            "calls": 3456,
+            "cuda_ms": 509.3796081542969,
+            "wall_ms": 509.422489
+          },
+          "calls": 8576,
+          "cuda_ms": 1263.7789306640625,
+          "wall_ms": 1263.806498,
+          "sample_after_ms": 641.3150024414062,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1266.737501,
+          "energy_mj": 680321,
+          "ms_per_call": 0.14736228202705953,
+          "watts": 537.0654926241108,
+          "tflops": null,
+          "minimum_gb_s": 3073.9536994739283
+        },
+        {
+          "case": "add_768",
+          "precondition": {
+            "calls": 3456,
+            "cuda_ms": 509.3172302246094,
+            "wall_ms": 509.349932
+          },
+          "calls": 8576,
+          "cuda_ms": 1263.75,
+          "wall_ms": 1263.798595,
+          "sample_after_ms": 641.2964477539062,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1269.784452,
+          "energy_mj": 677120,
+          "ms_per_call": 0.14735890858208955,
+          "watts": 533.2558600268638,
+          "tflops": null,
+          "minimum_gb_s": 3074.024070608902
+        },
+        {
+          "case": "bmm_768",
+          "precondition": {
+            "calls": 2432,
+            "cuda_ms": 505.141357421875,
+            "wall_ms": 505.190849
+          },
+          "calls": 5760,
+          "cuda_ms": 1273.494384765625,
+          "wall_ms": 1273.52501,
+          "sample_after_ms": 633.6533813476562,
+          "sm_mhz": 1425,
+          "activity_pct": 100,
+          "memory_activity_pct": 73,
+          "limit_w": 700.0,
+          "energy_ms": 1276.561509,
+          "energy_mj": 902321,
+          "ms_per_call": 0.221092775132921,
+          "watts": 706.8370725879375,
+          "tflops": 524.5043259431809,
+          "minimum_gb_s": 2048.8450232155506
+        },
+        {
+          "case": "mm_768_512_128",
+          "precondition": {
+            "calls": 2048,
+            "cuda_ms": 522.337890625,
+            "wall_ms": 522.374717
+          },
+          "calls": 4992,
+          "cuda_ms": 1270.6282958984375,
+          "wall_ms": 1270.672092,
+          "sample_after_ms": 654.5198364257812,
+          "sm_mhz": 1500,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1273.611704,
+          "energy_mj": 923424,
+          "ms_per_call": 0.2545329118386293,
+          "watts": 725.0435883243108,
+          "tflops": 303.7305107993783,
+          "minimum_gb_s": 2966.6332206136376
+        },
+        {
+          "case": "mm_768_128_512",
+          "precondition": {
+            "calls": 1792,
+            "cuda_ms": 501.9006042480469,
+            "wall_ms": 501.930688
+          },
+          "calls": 4480,
+          "cuda_ms": 1252.4610595703125,
+          "wall_ms": 1252.485574,
+          "sample_after_ms": 644.1451416015625,
+          "sm_mhz": 1455,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1255.622485,
+          "energy_mj": 923140,
+          "ms_per_call": 0.27956720079694475,
+          "watts": 735.2050564784207,
+          "tflops": 276.53247987467375,
+          "minimum_gb_s": 2700.981337751593
+        },
+        {
+          "case": "mm_768_128_128",
+          "precondition": {
+            "calls": 4608,
+            "cuda_ms": 507.89593505859375,
+            "wall_ms": 507.944199
+          },
+          "calls": 11392,
+          "cuda_ms": 1255.2274169921875,
+          "wall_ms": 1255.255218,
+          "sample_after_ms": 634.5336303710938,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1258.039472,
+          "energy_mj": 905352,
+          "ms_per_call": 0.11018499095788163,
+          "watts": 719.6530952726737,
+          "tflops": 175.40821725336355,
+          "minimum_gb_s": 2741.0507853601275
+        },
+        {
+          "case": "add_384",
+          "precondition": {
+            "calls": 13056,
+            "cuda_ms": 502.4421691894531,
+            "wall_ms": 502.48372
+          },
+          "calls": 32512,
+          "cuda_ms": 1251.072021484375,
+          "wall_ms": 1251.100347,
+          "sample_after_ms": 625.5701293945312,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1258.203766,
+          "energy_mj": 656811,
+          "ms_per_call": 0.03848031562144362,
+          "watts": 522.0227579576327,
+          "tflops": null,
+          "minimum_gb_s": 2942.9646345440106
+        },
+        {
+          "case": "bmm_384",
+          "precondition": {
+            "calls": 11392,
+            "cuda_ms": 501.88275146484375,
+            "wall_ms": 501.914797
+          },
+          "calls": 27904,
+          "cuda_ms": 1253.9886474609375,
+          "wall_ms": 1254.023334,
+          "sample_after_ms": 628.7903442382812,
+          "sm_mhz": 1590,
+          "activity_pct": 100,
+          "memory_activity_pct": 92,
+          "limit_w": 700.0,
+          "energy_ms": 1256.99413,
+          "energy_mj": 911168,
+          "ms_per_call": 0.04493938673526869,
+          "watts": 724.8784845160733,
+          "tflops": 322.55701906639143,
+          "minimum_gb_s": 2519.976711456183
+        },
+        {
+          "case": "mm_384_512_128",
+          "precondition": {
+            "calls": 7424,
+            "cuda_ms": 506.3354797363281,
+            "wall_ms": 506.36697
+          },
+          "calls": 18432,
+          "cuda_ms": 1251.456298828125,
+          "wall_ms": 1251.479126,
+          "sample_after_ms": 625.8208618164062,
+          "sm_mhz": 1440,
+          "activity_pct": 100,
+          "memory_activity_pct": 100,
+          "limit_w": 700.0,
+          "energy_ms": 1255.025044,
+          "energy_mj": 851218,
+          "ms_per_call": 0.06789584954579671,
+          "watts": 678.2478198897201,
+          "tflops": 284.66177183575013,
+          "minimum_gb_s": 2781.8306017748746
+        },
+        {
+          "case": "mm_384_128_512",
+          "precondition": {
+            "calls": 6784,
+            "cuda_ms": 507.51788330078125,
+            "wall_ms": 507.549624
+          },
+          "calls": 16896,
+          "cuda_ms": 1259.23583984375,
+          "wall_ms": 1259.269544,
+          "sample_after_ms": 627.6932373046875,
+          "sm_mhz": 1665,
+          "activity_pct": 100,
+          "memory_activity_pct": 97,
+          "limit_w": 700.0,
+          "energy_ms": 1266.906392,
+          "energy_mj": 834495,
+          "ms_per_call": 0.07452863635438861,
+          "watts": 658.6871810494425,
+          "tflops": 259.3278741891527,
+          "minimum_gb_s": 2534.2574510807904
+        },
+        {
+          "case": "mm_384_128_128",
+          "precondition": {
+            "calls": 16128,
+            "cuda_ms": 501.21649169921875,
+            "wall_ms": 501.248395
+          },
+          "calls": 40320,
+          "cuda_ms": 1253.0904541015625,
+          "wall_ms": 1253.117662,
+          "sample_after_ms": 628.384521484375,
+          "sm_mhz": 1980,
+          "activity_pct": 100,
+          "memory_activity_pct": 92,
+          "limit_w": 700.0,
+          "energy_ms": 1259.481165,
+          "energy_mj": 856746,
+          "ms_per_call": 0.031078632294185577,
+          "watts": 680.2372467396128,
+          "tflops": 155.47139147767376,
+          "minimum_gb_s": 2430.294849691013
+        }
+      ],
+      "observed_maxima": {
+        "matrix_tflops": 532.3342703802205,
+        "add_minimum_gb_s": 3074.024070608902,
+        "window_watts": 735.2050564784207
+      }
+    }
+  ]
+}

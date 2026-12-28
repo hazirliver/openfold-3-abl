@@ -1,0 +1,375 @@
+{
+  "job_id": 9325,
+  "experiment": "residual-counters",
+  "crop": 768,
+  "manifest_sha256": "2aa22262ad80ef5a369d9d180953a6f0fe9dc5901a33d39cd365de9f1fd719d6",
+  "receipt_sha256": {
+    "requested.txt": "2382d5042458478f53a859f25159fd62658c1058a06a7e3b89018f7c54b67f25",
+    "check.log": "54dc68180522bcdfe2ee4d76e62fd485ba3c3dacae69a617e0989ee133221382",
+    "ncu.version": "2d9d5b790a56200c6f276274de256d1ef993da377405dd41fba702d892ba88f0",
+    "dense-native.nsys.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "dense-native.ncu.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "dense-native.csv": "a2240f9dd632e45efd32b45aeccc9f35bc14e6989a6e6a8dc66aae0a92ddab73",
+    "dense-native.sqlite": "1fa0d6fbab06cd9dad2b93ab6711857031a552b8b874cd4673adf4636b2cb831",
+    "dense-native.nsys-rep": "8ca3fb2d2dec6075acc42b459933ad610a59f86ae4fd88993904da259ca69dcb",
+    "dense-native.ncu-rep": "227debbe33c5ada85342ced44440fc2aaf973db5cf46d1d6ece9abf33d4361ab",
+    "dense-native.nsys.log": "1f4f8446f19a614e8b29d2f6704162ef4db46592a5db3a811df221fb4fd47056",
+    "dense-native.ncu.log": "c88a2c4f04b5220fe6341788a53a967e688c4317397bbb7907d3c8490d4f93e5",
+    "dense-fused.nsys.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "dense-fused.ncu.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "dense-fused.csv": "2a703707957189d13e3c7fd894a80cecbac6478d3d0bb900e15ddbad963d44d5",
+    "dense-fused.sqlite": "b4b73c876938ccdfd04a2a5f921bec28520cae558bd8a61d992c540487cc2af5",
+    "dense-fused.nsys-rep": "eea5d1668289534ad4802248435bf581132dd13b32d0a0aa8a0b12036cebef52",
+    "dense-fused.ncu-rep": "3078682819d04938584d3e96d80724e8ec649b02769df369aa9d73481097f9db",
+    "dense-fused.nsys.log": "8fe83032560761e3a1afa9d99bed31d8c3943c28857350c86746a70dc076f3a1",
+    "dense-fused.ncu.log": "b00f19fe6c4280e2e765b4a0ed6f142df1a6c13f04c2afe11068063a801ebf20",
+    "transposed-native.nsys.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "transposed-native.ncu.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "transposed-native.csv": "65bd16d866f1250da2e86a60e7030578ad52a8e2d20660960a89404c9cd14ce8",
+    "transposed-native.sqlite": "83922bfabce29774d42d8ddea1d8b2c8f5f242e2e0bf86ea0eca7dbe21094948",
+    "transposed-native.nsys-rep": "a2566d43bff6652365a6e5cccb852318f9ca40f76b48acbede85bb445987e5f9",
+    "transposed-native.ncu-rep": "f3b071573f006a8ae4b2f4e0cee6829f53ea7b15c8f1fcc642e5a756005ecbae",
+    "transposed-native.nsys.log": "be11e3ecd5660719c472483b448878dc9854aca5994545b82b27579c07c6b91f",
+    "transposed-native.ncu.log": "0cf66fef6e089c4b94e104106cd4a0f5d64446b8aaada7d6fe4876cfd90d6e1c",
+    "transposed-fused.nsys.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "transposed-fused.ncu.runs": "91f7e91b4c8cd92971aaa3bba37099d5afcb5708de602ffba6099a3cc95ea225",
+    "transposed-fused.csv": "77f4e975368754bf71b344805eca6d868e301b4d7892b92c3561ed9e82c28c03",
+    "transposed-fused.sqlite": "58f6510683ca60a511ffba42e8552bb581eef72b59e9d963f92deec35268b7b7",
+    "transposed-fused.nsys-rep": "40aa46e2cdda27e5216f7568e0aaeb1108904ef051c093cf9a379124b05a062e",
+    "transposed-fused.ncu-rep": "d47f072b377a544bc92bf8e3ee31263ec9c8c59a208b99af2aae871aa9e9200b",
+    "transposed-fused.nsys.log": "e46fed0ab8081b7e24f2a00039c7dbcdaf3f26127a87e008a8551b2961224268",
+    "transposed-fused.ncu.log": "fac3c2fd0146bbaa36dc54d36367d364e9dc5e149aa2899d1e183dcb09518182"
+  },
+  "ncu_version": "2025.3.1.0",
+  "driver": "580.173.02",
+  "power_limit_w": 700,
+  "check": {
+    "tokens": 768,
+    "device": "NVIDIA H100 80GB HBM3",
+    "torch": "2.10.0+cu128",
+    "seed": 42,
+    "dropout": 0.25,
+    "shape": [
+      1,
+      768,
+      768,
+      128
+    ],
+    "mask_shape": [
+      1,
+      1,
+      768,
+      128
+    ],
+    "mask_nonzero": 73683,
+    "warmup": 4,
+    "cases": [
+      {
+        "arm": "dense-native",
+        "residual_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "update_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "output_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "upstream_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "exact": 1,
+        "gradients_exact": 1,
+        "finite": 1,
+        "rng_unchanged": 1,
+        "inputs_unchanged": 1
+      },
+      {
+        "arm": "dense-fused",
+        "residual_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "update_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "output_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "upstream_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "exact": 1,
+        "gradients_exact": 1,
+        "finite": 1,
+        "rng_unchanged": 1,
+        "inputs_unchanged": 1
+      },
+      {
+        "arm": "transposed-native",
+        "residual_stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "update_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "output_stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "upstream_stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "exact": 1,
+        "gradients_exact": 1,
+        "finite": 1,
+        "rng_unchanged": 1,
+        "inputs_unchanged": 1
+      },
+      {
+        "arm": "transposed-fused",
+        "residual_stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "update_stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "output_stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "upstream_stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "exact": 1,
+        "gradients_exact": 1,
+        "finite": 1,
+        "rng_unchanged": 1,
+        "inputs_unchanged": 1
+      }
+    ]
+  },
+  "profiles": {
+    "dense-native": {
+      "application_runs": {
+        "nsys": 1,
+        "ncu": 1
+      },
+      "nsys_version": "2025.3.2.474",
+      "entries": [
+        {
+          "ordinal": 0,
+          "phase": "forward",
+          "role": "multiply",
+          "name": "elementwise_kernel",
+          "symbol_sha256": "d6c9d956cf5fd41dbf19447c30daa3190de23fb808878ec0e432169896ab7b13",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "nsys_us": 196.513,
+          "metrics": {
+            "dram__bytes.sum": 304486400.0,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 46.86,
+            "lts__t_bytes.sum": 558803232.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 92.55
+          }
+        },
+        {
+          "ordinal": 1,
+          "phase": "forward",
+          "role": "add",
+          "name": "vectorized_elementwise_kernel",
+          "symbol_sha256": "3a81b936868ff16a929a3026024d8b74241aa58bb739a7a380166519c55cc5fb",
+          "geometry": [
+            73728,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "nsys_us": 146.528,
+          "metrics": {
+            "dram__bytes.sum": 451012096.0,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 91.21,
+            "lts__t_bytes.sum": 682479360.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 63.71
+          }
+        }
+      ],
+      "hbm_bytes": 755498496.0,
+      "l2_bytes": 1241282592.0
+    },
+    "dense-fused": {
+      "application_runs": {
+        "nsys": 1,
+        "ncu": 1
+      },
+      "nsys_version": "2025.3.2.474",
+      "entries": [
+        {
+          "ordinal": 0,
+          "phase": "forward",
+          "role": "fused",
+          "name": "_residual",
+          "symbol_sha256": "2bad095a2d834d6524993cec4e62cf3381631ffcf038bc467046e8754febfa1a",
+          "geometry": [
+            73728,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "nsys_us": 147.105,
+          "metrics": {
+            "dram__bytes.sum": 452679936.0,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 90.28,
+            "lts__t_bytes.sum": 760231808.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 87.59
+          }
+        }
+      ],
+      "hbm_bytes": 452679936.0,
+      "l2_bytes": 760231808.0
+    },
+    "transposed-native": {
+      "application_runs": {
+        "nsys": 1,
+        "ncu": 1
+      },
+      "nsys_version": "2025.3.2.474",
+      "entries": [
+        {
+          "ordinal": 0,
+          "phase": "forward",
+          "role": "multiply",
+          "name": "elementwise_kernel",
+          "symbol_sha256": "d6c9d956cf5fd41dbf19447c30daa3190de23fb808878ec0e432169896ab7b13",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "nsys_us": 196.129,
+          "metrics": {
+            "dram__bytes.sum": 300859648.0,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 46.48,
+            "lts__t_bytes.sum": 556842080.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 92.32
+          }
+        },
+        {
+          "ordinal": 1,
+          "phase": "forward",
+          "role": "add",
+          "name": "elementwise_kernel",
+          "symbol_sha256": "56e65670933cb4c3ac5932231c9625221d133b875a7d4ee80cf7dd413de4d11d",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "nsys_us": 234.081,
+          "metrics": {
+            "dram__bytes.sum": 457702400.0,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 59.18,
+            "lts__t_bytes.sum": 681422336.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 93.57
+          }
+        }
+      ],
+      "hbm_bytes": 758562048.0,
+      "l2_bytes": 1238264416.0
+    },
+    "transposed-fused": {
+      "application_runs": {
+        "nsys": 1,
+        "ncu": 1
+      },
+      "nsys_version": "2025.3.2.474",
+      "entries": [
+        {
+          "ordinal": 0,
+          "phase": "forward",
+          "role": "fused",
+          "name": "_residual",
+          "symbol_sha256": "2bad095a2d834d6524993cec4e62cf3381631ffcf038bc467046e8754febfa1a",
+          "geometry": [
+            73728,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "nsys_us": 151.392,
+          "metrics": {
+            "dram__bytes.sum": 453437696.0,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 88.07,
+            "lts__t_bytes.sum": 762840864.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 86.03
+          }
+        }
+      ],
+      "hbm_bytes": 453437696.0,
+      "l2_bytes": 762840864.0
+    }
+  }
+}

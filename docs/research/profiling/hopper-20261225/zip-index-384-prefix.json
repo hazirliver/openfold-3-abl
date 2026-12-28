@@ -1,0 +1,1649 @@
+{
+  "job": 10056,
+  "plan": "c2190b98b43e2900fd28fe1a2e15a8aa88c2e1ce82a871aaa05b7531c6768827",
+  "crop": 384,
+  "matched": 40,
+  "calls": {
+    "_attention": 818,
+    "_combine_projections": 48,
+    "_cueq_triangle_attn": 376,
+    "_cueq_triangle_mult": 328,
+    "openfold3.core.utils.permutation_alignment:_split_ordered_groups": 8
+  },
+  "checks": [
+    {
+      "rank": 0,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2785,
+      "helpers": 8,
+      "reference_splits": 8,
+      "fallbacks": 0,
+      "groups": 708,
+      "fallback_groups": 0,
+      "batch_calls": 4,
+      "batch_fallbacks": 0,
+      "batch_tables": 354,
+      "batch_groups": 354
+    },
+    {
+      "rank": 0,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 1461,
+      "helpers": 2,
+      "reference_splits": 2,
+      "fallbacks": 0,
+      "groups": 372,
+      "fallback_groups": 0,
+      "batch_calls": 1,
+      "batch_fallbacks": 0,
+      "batch_tables": 186,
+      "batch_groups": 186
+    },
+    {
+      "rank": 0,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2938,
+      "helpers": 6,
+      "reference_splits": 6,
+      "fallbacks": 0,
+      "groups": 720,
+      "fallback_groups": 0,
+      "batch_calls": 3,
+      "batch_fallbacks": 0,
+      "batch_tables": 360,
+      "batch_groups": 360
+    },
+    {
+      "rank": 0,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3213,
+      "helpers": 18,
+      "reference_splits": 18,
+      "fallbacks": 0,
+      "groups": 752,
+      "fallback_groups": 0,
+      "batch_calls": 9,
+      "batch_fallbacks": 0,
+      "batch_tables": 376,
+      "batch_groups": 376
+    },
+    {
+      "rank": 0,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3692,
+      "helpers": 6,
+      "reference_splits": 6,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 3,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 1,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2120,
+      "helpers": 8,
+      "reference_splits": 8,
+      "fallbacks": 0,
+      "groups": 548,
+      "fallback_groups": 0,
+      "batch_calls": 4,
+      "batch_fallbacks": 0,
+      "batch_tables": 274,
+      "batch_groups": 274
+    },
+    {
+      "rank": 1,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 1729,
+      "helpers": 16,
+      "reference_splits": 16,
+      "fallbacks": 0,
+      "groups": 448,
+      "fallback_groups": 0,
+      "batch_calls": 8,
+      "batch_fallbacks": 0,
+      "batch_tables": 224,
+      "batch_groups": 224
+    },
+    {
+      "rank": 1,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2786,
+      "helpers": 4,
+      "reference_splits": 4,
+      "fallbacks": 0,
+      "groups": 708,
+      "fallback_groups": 0,
+      "batch_calls": 2,
+      "batch_fallbacks": 0,
+      "batch_tables": 354,
+      "batch_groups": 354
+    },
+    {
+      "rank": 1,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2888,
+      "helpers": 18,
+      "reference_splits": 18,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 9,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 1,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2776,
+      "helpers": 10,
+      "reference_splits": 10,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 5,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 2,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2537,
+      "helpers": 12,
+      "reference_splits": 12,
+      "fallbacks": 0,
+      "groups": 634,
+      "fallback_groups": 0,
+      "batch_calls": 6,
+      "batch_fallbacks": 0,
+      "batch_tables": 317,
+      "batch_groups": 317
+    },
+    {
+      "rank": 2,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3930,
+      "helpers": 16,
+      "reference_splits": 16,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 8,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 2,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3970,
+      "helpers": 8,
+      "reference_splits": 8,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 4,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 2,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3329,
+      "helpers": 14,
+      "reference_splits": 14,
+      "fallbacks": 0,
+      "groups": 600,
+      "fallback_groups": 0,
+      "batch_calls": 7,
+      "batch_fallbacks": 0,
+      "batch_tables": 300,
+      "batch_groups": 300
+    },
+    {
+      "rank": 2,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 956,
+      "helpers": 2,
+      "reference_splits": 2,
+      "fallbacks": 0,
+      "groups": 230,
+      "fallback_groups": 0,
+      "batch_calls": 1,
+      "batch_fallbacks": 0,
+      "batch_tables": 115,
+      "batch_groups": 115
+    },
+    {
+      "rank": 3,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2501,
+      "helpers": 12,
+      "reference_splits": 12,
+      "fallbacks": 0,
+      "groups": 598,
+      "fallback_groups": 0,
+      "batch_calls": 6,
+      "batch_fallbacks": 0,
+      "batch_tables": 299,
+      "batch_groups": 299
+    },
+    {
+      "rank": 3,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2007,
+      "helpers": 4,
+      "reference_splits": 4,
+      "fallbacks": 0,
+      "groups": 488,
+      "fallback_groups": 0,
+      "batch_calls": 2,
+      "batch_fallbacks": 0,
+      "batch_tables": 244,
+      "batch_groups": 244
+    },
+    {
+      "rank": 3,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3409,
+      "helpers": 12,
+      "reference_splits": 12,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 6,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 3,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3903,
+      "helpers": 26,
+      "reference_splits": 26,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 13,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 3,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2941,
+      "helpers": 6,
+      "reference_splits": 6,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 3,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 4,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2091,
+      "helpers": 6,
+      "reference_splits": 6,
+      "fallbacks": 0,
+      "groups": 522,
+      "fallback_groups": 0,
+      "batch_calls": 3,
+      "batch_fallbacks": 0,
+      "batch_tables": 261,
+      "batch_groups": 261
+    },
+    {
+      "rank": 4,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2651,
+      "helpers": 6,
+      "reference_splits": 6,
+      "fallbacks": 0,
+      "groups": 718,
+      "fallback_groups": 0,
+      "batch_calls": 3,
+      "batch_fallbacks": 0,
+      "batch_tables": 359,
+      "batch_groups": 359
+    },
+    {
+      "rank": 4,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2946,
+      "helpers": 20,
+      "reference_splits": 20,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 10,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 4,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3131,
+      "helpers": 10,
+      "reference_splits": 10,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 5,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 4,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3730,
+      "helpers": 12,
+      "reference_splits": 12,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 6,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 5,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2813,
+      "helpers": 14,
+      "reference_splits": 14,
+      "fallbacks": 0,
+      "groups": 724,
+      "fallback_groups": 0,
+      "batch_calls": 7,
+      "batch_fallbacks": 0,
+      "batch_tables": 362,
+      "batch_groups": 362
+    },
+    {
+      "rank": 5,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2501,
+      "helpers": 8,
+      "reference_splits": 8,
+      "fallbacks": 0,
+      "groups": 630,
+      "fallback_groups": 0,
+      "batch_calls": 4,
+      "batch_fallbacks": 0,
+      "batch_tables": 315,
+      "batch_groups": 315
+    },
+    {
+      "rank": 5,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2776,
+      "helpers": 16,
+      "reference_splits": 16,
+      "fallbacks": 0,
+      "groups": 692,
+      "fallback_groups": 0,
+      "batch_calls": 8,
+      "batch_fallbacks": 0,
+      "batch_tables": 346,
+      "batch_groups": 346
+    },
+    {
+      "rank": 5,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 1085,
+      "helpers": 2,
+      "reference_splits": 2,
+      "fallbacks": 0,
+      "groups": 274,
+      "fallback_groups": 0,
+      "batch_calls": 1,
+      "batch_fallbacks": 0,
+      "batch_tables": 137,
+      "batch_groups": 137
+    },
+    {
+      "rank": 5,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2611,
+      "helpers": 10,
+      "reference_splits": 10,
+      "fallbacks": 0,
+      "groups": 694,
+      "fallback_groups": 0,
+      "batch_calls": 5,
+      "batch_fallbacks": 0,
+      "batch_tables": 347,
+      "batch_groups": 347
+    },
+    {
+      "rank": 6,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2860,
+      "helpers": 8,
+      "reference_splits": 8,
+      "fallbacks": 0,
+      "groups": 758,
+      "fallback_groups": 0,
+      "batch_calls": 3,
+      "batch_fallbacks": 1,
+      "batch_tables": 379,
+      "batch_groups": 378
+    },
+    {
+      "rank": 6,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2774,
+      "helpers": 12,
+      "reference_splits": 12,
+      "fallbacks": 0,
+      "groups": 684,
+      "fallback_groups": 0,
+      "batch_calls": 6,
+      "batch_fallbacks": 0,
+      "batch_tables": 342,
+      "batch_groups": 342
+    },
+    {
+      "rank": 6,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2869,
+      "helpers": 12,
+      "reference_splits": 12,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 6,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 6,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2511,
+      "helpers": 12,
+      "reference_splits": 12,
+      "fallbacks": 0,
+      "groups": 598,
+      "fallback_groups": 0,
+      "batch_calls": 6,
+      "batch_fallbacks": 0,
+      "batch_tables": 299,
+      "batch_groups": 299
+    },
+    {
+      "rank": 6,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2854,
+      "helpers": 10,
+      "reference_splits": 10,
+      "fallbacks": 0,
+      "groups": 736,
+      "fallback_groups": 0,
+      "batch_calls": 4,
+      "batch_fallbacks": 1,
+      "batch_tables": 368,
+      "batch_groups": 367
+    },
+    {
+      "rank": 7,
+      "step": 201,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 3172,
+      "helpers": 4,
+      "reference_splits": 4,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 2,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 7,
+      "step": 202,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 1680,
+      "helpers": 40,
+      "reference_splits": 40,
+      "fallbacks": 0,
+      "groups": 440,
+      "fallback_groups": 0,
+      "batch_calls": 20,
+      "batch_fallbacks": 0,
+      "batch_tables": 220,
+      "batch_groups": 220
+    },
+    {
+      "rank": 7,
+      "step": 203,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 2488,
+      "helpers": 16,
+      "reference_splits": 16,
+      "fallbacks": 0,
+      "groups": 626,
+      "fallback_groups": 0,
+      "batch_calls": 8,
+      "batch_fallbacks": 0,
+      "batch_tables": 313,
+      "batch_groups": 313
+    },
+    {
+      "rank": 7,
+      "step": 204,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 4934,
+      "helpers": 14,
+      "reference_splits": 14,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 7,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    },
+    {
+      "rank": 7,
+      "step": 205,
+      "exact": 1,
+      "rng_equal": 1,
+      "calls": 1,
+      "indices": 4744,
+      "helpers": 40,
+      "reference_splits": 40,
+      "fallbacks": 0,
+      "groups": 768,
+      "fallback_groups": 0,
+      "batch_calls": 20,
+      "batch_fallbacks": 0,
+      "batch_tables": 384,
+      "batch_groups": 384
+    }
+  ],
+  "intervals": [
+    {
+      "step": 201,
+      "rank": 0,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 0,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 59785311,
+            "batched": 9535232
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 9299127,
+            "stock": 60250953
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 0,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 18731760,
+            "stock": 126417583
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 126002430,
+            "batched": 19197543
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 0,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 124941963,
+            "batched": 22626859
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 22369269,
+            "stock": 124964724
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 0,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 17674207,
+            "stock": 126508345
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 125451622,
+            "batched": 18174799
+          }
+        }
+      ]
+    },
+    {
+      "step": 201,
+      "rank": 1,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 1,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 15679396,
+            "stock": 76654126
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 76285272,
+            "batched": 15453831
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 1,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 117169977,
+            "batched": 17376893
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 17033317,
+            "stock": 116125074
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 1,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 22789799,
+            "stock": 130946604
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 130745358,
+            "batched": 22372069
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 1,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 123964240,
+            "batched": 19149871
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 19164268,
+            "stock": 124334529
+          }
+        }
+      ]
+    },
+    {
+      "step": 201,
+      "rank": 2,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 2,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 131456360,
+            "batched": 23659864
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 23636171,
+            "stock": 130971409
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 2,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 16991342,
+            "stock": 124850071
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 146902701,
+            "batched": 19249027
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 2,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 98404802,
+            "batched": 17177484
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 17192806,
+            "stock": 97746520
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 2,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 7476476,
+            "stock": 39570701
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 39526700,
+            "batched": 7550463
+          }
+        }
+      ]
+    },
+    {
+      "step": 201,
+      "rank": 3,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 3,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 11257792,
+            "stock": 78981229
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 79638311,
+            "batched": 11266822
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 3,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 127590065,
+            "batched": 20018355
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 19492586,
+            "stock": 126108704
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 3,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 25169776,
+            "stock": 129166486
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 129475343,
+            "batched": 25153165
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 3,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 126138290,
+            "batched": 19797628
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 19555309,
+            "stock": 126862786
+          }
+        }
+      ]
+    },
+    {
+      "step": 201,
+      "rank": 4,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 4,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 118057766,
+            "batched": 18582940
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 17961651,
+            "stock": 118959760
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 4,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 25393435,
+            "stock": 133376452
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 133206079,
+            "batched": 25898585
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 4,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 130067378,
+            "batched": 19032740
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 19434990,
+            "stock": 127804447
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 4,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 20267162,
+            "stock": 126961391
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 126855031,
+            "batched": 21158648
+          }
+        }
+      ]
+    },
+    {
+      "step": 201,
+      "rank": 5,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 5,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 16707277,
+            "stock": 102199646
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 101339016,
+            "batched": 16321848
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 5,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 120353887,
+            "batched": 21333410
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 21530181,
+            "stock": 118011981
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 5,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 6966644,
+            "stock": 45374899
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 45402441,
+            "batched": 6821450
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 5,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 109293742,
+            "batched": 17209330
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 17033124,
+            "stock": 112048693
+          }
+        }
+      ]
+    },
+    {
+      "step": 201,
+      "rank": 6,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 6,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 119651731,
+            "batched": 22958830
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 22053297,
+            "stock": 122010747
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 6,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 21148969,
+            "stock": 127855920
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 126176466,
+            "batched": 20790672
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 6,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 105502596,
+            "batched": 22017192
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 21476130,
+            "stock": 104129261
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 6,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 17701118,
+            "stock": 118093610
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 120920633,
+            "batched": 19088975
+          }
+        }
+      ]
+    },
+    {
+      "step": 201,
+      "rank": 7,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": []
+    },
+    {
+      "step": 202,
+      "rank": 7,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 25565362,
+            "stock": 82800501
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 83319298,
+            "batched": 25956480
+          }
+        }
+      ]
+    },
+    {
+      "step": 203,
+      "rank": 7,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 109858911,
+            "batched": 24512254
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 23422083,
+            "stock": 108194680
+          }
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "rank": 7,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 17587865,
+            "stock": 121399076
+          }
+        },
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 120465079,
+            "batched": 17002651
+          }
+        }
+      ]
+    },
+    {
+      "step": 205,
+      "rank": 7,
+      "unchanged": true,
+      "device": "cuda",
+      "rounds": [
+        {
+          "order": [
+            "stock",
+            "batched"
+          ],
+          "ns": {
+            "stock": 126045129,
+            "batched": 29548892
+          }
+        },
+        {
+          "order": [
+            "batched",
+            "stock"
+          ],
+          "ns": {
+            "batched": 27293667,
+            "stock": 127847101
+          }
+        }
+      ]
+    }
+  ]
+}

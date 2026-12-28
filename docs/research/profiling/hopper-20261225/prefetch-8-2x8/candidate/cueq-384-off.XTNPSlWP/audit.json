@@ -1,0 +1,36 @@
+{
+  "audit": "audit-8431",
+  "epochs": [
+    {
+      "epoch": 0,
+      "samples": 3200,
+      "input_hashes": {
+        "pdb_id": "7f9d0abc3164636a27cea3ce9b9390930e11155886b23643f5038c81dc67c848",
+        "preferred_chain_or_interface": "e6e967128f29dbc28552dfdd6274e46d685bd55e3128c11701249483a41721c6",
+        "tokens": "d0c6e15b9b9f6542cd71c001a2658894f5c92798914e29ac13d96a81f1052dab",
+        "valid_tokens": "444e1613c1399fabf2c7a12e5150f4ea1f9cf798d14a596b47b0ea9e8b1a273b",
+        "crop_sha256": "d69b19698f5b8a86aa2407d03559847bf974fbc9ad3a62d6e739e351e4f76412"
+      },
+      "unique_pdb_ids": 1061
+    },
+    {
+      "epoch": 1,
+      "samples": 3200,
+      "input_hashes": {
+        "pdb_id": "4b8474232e6bc4041093399b66827bed3d834039a663bd70e372e254e5f3d5ff",
+        "preferred_chain_or_interface": "6aefccbaa504cc39b81514b9a47165dadb3ff4ec2dd4ccd2a7e7758609d5abd6",
+        "tokens": "d0c6e15b9b9f6542cd71c001a2658894f5c92798914e29ac13d96a81f1052dab",
+        "valid_tokens": "7d9dafaf7100d3b2ef870466fa704491da3a12010a9580525e9ec2a93682ec43",
+        "crop_sha256": "e050a24336b5bdb3927a0174330e7a89d4f154620396b7c6e63772295892a340"
+      },
+      "unique_pdb_ids": 1073
+    }
+  ],
+  "matches": [
+    {
+      "run": "compare-cueq-384-9007",
+      "epoch": 1,
+      "matched_samples": 3200
+    }
+  ]
+}

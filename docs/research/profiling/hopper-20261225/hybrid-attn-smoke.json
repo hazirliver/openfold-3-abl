@@ -1,0 +1,19 @@
+{
+  "job": 9038,
+  "experiment": "hybrid-attn",
+  "shared_prefetch": 8,
+  "patch_sha256": "72bb793ca19cdc4f331b4fd8306827ba0f9aa647ab36ba71e6350007a217ef69",
+  "first": 201,
+  "last": 205,
+  "ranks": 8,
+  "matched": 40,
+  "peak_allocated_bytes": 22955878912,
+  "peak_reserved_bytes": 23836229632,
+  "calls": {
+    "turbo_attention": 360,
+    "turbo_trimul": 360,
+    "turbo_attention_fallback": 0,
+    "_cueq_triangle_attn": 16,
+    "_cueq_triangle_mult": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "run": "compare-native-640-8469",
+  "complete": true,
+  "distinct_devices": 8,
+  "provenance": {
+    "source": "988c1f641289bf0116a86cab4be0040a6eb41bc47e782df7ae70d146bcd4a9fe",
+    "data": "b39f0815854ba03cc816a21540b023f2adfff83aa0df47223c3c7282858132e8",
+    "instrumentation": "9cbe2fb8a2b2a1037dbee33d088cb3c18020b059eae295b892a668ff184a9603",
+    "runtime": "520646b08e56c68b5fffa8027d7a9bdb8f1065d80b8b02a9068df18fa216cc9e",
+    "placement": "45f5e6c5a159f8992ac2d16d608deb5fd0181d055d5f1a8633e82650cb70b93f",
+    "dispatch_observed": true
+  },
+  "finite": true,
+  "world_size": 8,
+  "requested_backends": {
+    "use_cueq_triangle_kernels": false,
+    "use_triton_triangle_kernels": false,
+    "use_deepspeed_evo_attention": false
+  },
+  "turbo_backend": null,
+  "diffusion_samples": 32,
+  "precision": "bf16-mixed",
+  "matmul_precision": "high",
+  "torch_version": "2.10.0+cu128",
+  "device": "NVIDIA H100 80GB HBM3",
+  "start_step": 200,
+  "end_step": 400,
+  "updates": 200,
+  "crops": 1600,
+  "input_hashes": {
+    "pdb_id": "a0a397b1baab06017f3866836f2cab7b86c333cdba7328f0c13aedb76049b01e",
+    "tokens": "8c66eabaa6baf34a54292612379b72711fc6c989170ff44e8687fc7acba2df38",
+    "crop_sha256": "9c83caa2dbe7db02277b91a93fc5dbc2a0e3a577403b59244b92eb0ce97c4de5",
+    "preferred_chain_or_interface": "9d810ff8ab0b1c50ea5c5fa5b3e03d59993b0eba78dc9cd25ea0d6efcd563451",
+    "recycles": "9ed7697c2d3f14ccf3fc093b34463cee083f456bfb1003bb65849cf6ee32af7f"
+  },
+  "loss_window_updates": 20,
+  "mean_loss_first": 1.19417204298079,
+  "mean_loss_last": 1.2414581846445798,
+  "mean_loss": 1.2243554840609432,
+  "mean_preclip_grad_norm": 1.0752924905624242,
+  "max_preclip_grad_norm": 98.60213470458984,
+  "first_update_seconds": 27.687913939822465,
+  "all_updates_seconds": 3916.99896979006,
+  "timed_updates": 180,
+  "timed_seconds": 3503.672430879902,
+  "seconds_per_update": 19.46484683822168,
+  "crops_per_second": 0.4109973259224929,
+  "p50_max_rank_seconds": 19.005223819520324,
+  "p95_max_rank_seconds": 24.366042187903076,
+  "peak_allocated_bytes": 50712050688,
+  "peak_reserved_bytes": 57327747072
+}

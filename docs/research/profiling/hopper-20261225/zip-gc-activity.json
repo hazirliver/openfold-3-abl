@@ -1,0 +1,265 @@
+{
+  "jobs": [
+    9416,
+    9417
+  ],
+  "crop": 384,
+  "depth": 12,
+  "world_size": 8,
+  "long_threshold_ms": 500,
+  "sync": {
+    "checked_rank_updates": 1600,
+    "timed_rank_updates": 1440,
+    "generation_2": {
+      "touching_events": 104,
+      "long_events": 104,
+      "touching_wall_ms": 70266.251089,
+      "touching_process_cpu_ms": 70354.786771,
+      "timed_wall_ms": 70266.251089,
+      "before_sync_ms": 67519.940978,
+      "in_sync_ms": 671.260523,
+      "after_sync_ms": 2075.049588
+    },
+    "changed_last_updates": 23,
+    "groups": {
+      "all": {
+        "updates": 180,
+        "rank_ms": 4162.227361,
+        "inactive_ms": 825.512934,
+        "last_inactive_ms": 1020.693099,
+        "peer_inactive_ms": 797.630053,
+        "last_sync_ms": 32.625434,
+        "peer_sync_ms": 500.2865,
+        "peer_sync_before_last_ms": 467.163959,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 137.28573,
+        "arrival_upper_ms": 105.821587
+      },
+      "no_long_gc": {
+        "updates": 141,
+        "rank_ms": 4057.940507,
+        "inactive_ms": 756.753939,
+        "last_inactive_ms": 912.141402,
+        "peer_inactive_ms": 734.555731,
+        "last_sync_ms": 32.648374,
+        "peer_sync_ms": 432.581265,
+        "peer_sync_before_last_ms": 399.920965,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 0.0,
+        "arrival_upper_ms": 0.0
+      },
+      "long_before_sync": {
+        "updates": 39,
+        "rank_ms": 4539.264448,
+        "inactive_ms": 1074.103143,
+        "last_inactive_ms": 1413.149235,
+        "peer_inactive_ms": 1025.667987,
+        "last_sync_ms": 32.542495,
+        "peer_sync_ms": 745.066968,
+        "peer_sync_before_last_ms": 710.273246,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 633.626448,
+        "arrival_upper_ms": 488.407326
+      },
+      "long_before_on_last": {
+        "updates": 36,
+        "rank_ms": 4566.971759,
+        "inactive_ms": 1104.61163,
+        "last_inactive_ms": 1467.562652,
+        "peer_inactive_ms": 1052.761484,
+        "last_sync_ms": 32.622199,
+        "peer_sync_ms": 765.543799,
+        "peer_sync_before_last_ms": 730.507999,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 686.428652,
+        "arrival_upper_ms": 529.107936
+      },
+      "long_before_peers_only": {
+        "updates": 3,
+        "rank_ms": 4206.776715,
+        "inactive_ms": 708.001308,
+        "last_inactive_ms": 760.188236,
+        "peer_inactive_ms": 700.546033,
+        "last_sync_ms": 31.586046,
+        "peer_sync_ms": 499.344992,
+        "peer_sync_before_last_ms": 467.456215,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 0.0,
+        "arrival_upper_ms": 0.0
+      },
+      "long_in_sync": {
+        "updates": 1,
+        "rank_ms": 4817.397314,
+        "inactive_ms": 736.383357,
+        "last_inactive_ms": 1582.822313,
+        "peer_inactive_ms": 615.463506,
+        "last_sync_ms": 33.304499,
+        "peer_sync_ms": 977.014432,
+        "peer_sync_before_last_ms": 847.678785,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 622.364358,
+        "arrival_upper_ms": 622.364358
+      },
+      "long_after_sync": {
+        "updates": 3,
+        "rank_ms": 4482.871661,
+        "inactive_ms": 1414.767677,
+        "last_inactive_ms": 1722.255766,
+        "peer_inactive_ms": 1370.840807,
+        "last_sync_ms": 31.648615,
+        "peer_sync_ms": 549.735249,
+        "peer_sync_before_last_ms": 517.58725,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 493.782521,
+        "arrival_upper_ms": 464.34838
+      }
+    },
+    "trainer_ms_per_update": 4162.338310335245
+  },
+  "receive": {
+    "checked_rank_updates": 1600,
+    "timed_rank_updates": 1440,
+    "generation_2": {
+      "touching_events": 104,
+      "long_events": 104,
+      "touching_wall_ms": 71632.806842,
+      "touching_process_cpu_ms": 71748.002256,
+      "timed_wall_ms": 71632.806842,
+      "before_sync_ms": 70985.837231,
+      "in_sync_ms": 0.0,
+      "after_sync_ms": 646.969611
+    },
+    "changed_last_updates": 40,
+    "groups": {
+      "all": {
+        "updates": 180,
+        "rank_ms": 4033.911254,
+        "inactive_ms": 717.231711,
+        "last_inactive_ms": 914.93512,
+        "peer_inactive_ms": 688.988367,
+        "last_sync_ms": 32.774935,
+        "peer_sync_ms": 479.887902,
+        "peer_sync_before_last_ms": 446.882325,
+        "peer_sync_during_last_gc_ms": 5.158737,
+        "fixed_last_ms": 196.946229,
+        "arrival_upper_ms": 143.723608
+      },
+      "no_long_gc": {
+        "updates": 123,
+        "rank_ms": 3884.743571,
+        "inactive_ms": 663.812336,
+        "last_inactive_ms": 716.37967,
+        "peer_inactive_ms": 656.302717,
+        "last_sync_ms": 32.763123,
+        "peer_sync_ms": 371.474551,
+        "peer_sync_before_last_ms": 338.462894,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 0.0,
+        "arrival_upper_ms": 0.0
+      },
+      "long_before_sync": {
+        "updates": 56,
+        "rank_ms": 4348.062132,
+        "inactive_ms": 827.367242,
+        "last_inactive_ms": 1358.994986,
+        "peer_inactive_ms": 751.420421,
+        "last_sync_ms": 32.792164,
+        "peer_sync_ms": 713.867478,
+        "peer_sync_before_last_ms": 680.88782,
+        "peer_sync_during_last_gc_ms": 16.581653,
+        "fixed_last_ms": 633.041451,
+        "arrival_upper_ms": 461.968739
+      },
+      "long_before_on_last": {
+        "updates": 51,
+        "rank_ms": 4375.860433,
+        "inactive_ms": 841.217847,
+        "last_inactive_ms": 1453.598458,
+        "peer_inactive_ms": 753.734903,
+        "last_sync_ms": 32.797552,
+        "peer_sync_ms": 737.298301,
+        "peer_sync_before_last_ms": 704.311681,
+        "peer_sync_during_last_gc_ms": 18.207306,
+        "fixed_last_ms": 695.104338,
+        "arrival_upper_ms": 507.259791
+      },
+      "long_before_peers_only": {
+        "updates": 5,
+        "rank_ms": 4064.519459,
+        "inactive_ms": 686.091069,
+        "last_inactive_ms": 394.039571,
+        "peer_inactive_ms": 727.812711,
+        "last_sync_ms": 32.737207,
+        "peer_sync_ms": 474.87308,
+        "peer_sync_before_last_ms": 441.964441,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 0.0,
+        "arrival_upper_ms": 0.0
+      },
+      "long_in_sync": {
+        "updates": 0
+      },
+      "long_after_sync": {
+        "updates": 1,
+        "rank_ms": 4789.087027,
+        "inactive_ms": 1120.22518,
+        "last_inactive_ms": 469.902992,
+        "peer_inactive_ms": 1213.12835,
+        "last_sync_ms": 33.263015,
+        "peer_sync_ms": 711.873724,
+        "peer_sync_before_last_ms": 678.164653,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 0.0,
+        "arrival_upper_ms": 0.0
+      },
+      "ready": {
+        "updates": 179,
+        "rank_ms": 4020.195483,
+        "inactive_ms": 715.657942,
+        "last_inactive_ms": 907.587521,
+        "peer_inactive_ms": 688.23943,
+        "last_sync_ms": 32.771822,
+        "peer_sync_ms": 468.840935,
+        "peer_sync_before_last_ms": 435.834912,
+        "peer_sync_during_last_gc_ms": 5.187556,
+        "fixed_last_ms": 198.046487,
+        "arrival_upper_ms": 144.526533
+      },
+      "late": {
+        "updates": 1,
+        "rank_ms": 6489.034137,
+        "inactive_ms": 998.936516,
+        "last_inactive_ms": 2230.15536,
+        "peer_inactive_ms": 823.04811,
+        "last_sync_ms": 33.332188,
+        "peer_sync_ms": 2457.29491,
+        "peer_sync_before_last_ms": 2424.369272,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 0.0,
+        "arrival_upper_ms": 0.0
+      },
+      "late_on_last": {
+        "updates": 1,
+        "rank_ms": 6489.034137,
+        "inactive_ms": 998.936516,
+        "last_inactive_ms": 2230.15536,
+        "peer_inactive_ms": 823.04811,
+        "last_sync_ms": 33.332188,
+        "peer_sync_ms": 2457.29491,
+        "peer_sync_before_last_ms": 2424.369272,
+        "peer_sync_during_last_gc_ms": 0.0,
+        "fixed_last_ms": 0.0,
+        "arrival_upper_ms": 0.0
+      },
+      "late_with_long_before_same_rank": {
+        "updates": 0
+      }
+    },
+    "trainer_ms_per_update": 4033.9779866186695
+  },
+  "thresholds": [
+    2000,
+    10,
+    10
+  ]
+}

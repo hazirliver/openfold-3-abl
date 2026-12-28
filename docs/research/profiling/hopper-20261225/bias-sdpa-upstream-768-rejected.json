@@ -1,0 +1,60 @@
+{
+  "job": 9489,
+  "state": "FAILED",
+  "exit_code": "143:0",
+  "complete": false,
+  "observer_sha256": "aef1fb0b0a45d9adef6b119d75df64790d69cabdb482c8dea0b2181f45ee5771",
+  "base_sha256": "24f3074de11cf58a5ed194e729112c1e0a72d08162c96a9e0989d6fb263b2cef",
+  "reported_violations": [
+    {
+      "rank": 0,
+      "step": 201,
+      "position": 2,
+      "tensor": "key",
+      "relative_l2": 0.00214655024,
+      "limit": 0.002,
+      "max_abs": 8.91632226e-08,
+      "dy_l2": 0.00197901195
+    },
+    {
+      "rank": 2,
+      "step": 201,
+      "position": 4,
+      "tensor": "key",
+      "relative_l2": 0.00217837036,
+      "limit": 0.002,
+      "max_abs": 3.88517947e-08,
+      "dy_l2": 0.00140306521
+    },
+    {
+      "rank": 5,
+      "step": 201,
+      "position": 7,
+      "tensor": "key",
+      "relative_l2": 0.00238632928,
+      "limit": 0.002,
+      "max_abs": 1.13114311e-07,
+      "dy_l2": 0.00143408453
+    },
+    {
+      "rank": 6,
+      "step": 201,
+      "position": 8,
+      "tensor": "query",
+      "relative_l2": 0.00631271357,
+      "limit": 0.002,
+      "max_abs": 4.45204205e-06,
+      "dy_l2": 0.000996457058
+    },
+    {
+      "rank": 7,
+      "step": 201,
+      "position": 9,
+      "tensor": "query",
+      "relative_l2": 0.00707844959,
+      "limit": 0.002,
+      "max_abs": 3.5419871e-06,
+      "dy_l2": 0.000993792096
+    }
+  ]
+}

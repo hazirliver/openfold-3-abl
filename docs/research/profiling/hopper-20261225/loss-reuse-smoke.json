@@ -1,0 +1,20 @@
+{
+  "job": 9060,
+  "experiment": "loss-reuse",
+  "shared_prefetch": 8,
+  "patch_sha256": "8128b92e8b700bf60a9c74f9054f8412f6a2f5e87cf82818724aa75718c57856",
+  "first": 201,
+  "last": 205,
+  "ranks": 8,
+  "matched": 40,
+  "peak_allocated_bytes": 22973573632,
+  "peak_reserved_bytes": 23936892928,
+  "calls": {
+    "turbo_attention": 0,
+    "turbo_trimul": 0,
+    "turbo_attention_fallback": 0,
+    "_cueq_triangle_attn": 376,
+    "_cueq_triangle_mult": 328,
+    "openfold3.core.loss.diffusion:_prepare_lddt_reuse": 1
+  }
+}

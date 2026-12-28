@@ -1,0 +1,31 @@
+{
+  "job": 9351,
+  "experiment": "bias-sdpa",
+  "sdpa_sha256": "87a5c5e1ac5607333ef0562e7206252b3c81628e7c37c0d1b6a6a37f8e64e846",
+  "observer_sha256": "24f3074de11cf58a5ed194e729112c1e0a72d08162c96a9e0989d6fb263b2cef",
+  "first": 201,
+  "last": 205,
+  "ranks": 8,
+  "matched": 40,
+  "forward": 960,
+  "recompute": 960,
+  "efficient": 1920,
+  "sampled": 40,
+  "vjp_forward": 40,
+  "vjp_backward": 40,
+  "rng_equal": 40,
+  "relative_l2": {
+    "output": 0.00020920121899333253,
+    "query": 0.0005346983136560664,
+    "key": 0.0015903581507457905,
+    "value": 0.0009455874842372419,
+    "bias": 0.001145195274418106
+  },
+  "max_abs": {
+    "output": 0.0249025821685791,
+    "query": 0.19955062866210938,
+    "key": 0.794097900390625,
+    "value": 0.14896202087402344,
+    "bias": 0.07860660552978516
+  }
+}

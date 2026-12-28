@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1302" width="920" height="1302">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">EMA validation   /   four-target smoke check</text>
+<text x="24" y="71" font-size="18">OF3 fine-tuning selection score · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="101" font-size="16">0.89126</text>
+<text x="32" y="131" font-size="16">torch.compile</text>
+<rect x="158" y="116" height="18" rx="3" width="579.89" fill="#ca551a"/>
+<text x="756" y="131" font-size="16">0.8911</text>
+<text x="24" y="183" font-size="18">dockq_protein_protein_w · n=1 · higher is better</text>
+<text x="32" y="213" font-size="16">Native</text>
+<rect x="158" y="198" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="213" font-size="16">0.95084</text>
+<text x="32" y="243" font-size="16">torch.compile</text>
+<rect x="158" y="228" height="18" rx="3" width="579.91" fill="#ca551a"/>
+<text x="756" y="243" font-size="16">0.95068</text>
+<text x="24" y="295" font-size="18">gdt_ts · n=4 · higher is better</text>
+<text x="32" y="325" font-size="16">Native</text>
+<rect x="158" y="310" height="18" rx="3" width="579.13" fill="#425671"/>
+<text x="756" y="325" font-size="16">0.91179</text>
+<text x="32" y="355" font-size="16">torch.compile</text>
+<rect x="158" y="340" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="355" font-size="16">0.91317</text>
+<text x="24" y="407" font-size="18">lddt_inter_protein_ligand · n=1 · higher is better</text>
+<text x="32" y="437" font-size="16">Native</text>
+<rect x="158" y="422" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="437" font-size="16">0.8672</text>
+<text x="32" y="467" font-size="16">torch.compile</text>
+<rect x="158" y="452" height="18" rx="3" width="572.42" fill="#ca551a"/>
+<text x="756" y="467" font-size="16">0.85586</text>
+<text x="24" y="519" font-size="18">lddt_inter_protein_protein · n=1 · higher is better</text>
+<text x="32" y="549" font-size="16">Native</text>
+<rect x="158" y="534" height="18" rx="3" width="574.50" fill="#425671"/>
+<text x="756" y="549" font-size="16">0.9542</text>
+<text x="32" y="579" font-size="16">torch.compile</text>
+<rect x="158" y="564" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="579" font-size="16">0.96334</text>
+<text x="24" y="631" font-size="18">lddt_intra_complex · n=3 · higher is better</text>
+<text x="32" y="661" font-size="16">Native</text>
+<rect x="158" y="646" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="661" font-size="16">0.94458</text>
+<text x="32" y="691" font-size="16">torch.compile</text>
+<rect x="158" y="676" height="18" rx="3" width="578.88" fill="#ca551a"/>
+<text x="756" y="691" font-size="16">0.94275</text>
+<text x="24" y="743" font-size="18">lddt_intra_dna · n=1 · higher is better</text>
+<text x="32" y="773" font-size="16">Native</text>
+<rect x="158" y="758" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="773" font-size="16">0.77095</text>
+<text x="32" y="803" font-size="16">torch.compile</text>
+<rect x="158" y="788" height="18" rx="3" width="578.71" fill="#ca551a"/>
+<text x="756" y="803" font-size="16">0.76923</text>
+<text x="24" y="855" font-size="18">lddt_intra_protein · n=1 · higher is better</text>
+<text x="32" y="885" font-size="16">Native</text>
+<rect x="158" y="870" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="885" font-size="16">0.9864</text>
+<text x="32" y="915" font-size="16">torch.compile</text>
+<rect x="158" y="900" height="18" rx="3" width="577.94" fill="#ca551a"/>
+<text x="756" y="915" font-size="16">0.98289</text>
+<text x="24" y="967" font-size="18">lddt_intra_rna · n=1 · higher is better</text>
+<text x="32" y="997" font-size="16">Native</text>
+<rect x="158" y="982" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="997" font-size="16">0.95261</text>
+<text x="32" y="1027" font-size="16">torch.compile</text>
+<rect x="158" y="1012" height="18" rx="3" width="579.56" fill="#ca551a"/>
+<text x="756" y="1027" font-size="16">0.95189</text>
+<text x="24" y="1079" font-size="18">rasa · n=1 · higher is better</text>
+<text x="32" y="1109" font-size="16">Native</text>
+<rect x="158" y="1094" height="18" rx="3" width="579.34" fill="#425671"/>
+<text x="756" y="1109" font-size="16">0.54913</text>
+<text x="32" y="1139" font-size="16">torch.compile</text>
+<rect x="158" y="1124" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="1139" font-size="16">0.54975</text>
+<text x="24" y="1191" font-size="18">rmsd · n=4 · lower is better</text>
+<text x="32" y="1221" font-size="16">Native</text>
+<rect x="158" y="1206" height="18" rx="3" width="579.30" fill="#425671"/>
+<text x="756" y="1221" font-size="16">1.0323</text>
+<text x="32" y="1251" font-size="16">torch.compile</text>
+<rect x="158" y="1236" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="1251" font-size="16">1.0336</text>
+</g></svg>

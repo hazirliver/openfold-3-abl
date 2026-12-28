@@ -1,0 +1,155 @@
+{
+  "runtime": "CPython 3.14.11, torch 2.10.0+cu128, turbopairformer 0.1.3.post1",
+  "runtime_sha256": "520646b08e56c68b5fffa8027d7a9bdb8f1065d80b8b02a9068df18fa216cc9e",
+  "test": "scripts/openbind/profiling/test_turbo.py",
+  "device": "H100",
+  "seed": 42,
+  "replays": 5,
+  "observed_equal": true,
+  "measurements": [
+    {
+      "op": "turbo_attention",
+      "n": 128,
+      "orientation": "starting",
+      "relative_l2": {
+        "output": 0.006452934442925912,
+        "input": 0.007960622030767072,
+        "layer_norm.weight": 0.006829391994395194,
+        "layer_norm.bias": 0.001928320082220791,
+        "linear_z.weight": 0.00684130102794004,
+        "mha.linear_q.weight": 0.006599909393969815,
+        "mha.linear_k.weight": 0.006361926279311105,
+        "mha.linear_v.weight": 0.006111886051195803,
+        "mha.linear_o.weight": 0.006345214668658482,
+        "mha.linear_g.weight": 0.006740283157956449
+      }
+    },
+    {
+      "op": "turbo_trimul",
+      "n": 128,
+      "orientation": "outgoing",
+      "relative_l2": {
+        "output": 0.006513499617896768,
+        "input": 0.007821509594547523,
+        "linear_g.weight": 0.007421683384441284,
+        "linear_z.weight": 0.006505148047953237,
+        "layer_norm_in.weight": 0.007221282503027163,
+        "layer_norm_in.bias": 0.008046977513213264,
+        "layer_norm_out.weight": 0.007147369845415555,
+        "layer_norm_out.bias": 0.0035997247856224073,
+        "linear_a_p.weight": 0.006638260805971536,
+        "linear_a_g.weight": 0.007361613432313082,
+        "linear_b_p.weight": 0.006712565531059293,
+        "linear_b_g.weight": 0.007473069878365766
+      }
+    },
+    {
+      "op": "turbo_attention",
+      "n": 128,
+      "orientation": "ending",
+      "relative_l2": {
+        "output": 0.006483522564533393,
+        "input": 0.007963284056532842,
+        "layer_norm.weight": 0.006415968506086157,
+        "layer_norm.bias": 0.0017050628241040552,
+        "linear_z.weight": 0.006300298661990025,
+        "mha.linear_q.weight": 0.006579469068491955,
+        "mha.linear_k.weight": 0.00648036062049028,
+        "mha.linear_v.weight": 0.006254851622011531,
+        "mha.linear_o.weight": 0.006520300641840427,
+        "mha.linear_g.weight": 0.006775882876174202
+      }
+    },
+    {
+      "op": "turbo_trimul",
+      "n": 128,
+      "orientation": "incoming",
+      "relative_l2": {
+        "output": 0.006518182645712899,
+        "input": 0.007817265151454077,
+        "linear_g.weight": 0.007466472946885028,
+        "linear_z.weight": 0.006579869203370264,
+        "layer_norm_in.weight": 0.007309037195002957,
+        "layer_norm_in.bias": 0.0072464751488223985,
+        "layer_norm_out.weight": 0.007584299516401738,
+        "layer_norm_out.bias": 0.004308876716174009,
+        "linear_a_p.weight": 0.0066425501450438395,
+        "linear_a_g.weight": 0.007457592222269123,
+        "linear_b_p.weight": 0.006711603833566598,
+        "linear_b_g.weight": 0.00742860249527156
+      }
+    },
+    {
+      "op": "turbo_attention",
+      "n": 384,
+      "orientation": "starting",
+      "relative_l2": {
+        "output": 0.006537527574988816,
+        "input": 0.008321817876082141,
+        "layer_norm.weight": 0.0075338475678044595,
+        "layer_norm.bias": 0.0010551991795407702,
+        "linear_z.weight": 0.007974245761066447,
+        "mha.linear_q.weight": 0.006450654959156523,
+        "mha.linear_k.weight": 0.006282504608506736,
+        "mha.linear_v.weight": 0.006238062282530131,
+        "mha.linear_o.weight": 0.006525284577640623,
+        "mha.linear_g.weight": 0.0068334684354844424
+      }
+    },
+    {
+      "op": "turbo_trimul",
+      "n": 384,
+      "orientation": "outgoing",
+      "relative_l2": {
+        "output": 0.006452463591014275,
+        "input": 0.007784334940643632,
+        "linear_g.weight": 0.007439596500909177,
+        "linear_z.weight": 0.0064331434801373705,
+        "layer_norm_in.weight": 0.009156062945310506,
+        "layer_norm_in.bias": 0.005970197733664926,
+        "layer_norm_out.weight": 0.005515374782007897,
+        "layer_norm_out.bias": 0.003193915274828347,
+        "linear_a_p.weight": 0.006588281062126689,
+        "linear_a_g.weight": 0.007371713703224282,
+        "linear_b_p.weight": 0.006634914692529348,
+        "linear_b_g.weight": 0.007403686126639876
+      }
+    },
+    {
+      "op": "turbo_attention",
+      "n": 384,
+      "orientation": "ending",
+      "relative_l2": {
+        "output": 0.006434078709797623,
+        "input": 0.008265501462510164,
+        "layer_norm.weight": 0.0056787307287511505,
+        "layer_norm.bias": 0.0014444194601420564,
+        "linear_z.weight": 0.007546938705603628,
+        "mha.linear_q.weight": 0.006403183664842147,
+        "mha.linear_k.weight": 0.006157231123160563,
+        "mha.linear_v.weight": 0.0061665672361629524,
+        "mha.linear_o.weight": 0.006421586054755021,
+        "mha.linear_g.weight": 0.006713024404467126
+      }
+    },
+    {
+      "op": "turbo_trimul",
+      "n": 384,
+      "orientation": "incoming",
+      "relative_l2": {
+        "output": 0.006457450290646693,
+        "input": 0.007786508146576811,
+        "linear_g.weight": 0.007457192351967926,
+        "linear_z.weight": 0.006347432478367597,
+        "layer_norm_in.weight": 0.008142629597002817,
+        "layer_norm_in.bias": 0.005815874602659756,
+        "layer_norm_out.weight": 0.00685064774938885,
+        "layer_norm_out.bias": 0.003276217443250715,
+        "linear_a_p.weight": 0.006516802857475171,
+        "linear_a_g.weight": 0.007355723222153136,
+        "linear_b_p.weight": 0.006706447568335897,
+        "linear_b_g.weight": 0.0074306320697911914
+      }
+    }
+  ]
+}

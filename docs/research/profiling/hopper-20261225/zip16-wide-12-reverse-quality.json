@@ -1,0 +1,70 @@
+{
+  "crop": 384,
+  "depth": 12,
+  "world_size": 16,
+  "cpu_job": 9372,
+  "quality_job": 9488,
+  "train_seed": 42,
+  "checkpoint_step": 400,
+  "checkpoints": 2,
+  "evaluations": 10,
+  "targets": 4,
+  "rollouts": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pairs": [
+    {
+      "round": 1,
+      "bounded_job": 9469,
+      "decoder_job": 9468,
+      "selection": {
+        "bounded": 0.8901157984137535,
+        "decoder": 0.8878076672554016,
+        "delta": -0.0023081311583519337
+      },
+      "rmsd": {
+        "bounded": 1.011810153722763,
+        "decoder": 1.011010618507862,
+        "delta": -0.0007995352149010593
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "bounded": 0.8861181139945984,
+          "decoder": 0.8883535340428352,
+          "delta": 0.002235420048236847
+        },
+        {
+          "seed": 1,
+          "bounded": 0.8858723655343056,
+          "decoder": 0.8813821703195572,
+          "delta": -0.00449019521474836
+        },
+        {
+          "seed": 2,
+          "bounded": 0.8939242392778397,
+          "decoder": 0.8924696147441864,
+          "delta": -0.0014546245336533037
+        },
+        {
+          "seed": 3,
+          "bounded": 0.8870524942874909,
+          "decoder": 0.887214557826519,
+          "delta": 0.00016206353902814552
+        },
+        {
+          "seed": 4,
+          "bounded": 0.897611778974533,
+          "decoder": 0.8896184593439103,
+          "delta": -0.007993319630622775
+        }
+      ]
+    }
+  ],
+  "decoder_first": true
+}

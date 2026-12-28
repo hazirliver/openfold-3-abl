@@ -1,0 +1,185 @@
+{
+  "job_id": 8941,
+  "manifest_sha256": "ee6f1fd72342a376b6f14084f6e65ef2403f68dbee10d83f6b311bdbd54ef0b9",
+  "experiment": "rollout-bias",
+  "crop": 384,
+  "records": [
+    {
+      "device": "NVIDIA H100 80GB HBM3",
+      "torch": "2.10.0+cu128",
+      "matmul": "high",
+      "tokens": 384,
+      "atoms": 4578,
+      "steps": 20,
+      "blocks": 24,
+      "scope": "synthetic no-grad SampleDiffusion.forward"
+    },
+    {
+      "stock_repeat_l2": 0.0007029506377875805,
+      "cached_l2": 0.0007111277664080262,
+      "rng_equal": true,
+      "dispatch_verified": true
+    },
+    {
+      "seed": 43,
+      "warmup": true,
+      "order": [
+        "stock",
+        "cached"
+      ],
+      "wall_ms": {
+        "stock": 652.6637920178473,
+        "cached": 629.2101819999516
+      },
+      "extra_peak_mib": {
+        "stock": 648.615234375,
+        "cached": 648.615234375
+      },
+      "relative_l2": 0.0006613924633711576,
+      "rng_equal": true,
+      "speedup": 1.0372746829101656
+    },
+    {
+      "seed": 44,
+      "warmup": true,
+      "order": [
+        "cached",
+        "stock"
+      ],
+      "wall_ms": {
+        "cached": 622.6709582842886,
+        "stock": 653.2056657597423
+      },
+      "extra_peak_mib": {
+        "cached": 648.615234375,
+        "stock": 648.615234375
+      },
+      "relative_l2": 0.0006353279459290206,
+      "rng_equal": true,
+      "speedup": 1.0490382714485178
+    },
+    {
+      "seed": 45,
+      "warmup": false,
+      "order": [
+        "stock",
+        "cached"
+      ],
+      "wall_ms": {
+        "stock": 632.2278822772205,
+        "cached": 621.6814136132598
+      },
+      "extra_peak_mib": {
+        "stock": 648.615234375,
+        "cached": 648.615234375
+      },
+      "relative_l2": 0.0006907790084369481,
+      "rng_equal": true,
+      "speedup": 1.0169644265262232
+    },
+    {
+      "seed": 46,
+      "warmup": false,
+      "order": [
+        "cached",
+        "stock"
+      ],
+      "wall_ms": {
+        "cached": 615.278332028538,
+        "stock": 641.7146720923483
+      },
+      "extra_peak_mib": {
+        "cached": 648.615234375,
+        "stock": 648.615234375
+      },
+      "relative_l2": 0.0006829464691691101,
+      "rng_equal": true,
+      "speedup": 1.042966473362797
+    },
+    {
+      "seed": 47,
+      "warmup": false,
+      "order": [
+        "stock",
+        "cached"
+      ],
+      "wall_ms": {
+        "stock": 636.2059637904167,
+        "cached": 614.6827759221196
+      },
+      "extra_peak_mib": {
+        "stock": 648.615234375,
+        "cached": 648.615234375
+      },
+      "relative_l2": 0.0006665533292107284,
+      "rng_equal": true,
+      "speedup": 1.0350151146434987
+    },
+    {
+      "seed": 48,
+      "warmup": false,
+      "order": [
+        "cached",
+        "stock"
+      ],
+      "wall_ms": {
+        "cached": 610.2776317857206,
+        "stock": 644.1658469848335
+      },
+      "extra_peak_mib": {
+        "cached": 648.615234375,
+        "stock": 648.615234375
+      },
+      "relative_l2": 0.0006395517848432064,
+      "rng_equal": true,
+      "speedup": 1.0555291779250588
+    },
+    {
+      "seed": 49,
+      "warmup": false,
+      "order": [
+        "stock",
+        "cached"
+      ],
+      "wall_ms": {
+        "stock": 632.363626267761,
+        "cached": 606.5259873867035
+      },
+      "extra_peak_mib": {
+        "stock": 648.615234375,
+        "cached": 648.615234375
+      },
+      "relative_l2": 0.0006418908596970141,
+      "rng_equal": true,
+      "speedup": 1.0425993929664619
+    },
+    {
+      "seed": 50,
+      "warmup": false,
+      "order": [
+        "cached",
+        "stock"
+      ],
+      "wall_ms": {
+        "cached": 605.1066373474896,
+        "stock": 646.1882600560784
+      },
+      "extra_peak_mib": {
+        "cached": 648.615234375,
+        "stock": 648.615234375
+      },
+      "relative_l2": 0.0007020144257694483,
+      "rng_equal": true,
+      "speedup": 1.0678915420407085
+    },
+    {
+      "pairs": 6,
+      "median_wall_ms": {
+        "stock": 638.9603179413825,
+        "cached": 612.4802038539201
+      },
+      "median_paired_speedup": 1.0427829331646294,
+      "max_relative_l2": 0.0007020144257694483
+    }
+  ]
+}

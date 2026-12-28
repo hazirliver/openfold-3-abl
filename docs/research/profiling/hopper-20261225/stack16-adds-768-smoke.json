@@ -1,0 +1,56 @@
+{
+  "job": 9953,
+  "nodes": 2,
+  "per_node": 8,
+  "ranks": 16,
+  "crop": 768,
+  "depth": 8,
+  "train_seed": 42,
+  "parent_job": 8433,
+  "audit_job": 8432,
+  "schedule_job": 9007,
+  "cross_crop_identities": 6400,
+  "updates": 5,
+  "matched_samples": 80,
+  "compiled_calls": 2560,
+  "graphs_per_rank": 1,
+  "minimum_height": 410,
+  "maximum_height": 11495,
+  "distinct_heights": 80,
+  "peak_allocated_bytes": 53940009472,
+  "peak_reserved_bytes": 57434701824,
+  "first_update_seconds": 99.91771530173719,
+  "backward_checks": 12480,
+  "backward_l2_max": {
+    "input": 0.0,
+    "weight": 3.0507844712701626e-06,
+    "bias": 6.859148697913042e-07
+  },
+  "chunk_checks": 80,
+  "chunk_errors_max": {
+    "loss_l2": 6.274003518804658e-07,
+    "loss_max_abs": 2.086162567138672e-07,
+    "grad_l2": 1.3008662010827746e-07,
+    "grad_max_abs": 7.275957614183426e-12
+  },
+  "reference_jobs": [
+    9367,
+    9368
+  ],
+  "matched_prefix_heights": 80,
+  "additions": {
+    "eligible": 80,
+    "sampled": 160,
+    "rng_checks": 160,
+    "forward": 1920,
+    "recompute": 1920,
+    "proofs": 80,
+    "positions": 24,
+    "bf16_hooks": 320,
+    "exact_tensors": 3360,
+    "disabled_output_mismatches": 0,
+    "disabled_q_mismatches": 160,
+    "disabled_q_max_relative_l2": 0.02571567344571634,
+    "peak_allocated_bytes": 53940009472
+  }
+}

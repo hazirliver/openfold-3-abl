@@ -1,0 +1,146 @@
+{
+  "scope": "archived_cueq_forward_including_replay",
+  "steps": [
+    233,
+    234,
+    235,
+    236,
+    237
+  ],
+  "blocks": {
+    "msa_module": 4,
+    "pairformer_stack": 48
+  },
+  "attribution": "inferred_from_scopes_and_symbols",
+  "profiles": {
+    "S01": {
+      "crop": 384,
+      "observed_forward_passes": [
+        1,
+        4,
+        2,
+        3,
+        3
+      ],
+      "inferred_replays": 5,
+      "shapes": {
+        "mm_384_128_128": {
+          "products_per_block": 10,
+          "estimated_products": 9360,
+          "observed_scoped_us": 232682.2,
+          "observed_scoped_ms_per_update": 46.53644,
+          "estimated_us_per_product": 24.859209401709403,
+          "step_mean_us_range": [
+            24.823839743589744,
+            24.90620673076923
+          ]
+        },
+        "mm_384_128_512": {
+          "products_per_block": 2,
+          "estimated_products": 1872,
+          "observed_scoped_us": 130468.605,
+          "observed_scoped_ms_per_update": 26.093721,
+          "estimated_us_per_product": 69.69476762820513,
+          "step_mean_us_range": [
+            69.45692307692308,
+            69.81134375
+          ]
+        },
+        "mm_384_512_128": {
+          "products_per_block": 1,
+          "estimated_products": 936,
+          "observed_scoped_us": 63114.479,
+          "observed_scoped_ms_per_update": 12.6228958,
+          "estimated_us_per_product": 67.42999893162394,
+          "step_mean_us_range": [
+            67.33225961538461,
+            67.52103365384616
+          ]
+        },
+        "bmm_384": {
+          "products_per_block": 2,
+          "estimated_products": 1872,
+          "observed_scoped_us": 75420.901,
+          "observed_scoped_ms_per_update": 15.0841802,
+          "estimated_us_per_product": 40.28894284188034,
+          "step_mean_us_range": [
+            40.24165064102564,
+            40.33291105769231
+          ]
+        }
+      },
+      "unassigned": [
+        "add_384"
+      ]
+    },
+    "S05": {
+      "crop": 768,
+      "observed_forward_passes": [
+        1,
+        4,
+        2,
+        3,
+        3
+      ],
+      "inferred_replays": 5,
+      "shapes": {
+        "mm_768_128_128": {
+          "products_per_block": 10,
+          "estimated_products": 9360,
+          "observed_scoped_us": 971466.729,
+          "observed_scoped_ms_per_update": 194.2933458,
+          "estimated_us_per_product": 103.78918044871794,
+          "step_mean_us_range": [
+            103.63873782051282,
+            104.04655096153847
+          ]
+        },
+        "mm_768_128_512": {
+          "products_per_block": 2,
+          "estimated_products": 1872,
+          "observed_scoped_us": 517449.727,
+          "observed_scoped_ms_per_update": 103.4899454,
+          "estimated_us_per_product": 276.41545245726496,
+          "step_mean_us_range": [
+            276.2161826923077,
+            276.9204711538461
+          ]
+        },
+        "mm_768_512_128": {
+          "products_per_block": 1,
+          "estimated_products": 936,
+          "observed_scoped_us": 234842.045,
+          "observed_scoped_ms_per_update": 46.968409,
+          "estimated_us_per_product": 250.89962072649573,
+          "step_mean_us_range": [
+            250.79881538461538,
+            251.00540865384616
+          ]
+        },
+        "bmm_768": {
+          "products_per_block": 2,
+          "estimated_products": 1872,
+          "observed_scoped_us": 340366.628,
+          "observed_scoped_ms_per_update": 68.0733256,
+          "estimated_us_per_product": 181.8197799145299,
+          "step_mean_us_range": [
+            180.58413942307695,
+            183.7163004807692
+          ]
+        }
+      },
+      "unassigned": [
+        "add_768"
+      ]
+    }
+  },
+  "native_384": {
+    "transition_scopes": 936,
+    "order_verified": true,
+    "median_projection_us": [
+      70.081,
+      70.592,
+      67.361
+    ]
+  }
+}

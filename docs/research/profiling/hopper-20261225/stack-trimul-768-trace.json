@@ -1,0 +1,1219 @@
+{
+  "job": 9359,
+  "rank": 0,
+  "kernels_sha256": "be53ead5e489eeb47e0a2260b9d6d2e9e7ea3acf15b9eac3a3e4a23beee62c8f",
+  "bindings": {
+    "input": {
+      "trace": "4d498aae7f20099c",
+      "symbol_sha256": "b6e614244f74ca8b77f6dd4dd2e9c273fca14381f6f4c84ca478b6e1ab281b10",
+      "calls": 3120
+    },
+    "output": {
+      "trace": "43ebf00558dfedb7",
+      "symbol_sha256": "e1db96b3321db1f80487b7f7acafdc2c7de5bfe847cc39d8671c5c1ab932f693",
+      "calls": 3120
+    },
+    "gate": {
+      "trace": "11f9cd125fd2505f",
+      "symbol_sha256": "112014cd9a26d6273fb565a739c8a2e6b8e36654e43add3909028e5152734014",
+      "calls": 840
+    },
+    "fold": {
+      "trace": "6305ab02601d9d07",
+      "symbol_sha256": "5c33383aa0c1f46c31b8807ed76aac335ac5f043449d1415c4630baed9912429",
+      "calls": 840
+    }
+  },
+  "rows": [
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "fold",
+      "width": 64,
+      "geometry": [
+        80,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 168704,
+      "solo_ns": 168704
+    },
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "fold",
+      "width": 128,
+      "geometry": [
+        320,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 1538660,
+      "solo_ns": 1538660
+    },
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "gate",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 4837961,
+      "solo_ns": 4837961
+    },
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "gate",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 70426260,
+      "solo_ns": 70426260
+    },
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 5842669,
+      "solo_ns": 5837197
+    },
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 77602016,
+      "solo_ns": 77602016
+    },
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 6418798,
+      "solo_ns": 6418798
+    },
+    {
+      "step": 233,
+      "phase": "backward",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 58641534,
+      "solo_ns": 58641534
+    },
+    {
+      "step": 233,
+      "phase": "msa_module",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 8,
+      "work_ns": 6099724,
+      "solo_ns": 6099724
+    },
+    {
+      "step": 233,
+      "phase": "msa_module",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 8,
+      "work_ns": 4534572,
+      "solo_ns": 4534572
+    },
+    {
+      "step": 233,
+      "phase": "pairformer_stack",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 96,
+      "work_ns": 73115133,
+      "solo_ns": 73115133
+    },
+    {
+      "step": 233,
+      "phase": "pairformer_stack",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 96,
+      "work_ns": 54377016,
+      "solo_ns": 54377016
+    },
+    {
+      "step": 233,
+      "phase": "template",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 5935405,
+      "solo_ns": 5935405
+    },
+    {
+      "step": 233,
+      "phase": "template",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 6404494,
+      "solo_ns": 6404494
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "fold",
+      "width": 64,
+      "geometry": [
+        80,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 167521,
+      "solo_ns": 167521
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "fold",
+      "width": 128,
+      "geometry": [
+        320,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 1564580,
+      "solo_ns": 1564580
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "gate",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 4867083,
+      "solo_ns": 4867083
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "gate",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 70451413,
+      "solo_ns": 70451413
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 5930285,
+      "solo_ns": 5923821
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 77757126,
+      "solo_ns": 77757126
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 6476334,
+      "solo_ns": 6476334
+    },
+    {
+      "step": 234,
+      "phase": "backward",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 58553853,
+      "solo_ns": 58553853
+    },
+    {
+      "step": 234,
+      "phase": "msa_module",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 32,
+      "work_ns": 24056817,
+      "solo_ns": 24056817
+    },
+    {
+      "step": 234,
+      "phase": "msa_module",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 32,
+      "work_ns": 18081096,
+      "solo_ns": 18081096
+    },
+    {
+      "step": 234,
+      "phase": "pairformer_stack",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 384,
+      "work_ns": 293840514,
+      "solo_ns": 293840514
+    },
+    {
+      "step": 234,
+      "phase": "pairformer_stack",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 384,
+      "work_ns": 217956995,
+      "solo_ns": 217956995
+    },
+    {
+      "step": 234,
+      "phase": "template",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 64,
+      "work_ns": 23721295,
+      "solo_ns": 23721295
+    },
+    {
+      "step": 234,
+      "phase": "template",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 64,
+      "work_ns": 25729621,
+      "solo_ns": 25729621
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "fold",
+      "width": 64,
+      "geometry": [
+        80,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 171680,
+      "solo_ns": 171680
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "fold",
+      "width": 128,
+      "geometry": [
+        320,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 1551493,
+      "solo_ns": 1551493
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "gate",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 4895661,
+      "solo_ns": 4895661
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "gate",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 71663469,
+      "solo_ns": 71663469
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 5941903,
+      "solo_ns": 5935855
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 79333400,
+      "solo_ns": 79333400
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 6445615,
+      "solo_ns": 6445615
+    },
+    {
+      "step": 235,
+      "phase": "backward",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 59165333,
+      "solo_ns": 59165333
+    },
+    {
+      "step": 235,
+      "phase": "msa_module",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 12076219,
+      "solo_ns": 12076219
+    },
+    {
+      "step": 235,
+      "phase": "msa_module",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 9093104,
+      "solo_ns": 9093104
+    },
+    {
+      "step": 235,
+      "phase": "pairformer_stack",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 192,
+      "work_ns": 147466429,
+      "solo_ns": 147466429
+    },
+    {
+      "step": 235,
+      "phase": "pairformer_stack",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 192,
+      "work_ns": 109404105,
+      "solo_ns": 109404105
+    },
+    {
+      "step": 235,
+      "phase": "template",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 32,
+      "work_ns": 11805818,
+      "solo_ns": 11805818
+    },
+    {
+      "step": 235,
+      "phase": "template",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 32,
+      "work_ns": 12914559,
+      "solo_ns": 12914559
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "fold",
+      "width": 64,
+      "geometry": [
+        80,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 167392,
+      "solo_ns": 167392
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "fold",
+      "width": 128,
+      "geometry": [
+        320,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 1573894,
+      "solo_ns": 1573894
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "gate",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 4905767,
+      "solo_ns": 4905767
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "gate",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 71694725,
+      "solo_ns": 71694725
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 5994636,
+      "solo_ns": 5988172
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 79659144,
+      "solo_ns": 79659144
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 6456813,
+      "solo_ns": 6456813
+    },
+    {
+      "step": 236,
+      "phase": "backward",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 59102591,
+      "solo_ns": 59102591
+    },
+    {
+      "step": 236,
+      "phase": "msa_module",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 24,
+      "work_ns": 18280875,
+      "solo_ns": 18280875
+    },
+    {
+      "step": 236,
+      "phase": "msa_module",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 24,
+      "work_ns": 13643171,
+      "solo_ns": 13643171
+    },
+    {
+      "step": 236,
+      "phase": "pairformer_stack",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 288,
+      "work_ns": 221620449,
+      "solo_ns": 221620449
+    },
+    {
+      "step": 236,
+      "phase": "pairformer_stack",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 288,
+      "work_ns": 164058306,
+      "solo_ns": 164058306
+    },
+    {
+      "step": 236,
+      "phase": "template",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 48,
+      "work_ns": 17856679,
+      "solo_ns": 17856679
+    },
+    {
+      "step": 236,
+      "phase": "template",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 48,
+      "work_ns": 19312363,
+      "solo_ns": 19312363
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "fold",
+      "width": 64,
+      "geometry": [
+        80,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 168194,
+      "solo_ns": 168194
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "fold",
+      "width": 128,
+      "geometry": [
+        320,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 1580290,
+      "solo_ns": 1580290
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "gate",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 4858890,
+      "solo_ns": 4858890
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "gate",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 71320921,
+      "solo_ns": 71320921
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 5955148,
+      "solo_ns": 5948428
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 79023375,
+      "solo_ns": 79023375
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 16,
+      "work_ns": 6430863,
+      "solo_ns": 6430863
+    },
+    {
+      "step": 237,
+      "phase": "backward",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 104,
+      "work_ns": 59028605,
+      "solo_ns": 59028605
+    },
+    {
+      "step": 237,
+      "phase": "msa_module",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 24,
+      "work_ns": 18122752,
+      "solo_ns": 18122752
+    },
+    {
+      "step": 237,
+      "phase": "msa_module",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 24,
+      "work_ns": 13611420,
+      "solo_ns": 13611420
+    },
+    {
+      "step": 237,
+      "phase": "pairformer_stack",
+      "role": "input",
+      "width": 128,
+      "geometry": [
+        4,
+        66,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 288,
+      "work_ns": 220607838,
+      "solo_ns": 220607838
+    },
+    {
+      "step": 237,
+      "phase": "pairformer_stack",
+      "role": "output",
+      "width": 128,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 288,
+      "work_ns": 163766533,
+      "solo_ns": 163766533
+    },
+    {
+      "step": 237,
+      "phase": "template",
+      "role": "input",
+      "width": 64,
+      "geometry": [
+        2,
+        132,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 48,
+      "work_ns": 17767074,
+      "solo_ns": 17767074
+    },
+    {
+      "step": 237,
+      "phase": "template",
+      "role": "output",
+      "width": 64,
+      "geometry": [
+        264,
+        1,
+        1,
+        256,
+        1,
+        1
+      ],
+      "calls": 48,
+      "work_ns": 19321192,
+      "solo_ns": 19321192
+    }
+  ]
+}

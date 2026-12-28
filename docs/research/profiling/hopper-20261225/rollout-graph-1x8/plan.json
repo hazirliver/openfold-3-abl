@@ -1,0 +1,65 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 384,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "cueq-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "experiment": "rollout-graph",
+  "changes": {
+    "openfold3/core/model/structure/diffusion_module.py": [
+      "1dd31a56b82a7a584af5d3d0db152ecdd99472c01bdee1660b08545cf3736b06",
+      "a3439f57805e3b65fd245b87051422fbd7523c30403cc05aa5a5ea10388c68de"
+    ]
+  },
+  "patch_sha256": "753bda75b69ab3311850a67c452ec1a8f93ed5fcfa241854175838efd129c4d1",
+  "manifests": {
+    "baseline/core": "6e670e33e67bd37981101dee145319cfc7175c20361045def8b8ffb021c4782d",
+    "baseline/helpers": "b108887953c13b64fbfb31a7965811372ee845676f61c1d71f7c8ce28e4f75ad",
+    "candidate/core": "354263148ecc85d7d20f618313314eb4b649f91311c3cc5a592b3b7fe763b705",
+    "candidate/helpers": "b108887953c13b64fbfb31a7965811372ee845676f61c1d71f7c8ce28e4f75ad"
+  },
+  "launcher_sha256": "081b16a60e3d4bbe67c38c1d6541a4768c530ef3e62ff079721726c8947c221e",
+  "name": "rollout-graph",
+  "expected_calls": [
+    "openfold3.core.model.structure.diffusion_module:_TokenReplay.run"
+  ],
+  "pairs": 1,
+  "candidate_backend": "cueq",
+  "seeds": [
+    0
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "cueq",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

@@ -1,0 +1,37 @@
+{
+  "job": 9395,
+  "steps": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "world_size": 8,
+  "observer_sha256": "f662c096f68d036117065b27e18d7e1c344e64b7947754a5dacf4b6271da5594",
+  "trial_sha256": "f9d53131c70ea55e26175acd33596e912db006da51abcc9d5d5dd598d1048dd8",
+  "pack_sha256": "69342e9bd85f2faf0be8d65dc78bf6456162c88f82b84f17d8df6cd9d0408620",
+  "matched_draws": 40,
+  "per_update": {
+    "version": 1,
+    "crop": 768,
+    "sites": 8,
+    "forward": 8,
+    "recompute": 8,
+    "backward": 16,
+    "verified_operands": 64,
+    "verified_products": 32,
+    "verified_strides": 32,
+    "rng_checks": 32
+  },
+  "totals": {
+    "sites": 320,
+    "forward": 320,
+    "recompute": 320,
+    "backward": 640,
+    "verified_operands": 2560,
+    "verified_products": 1280,
+    "verified_strides": 1280,
+    "rng_checks": 1280
+  }
+}

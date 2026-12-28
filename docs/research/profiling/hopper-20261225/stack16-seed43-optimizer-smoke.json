@@ -1,0 +1,42 @@
+{
+  "job": 9699,
+  "nodes": 2,
+  "per_node": 8,
+  "ranks": 16,
+  "crop": 768,
+  "depth": 8,
+  "train_seed": 43,
+  "parent_job": 8529,
+  "audit_job": 9673,
+  "schedule_job": 9130,
+  "cross_crop_identities": 6400,
+  "updates": 5,
+  "matched_samples": 80,
+  "compiled_calls": 2560,
+  "graphs_per_rank": 1,
+  "minimum_height": 486,
+  "maximum_height": 12782,
+  "distinct_heights": 79,
+  "peak_allocated_bytes": 52402720256,
+  "peak_reserved_bytes": 54280585216,
+  "first_update_seconds": 103.3942923117429,
+  "matched_prefix_heights": 80,
+  "backward_checks": 12480,
+  "backward_l2_max": {
+    "input": 0.0,
+    "weight": 2.901428160839714e-06,
+    "bias": 8.80038669492933e-07
+  },
+  "chunk_checks": 80,
+  "chunk_errors_max": {
+    "loss_l2": 5.14738408220358e-07,
+    "loss_max_abs": 1.341104507446289e-07,
+    "grad_l2": 1.3066546435232788e-07,
+    "grad_max_abs": 7.275957614183426e-12
+  },
+  "optimizer": {
+    "updates": 80,
+    "sums": 240,
+    "ema_fields": 391200
+  }
+}

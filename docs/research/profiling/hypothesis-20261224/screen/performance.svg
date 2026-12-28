@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 518" width="920" height="518">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">OpenFold3   /   384 tokens   /   1 round(s)   /   1 × 8 H100</text>
+<text x="24" y="71" font-size="18">Paired throughput relative to native · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="541.60" fill="#425671"/>
+<text x="756" y="101" font-size="16">1</text>
+<text x="32" y="131" font-size="16">torch.compile</text>
+<rect x="158" y="116" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="131" font-size="16">1.0709</text>
+<text x="24" y="183" font-size="18">Seconds per update · lower is better</text>
+<text x="32" y="213" font-size="16">Native</text>
+<rect x="158" y="198" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="213" font-size="16">7.8216</text>
+<text x="32" y="243" font-size="16">torch.compile</text>
+<rect x="158" y="228" height="18" rx="3" width="541.60" fill="#ca551a"/>
+<text x="756" y="243" font-size="16">7.3037</text>
+<text x="24" y="295" font-size="18">Valid tokens per second · higher is better</text>
+<text x="32" y="325" font-size="16">Native</text>
+<rect x="158" y="310" height="18" rx="3" width="541.60" fill="#425671"/>
+<text x="756" y="325" font-size="16">351.08</text>
+<text x="32" y="355" font-size="16">torch.compile</text>
+<rect x="158" y="340" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="355" font-size="16">375.97</text>
+<text x="24" y="407" font-size="18">Peak allocation per GPU in GiB · lower is better</text>
+<text x="32" y="437" font-size="16">Native</text>
+<rect x="158" y="422" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="437" font-size="16">24.179</text>
+<text x="32" y="467" font-size="16">torch.compile</text>
+<rect x="158" y="452" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="467" font-size="16">24.179</text>
+</g></svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46">
+<text x="22" y="32" font-size="21">Training loss · ten-update means across rounds</text>
+<path d="M90 90H890" stroke="#d0d9e2"/><text x="16" y="95">1.3008</text>
+<path d="M90 150H890" stroke="#d0d9e2"/><text x="16" y="155">1.2627</text>
+<path d="M90 210H890" stroke="#d0d9e2"/><text x="16" y="215">1.2246</text>
+<path d="M90 270H890" stroke="#d0d9e2"/><text x="16" y="275">1.1865</text>
+<path d="M90 330H890" stroke="#d0d9e2"/><text x="16" y="335">1.1483</text>
+<text x="75" y="358">210</text>
+<text x="243" y="358">250</text>
+<text x="453" y="358">300</text>
+<text x="663" y="358">350</text>
+<text x="873" y="358">400</text>
+<text x="30" y="64" font-size="14" fill="#425671">Native</text><polyline fill="none" stroke="#425671" stroke-width="2.5" points="90,250.56 132,276.33 174,226.57 216,188.98 258,265.86 300,261.77 342,329.01 384,195.33 426,90.00 468,238.35 510,273.32 552,255.46 594,104.94 636,146.76 678,278.63 720,243.35 762,210.40 804,283.89 846,175.87 888,260.46"/>
+<text x="323" y="64" font-size="14" fill="#ba235b">Hybrid + ordered BF16</text><polyline fill="none" stroke="#ba235b" stroke-width="2.5" points="90,253.08 132,275.96 174,226.79 216,186.83 258,266.69 300,263.61 342,329.97 384,195.28 426,92.72 468,238.26 510,275.86 552,254.25 594,109.42 636,145.13 678,277.52 720,243.47 762,212.62 804,284.35 846,174.49 888,255.57"/>
+<text x="616" y="64" font-size="14" fill="#ca551a">Hybrid + ordered BF16 + compiled loss</text><polyline fill="none" stroke="#ca551a" stroke-width="2.5" points="90,250.27 132,276.40 174,225.97 216,188.33 258,267.11 300,264.37 342,330.00 384,195.82 426,92.67 468,237.01 510,272.70 552,251.96 594,108.65 636,148.64 678,276.60 720,243.46 762,212.82 804,283.26 846,180.36 888,256.59"/>
+</g></svg>

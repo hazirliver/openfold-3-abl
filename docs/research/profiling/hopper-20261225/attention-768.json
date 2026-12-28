@@ -1,0 +1,1369 @@
+{
+  "job_id": 8943,
+  "capture_job": 8138,
+  "input_sha256": "db4f4dd51ee6a700971a9a02d51a229f767140e712bd7c93ff676feb486312b6",
+  "acquisition": {
+    "gpu": "H100",
+    "driver": "580.173.02",
+    "power_limit_w": 700.0,
+    "source_sha256": {
+      "hopper_attention.py": "387886934502b7164238fca37a08efb13fdc9e664fa37dce06bbe286505eee1b",
+      "hopper.sbatch": "76dd55d20988419af42f9fac411e9c24270443a2066dc6a5df92fa2b14829bc6"
+    },
+    "manifest_sha256": "c28a6e22dbd59312039dce3a36bdb04802fbfda12a5202e2b78408ad5f632b25",
+    "event_columns_ms": [
+      "forward",
+      "backward",
+      "total"
+    ],
+    "protocol": "4 warmup pairs then 20 alternating pairs, cuEq first",
+    "order_evidence": "per-arm samples only, order specified by replay source"
+  },
+  "crop": 768,
+  "step": 236,
+  "relative_l2": {
+    "output": 5.3854260542593484e-05,
+    "dq": 0.011820435014403382,
+    "dk": 0.005246997556492663,
+    "dv": 6.510288610120447e-05,
+    "dbias": 0.004643534592462636
+  },
+  "shape": [
+    1,
+    768,
+    768,
+    4,
+    32
+  ],
+  "timings": {
+    "cueq": {
+      "median_ms": [
+        3.6566879749298096,
+        13.648688316345215,
+        17.308783531188965
+      ],
+      "samples_ms": [
+        [
+          3.6355841159820557,
+          13.867263793945312,
+          17.50284767150879
+        ],
+        [
+          3.7445759773254395,
+          13.788479804992676,
+          17.533056259155273
+        ],
+        [
+          3.5910720825195312,
+          13.648256301879883,
+          17.239328384399414
+        ],
+        [
+          3.6058239936828613,
+          13.657119750976562,
+          17.262943267822266
+        ],
+        [
+          3.680543899536133,
+          13.653247833251953,
+          17.333791732788086
+        ],
+        [
+          3.6860480308532715,
+          13.648832321166992,
+          17.334880828857422
+        ],
+        [
+          3.6822080612182617,
+          13.660991668701172,
+          17.34320068359375
+        ],
+        [
+          3.600032091140747,
+          13.645376205444336,
+          17.245407104492188
+        ],
+        [
+          3.6635520458221436,
+          13.64419174194336,
+          17.307743072509766
+        ],
+        [
+          3.650847911834717,
+          13.648544311523438,
+          17.299392700195312
+        ],
+        [
+          3.690272092819214,
+          13.64185619354248,
+          17.332128524780273
+        ],
+        [
+          3.5860159397125244,
+          13.683487892150879,
+          17.26950454711914
+        ],
+        [
+          3.5988800525665283,
+          13.636799812316895,
+          17.235679626464844
+        ],
+        [
+          3.686016082763672,
+          13.660256385803223,
+          17.346271514892578
+        ],
+        [
+          3.5991039276123047,
+          13.647775650024414,
+          17.24687957763672
+        ],
+        [
+          3.6625280380249023,
+          13.658080101013184,
+          17.320608139038086
+        ],
+        [
+          3.62825608253479,
+          13.647680282592773,
+          17.275936126708984
+        ],
+        [
+          3.615295886993408,
+          13.65334415435791,
+          17.268640518188477
+        ],
+        [
+          3.672544002532959,
+          13.637280464172363,
+          17.309823989868164
+        ],
+        [
+          3.687488079071045,
+          13.646368026733398,
+          17.3338565826416
+        ]
+      ]
+    },
+    "turbo": {
+      "median_ms": [
+        2.4968799352645874,
+        8.034224033355713,
+        10.535632133483887
+      ],
+      "samples_ms": [
+        [
+          2.5029120445251465,
+          8.177536010742188,
+          10.680447578430176
+        ],
+        [
+          2.5278398990631104,
+          8.162015914916992,
+          10.689855575561523
+        ],
+        [
+          2.5014400482177734,
+          8.034175872802734,
+          10.535615921020508
+        ],
+        [
+          2.441567897796631,
+          8.044511795043945,
+          10.486080169677734
+        ],
+        [
+          2.502336025238037,
+          8.033439636230469,
+          10.535776138305664
+        ],
+        [
+          2.4965438842773438,
+          8.039615631103516,
+          10.536160469055176
+        ],
+        [
+          2.5040640830993652,
+          8.034272193908691,
+          10.538335800170898
+        ],
+        [
+          2.470655918121338,
+          8.027392387390137,
+          10.498047828674316
+        ],
+        [
+          2.5187840461730957,
+          8.04758358001709,
+          10.566368103027344
+        ],
+        [
+          2.4378559589385986,
+          8.033856391906738,
+          10.471712112426758
+        ],
+        [
+          2.5072638988494873,
+          8.032511711120605,
+          10.539775848388672
+        ],
+        [
+          2.442751884460449,
+          8.041888236999512,
+          10.484640121459961
+        ],
+        [
+          2.504703998565674,
+          8.039263725280762,
+          10.543968200683594
+        ],
+        [
+          2.500607967376709,
+          8.035039901733398,
+          10.535648345947266
+        ],
+        [
+          2.4767680168151855,
+          8.033439636230469,
+          10.510208129882812
+        ],
+        [
+          2.4926400184631348,
+          8.043392181396484,
+          10.536031723022461
+        ],
+        [
+          2.4897921085357666,
+          8.032095909118652,
+          10.52188777923584
+        ],
+        [
+          2.497215986251831,
+          8.02841567993164,
+          10.52563190460205
+        ],
+        [
+          2.4551680088043213,
+          8.027359962463379,
+          10.482527732849121
+        ],
+        [
+          2.495743989944458,
+          8.025888442993164,
+          10.521632194519043
+        ]
+      ]
+    }
+  },
+  "profiles": {
+    "cueq": {
+      "entries": [
+        {
+          "ordinal": 0,
+          "name": "vectorized_elementwise_kernel",
+          "id": "24447027a7bf81dc",
+          "symbol_sha256": "32f2e916d7cd923758e642bd9b2a1b1fe6ae2a8715ce2dd8c3a819a7defc0d0c",
+          "geometry": [
+            576,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 2.08,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 4.58,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 10.81,
+            "dram__bytes.sum": 1187072.0,
+            "lts__t_bytes.sum": 4135456.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 22.51,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 52.71,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 1,
+          "name": "unrolled_elementwise_kernel",
+          "id": "4f807c08dd33d0bc",
+          "symbol_sha256": "78768edf8c795bdf3f7ffc8226e97b3d5222e055004d8248cef09959eec14dde",
+          "geometry": [
+            4608,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 10.08,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 34.69,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 13.38,
+            "dram__bytes.sum": 4750848.0,
+            "lts__t_bytes.sum": 23481824.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 72.55,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 57.13,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 2,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 217.537,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 71.52,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 41.06,
+            "dram__bytes.sum": 289153536.0,
+            "lts__t_bytes.sum": 455873184.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.06,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.76,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 64.95,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 3,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 215.809,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 71.54,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 41.05,
+            "dram__bytes.sum": 289244160.0,
+            "lts__t_bytes.sum": 456484480.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.03,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.76,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 64.96,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 4,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 216.098,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 71.43,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 40.99,
+            "dram__bytes.sum": 289016064.0,
+            "lts__t_bytes.sum": 456563008.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.03,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.76,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 65.03,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 5,
+          "name": "elementwise_kernel",
+          "id": "f428dd0b489f5b42",
+          "symbol_sha256": "2689494b68bd88ed54a46e7c341cfafd4e0faffe6208afcaabb75c6e53612e0a",
+          "geometry": [
+            9216,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 9.824,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 31.65,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 27.74,
+            "dram__bytes.sum": 9467648.0,
+            "lts__t_bytes.sum": 62446176.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 78.63,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 1.4,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 73.74,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 6,
+          "name": "cudnn_sm80_fprop_sdpa_fp16_64x64xD",
+          "id": "ca1f0018c0451cc5",
+          "symbol_sha256": "84519db949e51a5309f3df2c735019f55cf93d6e2112d646ed3ca074bdc61429",
+          "geometry": [
+            12,
+            4,
+            768,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 2844.75,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 47.46,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 6.61,
+            "dram__bytes.sum": 630056192.0,
+            "lts__t_bytes.sum": 11535211520.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 18.62,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 12.58,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 7.87,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 166.0
+          }
+        },
+        {
+          "ordinal": 7,
+          "name": "vectorized_elementwise_kernel",
+          "id": "3b6f8f6e8c6b690e",
+          "symbol_sha256": "084b26ee1d6ecb2674bdacc0c531774867c6860a1ba4615041f83589937a639a",
+          "geometry": [
+            2304,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 3.296,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.2,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.05,
+            "dram__bytes.sum": 7168.0,
+            "lts__t_bytes.sum": 16016576.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 51.37,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 0.0,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 16.0
+          }
+        },
+        {
+          "ordinal": 8,
+          "name": "vectorized_elementwise_kernel",
+          "id": "3b6f8f6e8c6b690e",
+          "symbol_sha256": "084b26ee1d6ecb2674bdacc0c531774867c6860a1ba4615041f83589937a639a",
+          "geometry": [
+            2304,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 3.2,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.34,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.03,
+            "dram__bytes.sum": 4864.0,
+            "lts__t_bytes.sum": 16142016.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 52.97,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 0.0,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 16.0
+          }
+        },
+        {
+          "ordinal": 9,
+          "name": "unrolled_elementwise_kernel",
+          "id": "4f807c08dd33d0bc",
+          "symbol_sha256": "78768edf8c795bdf3f7ffc8226e97b3d5222e055004d8248cef09959eec14dde",
+          "geometry": [
+            4608,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 10.496,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 35.0,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 13.55,
+            "dram__bytes.sum": 4751872.0,
+            "lts__t_bytes.sum": 23524064.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 74.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 55.66,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 10,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 217.409,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 71.22,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 41.2,
+            "dram__bytes.sum": 289292544.0,
+            "lts__t_bytes.sum": 455313024.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 88.98,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.75,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 65.22,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 11,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 216.033,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 71.4,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 41.16,
+            "dram__bytes.sum": 288784896.0,
+            "lts__t_bytes.sum": 455784544.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.05,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.76,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 64.99,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 12,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 216.097,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 71.22,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 41.09,
+            "dram__bytes.sum": 289006592.0,
+            "lts__t_bytes.sum": 455954656.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.75,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 65.16,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 13,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            147456,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 215.905,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 71.27,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 41.1,
+            "dram__bytes.sum": 289078016.0,
+            "lts__t_bytes.sum": 456240960.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 88.99,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.75,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 65.27,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 14,
+          "name": "elementwise_kernel",
+          "id": "f428dd0b489f5b42",
+          "symbol_sha256": "2689494b68bd88ed54a46e7c341cfafd4e0faffe6208afcaabb75c6e53612e0a",
+          "geometry": [
+            9216,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 9.728,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 31.39,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 28.96,
+            "dram__bytes.sum": 9861120.0,
+            "lts__t_bytes.sum": 62656160.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 80.14,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 1.38,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 74.42,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 15,
+          "name": "vectorized_elementwise_kernel",
+          "id": "d8d1409792e587fd",
+          "symbol_sha256": "e6fd717fd0edc883ff8280f1e706eaad120eb90adf171f3711bb24067f81d819",
+          "geometry": [
+            73728,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 45.376,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 14.17,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 80.25,
+            "dram__bytes.sum": 128631296.0,
+            "lts__t_bytes.sum": 228864544.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 18.57,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 0.0,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 16.0
+          }
+        },
+        {
+          "ordinal": 16,
+          "name": "vectorized_elementwise_kernel",
+          "id": "3b6f8f6e8c6b690e",
+          "symbol_sha256": "084b26ee1d6ecb2674bdacc0c531774867c6860a1ba4615041f83589937a639a",
+          "geometry": [
+            2304,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 3.616,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 7.33,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 0.04,
+            "dram__bytes.sum": 6400.0,
+            "lts__t_bytes.sum": 16207008.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 51.7,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 0.0,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 16.0
+          }
+        },
+        {
+          "ordinal": 17,
+          "name": "vectorized_elementwise_kernel",
+          "id": "3b6f8f6e8c6b690e",
+          "symbol_sha256": "084b26ee1d6ecb2674bdacc0c531774867c6860a1ba4615041f83589937a639a",
+          "geometry": [
+            73728,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 92.353,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 9.75,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 90.22,
+            "dram__bytes.sum": 279672576.0,
+            "lts__t_bytes.sum": 459402176.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.96,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 0.0,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 16.0
+          }
+        },
+        {
+          "ordinal": 18,
+          "name": "compute_dot_do_o",
+          "id": "fb2ddbac60de5db5",
+          "symbol_sha256": "88b12e28c95332993f1433783aa24b5abc02452a16a6d246816c744269a473c4",
+          "geometry": [
+            4,
+            768,
+            48,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 155.329,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 29.16,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 62.25,
+            "dram__bytes.sum": 312819712.0,
+            "lts__t_bytes.sum": 473672416.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 69.88,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 86.7,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 20.0
+          }
+        },
+        {
+          "ordinal": 19,
+          "name": "cudnn_sm80_bprop_fmha_fp16_64x64xD",
+          "id": "dabd9d319cd87048",
+          "symbol_sha256": "441902dd10fc55c3149088e099a0ec7d45ef19d8a663e483cf2c40e94b477d35",
+          "geometry": [
+            12,
+            4,
+            768,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 12698.942,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 27.52,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 3.81,
+            "dram__bytes.sum": 1609040896.0,
+            "lts__t_bytes.sum": 33884032160.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 12.49,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.48,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 4.81,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 189.0
+          }
+        },
+        {
+          "ordinal": 20,
+          "name": "convert_dq",
+          "id": "76778640d8008b9b",
+          "symbol_sha256": "6e631fd68befc916d6c437114fdbd7f9f8290818f74f29dc0bdc92bc81169249",
+          "geometry": [
+            4,
+            768,
+            24,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 152.161,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 16.57,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 87.44,
+            "dram__bytes.sum": 439079680.0,
+            "lts__t_bytes.sum": 685627392.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 84.56,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.38,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 85.61,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 21,
+          "name": "vectorized_elementwise_kernel",
+          "id": "6d64df327b5ffa7c",
+          "symbol_sha256": "dccf9f5a9d9cd5bf7669b9ade51b1282abd8c5b3125665ac52b70f1ebb0b4aaf",
+          "geometry": [
+            2304,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 6.656,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 5.14,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 43.2,
+            "dram__bytes.sum": 9442816.0,
+            "lts__t_bytes.sum": 22932672.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 60.38,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 84.38,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        }
+      ],
+      "nsys_version": "2025.3.2.474",
+      "summed_us": {
+        "forward": 3516.178,
+        "backward": 14046.597
+      }
+    },
+    "turbo": {
+      "entries": [
+        {
+          "ordinal": 0,
+          "name": "turbopairformer_pack_qkv_kernel",
+          "id": "56904261e9dd65e0",
+          "symbol_sha256": "51a599aec7cd3ea66dcbb7f53e918d47a5b40c1a4228cf718fc7fd58dc534622",
+          "geometry": [
+            73728,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 313.697,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 19.76,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 85.55,
+            "dram__bytes.sum": 888377600.0,
+            "lts__t_bytes.sum": 1379855840.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 54.34,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.18,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 77.41,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 42.0
+          }
+        },
+        {
+          "ordinal": 1,
+          "name": "unrolled_elementwise_kernel",
+          "id": "4f807c08dd33d0bc",
+          "symbol_sha256": "78768edf8c795bdf3f7ffc8226e97b3d5222e055004d8248cef09959eec14dde",
+          "geometry": [
+            1152,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 4.544,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 17.23,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 6.73,
+            "dram__bytes.sum": 1211904.0,
+            "lts__t_bytes.sum": 7140992.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 49.25,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 51.27,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 2,
+          "name": "elementwise_kernel",
+          "id": "b6bd650f349a7a79",
+          "symbol_sha256": "658aedcf602ae3511f92dcacade4a4d4b2c935c6a7a20ecdf71c65090cdab58a",
+          "geometry": [
+            4608,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 7.745,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 39.15,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 18.25,
+            "dram__bytes.sum": 4741376.0,
+            "lts__t_bytes.sum": 31652928.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 78.18,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 1.82,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 57.84,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 18.0
+          }
+        },
+        {
+          "ordinal": 3,
+          "name": "turbopairformer_triangle_forward_tma_kernel",
+          "id": "613f534927740d9d",
+          "symbol_sha256": "42ad83c44cce4bb5608a9a2b09c615460030c82206c8571dbe4326c232ccb1f1",
+          "geometry": [
+            12,
+            4,
+            768,
+            128,
+            1,
+            1
+          ],
+          "phase": "forward",
+          "us": 2095.688,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 74.67,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 10.88,
+            "dram__bytes.sum": 762192640.0,
+            "lts__t_bytes.sum": 9765258656.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 30.94,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 14.2,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 8.15,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 96.0
+          }
+        },
+        {
+          "ordinal": 4,
+          "name": "turbopairformer_triangle_delta_shadow_kernel",
+          "id": "679caf579b62bdec",
+          "symbol_sha256": "81ebc407f504f92db24cad3a02ab1066caf5bfb46e626b377ee8e500934b6b2b",
+          "geometry": [
+            294912,
+            1,
+            1,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 481.986,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 81.74,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 30.75,
+            "dram__bytes.sum": 464596224.0,
+            "lts__t_bytes.sum": 781708576.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 86.67,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 3.99,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 30.03,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 30.0
+          }
+        },
+        {
+          "ordinal": 5,
+          "name": "turbopairformer_sr_leaf_kernel",
+          "id": "d7fc3fc0ed3ea54e",
+          "symbol_sha256": "3cdd3e86bfc79d75d74bffc7d48978a2e665e6568017bfcd87e2d489be65d4e0",
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 1970.248,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 51.7,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 17.22,
+            "dram__bytes.sum": 1129620224.0,
+            "lts__t_bytes.sum": 3560858144.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 24.45,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.49,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 11.85,
+            "smsp__sass_inst_executed_op_local_ld.sum": 2580480.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 107520.0,
+            "launch__registers_per_thread": 128.0
+          }
+        },
+        {
+          "ordinal": 6,
+          "name": "turbopairformer_dq_dbias_finalize_kernel",
+          "id": "6a2aee601981841c",
+          "symbol_sha256": "8cded5dd008cb73d7e9e8bab5641c521acc1d164e4ed749d54f0923ce897df27",
+          "geometry": [
+            1152,
+            1,
+            1,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 113.632,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 15.35,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 75.07,
+            "dram__bytes.sum": 269355776.0,
+            "lts__t_bytes.sum": 413637984.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.01,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.03,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 93.93,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 7,
+          "name": "turbopairformer_sr_leaf_kernel",
+          "id": "d7fc3fc0ed3ea54e",
+          "symbol_sha256": "3cdd3e86bfc79d75d74bffc7d48978a2e665e6568017bfcd87e2d489be65d4e0",
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 1972.488,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 51.98,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 17.22,
+            "dram__bytes.sum": 1130523904.0,
+            "lts__t_bytes.sum": 3560364928.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 24.46,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.55,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 11.53,
+            "smsp__sass_inst_executed_op_local_ld.sum": 2580480.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 107520.0,
+            "launch__registers_per_thread": 128.0
+          }
+        },
+        {
+          "ordinal": 8,
+          "name": "turbopairformer_dq_dbias_finalize_kernel",
+          "id": "6a2aee601981841c",
+          "symbol_sha256": "8cded5dd008cb73d7e9e8bab5641c521acc1d164e4ed749d54f0923ce897df27",
+          "geometry": [
+            1152,
+            1,
+            1,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 115.808,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 14.87,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 75.18,
+            "dram__bytes.sum": 278949376.0,
+            "lts__t_bytes.sum": 427907200.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 90.19,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.03,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 93.84,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 9,
+          "name": "turbopairformer_sr_leaf_kernel",
+          "id": "d7fc3fc0ed3ea54e",
+          "symbol_sha256": "3cdd3e86bfc79d75d74bffc7d48978a2e665e6568017bfcd87e2d489be65d4e0",
+          "geometry": [
+            12,
+            4,
+            56,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 1963.272,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 51.97,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 17.33,
+            "dram__bytes.sum": 1127806976.0,
+            "lts__t_bytes.sum": 3546337440.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 24.45,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.55,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 11.61,
+            "smsp__sass_inst_executed_op_local_ld.sum": 2580480.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 107520.0,
+            "launch__registers_per_thread": 128.0
+          }
+        },
+        {
+          "ordinal": 10,
+          "name": "turbopairformer_dq_dbias_finalize_kernel",
+          "id": "6a2aee601981841c",
+          "symbol_sha256": "8cded5dd008cb73d7e9e8bab5641c521acc1d164e4ed749d54f0923ce897df27",
+          "geometry": [
+            1152,
+            1,
+            1,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 116.352,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 14.97,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 75.37,
+            "dram__bytes.sum": 278839040.0,
+            "lts__t_bytes.sum": 427791616.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 89.34,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.03,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 93.94,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 11,
+          "name": "turbopairformer_sr_leaf_kernel",
+          "id": "d7fc3fc0ed3ea54e",
+          "symbol_sha256": "3cdd3e86bfc79d75d74bffc7d48978a2e665e6568017bfcd87e2d489be65d4e0",
+          "geometry": [
+            12,
+            4,
+            24,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 867.428,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 50.11,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 16.07,
+            "dram__bytes.sum": 466080000.0,
+            "lts__t_bytes.sum": 1465474304.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 23.57,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.14,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 12.61,
+            "smsp__sass_inst_executed_op_local_ld.sum": 1105920.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 46080.0,
+            "launch__registers_per_thread": 128.0
+          }
+        },
+        {
+          "ordinal": 12,
+          "name": "turbopairformer_dq_dbias_finalize_kernel",
+          "id": "6a2aee601981841c",
+          "symbol_sha256": "8cded5dd008cb73d7e9e8bab5641c521acc1d164e4ed749d54f0923ce897df27",
+          "geometry": [
+            1152,
+            1,
+            1,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 57.568,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 15.88,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 71.77,
+            "dram__bytes.sum": 125344512.0,
+            "lts__t_bytes.sum": 200495840.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 88.35,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.07,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 90.82,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        },
+        {
+          "ordinal": 13,
+          "name": "turbopairformer_sr_dq_reduce_kernel",
+          "id": "9b58bf4ac7cf8c30",
+          "symbol_sha256": "8f08bbee825cc30ba3b7bce8248ce50c6d625e1faca849659d8a761a3abf1de7",
+          "geometry": [
+            36864,
+            1,
+            1,
+            256,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 635.267,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 16.03,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 92.37,
+            "dram__bytes.sum": 1960931840.0,
+            "lts__t_bytes.sum": 2970820288.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 91.45,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 97.14,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 27.0
+          }
+        },
+        {
+          "ordinal": 14,
+          "name": "vectorized_elementwise_kernel",
+          "id": "6d64df327b5ffa7c",
+          "symbol_sha256": "dccf9f5a9d9cd5bf7669b9ade51b1282abd8c5b3125665ac52b70f1ebb0b4aaf",
+          "geometry": [
+            2304,
+            1,
+            1,
+            128,
+            1,
+            1
+          ],
+          "phase": "backward",
+          "us": 5.376,
+          "passes": 11,
+          "metrics": {
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed": 5.2,
+            "dram__throughput.avg.pct_of_peak_sustained_elapsed": 43.99,
+            "dram__bytes.sum": 9442304.0,
+            "lts__t_bytes.sum": 22928672.0,
+            "sm__warps_active.avg.pct_of_peak_sustained_active": 60.26,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 0.0,
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 84.31,
+            "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+            "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+            "launch__registers_per_thread": 32.0
+          }
+        }
+      ],
+      "nsys_version": "2025.3.2.474",
+      "summed_us": {
+        "forward": 2421.674,
+        "backward": 8299.425
+      }
+    }
+  },
+  "sha256": {
+    "check.log": "3e7a272e693d34378825c56eda3dc16694bb2030d6cb1a5c5ec2247ca47ff71d",
+    "requested.txt": "b1e67728709f036f07bca3015cbc17958cec067f77f2955ec33d246e76f01fe5",
+    "cueq.csv": "064f9d56db6a3679d09e354031b7762adc3e5b919f3193571288c6e6ea8c117e",
+    "cueq.sqlite": "4be0ce1c0283bf0ab97bce25473e12be05295eae8df9608f8d1acffe64cdf09b",
+    "cueq.ncu-rep": "a2fd6f454193b9d4f26c3d0b07a2bc3b1c09fbc696c99f63d4b81fe4d5d01d2d",
+    "cueq.nsys-rep": "749b0afa07bb731c96e7166bc309d88de20583045adfd690ff470250a670f2e9",
+    "cueq.sass": "1727aa85edb0f7d6cc63d7b54de2c1291c8c939839a687cc28689a9dac50afe6",
+    "cueq.ncu.log": "123b2f982d5260fcc91dc017df5737830b3946428c9270b44fd01c87b70b4650",
+    "cueq.nsys.log": "266393a9f084f02d047cd1c26d4bd0ff56aa64b74e2606b55aa5d3cb6948f6a1",
+    "turbo.csv": "7d690811ba57afb0463bf97d4db33a943057dfbb60f534f2a1fe5e19ecc2aaf0",
+    "turbo.sqlite": "44e52e67acd4dcd2cbebd17d9feadfc2bf2fe5482815c4564cf6f4b5d39402d2",
+    "turbo.ncu-rep": "2ac9296cd36f7ade0f56b088e8b41410861cab15b7959df302c9d6a2befc6476",
+    "turbo.nsys-rep": "b55cd1abdaa0fa2677332d0b395f1238b9cf0c87a7bfc3b0c9776fff2cdc2a50",
+    "turbo.sass": "707f112f8ef8ff86828be892faef6497337f9b43aa0c4eea0a648c619feedd03",
+    "turbo.ncu.log": "df0ef0367f033df69913449ec03f11ba832dcef7bf824297205f9e2f8a52e1ae",
+    "turbo.nsys.log": "e22af57b86af2b9f47e965015aa075ad834a7caa5e6f26928bb93ee22ff2cd96"
+  }
+}

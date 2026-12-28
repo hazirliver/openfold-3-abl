@@ -1,0 +1,24 @@
+{
+  "torch": "2.10.0+cu128",
+  "device": "cpu",
+  "serial": {
+    "second_matches": {
+      "python": true,
+      "torch": true
+    },
+    "repeated": {
+      "python": false,
+      "torch": false
+    }
+  },
+  "overlap": {
+    "second_matches": {
+      "python": false,
+      "torch": false
+    },
+    "repeated": {
+      "python": true,
+      "torch": true
+    }
+  }
+}

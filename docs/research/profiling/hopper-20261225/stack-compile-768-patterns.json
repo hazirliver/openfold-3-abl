@@ -1,0 +1,3480 @@
+{
+  "job": 9359,
+  "rank": 0,
+  "reference_sha256": "be53ead5e489eeb47e0a2260b9d6d2e9e7ea3acf15b9eac3a3e4a23beee62c8f",
+  "steps": [
+    233,
+    234,
+    235,
+    236,
+    237
+  ],
+  "totals": {
+    "kernels": 813052,
+    "work_ms": 43853.298487
+  },
+  "phases": {
+    "backward": {
+      "kernels": 174623,
+      "work_ms": 24403.180296,
+      "copy_cast": {
+        "calls": 58840,
+        "work_ms": 3280.615925,
+        "top": [
+          {
+            "family": "copy_cast",
+            "symbol": "b6bd650f349a7a79",
+            "geometry": [
+              147456,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16"
+            ],
+            "op": "copy",
+            "calls": 1980,
+            "work_ms": 741.176925,
+            "step_calls": [
+              396,
+              396,
+              396,
+              396,
+              396
+            ],
+            "step_ms": [
+              147.299449,
+              147.326779,
+              148.963548,
+              148.929256,
+              148.657893
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 80,
+                "work_ms": 178.79917
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "a3e6542c3f0520ce",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 80,
+                "work_ms": 178.178116
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 520,
+                "work_ms": 111.107198
+              }
+            ],
+            "other_pairs": {
+              "calls": 1300,
+              "work_ms": 273.092441
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "f428dd0b489f5b42",
+            "geometry": [
+              294912,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 720,
+            "work_ms": 432.174367,
+            "step_calls": [
+              144,
+              144,
+              144,
+              144,
+              144
+            ],
+            "step_ms": [
+              86.674197,
+              86.383418,
+              86.373042,
+              86.378014,
+              86.365696
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "4a2d2d2f9cddf4a9",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "f428dd0b489f5b42",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 40,
+                "work_ms": 99.022228
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "f428dd0b489f5b42",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "ff769e99b8e48d21",
+                  "geometry": [
+                    132,
+                    1,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 40,
+                "work_ms": 98.379092
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "f428dd0b489f5b42",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "f428dd0b489f5b42",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 160,
+                "work_ms": 41.840501
+              }
+            ],
+            "other_pairs": {
+              "calls": 480,
+              "work_ms": 192.932546
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "6d64df327b5ffa7c",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 2335,
+            "work_ms": 338.664427,
+            "step_calls": [
+              467,
+              467,
+              467,
+              467,
+              467
+            ],
+            "step_ms": [
+              67.738442,
+              67.738109,
+              67.746545,
+              67.684559,
+              67.756772
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "c4fd29b3537b5641",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 360,
+                "work_ms": 53.180782
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    16,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "de6d1ec19de34622",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 360,
+                "work_ms": 50.835553
+              },
+              {
+                "before": {
+                  "family": "reduce",
+                  "symbol": "57e0f50babb6e86b",
+                  "geometry": [
+                    1,
+                    128,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 260,
+                "work_ms": 36.654392
+              }
+            ],
+            "other_pairs": {
+              "calls": 1355,
+              "work_ms": 197.9937
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "4f807c08dd33d0bc",
+            "geometry": [
+              147456,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "cast_path",
+            "calls": 1300,
+            "work_ms": 303.738285,
+            "step_calls": [
+              260,
+              260,
+              260,
+              260,
+              260
+            ],
+            "step_ms": [
+              60.542336,
+              60.596875,
+              60.871746,
+              60.926533,
+              60.800795
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "de6d1ec19de34622",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    32,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 360,
+                "work_ms": 84.091118
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    4,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "0aa8b4c1334f6fd2",
+                  "geometry": [
+                    589824,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 240,
+                "work_ms": 56.12219
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "079d51a35cb28d8a",
+                  "geometry": [
+                    1,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "1eb555b4a349d3bb",
+                  "geometry": [
+                    589824,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "calls": 240,
+                "work_ms": 55.848652
+              }
+            ],
+            "other_pairs": {
+              "calls": 460,
+              "work_ms": 107.676325
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "6d64df327b5ffa7c",
+            "geometry": [
+              294912,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 460,
+            "work_ms": 268.623526,
+            "step_calls": [
+              92,
+              92,
+              92,
+              92,
+              92
+            ],
+            "step_ms": [
+              53.729522,
+              53.714679,
+              53.732279,
+              53.720051,
+              53.726995
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "reduce",
+                  "symbol": "57e0f50babb6e86b",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 70.224956
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "a66f515c73f0e600",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 70.108241
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "ccf2ea831356026f",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 70.072662
+              }
+            ],
+            "other_pairs": {
+              "calls": 100,
+              "work_ms": 58.217667
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "6d64df327b5ffa7c",
+            "geometry": [
+              18432,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 4385,
+            "work_ms": 163.726376,
+            "step_calls": [
+              877,
+              877,
+              877,
+              877,
+              877
+            ],
+            "step_ms": [
+              32.730043,
+              32.74305,
+              32.746983,
+              32.74081,
+              32.76549
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    9216,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "92f684b664dfa985",
+                  "geometry": [
+                    8,
+                    15,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 745,
+                "work_ms": 28.710755
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    288,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "a3e6542c3f0520ce",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 745,
+                "work_ms": 27.425026
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "a19cf85518470fc1",
+                  "geometry": [
+                    4,
+                    27,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 600,
+                "work_ms": 23.152535
+              }
+            ],
+            "other_pairs": {
+              "calls": 2295,
+              "work_ms": 84.43806
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "4f807c08dd33d0bc",
+            "geometry": [
+              589824,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "cast_path",
+            "calls": 140,
+            "work_ms": 130.598807,
+            "step_calls": [
+              28,
+              28,
+              28,
+              28,
+              28
+            ],
+            "step_ms": [
+              26.128631,
+              26.135704,
+              26.102455,
+              26.111385,
+              26.120632
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "05492994cd5aeb68",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    36864,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 112.059407
+              },
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "ccafba0dfd8e3ae0",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    128,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 20,
+                "work_ms": 18.5394
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "f428dd0b489f5b42",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 1205,
+            "work_ms": 104.299231,
+            "step_calls": [
+              241,
+              241,
+              241,
+              241,
+              241
+            ],
+            "step_ms": [
+              20.86702,
+              20.875855,
+              20.849291,
+              20.848333,
+              20.858732
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "333c8ef7d2dea123",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 18.124008
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "f428dd0b489f5b42",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "5d4d12732e48e358",
+                  "geometry": [
+                    132,
+                    1,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 18.076068
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "1d677c5f5c31539c",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "f428dd0b489f5b42",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 240,
+                "work_ms": 17.082697
+              }
+            ],
+            "other_pairs": {
+              "calls": 725,
+              "work_ms": 51.016458
+            }
+          }
+        ],
+        "other": {
+          "calls": 46315,
+          "work_ms": 797.613981
+        }
+      },
+      "pointwise": {
+        "calls": 35490,
+        "work_ms": 4545.584005,
+        "top": [
+          {
+            "family": "pointwise",
+            "symbol": "b292436bdfddfd16",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16"
+            ],
+            "op": "add",
+            "calls": 4680,
+            "work_ms": 684.926671,
+            "step_calls": [
+              936,
+              936,
+              936,
+              936,
+              936
+            ],
+            "step_ms": [
+              136.955905,
+              137.040132,
+              136.989192,
+              136.954288,
+              136.987154
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "de6d1ec19de34622",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    32,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1560,
+                "work_ms": 231.996585
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "0fc33ee9d9febd54",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "9fa86ccd21525fdc",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 520,
+                "work_ms": 75.949521
+              },
+              {
+                "before": {
+                  "family": "layer_norm",
+                  "symbol": "e7cc0227e84cecda",
+                  "geometry": [
+                    32,
+                    1,
+                    1,
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "0fc33ee9d9febd54",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 520,
+                "work_ms": 74.84168
+              }
+            ],
+            "other_pairs": {
+              "calls": 2080,
+              "work_ms": 302.138885
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "c3bd36e3d4421e57",
+            "geometry": [
+              1179648,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "add",
+            "calls": 240,
+            "work_ms": 635.900352,
+            "step_calls": [
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "step_ms": [
+              127.31032,
+              127.192438,
+              127.337998,
+              126.720021,
+              127.339575
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "c3bd36e3d4421e57",
+                  "geometry": [
+                    1179648,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "softmax",
+                  "symbol": "93378ef5ead6a96c",
+                  "geometry": [
+                    98304,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 517.146847
+              },
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "5d4d12732e48e358",
+                  "geometry": [
+                    132,
+                    1,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "c3bd36e3d4421e57",
+                  "geometry": [
+                    1179648,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 118.753505
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "91297a911e5ce0bc",
+            "geometry": [
+              294912,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 610,
+            "work_ms": 544.134091,
+            "step_calls": [
+              122,
+              122,
+              122,
+              122,
+              122
+            ],
+            "step_ms": [
+              108.800711,
+              108.802601,
+              108.850501,
+              108.752906,
+              108.927372
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "91297a911e5ce0bc",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "f428dd0b489f5b42",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 40,
+                "work_ms": 103.115169
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "91297a911e5ce0bc",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 40,
+                "work_ms": 102.862207
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "333c8ef7d2dea123",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "91297a911e5ce0bc",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 40,
+                "work_ms": 102.399774
+              }
+            ],
+            "other_pairs": {
+              "calls": 490,
+              "work_ms": 235.756941
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "0fc33ee9d9febd54",
+            "geometry": [
+              147456,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 2580,
+            "work_ms": 509.945352,
+            "step_calls": [
+              516,
+              516,
+              516,
+              516,
+              516
+            ],
+            "step_ms": [
+              101.005053,
+              101.025442,
+              102.739207,
+              102.812846,
+              102.362804
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "dropout",
+                  "symbol": "6dc6231720533f10",
+                  "geometry": [
+                    384,
+                    1,
+                    1,
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 780,
+                "work_ms": 152.719809
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "other",
+                  "symbol": "ffe3f9266f124666",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 520,
+                "work_ms": 101.945645
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 260,
+                "work_ms": 55.371765
+              }
+            ],
+            "other_pairs": {
+              "calls": 1020,
+              "work_ms": 199.908133
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "b5355c237a0b23ed",
+            "geometry": [
+              294912,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 780,
+            "work_ms": 456.160882,
+            "step_calls": [
+              156,
+              156,
+              156,
+              156,
+              156
+            ],
+            "step_ms": [
+              91.231334,
+              91.224808,
+              91.241023,
+              91.223262,
+              91.240455
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "fbcfea4387903e65",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    64,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 260,
+                "work_ms": 152.299857
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    128,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "b5355c237a0b23ed",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 260,
+                "work_ms": 152.217729
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b5355c237a0b23ed",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "a52038781f7ca8a3",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 260,
+                "work_ms": 151.643296
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "b5355c237a0b23ed",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 1680,
+            "work_ms": 249.435088,
+            "step_calls": [
+              336,
+              336,
+              336,
+              336,
+              336
+            ],
+            "step_ms": [
+              49.885447,
+              49.884301,
+              49.884385,
+              49.889361,
+              49.891594
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    32,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "b5355c237a0b23ed",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 520,
+                "work_ms": 77.628955
+              },
+              {
+                "before": {
+                  "family": "activation",
+                  "symbol": "9aa62bbf66e0cbb6",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    16,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 520,
+                "work_ms": 77.317777
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b5355c237a0b23ed",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "activation",
+                  "symbol": "3277e6ab8b5ee192",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 520,
+                "work_ms": 76.621917
+              }
+            ],
+            "other_pairs": {
+              "calls": 120,
+              "work_ms": 17.866439
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "4a2d2d2f9cddf4a9",
+            "geometry": [
+              294912,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 180,
+            "work_ms": 210.704006,
+            "step_calls": [
+              36,
+              36,
+              36,
+              36,
+              36
+            ],
+            "step_ms": [
+              42.150972,
+              42.138812,
+              42.145819,
+              42.118779,
+              42.149624
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    36864,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "softmax",
+                  "symbol": "091b498c069c3d4d",
+                  "geometry": [
+                    98304,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 140.467694
+              },
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "e92f20da68cd7f3c",
+                  "geometry": [
+                    132,
+                    1,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "e92f20da68cd7f3c",
+                  "geometry": [
+                    66,
+                    2,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 20,
+                "work_ms": 23.434482
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    128,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "4a2d2d2f9cddf4a9",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 20,
+                "work_ms": 23.407861
+              }
+            ],
+            "other_pairs": {
+              "calls": 20,
+              "work_ms": 23.393969
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "333c8ef7d2dea123",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "add",
+            "calls": 665,
+            "work_ms": 194.725895,
+            "step_calls": [
+              133,
+              133,
+              133,
+              133,
+              133
+            ],
+            "step_ms": [
+              38.943918,
+              38.943094,
+              38.94703,
+              38.949977,
+              38.941876
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    32,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "91297a911e5ce0bc",
+                  "geometry": [
+                    294912,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 120,
+                "work_ms": 35.321834
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    4,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    9216,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 115,
+                "work_ms": 33.827084
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    32,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 100,
+                "work_ms": 29.447226
+              }
+            ],
+            "other_pairs": {
+              "calls": 330,
+              "work_ms": 96.129751
+            }
+          }
+        ],
+        "other": {
+          "calls": 24075,
+          "work_ms": 1059.651668
+        }
+      }
+    },
+    "pairformer_stack": {
+      "kernels": 78624,
+      "work_ms": 9488.372541,
+      "copy_cast": {
+        "calls": 26832,
+        "work_ms": 313.732098,
+        "top": [
+          {
+            "family": "copy_cast",
+            "symbol": "4f807c08dd33d0bc",
+            "geometry": [
+              147456,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "cast_path",
+            "calls": 624,
+            "work_ms": 145.729756,
+            "step_calls": [
+              48,
+              192,
+              96,
+              144,
+              144
+            ],
+            "step_ms": [
+              11.157681,
+              44.818475,
+              22.442381,
+              33.677421,
+              33.633798
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "079d51a35cb28d8a",
+                  "geometry": [
+                    1,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "1eb555b4a349d3bb",
+                  "geometry": [
+                    589824,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 145.729756
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "6d64df327b5ffa7c",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 624,
+            "work_ms": 91.402415,
+            "step_calls": [
+              48,
+              192,
+              96,
+              144,
+              144
+            ],
+            "step_ms": [
+              7.036242,
+              28.118038,
+              14.058844,
+              21.108896,
+              21.080395
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "layer_norm",
+                  "symbol": "1eb555b4a349d3bb",
+                  "geometry": [
+                    589824,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    2,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 91.402415
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "b6bd650f349a7a79",
+            "geometry": [
+              4608,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16"
+            ],
+            "op": "copy",
+            "calls": 1248,
+            "work_ms": 18.069761,
+            "step_calls": [
+              96,
+              384,
+              192,
+              288,
+              288
+            ],
+            "step_ms": [
+              1.394819,
+              5.564713,
+              2.778405,
+              4.165064,
+              4.16676
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    1152,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "attention",
+                  "symbol": "613f534927740d9d",
+                  "geometry": [
+                    12,
+                    4,
+                    768,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1248,
+                "work_ms": 18.069761
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "4f807c08dd33d0bc",
+            "geometry": [
+              576,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "cast_path",
+            "calls": 3120,
+            "work_ms": 11.075675,
+            "step_calls": [
+              240,
+              960,
+              480,
+              720,
+              720
+            ],
+            "step_ms": [
+              0.847008,
+              3.404649,
+              1.70919,
+              2.561797,
+              2.553031
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "softmax",
+                  "symbol": "93378ef5ead6a96c",
+                  "geometry": [
+                    3072,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "ca0309d57055724e",
+                  "geometry": [
+                    12,
+                    1,
+                    16,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 2.806917
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "1eb555b4a349d3bb",
+                  "geometry": [
+                    768,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 2.76644
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    288,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "1eb555b4a349d3bb",
+                  "geometry": [
+                    768,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.996422
+              }
+            ],
+            "other_pairs": {
+              "calls": 1248,
+              "work_ms": 3.505896
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "4f807c08dd33d0bc",
+            "geometry": [
+              1152,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "cast_path",
+            "calls": 2496,
+            "work_ms": 10.825109,
+            "step_calls": [
+              192,
+              768,
+              384,
+              576,
+              576
+            ],
+            "step_ms": [
+              0.831971,
+              3.323336,
+              1.668195,
+              2.500421,
+              2.501186
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "triangle_multiplication",
+                  "symbol": "4d498aae7f20099c",
+                  "geometry": [
+                    4,
+                    66,
+                    1,
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 3.064933
+              },
+              {
+                "before": {
+                  "family": "attention",
+                  "symbol": "56904261e9dd65e0",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    4608,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 3.039844
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    288,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "triangle_multiplication",
+                  "symbol": "4d498aae7f20099c",
+                  "geometry": [
+                    4,
+                    66,
+                    1,
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 611,
+                "work_ms": 2.569478
+              }
+            ],
+            "other_pairs": {
+              "calls": 637,
+              "work_ms": 2.150854
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "6d64df327b5ffa7c",
+            "geometry": [
+              16,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 6240,
+            "work_ms": 9.831894,
+            "step_calls": [
+              480,
+              1920,
+              960,
+              1440,
+              1440
+            ],
+            "step_ms": [
+              0.75213,
+              3.030117,
+              1.518756,
+              2.264583,
+              2.266308
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "169d0879a088f68f",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "169d0879a088f68f",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 2496,
+                "work_ms": 3.959043
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b5355c237a0b23ed",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "169d0879a088f68f",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1248,
+                "work_ms": 2.019912
+              },
+              {
+                "before": {
+                  "family": "attention",
+                  "symbol": "613f534927740d9d",
+                  "geometry": [
+                    12,
+                    4,
+                    768,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "169d0879a088f68f",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1248,
+                "work_ms": 1.928099
+              }
+            ],
+            "other_pairs": {
+              "calls": 1248,
+              "work_ms": 1.92484
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "6d64df327b5ffa7c",
+            "geometry": [
+              144,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 3120,
+            "work_ms": 5.853638,
+            "step_calls": [
+              240,
+              960,
+              480,
+              720,
+              720
+            ],
+            "step_ms": [
+              0.447395,
+              1.803138,
+              0.902272,
+              1.349089,
+              1.351744
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    576,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "fb8e59688aa95a6b",
+                  "geometry": [
+                    8,
+                    9,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.204321
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    288,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "fb8e59688aa95a6b",
+                  "geometry": [
+                    8,
+                    9,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.180097
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    1,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "6bc7e2e218801d34",
+                  "geometry": [
+                    8,
+                    9,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.177505
+              }
+            ],
+            "other_pairs": {
+              "calls": 1248,
+              "work_ms": 2.291715
+            }
+          },
+          {
+            "family": "copy_cast",
+            "symbol": "6d64df327b5ffa7c",
+            "geometry": [
+              576,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "copy",
+            "calls": 1872,
+            "work_ms": 4.873801,
+            "step_calls": [
+              144,
+              576,
+              288,
+              432,
+              432
+            ],
+            "step_ms": [
+              0.375424,
+              1.487907,
+              0.756161,
+              1.139781,
+              1.114528
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "b5355c237a0b23ed",
+                  "geometry": [
+                    1152,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "fb8e59688aa95a6b",
+                  "geometry": [
+                    8,
+                    9,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.632739
+              },
+              {
+                "before": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    288,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "33fd00586ee58723",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.622053
+              },
+              {
+                "before": {
+                  "family": "activation",
+                  "symbol": "618d841fb1bbe9aa",
+                  "geometry": [
+                    1152,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "gemm",
+                  "symbol": "33fd00586ee58723",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.619009
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          }
+        ],
+        "other": {
+          "calls": 7488,
+          "work_ms": 16.070049
+        }
+      },
+      "pointwise": {
+        "calls": 19344,
+        "work_ms": 1751.147868,
+        "top": [
+          {
+            "family": "pointwise",
+            "symbol": "0fc33ee9d9febd54",
+            "geometry": [
+              147456,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 3120,
+            "work_ms": 613.893335,
+            "step_calls": [
+              240,
+              960,
+              480,
+              720,
+              720
+            ],
+            "step_ms": [
+              46.989111,
+              188.718265,
+              94.545286,
+              141.882966,
+              141.757707
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "dropout",
+                  "symbol": "6dc6231720533f10",
+                  "geometry": [
+                    384,
+                    1,
+                    1,
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1872,
+                "work_ms": 367.962367
+              },
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "169d0879a088f68f",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 123.041112
+              },
+              {
+                "before": {
+                  "family": "dropout",
+                  "symbol": "6dc6231720533f10",
+                  "geometry": [
+                    384,
+                    1,
+                    1,
+                    256,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "5cc60e6593a3bc3e",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 122.889856
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "b5355c237a0b23ed",
+            "geometry": [
+              294912,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 624,
+            "work_ms": 365.564956,
+            "step_calls": [
+              48,
+              192,
+              96,
+              144,
+              144
+            ],
+            "step_ms": [
+              28.117502,
+              112.451015,
+              56.244438,
+              84.382352,
+              84.369649
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "fbcfea4387903e65",
+                  "geometry": [
+                    2,
+                    66,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    64,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 365.564956
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "b292436bdfddfd16",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16"
+            ],
+            "op": "add",
+            "calls": 2496,
+            "work_ms": 364.662889,
+            "step_calls": [
+              192,
+              768,
+              384,
+              576,
+              576
+            ],
+            "step_ms": [
+              28.055141,
+              112.125461,
+              56.134158,
+              84.200617,
+              84.147512
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "0fc33ee9d9febd54",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "9fa86ccd21525fdc",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1248,
+                "work_ms": 182.392593
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "0fc33ee9d9febd54",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    1152,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 91.163629
+              },
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "0fc33ee9d9febd54",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "4f807c08dd33d0bc",
+                  "geometry": [
+                    576,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 91.106667
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "b5355c237a0b23ed",
+            "geometry": [
+              73728,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 1248,
+            "work_ms": 185.791866,
+            "step_calls": [
+              96,
+              384,
+              192,
+              288,
+              288
+            ],
+            "step_ms": [
+              14.294022,
+              57.150226,
+              28.567706,
+              42.902931,
+              42.876981
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "activation",
+                  "symbol": "9aa62bbf66e0cbb6",
+                  "geometry": [
+                    73728,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "6d64df327b5ffa7c",
+                  "geometry": [
+                    16,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1248,
+                "work_ms": 185.791866
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "5cc60e6593a3bc3e",
+            "geometry": [
+              147456,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16"
+            ],
+            "op": "add",
+            "calls": 624,
+            "work_ms": 145.520733,
+            "step_calls": [
+              48,
+              192,
+              96,
+              144,
+              144
+            ],
+            "step_ms": [
+              11.142489,
+              44.735162,
+              22.41144,
+              33.646028,
+              33.585614
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "0fc33ee9d9febd54",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "layer_norm",
+                  "symbol": "9fa86ccd21525fdc",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 145.520733
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "863859dff20df8d5",
+            "geometry": [
+              18432,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "fp32"
+            ],
+            "op": "add",
+            "calls": 1248,
+            "work_ms": 57.706756,
+            "step_calls": [
+              96,
+              384,
+              192,
+              288,
+              288
+            ],
+            "step_ms": [
+              4.415975,
+              17.734154,
+              8.88562,
+              13.351909,
+              13.319098
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "pointwise",
+                  "symbol": "863859dff20df8d5",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "softmax",
+                  "symbol": "93378ef5ead6a96c",
+                  "geometry": [
+                    3072,
+                    1,
+                    1,
+                    32,
+                    4,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 34.229936
+              },
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "7066583e094dd712",
+                  "geometry": [
+                    96,
+                    1,
+                    16,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "863859dff20df8d5",
+                  "geometry": [
+                    18432,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 23.47682
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "0fc33ee9d9febd54",
+            "geometry": [
+              576,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16",
+              "fp32"
+            ],
+            "op": "mul",
+            "calls": 1248,
+            "work_ms": 3.774605,
+            "step_calls": [
+              96,
+              384,
+              192,
+              288,
+              288
+            ],
+            "step_ms": [
+              0.287554,
+              1.161154,
+              0.583201,
+              0.872644,
+              0.870052
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "activation",
+                  "symbol": "9aa62bbf66e0cbb6",
+                  "geometry": [
+                    288,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "copy_cast",
+                  "symbol": "b6bd650f349a7a79",
+                  "geometry": [
+                    576,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.990149
+              },
+              {
+                "before": {
+                  "family": "gemm",
+                  "symbol": "fb8e59688aa95a6b",
+                  "geometry": [
+                    8,
+                    9,
+                    1,
+                    384,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "b292436bdfddfd16",
+                  "geometry": [
+                    288,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 624,
+                "work_ms": 1.784456
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          },
+          {
+            "family": "pointwise",
+            "symbol": "fd91aefd476c0dae",
+            "geometry": [
+              576,
+              1,
+              1,
+              128,
+              1,
+              1
+            ],
+            "types": [
+              "bf16"
+            ],
+            "op": "add",
+            "calls": 1248,
+            "work_ms": 3.168229,
+            "step_calls": [
+              96,
+              384,
+              192,
+              288,
+              288
+            ],
+            "step_ms": [
+              0.239872,
+              0.977505,
+              0.485952,
+              0.742787,
+              0.722113
+            ],
+            "pairs": [
+              {
+                "before": {
+                  "family": "layer_norm",
+                  "symbol": "9fa86ccd21525fdc",
+                  "geometry": [
+                    147456,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "after": {
+                  "family": "pointwise",
+                  "symbol": "079d51a35cb28d8a",
+                  "geometry": [
+                    576,
+                    1,
+                    1,
+                    128,
+                    1,
+                    1
+                  ]
+                },
+                "calls": 1248,
+                "work_ms": 3.168229
+              }
+            ],
+            "other_pairs": {
+              "calls": 0,
+              "work_ms": 0.0
+            }
+          }
+        ],
+        "other": {
+          "calls": 7488,
+          "work_ms": 11.064499
+        }
+      }
+    }
+  }
+}

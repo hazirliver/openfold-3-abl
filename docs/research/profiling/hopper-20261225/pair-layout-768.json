@@ -1,0 +1,1733 @@
+{
+  "job": 9211,
+  "crop": 768,
+  "reference_job": 8058,
+  "first": 201,
+  "last": 205,
+  "ranks": 8,
+  "matched": 40,
+  "layout": {
+    "blocks": {
+      "msa": 4,
+      "trunk": 48,
+      "confidence": 4
+    },
+    "records": [
+      {
+        "family": "confidence",
+        "site": "pair_block",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "pair_transition",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "pair_transition",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "pair_transition.layer_norm",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "pair_transition.layer_norm",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_end",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_end",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_end.layer_norm",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_end.layer_norm",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_start",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_start",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_start.layer_norm",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_att_start.layer_norm",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_mul_in",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_mul_in",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_mul_out",
+        "edge": "in",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "confidence",
+        "site": "tri_mul_out",
+        "edge": "out",
+        "dtype": "float32",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "pair_block",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "pair_block",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "pair_transition.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_end.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_att_start.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_in",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_in",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_in",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_in",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_out",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_out",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_out",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 4
+      },
+      {
+        "family": "msa",
+        "site": "tri_mul_out",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 8
+      },
+      {
+        "family": "trunk",
+        "site": "pair_block",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "pair_block",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "pair_transition.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          128,
+          98304,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_end.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start.layer_norm",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_att_start.layer_norm",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_in",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_in",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_in",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_in",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_out",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_out",
+        "edge": "in",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_out",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 0,
+        "count": 48
+      },
+      {
+        "family": "trunk",
+        "site": "tri_mul_out",
+        "edge": "out",
+        "dtype": "bfloat16",
+        "shape": [
+          1,
+          768,
+          768,
+          128
+        ],
+        "stride": [
+          75497472,
+          98304,
+          128,
+          1
+        ],
+        "grad_enabled": 1,
+        "count": 96
+      }
+    ]
+  },
+  "calls": {
+    "_attention": 818,
+    "_combine_projections": 16,
+    "_cueq_triangle_attn": 16,
+    "openfold3.core.model.latent.base_blocks:_PairLayerNorm._fused": 492,
+    "turbo_attention": 360,
+    "turbo_trimul": 360,
+    "turbo_trimul_fallback": 16
+  },
+  "max_loss_gap": 0.0003355294466018677,
+  "mean_loss_gap": 0.00018174797296524047,
+  "patch_sha256": "df1cc31915418059d4b7b122fdaecd508099f888945a02d5e87e224d41893fbd",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "norm_sha256": "90318dc7720bebb98a86ec56e4c425090e506ce16a83a672e2220610e704653a",
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981"
+}

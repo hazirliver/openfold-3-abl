@@ -1,0 +1,23 @@
+{
+  "job_id": 8944,
+  "input_experiment": "prefetch-4",
+  "ranks": 8,
+  "updates": 200,
+  "audited_batches_per_arm": 1600,
+  "matched_batches": 1600,
+  "different_batches": 0,
+  "baseline": {
+    "depth": 2,
+    "tensors": 608956,
+    "max_rank_rss_kib": 1127944,
+    "max_worker_rss_kib": 7545104,
+    "min_sampled_node_shm_free_bytes": 1543145189376
+  },
+  "candidate": {
+    "depth": 4,
+    "tensors": 608956,
+    "max_rank_rss_kib": 1130424,
+    "max_worker_rss_kib": 7544940,
+    "min_sampled_node_shm_free_bytes": 1543143157760
+  }
+}

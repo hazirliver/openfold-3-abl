@@ -1,0 +1,88 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 384,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbomul-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turboatt-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "cueq-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "triton-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "compile_triangles": true,
+  "changes": {
+    "openfold3/core/model/layers/triangular_attention.py": [
+      "7827662d7039453abc4085bf17d93107416edfd1d8a6a458664d7ae1fa052d19",
+      "817824f931a030342ede48b95c609a8789735e09e85f5a4bee5f9162fb3e4487"
+    ],
+    "openfold3/core/model/layers/triangular_multiplicative_update.py": [
+      "3bda22f9899f55fdf9e5a79ec4eb971b8980105a6f148e246f48d4e3c912e5a6",
+      "f0d1e184e3e66611be6fca2c194725a3c224d0199016e5937c644d123582c826"
+    ]
+  },
+  "manifests": {
+    "baseline/core": "6e670e33e67bd37981101dee145319cfc7175c20361045def8b8ffb021c4782d",
+    "baseline/helpers": "955d02d36c3250b0e1924f41f59a8cff35f8bc0264211746a6c9f9d9e715521d",
+    "candidate/core": "0d4bc74a37bb0b655e8c5c686b237d84d033df50a73fc1ffccf8613d27f5133d",
+    "candidate/helpers": "955d02d36c3250b0e1924f41f59a8cff35f8bc0264211746a6c9f9d9e715521d"
+  },
+  "launcher_sha256": "f0fa9edd24916c3a364289b11a48b14cbff0d6d658f0c96a6fc24b46acfb4f95",
+  "pairs": 1,
+  "candidate_backend": "native",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "triton",
+    "cueq",
+    "turboatt",
+    "turbomul",
+    "turbo",
+    "candidate"
+  ],
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42
+}

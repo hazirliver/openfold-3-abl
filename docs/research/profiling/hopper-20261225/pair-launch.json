@@ -1,0 +1,161 @@
+{
+  "job": 9151,
+  "updates": 180,
+  "training_seed": 42,
+  "host_by_rank": [
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 261.389,
+        "median_ms": 253.454,
+        "per_update_ms": 368.849
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 390.949,
+        "median_ms": 367.215,
+        "per_update_ms": 390.949
+      }
+    },
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 243.89,
+        "median_ms": 242.382,
+        "per_update_ms": 344.156
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 374.324,
+        "median_ms": 353.699,
+        "per_update_ms": 374.324
+      }
+    },
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 252.581,
+        "median_ms": 250.942,
+        "per_update_ms": 356.42
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 379.745,
+        "median_ms": 364.665,
+        "per_update_ms": 379.745
+      }
+    },
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 252.787,
+        "median_ms": 251.649,
+        "per_update_ms": 356.711
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 386.755,
+        "median_ms": 364.454,
+        "per_update_ms": 386.755
+      }
+    },
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 243.192,
+        "median_ms": 242.644,
+        "per_update_ms": 343.172
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 381.593,
+        "median_ms": 352.272,
+        "per_update_ms": 381.593
+      }
+    },
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 238.44,
+        "median_ms": 237.487,
+        "per_update_ms": 336.465
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 364.913,
+        "median_ms": 343.741,
+        "per_update_ms": 364.913
+      }
+    },
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 240.317,
+        "median_ms": 237.812,
+        "per_update_ms": 339.114
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 361.029,
+        "median_ms": 344.294,
+        "per_update_ms": 361.029
+      }
+    },
+    {
+      "no_grad": {
+        "calls": 254,
+        "mean_ms": 240.5,
+        "median_ms": 239.609,
+        "per_update_ms": 339.372
+      },
+      "grad": {
+        "calls": 180,
+        "mean_ms": 378.135,
+        "median_ms": 347.166,
+        "per_update_ms": 378.135
+      }
+    }
+  ],
+  "legacy_device_work": {
+    "S01": {
+      "steps": 5,
+      "passes": 13,
+      "host_ms_per_update": 1291.078,
+      "no_gpu_ms_per_update": 695.059,
+      "grad_ms_per_pass": 228.006,
+      "no_grad_ms_per_pass": 227.973
+    },
+    "S06": {
+      "steps": 4,
+      "passes": 10,
+      "host_ms_per_update": 1436.793,
+      "no_gpu_ms_per_update": 865.301,
+      "grad_ms_per_pass": 228.362,
+      "no_grad_ms_per_pass": 228.516
+    },
+    "S07": {
+      "steps": 5,
+      "passes": 13,
+      "host_ms_per_update": 1155.501,
+      "no_gpu_ms_per_update": 560.45,
+      "grad_ms_per_pass": 228.024,
+      "no_grad_ms_per_pass": 227.938
+    },
+    "S04": {
+      "steps": 5,
+      "passes": 13,
+      "host_ms_per_update": 1656.539,
+      "no_gpu_ms_per_update": 31.916,
+      "grad_ms_per_pass": 661.955,
+      "no_grad_ms_per_pass": 662.221
+    },
+    "S05": {
+      "steps": 5,
+      "passes": 13,
+      "host_ms_per_update": 2489.628,
+      "no_gpu_ms_per_update": 32.859,
+      "grad_ms_per_pass": 989.071,
+      "no_grad_ms_per_pass": 989.348
+    }
+  }
+}

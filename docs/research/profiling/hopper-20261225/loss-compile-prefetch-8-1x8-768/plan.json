@@ -1,0 +1,74 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "cueq-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "chunk_sha256": "bae038354b28c60665db05b9114dff9c89197fc9457106cd9c8344280870a210",
+  "chunk_dispatch_sha256": "fe694020a13e0e08a8e6850864bfec27c0d8d93268b0f9deb221522d14b3828b",
+  "experiment": "loss-compile",
+  "changes": {
+    "openfold3/core/loss/diffusion.py": [
+      "892c4f53e3dff5e7824d390c696f33baa2a30221357fe5ee05696d7f40731f04",
+      "353ffa2d75cfdb83dfc295437307f7b8dfe63d65d163f07470496a1daa8f2c8e"
+    ]
+  },
+  "patch_sha256": "d7c4ce789273bcee881b15895ed573fd3b8ee79ee81c6c818dd7cd9ad32b5fdd",
+  "manifests": {
+    "baseline/core": "d097b18f853eb6de387d0a09c3e14f9e8280c435f62398e1fc3ac246c8daf5bd",
+    "baseline/helpers": "808900ee01b1f3bdd0c129c15586fc1497a21827b44c256182a2c9bfd2f96aa6",
+    "candidate/core": "bde494e7c66c296ff55df6f107be9bfc02f742e2d5fe6f7cc608edeb81180d13",
+    "candidate/helpers": "808900ee01b1f3bdd0c129c15586fc1497a21827b44c256182a2c9bfd2f96aa6"
+  },
+  "launcher_sha256": "d177e7fd9f697c92b7e5e3a63c81ad28c1c4bdc73d2577dcf559b28b504b7bba",
+  "name": "loss-compile",
+  "expected_calls": [
+    "openfold3.core.loss.diffusion:_prepare_lddt_reuse",
+    "openfold3.core.loss.diffusion:_compiled_lddt_chunk"
+  ],
+  "pairs": 1,
+  "candidate_backend": "cueq",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "cueq",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

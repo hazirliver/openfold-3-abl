@@ -1,0 +1,209 @@
+{
+  "reference_worst_steps": [
+    351,
+    252,
+    253,
+    354,
+    222,
+    391,
+    226,
+    251,
+    243
+  ],
+  "candidate_worst_steps": [
+    252,
+    253,
+    354,
+    351,
+    232,
+    344,
+    286,
+    345,
+    316
+  ],
+  "worst_overlap": 4,
+  "overall": {
+    "reference": {
+      "mean_max_rank_s": 5.238420574964645,
+      "mean_min_gpu_pct": 49.94905469608602,
+      "mean_median_gpu_pct": 75.59386960695595,
+      "mean_max_gpu_pct": 91.86315192340632,
+      "mean_gpu_spread_pp": 41.9140972273203,
+      "mean_node_cpu_pct": 11.469592782219122,
+      "updates": 180,
+      "samples": 7456,
+      "full_gpu": 3268,
+      "full_under_200w": 640,
+      "fraction_under_200w_given_full": 0.19583843329253367
+    },
+    "candidate": {
+      "mean_max_rank_s": 4.991849637310952,
+      "mean_min_gpu_pct": 51.482194366835685,
+      "mean_median_gpu_pct": 75.02072837717657,
+      "mean_max_gpu_pct": 91.96427569160277,
+      "mean_gpu_spread_pp": 40.482081324767066,
+      "mean_node_cpu_pct": 11.27911863910356,
+      "updates": 180,
+      "samples": 7103,
+      "full_gpu": 2966,
+      "full_under_200w": 373,
+      "fraction_under_200w_given_full": 0.12575859743762643
+    }
+  },
+  "reference_worst9": {
+    "reference": {
+      "mean_max_rank_s": 10.943727388978004,
+      "mean_min_gpu_pct": 35.77612077786529,
+      "mean_median_gpu_pct": 89.7872354987451,
+      "mean_max_gpu_pct": 94.92263029798204,
+      "mean_gpu_spread_pp": 59.14650952011675,
+      "mean_node_cpu_pct": 10.402213515411415,
+      "updates": 9,
+      "samples": 783,
+      "full_gpu": 557,
+      "full_under_200w": 419,
+      "fraction_under_200w_given_full": 0.7522441651705566,
+      "least_active_ranks": [
+        3,
+        8,
+        8,
+        3,
+        9,
+        10,
+        9,
+        8,
+        8
+      ]
+    },
+    "candidate": {
+      "mean_max_rank_s": 7.488367355325156,
+      "mean_min_gpu_pct": 41.12971439290428,
+      "mean_median_gpu_pct": 79.97224120137508,
+      "mean_max_gpu_pct": 93.75548120227074,
+      "mean_gpu_spread_pp": 52.62576680936647,
+      "mean_node_cpu_pct": 10.755306796993358,
+      "updates": 9,
+      "samples": 540,
+      "full_gpu": 319,
+      "full_under_200w": 197,
+      "fraction_under_200w_given_full": 0.6175548589341693,
+      "least_active_ranks": [
+        3,
+        8,
+        8,
+        3,
+        5,
+        15,
+        1,
+        8,
+        12
+      ]
+    }
+  },
+  "reference_other171": {
+    "reference": {
+      "mean_max_rank_s": 4.938141268963942,
+      "mean_min_gpu_pct": 50.694998586518686,
+      "mean_median_gpu_pct": 74.84685034949337,
+      "mean_max_gpu_pct": 91.70212674579707,
+      "mean_gpu_spread_pp": 41.00712815927838,
+      "mean_node_cpu_pct": 11.525770638366897,
+      "updates": 171,
+      "samples": 6673,
+      "full_gpu": 2711,
+      "full_under_200w": 221,
+      "fraction_under_200w_given_full": 0.0815197344153449
+    },
+    "candidate": {
+      "mean_max_rank_s": 4.860453967941783,
+      "mean_min_gpu_pct": 52.0270617338847,
+      "mean_median_gpu_pct": 74.76012243906085,
+      "mean_max_gpu_pct": 91.87000171735707,
+      "mean_gpu_spread_pp": 39.84293998347236,
+      "mean_node_cpu_pct": 11.30668768342515,
+      "updates": 171,
+      "samples": 6563,
+      "full_gpu": 2647,
+      "full_under_200w": 176,
+      "fraction_under_200w_given_full": 0.06649036645258784
+    }
+  },
+  "candidate_worst9": {
+    "reference": {
+      "mean_max_rank_s": 9.78348264719049,
+      "mean_min_gpu_pct": 40.24450721560616,
+      "mean_median_gpu_pct": 83.20181280120133,
+      "mean_max_gpu_pct": 96.7513433128381,
+      "mean_gpu_spread_pp": 56.50683609723194,
+      "mean_node_cpu_pct": 10.837314792843996,
+      "updates": 9,
+      "samples": 683,
+      "full_gpu": 451,
+      "full_under_200w": 303,
+      "fraction_under_200w_given_full": 0.6718403547671841,
+      "least_active_ranks": [
+        8,
+        8,
+        3,
+        3,
+        6,
+        0,
+        7,
+        11,
+        15
+      ]
+    },
+    "candidate": {
+      "mean_max_rank_s": 8.419873595030772,
+      "mean_min_gpu_pct": 37.865175734231336,
+      "mean_median_gpu_pct": 77.2852105537691,
+      "mean_max_gpu_pct": 96.06901942024334,
+      "mean_gpu_spread_pp": 58.203843686012,
+      "mean_node_cpu_pct": 10.749453693403233,
+      "updates": 9,
+      "samples": 589,
+      "full_gpu": 351,
+      "full_under_200w": 211,
+      "fraction_under_200w_given_full": 0.6011396011396012,
+      "least_active_ranks": [
+        8,
+        8,
+        3,
+        3,
+        14,
+        0,
+        12,
+        14,
+        13
+      ]
+    }
+  },
+  "candidate_other171": {
+    "reference": {
+      "mean_max_rank_s": 4.9992067816896,
+      "mean_min_gpu_pct": 50.45982035295338,
+      "mean_median_gpu_pct": 75.19345154410094,
+      "mean_max_gpu_pct": 91.6058786923836,
+      "mean_gpu_spread_pp": 41.14605833943021,
+      "mean_node_cpu_pct": 11.502870571133602,
+      "updates": 171,
+      "samples": 6773,
+      "full_gpu": 2817,
+      "full_under_200w": 337,
+      "fraction_under_200w_given_full": 0.11963081292154774
+    },
+    "candidate": {
+      "mean_max_rank_s": 4.811427323746751,
+      "mean_min_gpu_pct": 52.19887955802538,
+      "mean_median_gpu_pct": 74.90154510472433,
+      "mean_max_gpu_pct": 91.74823654799007,
+      "mean_gpu_spread_pp": 39.5493569899647,
+      "mean_node_cpu_pct": 11.306995741508839,
+      "updates": 171,
+      "samples": 6514,
+      "full_gpu": 2615,
+      "full_under_200w": 162,
+      "fraction_under_200w_given_full": 0.061950286806883366
+    }
+  }
+}

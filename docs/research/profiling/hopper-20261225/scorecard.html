@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFold3 · H100 training scorecard</title><style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1320px;padding:28px;color:#163245;background:#f6f9fa;
+font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,section{margin-bottom:22px}
+h1{margin:4px 0;font-size:clamp(26px,4vw,36px);letter-spacing:-.04em;line-height:1.1}
+h2{font-size:20px;margin:0 0 7px}
+h2 span{margin-left:12px;font-size:14px;color:#466273;font-weight:500}
+p{margin:6px 0}
+header>b{color:#096560;letter-spacing:.1em;font-size:13px}
+aside{padding:8px 12px;border-left:4px solid #b46414;background:#fff1da;
+color:#663802;margin-top:12px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px;
+background:white}
+td,th{border-bottom:1px solid #d8e3e8;text-align:right;padding:9px 10px}
+th:first-child{text-align:left}
+thead{font-size:13px;color:#425b6d;background:#e7eff2;white-space:pre-line}
+thead th:first-child{width:21%}
+thead th:nth-child(2),thead th:nth-child(3){width:14%}
+thead th:nth-child(4),thead th:nth-child(5),thead th:last-child{width:12%}
+tbody th span,.missing{font-size:12px;border-radius:4px;padding:2px 5px;
+background:#e2f0ee;color:#135b56}
+.missing{background:#eef1f4;color:#4b606e}
+small,a,strong{display:block;font-size:13px}
+small{font-weight:400;color:#486071}
+a{color:#18588b;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+a:focus-visible{outline:3px solid #db8328}
+.gain{color:#006859}.cost{color:#9a410e}
+strong{font-size:17px}
+.bar{display:block;width:100%;background:#e0ebee;margin-top:5px}
+i{display:block;height:4px;background:#247c83}
+.readings{margin-top:3px;font-size:12px}
+.readings>span{white-space:nowrap}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+footer,.pending{font-size:14px;color:#415b6b}
+@media(min-width:1001px) and (max-width:1160px){
+table{font-size:13px}small,a,thead{font-size:12px}td,th{padding:8px 5px}
+}
+@media(max-width:1000px){
+body{padding:17px}
+table,tbody{display:block;background:transparent}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+background:white;margin-bottom:12px}
+tbody th{grid-column:1/-1;white-space:normal;background:#e7eff2}
+td{text-align:left}
+td:before{content:attr(data-label);display:block;color:#486071;font-size:12px;
+font-weight:600;white-space:pre-line}
+}
+@media(max-width:560px){body{padding:12px}
+tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+td{padding:8px 6px;font-size:13px}h2 span{display:block;margin-left:0}}
+@media(max-width:310px){tbody tr{grid-template-columns:1fr}}
+@media print{body{background:white;padding:0}tr{break-inside:avoid}
+h2{break-after:avoid}}
+
+.with-allocation{margin-bottom:0;break-after:avoid}
+.with-allocation>*{border-bottom:0}
+.allocation td{grid-column:1/-1;padding:5px 10px;background:#f0f6f7;
+font-size:13px;color:#345567;text-align:left}
+.allocation div{display:flex;flex-wrap:wrap;gap:3px 28px}
+footer a{display:inline;font-size:inherit}
+</style></head>
+<body><main><header><b>OPENFOLD3 · H100</b><h1>Matched training runs</h1>
+<p>Control → trial · Hosts × GPUs per host · 180 timed updates after 20 warmups</p>
+<aside><b>Each throughput gain uses its own paired control.</b>
+Never multiply percentages across jobs.</aside></header>
+<section><h2 id="t384">384 tokens
+<span>Prefetch depth 12 except for the 12 → 16 comparison</span></h2>
+<table aria-labelledby="t384"><thead><tr><th scope="col">Change and jobs</th><th scope="col">Seconds / update</th><th scope="col">Valid tokens / s</th><th scope="col">P95 change</th><th scope="col">Peak GiB</th><th scope="col">GPU % · W / 700
+100% and ≥630 W</th><th scope="col">Δ selection</th></tr></thead>
+<tbody><tr class="with-allocation"><th scope="row"><span>1×8</span> Schedule Python GC
+<small>Background delivery · trial first</small>
+<a href="zip-gc-clean.json">9483 → 9482</a></th>
+<td data-label="Seconds / update">4.043 → 3.959<small>−84.1 ms</small></td><td data-label="Valid tokens / s">679.2 → 693.7<strong class="gain">+2.12%</strong></td><td data-label="P95 change"><b class="gain">−419 ms</b><small>5.20 → 4.78 s</small></td><td data-label="Peak GiB">24.30 → 24.30<small>1 → 0 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">80.6 → 79.3%<small>393 → 383 W</small><span class="bar" aria-hidden="true"><i style="width:54.736%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2897<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2833<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000174<small>+0.00404 RMSD</small><a href="zip-gc-clean-quality.json">Panel 9511</a></td></tr><tr class="allocation" aria-label="Jobs 9483 and 9482">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1060 → 1045 s (+1.44%)</span>
+<span><b>200 updates</b> 829.2 → 813.0 s</span>
+<span><b>Other time</b> +1.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Schedule Python GC
+<small>Background delivery · control first</small>
+<a href="zip-gc-clean-forward.json">9522 → 9523</a></th>
+<td data-label="Seconds / update">4.050 → 3.994<small>−56.4 ms</small></td><td data-label="Valid tokens / s">678.0 → 687.6<strong class="gain">+1.41%</strong></td><td data-label="P95 change"><b class="gain">−61 ms</b><small>4.99 → 4.93 s</small></td><td data-label="Peak GiB">24.30 → 24.30<small>1 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">82.2 → 79.2%<small>377 → 378 W</small><span class="bar" aria-hidden="true"><i style="width:54.036%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2904<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2864<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000791<small>+0.01804 RMSD</small><a href="zip-gc-clean-forward-quality.json">Panel 9547</a></td></tr><tr class="allocation" aria-label="Jobs 9522 and 9523">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1061 → 1050 s (+1.05%)</span>
+<span><b>200 updates</b> 830.3 → 818.3 s</span>
+<span><b>Other time</b> +1.0 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Retain final 16 blocks
+<small>Delivery + scheduled GC · control first</small>
+<a href="zip-wide-12-suffix-gc.json">9527 → 9528</a></th>
+<td data-label="Seconds / update">3.968 → 3.902<small>−66.4 ms</small></td><td data-label="Valid tokens / s">692.0 → 703.8<strong class="gain">+1.70%</strong></td><td data-label="P95 change"><b class="cost">+49 ms</b><small>4.86 → 4.91 s</small></td><td data-label="Peak GiB">24.30 → 53.61<small>2 → 7 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">80.8 → 80.5%<small>385 → 372 W</small><span class="bar" aria-hidden="true"><i style="width:53.124%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2848<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2792<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000181<small>−0.00055 RMSD</small><a href="zip-wide-12-suffix-gc-quality.json">Panel 9554</a></td></tr><tr class="allocation" aria-label="Jobs 9527 and 9528">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1050 → 1037 s (+1.25%)</span>
+<span><b>200 updates</b> 816.2 → 803.0 s</span>
+<span><b>Other time</b> +0.2 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Retain final 16 blocks
+<small>Delivery + scheduled GC · trial first</small>
+<a href="zip-wide-12-suffix-gc-reverse.json">9570 → 9569</a></th>
+<td data-label="Seconds / update">3.953 → 3.895<small>−58.7 ms</small></td><td data-label="Valid tokens / s">694.6 → 705.1<strong class="gain">+1.51%</strong></td><td data-label="P95 change"><b class="gain">−90 ms</b><small>4.88 → 4.79 s</small></td><td data-label="Peak GiB">24.30 → 53.61<small>0 → 4 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">81.1 → 81.1%<small>393 → 378 W</small><span class="bar" aria-hidden="true"><i style="width:53.989%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2833<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2792<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001474<small>+0.00732 RMSD</small><a href="zip-wide-12-suffix-gc-reverse-quality.json">Panel 9592</a></td></tr><tr class="allocation" aria-label="Jobs 9570 and 9569">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1045 → 1034 s (+1.06%)</span>
+<span><b>200 updates</b> 813.2 → 802.4 s</span>
+<span><b>Other time</b> −0.2 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Freeze warm objects
+<small>Delivery + scheduled GC · control first</small>
+<a href="zip-gc-freeze.json">9609 → 9610</a></th>
+<td data-label="Seconds / update">3.977 → 3.942<small>−35.7 ms</small></td><td data-label="Valid tokens / s">690.4 → 696.7<strong class="gain">+0.91%</strong></td><td data-label="P95 change"><b class="gain">−185 ms</b><small>4.86 → 4.68 s</small></td><td data-label="Peak GiB">24.30 → 24.30<small>3 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">81.6 → 83.6%<small>386 → 394 W</small><span class="bar" aria-hidden="true"><i style="width:56.306%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2852<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2824<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000405<small>−0.00533 RMSD</small><a href="zip-gc-freeze-quality.json">Panel 9633</a></td></tr><tr class="allocation" aria-label="Jobs 9609 and 9610">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1049 → 1042 s (+0.67%)</span>
+<span><b>200 updates</b> 817.2 → 810.8 s</span>
+<span><b>Other time</b> −0.5 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Freeze warm objects
+<small>Delivery + scheduled GC · trial first</small>
+<a href="zip-gc-freeze-reverse.json">9650 → 9649</a></th>
+<td data-label="Seconds / update">3.984 → 3.965<small>−18.4 ms</small></td><td data-label="Valid tokens / s">689.3 → 692.5<strong class="gain">+0.46%</strong></td><td data-label="P95 change"><b class="gain">−283 ms</b><small>4.96 → 4.68 s</small></td><td data-label="Peak GiB">24.30 → 24.30<small>1 → 5 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">81.3 → 82.2%<small>380 → 375 W</small><span class="bar" aria-hidden="true"><i style="width:53.594%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2856<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2846<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001202<small>−0.00545 RMSD</small><a href="zip-gc-freeze-reverse-quality.json">Panel 9671</a></td></tr><tr class="allocation" aria-label="Jobs 9650 and 9649">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1048 → 1043 s (+0.48%)</span>
+<span><b>200 updates</b> 818.6 → 815.2 s</span>
+<span><b>Other time</b> −1.6 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Freeze warm objects
+<small>Training seed 43 · delivery + scheduled GC · control first</small>
+<a href="zip-seed43-gc-freeze.json">9697 → 9698</a></th>
+<td data-label="Seconds / update">3.954 → 3.941<small>−13.0 ms</small></td><td data-label="Valid tokens / s">699.5 → 701.8<strong class="gain">+0.33%</strong></td><td data-label="P95 change"><b class="gain">−103 ms</b><small>4.78 → 4.67 s</small></td><td data-label="Peak GiB">24.18 → 24.18<small>7 → 6 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">82.1 → 81.9%<small>399 → 399 W</small><span class="bar" aria-hidden="true"><i style="width:57.042%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2836<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2828<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001003<small>+0.00345 RMSD</small><a href="zip-seed43-gc-freeze-quality.json">Panel 9710</a></td></tr><tr class="allocation" aria-label="Jobs 9697 and 9698">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1068 → 1067 s (+0.09%)</span>
+<span><b>200 updates</b> 835.3 → 833.3 s</span>
+<span><b>Other time</b> +1.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Batch index checks
+<small>Delivery + scheduled GC · retain final 16 blocks</small>
+<a href="zip-index-384-retained.json">10060 → 10061</a><a href="zip-index-384-retained-blocks.json">10/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">3.903 → 3.883<small>−20.1 ms</small></td><td data-label="Valid tokens / s">703.6 → 707.2<strong class="gain">+0.52%</strong></td><td data-label="P95 change"><b class="gain">−1 ms</b><small>4.86 → 4.86 s</small></td><td data-label="Peak GiB">53.61 → 53.61<small>1 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">80.6 → 83.1%<small>377 → 383 W</small><span class="bar" aria-hidden="true"><i style="width:54.658%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2797<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2784<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000107<small>−0.00011 RMSD</small><a href="zip-index-384-retained-quality.json">Panel 10073</a></td></tr><tr class="allocation" aria-label="Jobs 10060 and 10061">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1035 → 1029 s (+0.58%)</span>
+<span><b>200 updates</b> 803.4 → 798.6 s</span>
+<span><b>Other time</b> −1.2 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Reuse loss calculations
+<small>Delivery + scheduled GC · control first</small>
+<a href="zip-wide-12-reuse.json">9605 → 9606</a></th>
+<td data-label="Seconds / update">3.982 → 3.924<small>−57.6 ms</small></td><td data-label="Valid tokens / s">689.7 → 699.8<strong class="gain">+1.47%</strong></td><td data-label="P95 change"><b class="gain">−65 ms</b><small>4.94 → 4.88 s</small></td><td data-label="Peak GiB">24.30 → 24.30<small>3 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">81.0 → 79.8%<small>392 → 398 W</small><span class="bar" aria-hidden="true"><i style="width:56.885%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2856<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2815<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000202<small>+0.01386 RMSD</small><a href="zip-wide-12-reuse-quality.json">Panel 9630</a></td></tr><tr class="allocation" aria-label="Jobs 9605 and 9606">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1048 → 1039 s (+0.87%)</span>
+<span><b>200 updates</b> 818.3 → 807.4 s</span>
+<span><b>Other time</b> +1.9 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Reuse loss calculations
+<small>Delivery + scheduled GC · trial first</small>
+<a href="zip-wide-12-reuse-reverse.json">9632 → 9631</a></th>
+<td data-label="Seconds / update">3.979 → 3.937<small>−42.0 ms</small></td><td data-label="Valid tokens / s">690.1 → 697.4<strong class="gain">+1.07%</strong></td><td data-label="P95 change"><b class="gain">−25 ms</b><small>4.88 → 4.85 s</small></td><td data-label="Peak GiB">24.30 → 24.30<small>2 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">81.4 → 80.3%<small>392 → 390 W</small><span class="bar" aria-hidden="true"><i style="width:55.754%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2853<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>2824<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001099<small>+0.00013 RMSD</small><a href="zip-wide-12-reuse-reverse-quality.json">Panel 9636</a></td></tr><tr class="allocation" aria-label="Jobs 9632 and 9631">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1050 → 1040 s (+0.96%)</span>
+<span><b>200 updates</b> 817.3 → 806.9 s</span>
+<span><b>Other time</b> +0.4 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Background delivery
+<small>Bounded reader</small>
+<a href="zip16-bounded-receive.json">9515 → 9516</a></th>
+<td data-label="Seconds / update">4.511 → 4.464<small>−46.6 ms</small></td><td data-label="Valid tokens / s">1218.3 → 1231.0<strong class="gain">+1.04%</strong></td><td data-label="P95 change"><b class="cost">+428 ms</b><small>5.56 → 5.99 s</small></td><td data-label="Peak GiB">25.21 → 25.21<small>10 → 5 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">80.1 → 82.8%<small>361 → 371 W</small><span class="bar" aria-hidden="true"><i style="width:53.003%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>6474<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>6400<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000062<small>+0.00595 RMSD</small><a href="zip16-bounded-receive-quality.json">Panel 9545</a></td></tr><tr class="allocation" aria-label="Jobs 9515 and 9516">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1182 → 1174 s (+0.68%)</span>
+<span><b>200 updates</b> 932.5 → 923.2 s</span>
+<span><b>Other time</b> +1.3 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Prefetch depth 12 → 16
+<small>Bounded reader · delivery · trial first</small>
+<a href="zip16-bounded-depth.json">9603 → 9602</a></th>
+<td data-label="Seconds / update">4.452 → 4.351<small>−101.0 ms</small></td><td data-label="Valid tokens / s">1234.5 → 1263.2<strong class="gain">+2.32%</strong></td><td data-label="P95 change"><b class="gain">−559 ms</b><small>6.01 → 5.45 s</small></td><td data-label="Peak GiB">25.21 → 25.21<small>7 → 8 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">83.1 → 82.4%<small>367 → 373 W</small><span class="bar" aria-hidden="true"><i style="width:53.316%"></i></span><small class="readings"><span><span class="sr">Control </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>6385<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>0<span aria-hidden="true">/</span><span class="sr"> of </span>6245<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000195<small>+0.00778 RMSD</small><a href="zip16-bounded-depth-quality.json">Panel 9629</a></td></tr><tr class="allocation" aria-label="Jobs 9603 and 9602">
+<td colspan="7"><div>
+<span><b>Slurm</b> 1175 → 1154 s (+1.82%)</span>
+<span><b>200 updates</b> 920.4 → 903.9 s</span>
+<span><b>Other time</b> −4.5 s</span>
+</div></td></tr></tbody></table></section><section><h2 id="t768">768 tokens
+<span>Prefetch depth 8</span></h2>
+<table aria-labelledby="t768"><thead><tr><th scope="col">Change and jobs</th><th scope="col">Seconds / update</th><th scope="col">Valid tokens / s</th><th scope="col">P95 change</th><th scope="col">Peak GiB</th><th scope="col">GPU % · W / 700
+100% and ≥630 W</th><th scope="col">Δ selection</th></tr></thead>
+<tbody><tr class="with-allocation"><th scope="row"><span>1×8</span> Background delivery
+<small>Standard optimizer</small>
+<a href="stack-compile-768-receiver-pair.json">9357 → 9358</a></th>
+<td data-label="Seconds / update">10.219 → 9.910<small>−308.7 ms</small></td><td data-label="Valid tokens / s">440.9 → 454.6<strong class="gain">+3.12%</strong></td><td data-label="P95 change"><b class="gain">−362 ms</b><small>12.06 → 11.70 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>4 → 4 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">89.5 → 91.3%<small>495 → 509 W</small><span class="bar" aria-hidden="true"><i style="width:72.681%"></i></span><small class="readings"><span><span class="sr">Control </span>799<span aria-hidden="true">/</span><span class="sr"> of </span>7328<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>791<span aria-hidden="true">/</span><span class="sr"> of </span>7103<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000269<small>+0.00489 RMSD</small><a href="stack-receive-768-quality.json">Panel 9470</a></td></tr><tr class="allocation" aria-label="Jobs 9357 and 9358">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2353 → 2295 s (+2.53%)</span>
+<span><b>200 updates</b> 2117.3 → 2059.8 s</span>
+<span><b>Other time</b> −0.4 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Background delivery
+<small>Batched optimizer</small>
+<a href="stack-loop-768-receiver-pair.json">9389 → 9390</a></th>
+<td data-label="Seconds / update">9.989 → 9.687<small>−302.0 ms</small></td><td data-label="Valid tokens / s">451.0 → 465.1<strong class="gain">+3.12%</strong></td><td data-label="P95 change"><b class="gain">−313 ms</b><small>11.74 → 11.42 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>3 → 4 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">90.6 → 92.3%<small>503 → 519 W</small><span class="bar" aria-hidden="true"><i style="width:74.100%"></i></span><small class="readings"><span><span class="sr">Control </span>824<span aria-hidden="true">/</span><span class="sr"> of </span>7166<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>801<span aria-hidden="true">/</span><span class="sr"> of </span>6951<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000482<small>−0.01180 RMSD</small><a href="stack-receive-768-quality.json">Panel 9470</a></td></tr><tr class="allocation" aria-label="Jobs 9389 and 9390">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2302 → 2250 s (+2.31%)</span>
+<span><b>200 updates</b> 2071.3 → 2014.7 s</span>
+<span><b>Other time</b> +4.6 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Batch optimizer work
+<small>Background delivery</small>
+<a href="stack-optimizer-768-pair.json">9490 → 9491</a></th>
+<td data-label="Seconds / update">9.917 → 9.692<small>−225.0 ms</small></td><td data-label="Valid tokens / s">454.3 → 464.8<strong class="gain">+2.32%</strong></td><td data-label="P95 change"><b class="gain">−322 ms</b><small>11.78 → 11.46 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>6 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.8 → 91.8%<small>500 → 505 W</small><span class="bar" aria-hidden="true"><i style="width:72.139%"></i></span><small class="readings"><span><span class="sr">Control </span>335<span aria-hidden="true">/</span><span class="sr"> of </span>7112<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>376<span aria-hidden="true">/</span><span class="sr"> of </span>6951<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000810<small>−0.01281 RMSD</small><a href="stack-optimizer-768-quality.json">Panel 9546</a></td></tr><tr class="allocation" aria-label="Jobs 9490 and 9491">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2302 → 2263 s (+1.72%)</span>
+<span><b>200 updates</b> 2061.9 → 2016.5 s</span>
+<span><b>Other time</b> +6.4 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Fused ordered additions
+<small>Delivery · standard optimizer</small>
+<a href="stack-adds-768-pair.json">9518 → 9519</a></th>
+<td data-label="Seconds / update">9.924 → 9.584<small>−339.5 ms</small></td><td data-label="Valid tokens / s">454.0 → 470.1<strong class="gain">+3.54%</strong></td><td data-label="P95 change"><b class="gain">−268 ms</b><small>11.74 → 11.47 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>5 → 7 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.4 → 91.3%<small>506 → 507 W</small><span class="bar" aria-hidden="true"><i style="width:72.366%"></i></span><small class="readings"><span><span class="sr">Control </span>817<span aria-hidden="true">/</span><span class="sr"> of </span>7115<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>823<span aria-hidden="true">/</span><span class="sr"> of </span>6873<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.001008<small>−0.01814 RMSD</small><a href="stack-adds-768-quality.json">Panel 9572</a></td></tr><tr class="allocation" aria-label="Jobs 9518 and 9519">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2296 → 2231 s (+2.91%)</span>
+<span><b>200 updates</b> 2062.2 → 1996.1 s</span>
+<span><b>Other time</b> +1.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Fused ordered additions
+<small>Delivery · batched optimizer</small>
+<a href="stack-loop-adds-768-pair.json">9588 → 9589</a></th>
+<td data-label="Seconds / update">9.700 → 9.338<small>−362.4 ms</small></td><td data-label="Valid tokens / s">464.4 → 482.5<strong class="gain">+3.88%</strong></td><td data-label="P95 change"><b class="gain">−412 ms</b><small>11.46 → 11.05 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>5 → 5 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">92.2 → 92.1%<small>517 → 514 W</small><span class="bar" aria-hidden="true"><i style="width:73.441%"></i></span><small class="readings"><span><span class="sr">Control </span>781<span aria-hidden="true">/</span><span class="sr"> of </span>6956<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>802<span aria-hidden="true">/</span><span class="sr"> of </span>6695<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000450<small>−0.00177 RMSD</small><a href="stack-loop-adds-768-quality.json">Panel 9624</a></td></tr><tr class="allocation" aria-label="Jobs 9588 and 9589">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2255 → 2183 s (+3.30%)</span>
+<span><b>200 updates</b> 2017.9 → 1946.2 s</span>
+<span><b>Other time</b> −0.3 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Fused ordered additions
+<small>Training seed 43 · delivery · batched optimizer</small>
+<a href="stack-seed43-adds-768-pair.json">9669 → 9670</a></th>
+<td data-label="Seconds / update">9.814 → 9.473<small>−341.1 ms</small></td><td data-label="Valid tokens / s">464.5 → 481.3<strong class="gain">+3.60%</strong></td><td data-label="P95 change"><b class="gain">−349 ms</b><small>11.71 → 11.36 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>4 → 5 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.2 → 92.7%<small>516 → 520 W</small><span class="bar" aria-hidden="true"><i style="width:74.277%"></i></span><small class="readings"><span><span class="sr">Control </span>811<span aria-hidden="true">/</span><span class="sr"> of </span>7032<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>830<span aria-hidden="true">/</span><span class="sr"> of </span>6795<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001125<small>+0.00276 RMSD</small><a href="stack-seed43-adds-768-quality.json">Panel 9704</a></td></tr><tr class="allocation" aria-label="Jobs 9669 and 9670">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2289 → 2222 s (+3.02%)</span>
+<span><b>200 updates</b> 2049.8 → 1982.2 s</span>
+<span><b>Other time</b> +0.7 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Direct head-major stores
+<small>Delivery · standard optimizer</small>
+<a href="stack-head-768-pair.json">9543 → 9544</a></th>
+<td data-label="Seconds / update">9.923 → 9.769<small>−154.0 ms</small></td><td data-label="Valid tokens / s">454.0 → 461.2<strong class="gain">+1.58%</strong></td><td data-label="P95 change"><b class="gain">−281 ms</b><small>11.76 → 11.48 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>2 → 4 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.3 → 91.0%<small>495 → 497 W</small><span class="bar" aria-hidden="true"><i style="width:70.958%"></i></span><small class="readings"><span><span class="sr">Control </span>370<span aria-hidden="true">/</span><span class="sr"> of </span>7119<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>497<span aria-hidden="true">/</span><span class="sr"> of </span>7001<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001295<small>+0.00711 RMSD</small><a href="stack-head-768-quality.json">Panel 9593</a></td></tr><tr class="allocation" aria-label="Jobs 9543 and 9544">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2291 → 2262 s (+1.28%)</span>
+<span><b>200 updates</b> 2060.4 → 2031.5 s</span>
+<span><b>Other time</b> −0.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Strided softmax
+<small>Over ordered additions · batched optimizer</small>
+<a href="stack-softmax-768-pair.json">9625 → 9626</a></th>
+<td data-label="Seconds / update">9.357 → 9.251<small>−105.6 ms</small></td><td data-label="Valid tokens / s">481.5 → 487.0<strong class="gain">+1.14%</strong></td><td data-label="P95 change"><b class="gain">−185 ms</b><small>11.23 → 11.05 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>6 → 1 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.6 → 91.4%<small>515 → 511 W</small><span class="bar" aria-hidden="true"><i style="width:73.054%"></i></span><small class="readings"><span><span class="sr">Control </span>770<span aria-hidden="true">/</span><span class="sr"> of </span>6711<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>770<span aria-hidden="true">/</span><span class="sr"> of </span>6639<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.002363<small>−0.00424 RMSD</small><a href="stack-softmax-768-quality.json">Panel 9664</a></td></tr><tr class="allocation" aria-label="Jobs 9625 and 9626">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2185 → 2164 s (+0.97%)</span>
+<span><b>200 updates</b> 1945.2 → 1925.9 s</span>
+<span><b>Other time</b> −1.7 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Strided softmax
+<small>Training seed 43 · over ordered additions · batched optimizer</small>
+<a href="stack-seed43-softmax-768-pair.json">9705 → 9706</a></th>
+<td data-label="Seconds / update">9.488 → 9.404<small>−84.7 ms</small></td><td data-label="Valid tokens / s">480.5 → 484.8<strong class="gain">+0.90%</strong></td><td data-label="P95 change"><b class="gain">−1 ms</b><small>11.22 → 11.22 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>8 → 8 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">92.2 → 92.2%<small>515 → 514 W</small><span class="bar" aria-hidden="true"><i style="width:73.383%"></i></span><small class="readings"><span><span class="sr">Control </span>628<span aria-hidden="true">/</span><span class="sr"> of </span>6803<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>618<span aria-hidden="true">/</span><span class="sr"> of </span>6744<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001974<small>+0.02913 RMSD</small><a href="stack-seed43-softmax-768-quality.json">Panel 9724</a></td></tr><tr class="allocation" aria-label="Jobs 9705 and 9706">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2216 → 2199 s (+0.77%)</span>
+<span><b>200 updates</b> 1981.6 → 1964.8 s</span>
+<span><b>Other time</b> −0.2 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Joint attention tiles
+<small>Delivery · standard optimizer</small>
+<a href="stack-joint-768-pair.json">9573 → 9574</a></th>
+<td data-label="Seconds / update">9.873 → 9.768<small>−105.5 ms</small></td><td data-label="Valid tokens / s">456.3 → 461.2<strong class="gain">+1.08%</strong></td><td data-label="P95 change"><b class="gain">−186 ms</b><small>11.75 → 11.56 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>1 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">92.0 → 91.5%<small>509 → 505 W</small><span class="bar" aria-hidden="true"><i style="width:72.147%"></i></span><small class="readings"><span><span class="sr">Control </span>791<span aria-hidden="true">/</span><span class="sr"> of </span>7079<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>729<span aria-hidden="true">/</span><span class="sr"> of </span>7007<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001122<small>−0.01985 RMSD</small><a href="stack-joint-768-quality.json">Panel 9623</a></td></tr><tr class="allocation" aria-label="Jobs 9573 and 9574">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2594 → 2582 s (+0.46%)</span>
+<span><b>200 updates</b> 2050.7 → 2030.7 s</span>
+<span><b>Other time</b> +8.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Fused ordered additions
+<small>Training seed 43 · delivery · standard optimizer</small>
+<a href="stack-seed43-plain-adds-768-pair.json">9939 → 9940</a><a href="stack-seed43-plain-adds-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.047 → 9.717<small>−329.7 ms</small></td><td data-label="Valid tokens / s">453.8 → 469.2<strong class="gain">+3.39%</strong></td><td data-label="P95 change"><b class="gain">−236 ms</b><small>11.83 → 11.60 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>6 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.7 → 91.6%<small>509 → 509 W</small><span class="bar" aria-hidden="true"><i style="width:72.734%"></i></span><small class="readings"><span><span class="sr">Control </span>826<span aria-hidden="true">/</span><span class="sr"> of </span>7207<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>829<span aria-hidden="true">/</span><span class="sr"> of </span>6968<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000423<small>−0.00647 RMSD</small><a href="stack-seed43-plain-adds-768-quality.json">Panel 9952</a></td></tr><tr class="allocation" aria-label="Jobs 9939 and 9940">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2340 → 2269 s (+3.13%)</span>
+<span><b>200 updates</b> 2096.7 → 2029.1 s</span>
+<span><b>Other time</b> −3.4 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Share checkpoint storage
+<small>60 attention slots · delivery · standard optimizer</small>
+<a href="tpf-slot-share-768-pair.json">9691 → 9692</a><a href="tpf-slot-share-768-pair-blocks.json">11/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.888 → 9.772<small>−116.6 ms</small></td><td data-label="Valid tokens / s">455.6 → 461.0<strong class="gain">+1.19%</strong></td><td data-label="P95 change"><b class="gain">−65 ms</b><small>11.68 → 11.62 s</small></td><td data-label="Peak GiB">49.08 → 66.49<small>3 → 4 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.2 → 91.7%<small>491 → 494 W</small><span class="bar" aria-hidden="true"><i style="width:70.572%"></i></span><small class="readings"><span><span class="sr">Control </span>361<span aria-hidden="true">/</span><span class="sr"> of </span>7095<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>291<span aria-hidden="true">/</span><span class="sr"> of </span>7004<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001586<small>−0.00647 RMSD</small><a href="tpf-slot-share-768-quality.json">Panel 9717</a></td></tr><tr class="allocation" aria-label="Jobs 9691 and 9692">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2286 → 2264 s (+0.97%)</span>
+<span><b>200 updates</b> 2054.8 → 2033.9 s</span>
+<span><b>Other time</b> −1.2 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Mixed bias normalization
+<small>Stock backward · delivery · standard optimizer</small>
+<a href="bias-norm-mixed-768-pair.json">9700 → 9701</a><a href="bias-norm-mixed-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.907 → 9.776<small>−131.0 ms</small></td><td data-label="Valid tokens / s">454.7 → 460.8<strong class="gain">+1.34%</strong></td><td data-label="P95 change"><b class="gain">−334 ms</b><small>11.76 → 11.42 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>3 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.8 → 91.6%<small>486 → 488 W</small><span class="bar" aria-hidden="true"><i style="width:69.656%"></i></span><small class="readings"><span><span class="sr">Control </span>71<span aria-hidden="true">/</span><span class="sr"> of </span>7110<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>32<span aria-hidden="true">/</span><span class="sr"> of </span>7008<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000835<small>+0.01445 RMSD</small><a href="bias-norm-mixed-768-quality.json">Panel 9719</a></td></tr><tr class="allocation" aria-label="Jobs 9700 and 9701">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2295 → 2268 s (+1.19%)</span>
+<span><b>200 updates</b> 2060.1 → 2033.8 s</span>
+<span><b>Other time</b> −0.7 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Triangle projections
+<small>Width 128 · stock backward · delivery · identical builds</small>
+<a href="tpf-tri-768-pair.json">9714 → 9715</a><a href="tpf-tri-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.934 → 9.773<small>−161.6 ms</small></td><td data-label="Valid tokens / s">453.5 → 461.0<strong class="gain">+1.65%</strong></td><td data-label="P95 change"><b class="gain">−314 ms</b><small>11.78 → 11.47 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>3 → 6 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">90.8 → 91.2%<small>497 → 498 W</small><span class="bar" aria-hidden="true"><i style="width:71.180%"></i></span><small class="readings"><span><span class="sr">Control </span>576<span aria-hidden="true">/</span><span class="sr"> of </span>7120<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>453<span aria-hidden="true">/</span><span class="sr"> of </span>7008<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001582<small>−0.02377 RMSD</small><a href="tpf-tri-768-quality.json">Panel 9728</a></td></tr><tr class="allocation" aria-label="Jobs 9714 and 9715">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2509 → 2478 s (+1.25%)</span>
+<span><b>200 updates</b> 2065.8 → 2033.6 s</span>
+<span><b>Other time</b> +1.2 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Triangle projections
+<small>Training seed 43 · width 128 · stock backward · both arms built</small>
+<a href="tpf-tri-seed43-768-pair.json">9729 → 9730</a><a href="tpf-tri-seed43-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.044 → 9.925<small>−118.5 ms</small></td><td data-label="Valid tokens / s">453.9 → 459.3<strong class="gain">+1.19%</strong></td><td data-label="P95 change"><b class="gain">−64 ms</b><small>11.79 → 11.73 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>5 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.8 → 91.5%<small>506 → 499 W</small><span class="bar" aria-hidden="true"><i style="width:71.244%"></i></span><small class="readings"><span><span class="sr">Control </span>608<span aria-hidden="true">/</span><span class="sr"> of </span>7200<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>517<span aria-hidden="true">/</span><span class="sr"> of </span>7119<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000835<small>−0.00578 RMSD</small><a href="tpf-tri-seed43-768-quality.json">Panel 9756</a></td></tr><tr class="allocation" aria-label="Jobs 9729 and 9730">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2547 → 2526 s (+0.83%)</span>
+<span><b>200 updates</b> 2098.0 → 2073.2 s</span>
+<span><b>Other time</b> +3.7 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Batch index checks
+<small>Ordered splits and batched checks · delivery · standard optimizer</small>
+<a href="group-index-batch-768-pair.json">9725 → 9726</a><a href="group-index-batch-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.936 → 9.709<small>−227.1 ms</small></td><td data-label="Valid tokens / s">453.4 → 464.0<strong class="gain">+2.34%</strong></td><td data-label="P95 change"><b class="gain">−296 ms</b><small>11.79 → 11.49 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>5 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.0 → 92.8%<small>499 → 511 W</small><span class="bar" aria-hidden="true"><i style="width:73.021%"></i></span><small class="readings"><span><span class="sr">Control </span>401<span aria-hidden="true">/</span><span class="sr"> of </span>7125<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>356<span aria-hidden="true">/</span><span class="sr"> of </span>6960<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001872<small>−0.01639 RMSD</small><a href="group-index-batch-768-quality.json">Panel 9731</a></td></tr><tr class="allocation" aria-label="Jobs 9725 and 9726">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2303 → 2263 s (+1.77%)</span>
+<span><b>200 updates</b> 2064.3 → 2019.2 s</span>
+<span><b>Other time</b> +5.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Batch index checks
+<small>Training seed 42 · indexed trial first · standard optimizer</small>
+<a href="group-index-batch-768-reverse-pair.json">9874 → 9873</a><a href="group-index-batch-768-reverse-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.918 → 9.748<small>−169.4 ms</small></td><td data-label="Valid tokens / s">454.3 → 462.1<strong class="gain">+1.74%</strong></td><td data-label="P95 change"><b class="gain">−137 ms</b><small>11.64 → 11.50 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>2 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">90.9 → 92.4%<small>500 → 509 W</small><span class="bar" aria-hidden="true"><i style="width:72.716%"></i></span><small class="readings"><span><span class="sr">Control </span>305<span aria-hidden="true">/</span><span class="sr"> of </span>7111<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>359<span aria-hidden="true">/</span><span class="sr"> of </span>6991<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000199<small>−0.00254 RMSD</small><a href="group-index-batch-768-reverse-quality.json">Panel 9886</a></td></tr><tr class="allocation" aria-label="Jobs 9874 and 9873">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2303 → 2273 s (+1.32%)</span>
+<span><b>200 updates</b> 2061.0 → 2027.0 s</span>
+<span><b>Other time</b> +4.0 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Fused ordered additions
+<small>Batched indexing · background delivery · standard optimizer</small>
+<a href="index-adds-768-pair.json">9980 → 9981</a><a href="index-adds-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.692 → 9.366<small>−326.1 ms</small></td><td data-label="Valid tokens / s">464.8 → 481.0<strong class="gain">+3.48%</strong></td><td data-label="P95 change"><b class="gain">−327 ms</b><small>11.43 → 11.10 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>5 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.7 → 91.6%<small>510 → 514 W</small><span class="bar" aria-hidden="true"><i style="width:73.402%"></i></span><small class="readings"><span><span class="sr">Control </span>752<span aria-hidden="true">/</span><span class="sr"> of </span>6951<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>779<span aria-hidden="true">/</span><span class="sr"> of </span>6712<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000516<small>−0.00706 RMSD</small><a href="index-adds-768-quality.json">Panel 10006</a></td></tr><tr class="allocation" aria-label="Jobs 9980 and 9981">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2249 → 2185 s (+2.93%)</span>
+<span><b>200 updates</b> 2016.4 → 1951.1 s</span>
+<span><b>Other time</b> +1.3 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Batched optimizer
+<small>Batched indexing · fused additions · background delivery</small>
+<a href="index-optimizer-768-pair.json">10012 → 10013</a><a href="index-optimizer-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.393 → 9.149<small>−244.0 ms</small></td><td data-label="Valid tokens / s">479.6 → 492.4<strong class="gain">+2.67%</strong></td><td data-label="P95 change"><b class="gain">−283 ms</b><small>11.22 → 10.93 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>2 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.9 → 92.8%<small>503 → 514 W</small><span class="bar" aria-hidden="true"><i style="width:73.498%"></i></span><small class="readings"><span><span class="sr">Control </span>342<span aria-hidden="true">/</span><span class="sr"> of </span>6736<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>371<span aria-hidden="true">/</span><span class="sr"> of </span>6560<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000141<small>−0.01531 RMSD</small><a href="index-optimizer-768-quality.json">Panel 10036</a></td></tr><tr class="allocation" aria-label="Jobs 10012 and 10013">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2202 → 2151 s (+2.37%)</span>
+<span><b>200 updates</b> 1957.7 → 1909.1 s</span>
+<span><b>Other time</b> −2.4 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Batched optimizer
+<small>Training seed 43 · batched trial first · indexing and fused additions</small>
+<a href="index-optimizer-seed43-768-pair.json">10042 → 10041</a><a href="index-optimizer-seed43-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.526 → 9.255<small>−271.0 ms</small></td><td data-label="Valid tokens / s">478.6 → 492.6<strong class="gain">+2.93%</strong></td><td data-label="P95 change"><b class="gain">−78 ms</b><small>11.16 → 11.09 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>5 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.7 → 92.1%<small>506 → 511 W</small><span class="bar" aria-hidden="true"><i style="width:72.991%"></i></span><small class="readings"><span><span class="sr">Control </span>372<span aria-hidden="true">/</span><span class="sr"> of </span>6831<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>334<span aria-hidden="true">/</span><span class="sr"> of </span>6640<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001683<small>−0.00155 RMSD</small><a href="index-optimizer-seed43-768-quality.json">Panel 10055</a></td></tr><tr class="allocation" aria-label="Jobs 10042 and 10041">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2240 → 2185 s (+2.52%)</span>
+<span><b>200 updates</b> 1994.5 → 1939.0 s</span>
+<span><b>Other time</b> +0.5 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Batch index checks
+<small>Training seed 43 · ordered splits and batched checks · standard optimizer</small>
+<a href="group-index-batch-768-seed43-pair.json">9783 → 9784</a><a href="group-index-batch-768-seed43-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.073 → 9.859<small>−213.6 ms</small></td><td data-label="Valid tokens / s">452.6 → 462.4<strong class="gain">+2.17%</strong></td><td data-label="P95 change"><b class="gain">−200 ms</b><small>11.79 → 11.59 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>6 → 5 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.3 → 92.4%<small>500 → 506 W</small><span class="bar" aria-hidden="true"><i style="width:72.283%"></i></span><small class="readings"><span><span class="sr">Control </span>344<span aria-hidden="true">/</span><span class="sr"> of </span>7223<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>396<span aria-hidden="true">/</span><span class="sr"> of </span>7071<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000009<small>+0.01461 RMSD</small><a href="group-index-batch-768-seed43-quality.json">Panel 9798</a></td></tr><tr class="allocation" aria-label="Jobs 9783 and 9784">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2348 → 2310 s (+1.65%)</span>
+<span><b>200 updates</b> 2100.9 → 2058.9 s</span>
+<span><b>Other time</b> +4.0 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Attention and multiplication
+<small>Trial ran first with both cold builds · installed control without custom hooks</small>
+<a href="tpf-dual-768-pair.json">9812 → 9811</a><a href="tpf-dual-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.929 → 9.709<small>−219.5 ms</small></td><td data-label="Valid tokens / s">453.8 → 464.0<strong class="gain">+2.26%</strong></td><td data-label="P95 change"><b class="gain">−237 ms</b><small>11.81 → 11.57 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>4 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.5 → 91.1%<small>501 → 492 W</small><span class="bar" aria-hidden="true"><i style="width:70.300%"></i></span><small class="readings"><span><span class="sr">Control </span>496<span aria-hidden="true">/</span><span class="sr"> of </span>7120<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>444<span aria-hidden="true">/</span><span class="sr"> of </span>6961<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000006<small>+0.01343 RMSD</small><a href="tpf-dual-768-quality.json">Panel 9835</a></td></tr><tr class="allocation" aria-label="Jobs 9812 and 9811">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2299 → 2772 s (−17.06%)</span>
+<span><b>200 updates</b> 2063.5 → 2019.8 s</span>
+<span><b>Other time</b> +516.7 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Attention and multiplication
+<small>Training seed 43 · installed control first · only trial paid for builds</small>
+<a href="tpf-dual-seed43-768-pair.json">9836 → 9837</a><a href="tpf-dual-seed43-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.088 → 9.808<small>−280.0 ms</small></td><td data-label="Valid tokens / s">451.9 → 464.8<strong class="gain">+2.86%</strong></td><td data-label="P95 change"><b class="gain">−313 ms</b><small>11.92 → 11.60 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>2 → 3 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.3 → 91.2%<small>499 → 496 W</small><span class="bar" aria-hidden="true"><i style="width:70.894%"></i></span><small class="readings"><span><span class="sr">Control </span>592<span aria-hidden="true">/</span><span class="sr"> of </span>7232<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>447<span aria-hidden="true">/</span><span class="sr"> of </span>7031<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.001457<small>−0.00786 RMSD</small><a href="tpf-dual-seed43-768-quality.json">Panel 9860</a></td></tr><tr class="allocation" aria-label="Jobs 9836 and 9837">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2344 → 2809 s (−16.55%)</span>
+<span><b>200 updates</b> 2103.7 → 2048.7 s</span>
+<span><b>Other time</b> +519.9 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Attention and multiplication with concurrent compilation
+<small>Training seed 42 · trial first · compiler shared eight CPU cores</small>
+<a href="tpf-overlap-768-pair.json">10058 → 10057</a><a href="tpf-overlap-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">9.936 → 9.667<small>−269.0 ms</small></td><td data-label="Valid tokens / s">453.4 → 466.0<strong class="gain">+2.78%</strong></td><td data-label="P95 change"><b class="gain">−258 ms</b><small>11.66 → 11.40 s</small></td><td data-label="Peak GiB">49.08 → 49.08<small>6 → 2 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.4 → 91.6%<small>498 → 494 W</small><span class="bar" aria-hidden="true"><i style="width:70.576%"></i></span><small class="readings"><span><span class="sr">Control </span>337<span aria-hidden="true">/</span><span class="sr"> of </span>7121<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>228<span aria-hidden="true">/</span><span class="sr"> of </span>6929<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000897<small>−0.00741 RMSD</small><a href="tpf-overlap-768-quality.json">Panel 10059</a></td></tr><tr class="allocation" aria-label="Jobs 10058 and 10057">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2299 → 2259 s (+1.77%)</span>
+<span><b>200 updates</b> 2064.1 → 2008.0 s</span>
+<span><b>Other time</b> +16.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>1×8</span> Attention and multiplication with concurrent compilation
+<small>Training seed 43 · installed control first · concurrent trial build</small>
+<a href="tpf-overlap-seed43-768-pair.json">10085 → 10086</a><a href="tpf-overlap-seed43-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.077 → 9.797<small>−279.8 ms</small></td><td data-label="Valid tokens / s">452.4 → 465.3<strong class="gain">+2.86%</strong></td><td data-label="P95 change"><b class="gain">−386 ms</b><small>11.91 → 11.52 s</small></td><td data-label="Peak GiB">49.76 → 49.76<small>1 → 5 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.7 → 91.3%<small>503 → 498 W</small><span class="bar" aria-hidden="true"><i style="width:71.213%"></i></span><small class="readings"><span><span class="sr">Control </span>380<span aria-hidden="true">/</span><span class="sr"> of </span>7224<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>264<span aria-hidden="true">/</span><span class="sr"> of </span>7023<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000449<small>−0.00240 RMSD</small><a href="tpf-overlap-seed43-768-quality.json">Panel 10109</a></td></tr><tr class="allocation" aria-label="Jobs 10085 and 10086">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2344 → 2291 s (+2.31%)</span>
+<span><b>200 updates</b> 2101.3 → 2037.8 s</span>
+<span><b>Other time</b> +10.5 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Background delivery
+<small>Standard optimizer</small>
+<a href="stack16-delivery-768.json">9551 → 9552</a></th>
+<td data-label="Seconds / update">10.375 → 10.090<small>−284.4 ms</small></td><td data-label="Valid tokens / s">863.0 → 887.4<strong class="gain">+2.82%</strong></td><td data-label="P95 change"><b class="gain">−67 ms</b><small>12.19 → 12.13 s</small></td><td data-label="Peak GiB">51.19 → 51.19<small>6 → 6 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">90.2 → 91.8%<small>486 → 496 W</small><span class="bar" aria-hidden="true"><i style="width:70.795%"></i></span><small class="readings"><span><span class="sr">Control </span>1019<span aria-hidden="true">/</span><span class="sr"> of </span>14885<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>1042<span aria-hidden="true">/</span><span class="sr"> of </span>14471<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.001401<small>−0.01170 RMSD</small><a href="stack16-delivery-768-quality.json">Panel 9600</a></td></tr><tr class="allocation" aria-label="Jobs 9551 and 9552">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2429 → 2377 s (+2.19%)</span>
+<span><b>200 updates</b> 2166.4 → 2112.7 s</span>
+<span><b>Other time</b> +1.7 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Batch optimizer work
+<small>Background delivery · two hosts</small>
+<a href="stack16-optimizer-768.json">9627 → 9628</a></th>
+<td data-label="Seconds / update">10.050 → 9.804<small>−245.9 ms</small></td><td data-label="Valid tokens / s">890.9 → 913.2<strong class="gain">+2.51%</strong></td><td data-label="P95 change"><b class="gain">−184 ms</b><small>11.92 → 11.73 s</small></td><td data-label="Peak GiB">51.19 → 51.19<small>13 → 4 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.8 → 92.6%<small>492 → 503 W</small><span class="bar" aria-hidden="true"><i style="width:71.906%"></i></span><small class="readings"><span><span class="sr">Control </span>810<span aria-hidden="true">/</span><span class="sr"> of </span>14411<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>843<span aria-hidden="true">/</span><span class="sr"> of </span>14061<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.001221<small>+0.00389 RMSD</small><a href="stack16-optimizer-768-quality.json">Panel 9666</a></td></tr><tr class="allocation" aria-label="Jobs 9627 and 9628">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2372 → 2323 s (+2.11%)</span>
+<span><b>200 updates</b> 2100.8 → 2052.3 s</span>
+<span><b>Other time</b> −0.5 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Batch optimizer work
+<small>Training seed 43 · background delivery · two hosts</small>
+<a href="stack16-seed43-optimizer-768.json">9702 → 9703</a><a href="stack16-seed43-optimizer-768-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.233 → 9.973<small>−260.8 ms</small></td><td data-label="Valid tokens / s">881.1 → 904.2<strong class="gain">+2.62%</strong></td><td data-label="P95 change"><b class="gain">−303 ms</b><small>12.00 → 11.70 s</small></td><td data-label="Peak GiB">51.20 → 51.20<small>6 → 5 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">92.1 → 92.5%<small>492 → 502 W</small><span class="bar" aria-hidden="true"><i style="width:71.755%"></i></span><small class="readings"><span><span class="sr">Control </span>906<span aria-hidden="true">/</span><span class="sr"> of </span>14685<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>860<span aria-hidden="true">/</span><span class="sr"> of </span>14303<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000712<small>−0.00953 RMSD</small><a href="stack16-seed43-optimizer-768-quality.json">Panel 9722</a></td></tr><tr class="allocation" aria-label="Jobs 9702 and 9703">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2410 → 2365 s (+1.90%)</span>
+<span><b>200 updates</b> 2145.1 → 2095.5 s</span>
+<span><b>Other time</b> +4.6 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Batch index checks
+<small>Two hosts · seed 42 · background delivery · standard optimizer</small>
+<a href="group-index-batch-768-2x8-pair.json">9888 → 9889</a><a href="group-index-batch-768-2x8-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.078 → 9.865<small>−213.1 ms</small></td><td data-label="Valid tokens / s">888.5 → 907.6<strong class="gain">+2.16%</strong></td><td data-label="P95 change"><b class="gain">−474 ms</b><small>12.08 → 11.60 s</small></td><td data-label="Peak GiB">51.19 → 51.19<small>10 → 12 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.7 → 92.3%<small>491 → 500 W</small><span class="bar" aria-hidden="true"><i style="width:71.366%"></i></span><small class="readings"><span><span class="sr">Control </span>650<span aria-hidden="true">/</span><span class="sr"> of </span>14455<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>638<span aria-hidden="true">/</span><span class="sr"> of </span>14150<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000635<small>+0.00627 RMSD</small><a href="group-index-batch-768-2x8-quality.json">Panel 9890</a></td></tr><tr class="allocation" aria-label="Jobs 9888 and 9889">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2376 → 2335 s (+1.76%)</span>
+<span><b>200 updates</b> 2106.5 → 2063.4 s</span>
+<span><b>Other time</b> +2.1 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Batch index checks
+<small>Two hosts · seed 43 · indexed trial first · standard optimizer</small>
+<a href="group-index-batch-768-2x8-seed43-pair.json">9893 → 9892</a><a href="group-index-batch-768-2x8-seed43-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.237 → 10.047<small>−190.5 ms</small></td><td data-label="Valid tokens / s">880.8 → 897.5<strong class="gain">+1.90%</strong></td><td data-label="P95 change"><b class="cost">+161 ms</b><small>11.96 → 12.12 s</small></td><td data-label="Peak GiB">51.20 → 51.20<small>4 → 9 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.7 → 92.2%<small>491 → 496 W</small><span class="bar" aria-hidden="true"><i style="width:70.864%"></i></span><small class="readings"><span><span class="sr">Control </span>864<span aria-hidden="true">/</span><span class="sr"> of </span>14681<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>929<span aria-hidden="true">/</span><span class="sr"> of </span>14407<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">+0.000280<small>−0.00030 RMSD</small><a href="group-index-batch-768-2x8-seed43-quality.json">Panel 9927</a></td></tr><tr class="allocation" aria-label="Jobs 9893 and 9892">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2417 → 2378 s (+1.64%)</span>
+<span><b>200 updates</b> 2145.1 → 2106.6 s</span>
+<span><b>Other time</b> −0.5 s</span>
+</div></td></tr><tr class="with-allocation"><th scope="row"><span>2×8</span> Fused ordered additions
+<small>Two hosts · seed 42 · fused trial first · standard optimizer</small>
+<a href="stack16-adds-768-pair.json">9955 → 9954</a><a href="stack16-adds-768-pair-blocks.json">12/12 faster 15-update blocks</a></th>
+<td data-label="Seconds / update">10.105 → 9.702<small>−402.7 ms</small></td><td data-label="Valid tokens / s">886.1 → 922.9<strong class="gain">+4.15%</strong></td><td data-label="P95 change"><b class="gain">−612 ms</b><small>12.26 → 11.65 s</small></td><td data-label="Peak GiB">51.19 → 51.19<small>7 → 7 clips</small></td><td data-label="GPU % · W / 700
+100% and ≥630 W">91.6 → 91.4%<small>489 → 489 W</small><span class="bar" aria-hidden="true"><i style="width:69.808%"></i></span><small class="readings"><span><span class="sr">Control </span>605<span aria-hidden="true">/</span><span class="sr"> of </span>14491<span class="sr"> readings. </span></span> <span aria-hidden="true">→</span> <span><span class="sr">Trial </span>711<span aria-hidden="true">/</span><span class="sr"> of </span>13911<span class="sr"> readings. </span></span></small></td><td data-label="Δ selection">−0.000351<small>−0.00729 RMSD</small><a href="stack16-adds-768-quality.json">Panel 9982</a></td></tr><tr class="allocation" aria-label="Jobs 9955 and 9954">
+<td colspan="7"><div>
+<span><b>Slurm</b> 2397 → 2312 s (+3.68%)</span>
+<span><b>200 updates</b> 2112.2 → 2032.3 s</span>
+<span><b>Other time</b> −5.1 s</span>
+</div></td></tr></tbody></table></section>
+<footer><p>Changes are trial minus control. Lower times are better.
+<b>P95</b> uses each update’s slowest rank. Peak GiB measures allocated GPU memory.
+Clips count preclip norms above 10 over all 200 updates.</p>
+<p><b>GPU activity</b> measures time with kernels running. It cannot measure
+Tensor Core utilization. Watts are mean board readings. Bars show trial power
+against the 700 W limit. Fractions count readings with both 100% activity and
+≥630 W on the same GPU, out of all timed readings across GPUs.
+These samples cannot establish sustained use or useful throughput.</p>
+<p>Higher <b>weighted selection</b> and lower RMSD are better.
+Five evaluation seeds reuse each step-400 checkpoint on four targets.
+Small changes can reflect training variation. Links open the numeric receipts.</p>
+<p><a href="scorecard-allocations.json">Slurm elapsed time</a> (±1 s)
+includes runtime staging and postchecks. Queue time is excluded.
+Slurm gain is control elapsed time divided by trial time minus one.
+The 200 updates include 20 warmups. Other time shows the change in
+elapsed time outside those updates.</p>
+<p><a href="power-repeat.html">Compare activity, power and clocks on the same H100s</a> across six 768-token runs.</p></footer>
+</main></body></html>

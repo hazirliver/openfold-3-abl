@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background delivery and GPU activity | OpenFold3</title>
+<style>
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:30px 24px;
+font:16px/1.5 system-ui,sans-serif;color:#173246;background:#fbfcfc}
+small{font-weight:700;letter-spacing:.1em;color:#14635d}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.025em;margin:5px 0}
+h2{font-size:21px;margin:18px 0 10px}p{margin:9px 0 14px;max-width:96ch}
+.note{color:#455a69;font-size:14px}.strip{display:grid;grid-template-columns:repeat(4,1fr);
+gap:12px;background:#e7f2f3;padding:14px 18px;border-radius:9px;font-size:14px}
+.highlight{background:#fff4e8;border-left:4px solid #a84b0a;padding:8px 12px}
+b{display:block;font-size:25px;line-height:1.3;font-variant-numeric:tabular-nums}
+.mobile-heading{display:none}
+.scroll{overflow-x:auto;margin-top:16px}.scroll:focus{outline:2px solid #007972}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+caption{font-size:16px;text-align:left;font-weight:700}td,th{white-space:nowrap;
+border-bottom:1px solid #d6dfe2;padding:7px;text-align:right}
+th:first-child{text-align:left}
+thead{color:#48586b}.bar{display:flex;min-width:114px;height:12px;background:#e2eaee}
+.key{margin-right:10px}.key:before{content:"";display:inline-block;width:14px;height:10px;
+margin-right:5px}.active:before,.bar span:first-child{background:#00736d}
+.inactive:before,.bar span:last-child{background:repeating-linear-gradient(120deg,
+#a84b0a 0 3px,#ffd5a8 3px 5px)}section{padding:0 0 8px;border-bottom:1px solid #9eb5bf}
+@media(max-width:680px){body{padding:16px}.strip{grid-template-columns:1fr 1fr}
+b{font-size:20px}}
+@media(max-width:600px){
+.mobile-heading{display:block;margin-top:16px;color:#14635d;font-size:14px}
+.mobile-heading div{color:#173246;font-size:16px;font-weight:700}
+.mobile-heading span{font-weight:700;margin-right:4px}
+.scroll{margin-top:4px}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+th:first-child{position:sticky;left:0;max-width:125px;white-space:normal;
+background:#fbfcfc;box-shadow:1px 0 #d6dfe2}}
+</style></head>
+<body><main><small>OPENFOLD3 · ONE NODE · EIGHT H100 GPUS</small>
+<h1>Background delivery and GPU activity</h1>
+<p>Each pair compares two runs on the same GPUs and ordered inputs. Updates 221–400
+provide 1,440 rank measurements per run. Trainer time per update uses
+the slowest rank’s total divided by 180. Rank time averages all eight GPUs.</p>
+<div class="mobile-heading">
+<div aria-hidden="true">384 tokens · Synchronous → background</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="384 tokens · Synchronous → background">
+<table><caption>384 tokens · Synchronous → background</caption><thead><tr><th scope="col">Pair</th><th scope="col">Throughput</th><th scope="col">Trainer s</th><th scope="col">Preclip >10</th><th scope="col">Full and ≥630 W</th><th scope="col">Late draws</th></tr></thead>
+<tbody><tr><th scope="row">Sync first</th><td>+2.64%</td><td>4.182 → 4.075</td><td>0 → 7</td><td>0.0% → 0.0%</td><td>3</td></tr><tr><th scope="row">Background first</th><td>+4.02%</td><td>4.224 → 4.061</td><td>3 → 3</td><td>0.0% → 0.0%</td><td>1</td></tr></tbody></table></div><p class="note">Each pair uses its own control. The second pair reverses the order. Power shares count timed samples at
+100% GPU activity and at least 630 W on a 700 W limit. Preclip counts include
+all 1,600 draws. Late draws count the 1,440 timed deliveries.</p>
+<section aria-labelledby="crop384">
+<h2 id="crop384">384 tokens · Prefetch depth 12</h2>
+<div class="strip">
+<div>Throughput change<b>+2.64%</b></div>
+<div>Trainer time saved<b>+107.37 ms</b></div>
+<div>Activity change<b>+3.74 pp</b></div>
+<div>Counter power change<b>+6.76 W</b></div>
+</div><div class="mobile-heading">
+<div aria-hidden="true">Measured throughput and estimated GPU time per update</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Measured throughput and estimated GPU time per update">
+<table><caption>Measured throughput and estimated GPU time per update</caption><thead><tr><th scope="col">Delivery · job</th><th scope="col">Trainer s</th><th scope="col">Valid tokens/s</th><th scope="col">Mean rank s</th><th scope="col">Active s</th><th scope="col">Inactive s</th><th scope="col">Activity</th><th scope="col">Counter W</th><th scope="col">Gauge W</th></tr></thead>
+<tbody><tr><th scope="row">Synchronous · 9360</th><td>4.1822</td><td>656.6</td><td>4.1821<div class="bar" aria-hidden="true"><span style="width:79.78510%"></span><span style="width:20.21490%"></span></div></td><td>3.337</td><td>0.845</td><td>79.79%</td><td>384.35</td><td>379.53</td></tr><tr><th scope="row">Background · 9361</th><td>4.0748</td><td>673.9</td><td>4.0748<div class="bar" aria-hidden="true"><span style="width:81.37729%"></span><span style="width:16.05638%"></span></div></td><td>3.403</td><td>0.671</td><td>83.52%</td><td>391.11</td><td>392.50</td></tr></tbody></table></div>
+<p class="note"><span class="key active">Active</span>
+<span class="key inactive">Inactive</span>
+Both bars use the same time scale. Activity changes are in percentage points.</p>
+<div class="mobile-heading">
+<div aria-hidden="true">Mean rank time saved per update by background delivery</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Mean rank time saved per update by background delivery">
+<table><caption>Mean rank time saved per update by background delivery</caption><thead><tr><th scope="col">Batch readiness</th><th scope="col">Updates</th><th scope="col">Sync s</th><th scope="col">Background s</th><th scope="col">Active ms</th><th scope="col">Inactive ms</th><th scope="col">Total ms</th></tr></thead>
+<tbody><tr><th scope="row">All ready</th><td>177</td><td>4.176</td><td>4.037</td><td>-37.72</td><td>+176.86</td><td>+139.13</td></tr><tr><th scope="row">Any late</th><td>3</td><td>4.557</td><td>6.326</td><td>-1,769.46</td><td>+0.20</td><td>-1,769.26</td></tr><tr><th scope="row">All updates</th><td>180</td><td>4.182</td><td>4.075</td><td>-66.59</td><td>+173.91</td><td>+107.33</td></tr></tbody></table></div>
+<p class="note">Readiness groups use the background run’s requests and the matching
+updates on the synchronous run. Negative savings mean more time with the receiver.</p>
+<div class="mobile-heading">
+<div aria-hidden="true">Late deliveries and GPU activity</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Late deliveries and GPU activity">
+<table><caption>Late deliveries and GPU activity</caption><thead><tr><th scope="col">Update</th><th scope="col">Rank</th><th scope="col">Wait ms</th><th scope="col">Rank active</th><th scope="col">Peers active</th><th scope="col">Rank W</th><th scope="col">Peers W</th><th scope="col">Mean s · sync → receiver</th></tr></thead>
+<tbody><tr><th scope="row">260</th><td>2</td><td>943.9</td><td>38.6%</td><td>95.8%</td><td>367</td><td>376</td><td>4.491 → 4.533</td></tr><tr><th scope="row">261</th><td>2</td><td>243.2</td><td>50.0%</td><td>84.8%</td><td>436</td><td>419</td><td>4.703 → 4.609</td></tr><tr><th scope="row">264</th><td>2</td><td>5,835.8</td><td>44.4%</td><td>98.0%</td><td>254</td><td>273</td><td>4.476 → 9.836</td></tr></tbody></table></div><p class="highlight">The longest wait shown occurred on update
+<strong>264</strong>. Mean rank time went from 4.476 s to
+9.836 s. GPU activity went from 86.3% to
+91.3%.</p><p class="note">The rank whose batch
+became ready latest relative to its request is compared with the other seven on the
+background run. Watts come from energy counters. Delivery order identifies the update
+that consumed the batch. A wait can begin in an earlier update.</p></section>
+<section aria-labelledby="crop384-repeat">
+<h2 id="crop384-repeat">384 tokens · Prefetch depth 12 · Background first</h2>
+<div class="strip">
+<div>Throughput change<b>+4.02%</b></div>
+<div>Trainer time saved<b>+163.24 ms</b></div>
+<div>Activity change<b>+3.37 pp</b></div>
+<div>Counter power change<b>+10.05 W</b></div>
+</div><div class="mobile-heading">
+<div aria-hidden="true">Measured throughput and estimated GPU time per update</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Measured throughput and estimated GPU time per update">
+<table><caption>Measured throughput and estimated GPU time per update</caption><thead><tr><th scope="col">Delivery · job</th><th scope="col">Trainer s</th><th scope="col">Valid tokens/s</th><th scope="col">Mean rank s</th><th scope="col">Active s</th><th scope="col">Inactive s</th><th scope="col">Activity</th><th scope="col">Counter W</th><th scope="col">Gauge W</th></tr></thead>
+<tbody><tr><th scope="row">Synchronous · 9412</th><td>4.2238</td><td>650.1</td><td>4.2237<div class="bar" aria-hidden="true"><span style="width:77.93831%"></span><span style="width:22.06169%"></span></div></td><td>3.292</td><td>0.932</td><td>77.94%</td><td>382.08</td><td>378.88</td></tr><tr><th scope="row">Background · 9411</th><td>4.0605</td><td>676.3</td><td>4.0604<div class="bar" aria-hidden="true"><span style="width:78.15993%"></span><span style="width:17.97341%"></span></div></td><td>3.301</td><td>0.759</td><td>81.30%</td><td>392.13</td><td>388.51</td></tr></tbody></table></div>
+<p class="note"><span class="key active">Active</span>
+<span class="key inactive">Inactive</span>
+Both bars use the same time scale. Activity changes are in percentage points.</p>
+<div class="mobile-heading">
+<div aria-hidden="true">Mean rank time saved per update by background delivery</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Mean rank time saved per update by background delivery">
+<table><caption>Mean rank time saved per update by background delivery</caption><thead><tr><th scope="col">Batch readiness</th><th scope="col">Updates</th><th scope="col">Sync s</th><th scope="col">Background s</th><th scope="col">Active ms</th><th scope="col">Inactive ms</th><th scope="col">Total ms</th></tr></thead>
+<tbody><tr><th scope="row">All ready</th><td>179</td><td>4.222</td><td>4.041</td><td>+9.84</td><td>+171.47</td><td>+181.31</td></tr><tr><th scope="row">Any late</th><td>1</td><td>4.463</td><td>7.521</td><td>-3,445.92</td><td>+388.03</td><td>-3,057.88</td></tr><tr><th scope="row">All updates</th><td>180</td><td>4.224</td><td>4.060</td><td>-9.36</td><td>+172.68</td><td>+163.32</td></tr></tbody></table></div>
+<p class="note">Readiness groups use the background run’s requests and the matching
+updates on the synchronous run. Negative savings mean more time with the receiver.</p>
+<div class="mobile-heading">
+<div aria-hidden="true">Late deliveries and GPU activity</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Late deliveries and GPU activity">
+<table><caption>Late deliveries and GPU activity</caption><thead><tr><th scope="col">Update</th><th scope="col">Rank</th><th scope="col">Wait ms</th><th scope="col">Rank active</th><th scope="col">Peers active</th><th scope="col">Rank W</th><th scope="col">Peers W</th><th scope="col">Mean s · sync → receiver</th></tr></thead>
+<tbody><tr><th scope="row">264</th><td>2</td><td>3,565.1</td><td>47.3%</td><td>87.2%</td><td>279</td><td>304</td><td>4.463 → 7.521</td></tr></tbody></table></div><p class="highlight">The longest wait shown occurred on update
+<strong>264</strong>. Mean rank time went from 4.463 s to
+7.521 s. GPU activity went from 61.4% to
+82.3%.</p><p class="note">The rank whose batch
+became ready latest relative to its request is compared with the other seven on the
+background run. Watts come from energy counters. Delivery order identifies the update
+that consumed the batch. A wait can begin in an earlier update.</p></section><div class="mobile-heading">
+<div aria-hidden="true">768 tokens · Synchronous → background</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="768 tokens · Synchronous → background">
+<table><caption>768 tokens · Synchronous → background</caption><thead><tr><th scope="col">Pair</th><th scope="col">Throughput</th><th scope="col">Trainer s</th><th scope="col">Preclip >10</th><th scope="col">Full and ≥630 W</th><th scope="col">Late draws</th></tr></thead>
+<tbody><tr><th scope="row">Stock optimizer</th><td>+3.12%</td><td>10.219 → 9.910</td><td>4 → 4</td><td>10.9% → 11.1%</td><td>0</td></tr><tr><th scope="row">Batched optimizer</th><td>+3.12%</td><td>9.989 → 9.687</td><td>3 → 4</td><td>11.5% → 11.5%</td><td>0</td></tr></tbody></table></div><p class="note">Both runs in pair two batch optimizer work. Boards may differ by pair. Power shares count timed samples at
+100% GPU activity and at least 630 W on a 700 W limit. Preclip counts include
+all 1,600 draws. Late draws count the 1,440 timed deliveries.</p>
+<section aria-labelledby="crop768">
+<h2 id="crop768">768 tokens · Prefetch depth 8</h2>
+<div class="strip">
+<div>Throughput change<b>+3.12%</b></div>
+<div>Trainer time saved<b>+308.73 ms</b></div>
+<div>Activity change<b>+1.77 pp</b></div>
+<div>Counter power change<b>+11.30 W</b></div>
+</div><div class="mobile-heading">
+<div aria-hidden="true">Measured throughput and estimated GPU time per update</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Measured throughput and estimated GPU time per update">
+<table><caption>Measured throughput and estimated GPU time per update</caption><thead><tr><th scope="col">Delivery · job</th><th scope="col">Trainer s</th><th scope="col">Valid tokens/s</th><th scope="col">Mean rank s</th><th scope="col">Active s</th><th scope="col">Inactive s</th><th scope="col">Activity</th><th scope="col">Counter W</th><th scope="col">Gauge W</th></tr></thead>
+<tbody><tr><th scope="row">Synchronous · 9357</th><td>10.2188</td><td>440.9</td><td>10.2187<div class="bar" aria-hidden="true"><span style="width:89.53964%"></span><span style="width:10.46036%"></span></div></td><td>9.150</td><td>1.069</td><td>89.54%</td><td>495.45</td><td>495.46</td></tr><tr><th scope="row">Background · 9358</th><td>9.9101</td><td>454.6</td><td>9.9100<div class="bar" aria-hidden="true"><span style="width:88.55083%"></span><span style="width:8.42804%"></span></div></td><td>9.049</td><td>0.861</td><td>91.31%</td><td>506.75</td><td>508.77</td></tr></tbody></table></div>
+<p class="note"><span class="key active">Active</span>
+<span class="key inactive">Inactive</span>
+Both bars use the same time scale. Activity changes are in percentage points.</p>
+<div class="mobile-heading">
+<div aria-hidden="true">Mean rank time saved per update by background delivery</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Mean rank time saved per update by background delivery">
+<table><caption>Mean rank time saved per update by background delivery</caption><thead><tr><th scope="col">Batch readiness</th><th scope="col">Updates</th><th scope="col">Sync s</th><th scope="col">Background s</th><th scope="col">Active ms</th><th scope="col">Inactive ms</th><th scope="col">Total ms</th></tr></thead>
+<tbody><tr><th scope="row">All ready</th><td>180</td><td>10.219</td><td>9.910</td><td>+101.04</td><td>+207.68</td><td>+308.72</td></tr><tr><th scope="row">All updates</th><td>180</td><td>10.219</td><td>9.910</td><td>+101.04</td><td>+207.68</td><td>+308.72</td></tr></tbody></table></div>
+<p class="note">Readiness groups use the background run’s requests and the matching
+updates on the synchronous run. Negative savings mean more time with the receiver.</p>
+<p>All 1,440 deliveries were ready when requested.</p></section>
+<section aria-labelledby="crop768-repeat">
+<h2 id="crop768-repeat">768 tokens · Prefetch depth 8 · Batched optimizer</h2>
+<div class="strip">
+<div>Throughput change<b>+3.12%</b></div>
+<div>Trainer time saved<b>+301.97 ms</b></div>
+<div>Activity change<b>+1.63 pp</b></div>
+<div>Counter power change<b>+11.49 W</b></div>
+</div><div class="mobile-heading">
+<div aria-hidden="true">Measured throughput and estimated GPU time per update</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Measured throughput and estimated GPU time per update">
+<table><caption>Measured throughput and estimated GPU time per update</caption><thead><tr><th scope="col">Delivery · job</th><th scope="col">Trainer s</th><th scope="col">Valid tokens/s</th><th scope="col">Mean rank s</th><th scope="col">Active s</th><th scope="col">Inactive s</th><th scope="col">Activity</th><th scope="col">Counter W</th><th scope="col">Gauge W</th></tr></thead>
+<tbody><tr><th scope="row">Synchronous · 9389</th><td>9.9893</td><td>451.0</td><td>9.9892<div class="bar" aria-hidden="true"><span style="width:90.62241%"></span><span style="width:9.37759%"></span></div></td><td>9.052</td><td>0.937</td><td>90.62%</td><td>503.77</td><td>503.19</td></tr><tr><th scope="row">Background · 9390</th><td>9.6873</td><td>465.1</td><td>9.6872<div class="bar" aria-hidden="true"><span style="width:89.46252%"></span><span style="width:7.51505%"></span></div></td><td>8.937</td><td>0.751</td><td>92.25%</td><td>515.26</td><td>518.70</td></tr></tbody></table></div>
+<p class="note"><span class="key active">Active</span>
+<span class="key inactive">Inactive</span>
+Both bars use the same time scale. Activity changes are in percentage points.</p>
+<div class="mobile-heading">
+<div aria-hidden="true">Mean rank time saved per update by background delivery</div>
+<span aria-hidden="true">↔</span> Scroll sideways to see all columns
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Mean rank time saved per update by background delivery">
+<table><caption>Mean rank time saved per update by background delivery</caption><thead><tr><th scope="col">Batch readiness</th><th scope="col">Updates</th><th scope="col">Sync s</th><th scope="col">Background s</th><th scope="col">Active ms</th><th scope="col">Inactive ms</th><th scope="col">Total ms</th></tr></thead>
+<tbody><tr><th scope="row">All ready</th><td>180</td><td>9.989</td><td>9.687</td><td>+115.86</td><td>+186.05</td><td>+301.91</td></tr><tr><th scope="row">All updates</th><td>180</td><td>9.989</td><td>9.687</td><td>+115.86</td><td>+186.05</td><td>+301.91</td></tr></tbody></table></div>
+<p class="note">Readiness groups use the background run’s requests and the matching
+updates on the synchronous run. Negative savings mean more time with the receiver.</p>
+<p>All 1,440 deliveries were ready when requested.</p></section>
+<footer><h2>Reading the measurements</h2>
+<p>Active seconds integrate the sampled GPU activity percentage over rank time.
+Inactive seconds are the remainder. Counter watts divide total board energy by
+total rank time. Gauge watts average the time-weighted power readings of each GPU.</p>
+<p>High peer activity can include synchronization waits. These readings cannot
+identify kernels or isolate time lost to late batches. Each result describes
+one pair of runs.</p></footer></main></body></html>

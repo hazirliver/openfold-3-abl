@@ -1,0 +1,27 @@
+{
+  "job": 9309,
+  "experiment": "stack-compile",
+  "norm_relative_l2": {
+    "input": 0,
+    "weight": 2.236649379483424e-06,
+    "bias": 7.915242576927994e-07
+  },
+  "chunk": {
+    "loss_max_abs": 1.7881393432617188e-07,
+    "loss_l2": 5.048962853063424e-07,
+    "grad_max_abs": 3.637978807091713e-12,
+    "grad_l2": 1.426853078207679e-07
+  },
+  "chunk_sha256": "bae038354b28c60665db05b9114dff9c89197fc9457106cd9c8344280870a210",
+  "grad_sha256": "7f2e0adcfc7471e588d3d8a4e6899c3f69a07528f3610709373f3188fd484ec8",
+  "chunk_dispatch_sha256": "f3ceba50ab57c27cd6038bebcc1f7f89b309b2b616bddc7235dfe2b848c61f8d",
+  "stack_norm_sha256": "80a9399f6eff521f209ecf4fb0acc85dc647dc38b51278c6b149407ac0e3e019",
+  "patch_sha256": "d7c4ce789273bcee881b15895ed573fd3b8ee79ee81c6c818dd7cd9ad32b5fdd",
+  "first": 201,
+  "last": 205,
+  "ranks": 8,
+  "matched": 40,
+  "compared": 6240,
+  "sampled": 40,
+  "compiled_calls": 1280
+}

@@ -1,0 +1,549 @@
+{
+  "job": 9277,
+  "max_nvtx_delta_ms": 0.402078,
+  "totals_ms": {
+    "ema": {
+      "rank0": 316.845402,
+      "peer_median": 253.21463,
+      "peer_max": 256.574181
+    },
+    "wait": {
+      "rank0": 1000.007453,
+      "peer_median": 591.032734,
+      "peer_max": 1627.491709
+    },
+    "run_trunk": {
+      "rank0": 6655.6481,
+      "peer_median": 4810.948225,
+      "peer_max": 4877.692099
+    },
+    "_rollout": {
+      "rank0": 2943.130254,
+      "peer_median": 2072.706498,
+      "peer_max": 2077.755369
+    },
+    "_train_diffusion": {
+      "rank0": 522.379893,
+      "peer_median": 358.61638,
+      "peer_max": 373.427651
+    },
+    "loss": {
+      "rank0": 594.710435,
+      "peer_median": 502.038651,
+      "peer_max": 621.449452
+    },
+    "backward": {
+      "rank0": 10324.636915,
+      "peer_median": 8054.498002,
+      "peer_max": 8304.739438
+    },
+    "clip_and_accumulate": {
+      "rank0": 424.831999,
+      "peer_median": 270.352508,
+      "peer_max": 310.702861
+    },
+    "_sync_and_average_grads": {
+      "rank0": 247.364426,
+      "peer_median": 6611.483959,
+      "peer_max": 7470.129886
+    },
+    "adam": {
+      "rank0": 314.385263,
+      "peer_median": 262.49207,
+      "peer_max": 281.680132
+    },
+    "wall": {
+      "rank0": 25563.913893,
+      "peer_median": 25559.503183,
+      "peer_max": 25579.437868
+    },
+    "post_rollout": {
+      "rank0": 1179.636825,
+      "peer_median": 707.878141,
+      "peer_max": 757.301997
+    },
+    "to_first_reduce": {
+      "rank0": 24582.629503,
+      "peer_median": 18495.74327,
+      "peer_max": 19335.769265
+    },
+    "first_reduce": {
+      "rank0": 71.584406,
+      "peer_median": 6447.594581,
+      "peer_max": 7306.315966
+    },
+    "first_to_second_reduce": {
+      "rank0": 105.280171,
+      "peer_median": 6469.814665,
+      "peer_max": 7328.116996
+    },
+    "callback": {
+      "rank0": 25566.642317,
+      "peer_median": 25565.327198,
+      "peer_max": 25581.639061
+    },
+    "clean_callback": {
+      "rank0": 20884.941922,
+      "peer_median": 20887.564586,
+      "peer_max": 20902.345942
+    }
+  },
+  "steps": [
+    {
+      "step": 233,
+      "recycles": 0,
+      "ms": {
+        "ema": {
+          "rank0": 63.706662,
+          "peer_median": 51.9966,
+          "peer_max": 53.123548
+        },
+        "wait": {
+          "rank0": 266.096883,
+          "peer_median": 150.195852,
+          "peer_max": 1167.443461
+        },
+        "run_trunk": {
+          "rank0": 649.94293,
+          "peer_median": 451.525371,
+          "peer_max": 487.355152
+        },
+        "_rollout": {
+          "rank0": 568.572784,
+          "peer_median": 406.310488,
+          "peer_max": 419.975533
+        },
+        "_train_diffusion": {
+          "rank0": 98.385605,
+          "peer_median": 72.055966,
+          "peer_max": 73.944408
+        },
+        "loss": {
+          "rank0": 75.362304,
+          "peer_median": 88.214301,
+          "peer_max": 116.648578
+        },
+        "backward": {
+          "rank0": 1905.924993,
+          "peer_median": 1575.432605,
+          "peer_max": 1655.883069
+        },
+        "clip_and_accumulate": {
+          "rank0": 81.088048,
+          "peer_median": 53.849579,
+          "peer_max": 91.797198
+        },
+        "_sync_and_average_grads": {
+          "rank0": 102.220348,
+          "peer_median": 988.587781,
+          "peer_max": 1031.270698
+        },
+        "adam": {
+          "rank0": 66.893242,
+          "peer_median": 52.77056,
+          "peer_max": 56.599658
+        },
+        "wall": {
+          "rank0": 4268.166385,
+          "peer_median": 4256.870762,
+          "peer_max": 4279.295304
+        },
+        "post_rollout": {
+          "rank0": 188.023297,
+          "peer_median": 154.668476,
+          "peer_max": 241.663765
+        },
+        "to_first_reduce": {
+          "rank0": 4015.406758,
+          "peer_median": 3171.147723,
+          "peer_max": 4122.953704
+        },
+        "first_reduce": {
+          "rank0": 69.681367,
+          "peer_median": 957.853175,
+          "peer_max": 1000.878519
+        },
+        "first_to_second_reduce": {
+          "rank0": 74.732633,
+          "peer_median": 962.36199,
+          "peer_max": 1005.332571
+        },
+        "callback": {
+          "rank0": 4279.323639,
+          "peer_median": 4256.957391,
+          "peer_max": 4280.357359
+        },
+        "clean_callback": {
+          "rank0": 3394.374714,
+          "peer_median": 3381.204282,
+          "peer_max": 3397.851004
+        }
+      }
+    },
+    {
+      "step": 234,
+      "recycles": 3,
+      "ms": {
+        "ema": {
+          "rank0": 71.610351,
+          "peer_median": 50.741332,
+          "peer_max": 53.235631
+        },
+        "wait": {
+          "rank0": 127.540045,
+          "peer_median": 114.927883,
+          "peer_max": 167.100197
+        },
+        "run_trunk": {
+          "rank0": 1943.371572,
+          "peer_median": 1410.43484,
+          "peer_max": 1437.988394
+        },
+        "_rollout": {
+          "rank0": 588.395652,
+          "peer_median": 417.0891,
+          "peer_max": 445.172854
+        },
+        "_train_diffusion": {
+          "rank0": 104.560599,
+          "peer_median": 72.037871,
+          "peer_max": 83.480157
+        },
+        "loss": {
+          "rank0": 84.68764,
+          "peer_median": 96.301517,
+          "peer_max": 243.846806
+        },
+        "backward": {
+          "rank0": 2022.211035,
+          "peer_median": 1591.795406,
+          "peer_max": 1940.531466
+        },
+        "clip_and_accumulate": {
+          "rank0": 93.40534,
+          "peer_median": 55.202591,
+          "peer_max": 56.905591
+        },
+        "_sync_and_average_grads": {
+          "rank0": 33.862214,
+          "peer_median": 1328.989913,
+          "peer_max": 1693.835263
+        },
+        "adam": {
+          "rank0": 56.68091,
+          "peer_median": 53.156746,
+          "peer_max": 56.332553
+        },
+        "wall": {
+          "rank0": 5553.209309,
+          "peer_median": 5559.956389,
+          "peer_max": 5570.38498
+        },
+        "post_rollout": {
+          "rank0": 222.135801,
+          "peer_median": 137.655413,
+          "peer_max": 148.969849
+        },
+        "to_first_reduce": {
+          "rank0": 5375.05547,
+          "peer_median": 4116.702916,
+          "peer_max": 4693.714409
+        },
+        "first_reduce": {
+          "rank0": 0.474845,
+          "peer_median": 1296.821782,
+          "peer_max": 1662.896938
+        },
+        "first_to_second_reduce": {
+          "rank0": 5.64448,
+          "peer_median": 1301.265185,
+          "peer_max": 1667.248637
+        },
+        "callback": {
+          "rank0": 5543.702905,
+          "peer_median": 5563.170635,
+          "peer_max": 5570.486957
+        },
+        "clean_callback": {
+          "rank0": 4720.278362,
+          "peer_median": 4736.744348,
+          "peer_max": 4750.77609
+        }
+      }
+    },
+    {
+      "step": 235,
+      "recycles": 1,
+      "ms": {
+        "ema": {
+          "rank0": 60.921989,
+          "peer_median": 49.507423,
+          "peer_max": 52.044604
+        },
+        "wait": {
+          "rank0": 161.060179,
+          "peer_median": 118.607333,
+          "peer_max": 287.589708
+        },
+        "run_trunk": {
+          "rank0": 1061.890612,
+          "peer_median": 769.885908,
+          "peer_max": 783.455197
+        },
+        "_rollout": {
+          "rank0": 591.291028,
+          "peer_median": 412.333096,
+          "peer_max": 433.587525
+        },
+        "_train_diffusion": {
+          "rank0": 115.112219,
+          "peer_median": 71.953645,
+          "peer_max": 76.800172
+        },
+        "loss": {
+          "rank0": 82.55572,
+          "peer_median": 91.764565,
+          "peer_max": 149.776517
+        },
+        "backward": {
+          "rank0": 1928.405959,
+          "peer_median": 1603.907835,
+          "peer_max": 1732.70699
+        },
+        "clip_and_accumulate": {
+          "rank0": 89.407473,
+          "peer_median": 54.360019,
+          "peer_max": 61.97833
+        },
+        "_sync_and_average_grads": {
+          "rank0": 35.21534,
+          "peer_median": 1100.393807,
+          "peer_max": 1476.063108
+        },
+        "adam": {
+          "rank0": 66.664907,
+          "peer_median": 51.835381,
+          "peer_max": 56.283654
+        },
+        "wall": {
+          "rank0": 4686.763258,
+          "peer_median": 4683.94277,
+          "peer_max": 4689.546711
+        },
+        "post_rollout": {
+          "rank0": 287.862,
+          "peer_median": 139.994111,
+          "peer_max": 166.930314
+        },
+        "to_first_reduce": {
+          "rank0": 4505.491297,
+          "peer_median": 3477.978947,
+          "peer_max": 3695.158151
+        },
+        "first_reduce": {
+          "rank0": 0.485365,
+          "peer_median": 1068.605217,
+          "peer_max": 1442.871047
+        },
+        "first_to_second_reduce": {
+          "rank0": 5.821548,
+          "peer_median": 1072.8976,
+          "peer_max": 1447.701253
+        },
+        "callback": {
+          "rank0": 4696.151202,
+          "peer_median": 4680.552698,
+          "peer_max": 4688.538096
+        },
+        "clean_callback": {
+          "rank0": 3833.206914,
+          "peer_median": 3836.645661,
+          "peer_max": 3853.047177
+        }
+      }
+    },
+    {
+      "step": 236,
+      "recycles": 2,
+      "ms": {
+        "ema": {
+          "rank0": 56.936263,
+          "peer_median": 50.516862,
+          "peer_max": 53.076932
+        },
+        "wait": {
+          "rank0": 256.000854,
+          "peer_median": 111.002847,
+          "peer_max": 181.36958
+        },
+        "run_trunk": {
+          "rank0": 1539.914248,
+          "peer_median": 1088.058088,
+          "peer_max": 1100.509341
+        },
+        "_rollout": {
+          "rank0": 609.378486,
+          "peer_median": 414.186299,
+          "peer_max": 426.397637
+        },
+        "_train_diffusion": {
+          "rank0": 98.199344,
+          "peer_median": 72.093252,
+          "peer_max": 76.338801
+        },
+        "loss": {
+          "rank0": 264.712765,
+          "peer_median": 103.077889,
+          "peer_max": 125.342298
+        },
+        "backward": {
+          "rank0": 2392.3588,
+          "peer_median": 1616.220525,
+          "peer_max": 1656.424694
+        },
+        "clip_and_accumulate": {
+          "rank0": 79.022718,
+          "peer_median": 52.521055,
+          "peer_max": 54.814959
+        },
+        "_sync_and_average_grads": {
+          "rank0": 42.384474,
+          "peer_median": 1912.195746,
+          "peer_max": 2403.870636
+        },
+        "adam": {
+          "rank0": 59.115076,
+          "peer_median": 53.914158,
+          "peer_max": 55.804916
+        },
+        "wall": {
+          "rank0": 5882.405138,
+          "peer_median": 5875.595274,
+          "peer_max": 5886.339499
+        },
+        "post_rollout": {
+          "rank0": 239.965094,
+          "peer_median": 141.297795,
+          "peer_max": 195.992732
+        },
+        "to_first_reduce": {
+          "rank0": 5687.539241,
+          "peer_median": 3865.738331,
+          "peer_max": 3894.235183
+        },
+        "first_reduce": {
+          "rank0": 0.48236,
+          "peer_median": 1872.22699,
+          "peer_max": 2364.847456
+        },
+        "first_to_second_reduce": {
+          "rank0": 14.062469,
+          "peer_median": 1876.671774,
+          "peer_max": 2369.158051
+        },
+        "callback": {
+          "rank0": 5875.4455,
+          "peer_median": 5875.983168,
+          "peer_max": 5889.749597
+        },
+        "clean_callback": {
+          "rank0": 4528.034149,
+          "peer_median": 4509.671375,
+          "peer_max": 4521.023148
+        }
+      }
+    },
+    {
+      "step": 237,
+      "recycles": 2,
+      "ms": {
+        "ema": {
+          "rank0": 63.670137,
+          "peer_median": 50.935203,
+          "peer_max": 52.807027
+        },
+        "wait": {
+          "rank0": 189.309492,
+          "peer_median": 128.042857,
+          "peer_max": 196.246223
+        },
+        "run_trunk": {
+          "rank0": 1460.528738,
+          "peer_median": 1083.406682,
+          "peer_max": 1102.121197
+        },
+        "_rollout": {
+          "rank0": 585.492304,
+          "peer_median": 409.076136,
+          "peer_max": 424.226783
+        },
+        "_train_diffusion": {
+          "rank0": 106.122126,
+          "peer_median": 72.354852,
+          "peer_max": 75.110501
+        },
+        "loss": {
+          "rank0": 87.392006,
+          "peer_median": 94.459743,
+          "peer_max": 127.009217
+        },
+        "backward": {
+          "rank0": 2075.736128,
+          "peer_median": 1584.986527,
+          "peer_max": 1681.394707
+        },
+        "clip_and_accumulate": {
+          "rank0": 81.90842,
+          "peer_median": 52.489248,
+          "peer_max": 55.567131
+        },
+        "_sync_and_average_grads": {
+          "rank0": 33.68205,
+          "peer_median": 1328.898378,
+          "peer_max": 1536.256986
+        },
+        "adam": {
+          "rank0": 65.031128,
+          "peer_median": 55.063797,
+          "peer_max": 58.704418
+        },
+        "wall": {
+          "rank0": 5173.369803,
+          "peer_median": 5187.760736,
+          "peer_max": 5197.550743
+        },
+        "post_rollout": {
+          "rank0": 241.650633,
+          "peer_median": 131.361887,
+          "peer_max": 165.189258
+        },
+        "to_first_reduce": {
+          "rank0": 4999.136737,
+          "peer_median": 3754.857291,
+          "peer_max": 3956.102683
+        },
+        "first_reduce": {
+          "rank0": 0.460469,
+          "peer_median": 1296.912429,
+          "peer_max": 1504.329498
+        },
+        "first_to_second_reduce": {
+          "rank0": 5.019041,
+          "peer_median": 1301.599249,
+          "peer_max": 1508.880161
+        },
+        "callback": {
+          "rank0": 5172.019071,
+          "peer_median": 5182.630023,
+          "peer_max": 5203.776529
+        },
+        "clean_callback": {
+          "rank0": 4409.047783,
+          "peer_median": 4434.789449,
+          "peer_max": 4443.866177
+        }
+      }
+    }
+  ],
+  "reference_job": 9174
+}

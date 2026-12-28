@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 2952" width="920" height="2952">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">EMA validation   /   four-target smoke check</text>
+<text x="24" y="71" font-size="18">OF3 fine-tuning selection score · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="579.29" fill="#425671"/>
+<text x="756" y="101" font-size="16">0.88844</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="580.00" fill="#157b80"/>
+<text x="756" y="131" font-size="16">0.88953</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="579.24" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">0.88836</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="579.45" fill="#996b04"/>
+<text x="756" y="191" font-size="16">0.88868</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="579.06" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">0.88808</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="579.07" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">0.8881</text>
+<text x="32" y="281" font-size="16">torch.compile</text>
+<rect x="158" y="266" height="18" rx="3" width="579.52" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">0.88878</text>
+<text x="24" y="333" font-size="18">dockq_protein_protein_w · n=1 · higher is better</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="579.20" fill="#425671"/>
+<text x="756" y="363" font-size="16">0.94489</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="579.68" fill="#157b80"/>
+<text x="756" y="393" font-size="16">0.94568</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="579.43" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">0.94526</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="579.73" fill="#996b04"/>
+<text x="756" y="453" font-size="16">0.94575</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="578.89" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">0.94437</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">0.94619</text>
+<text x="32" y="543" font-size="16">torch.compile</text>
+<rect x="158" y="528" height="18" rx="3" width="579.90" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">0.94603</text>
+<text x="24" y="595" font-size="18">gdt_ts · n=4 · higher is better</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="579.64" fill="#425671"/>
+<text x="756" y="625" font-size="16">0.91486</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="578.53" fill="#157b80"/>
+<text x="756" y="655" font-size="16">0.91311</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">0.91544</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="578.94" fill="#996b04"/>
+<text x="756" y="715" font-size="16">0.91376</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="579.70" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">0.91496</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="579.07" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">0.91397</text>
+<text x="32" y="805" font-size="16">torch.compile</text>
+<rect x="158" y="790" height="18" rx="3" width="579.62" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">0.91484</text>
+<text x="24" y="857" font-size="18">lddt_inter_protein_ligand · n=1 · higher is better</text>
+<text x="32" y="887" font-size="16">Native</text>
+<rect x="158" y="872" height="18" rx="3" width="575.65" fill="#425671"/>
+<text x="756" y="887" font-size="16">0.86237</text>
+<text x="32" y="917" font-size="16">Triton</text>
+<rect x="158" y="902" height="18" rx="3" width="580.00" fill="#157b80"/>
+<text x="756" y="917" font-size="16">0.8689</text>
+<text x="32" y="947" font-size="16">cuEq</text>
+<rect x="158" y="932" height="18" rx="3" width="578.43" fill="#7452aa"/>
+<text x="756" y="947" font-size="16">0.86654</text>
+<text x="32" y="977" font-size="16">TPF attention</text>
+<rect x="158" y="962" height="18" rx="3" width="577.40" fill="#996b04"/>
+<text x="756" y="977" font-size="16">0.865</text>
+<text x="32" y="1007" font-size="16">TPF multiply</text>
+<rect x="158" y="992" height="18" rx="3" width="578.37" fill="#416cd0"/>
+<text x="756" y="1007" font-size="16">0.86645</text>
+<text x="32" y="1037" font-size="16">TPF both</text>
+<rect x="158" y="1022" height="18" rx="3" width="574.26" fill="#ba235b"/>
+<text x="756" y="1037" font-size="16">0.8603</text>
+<text x="32" y="1067" font-size="16">torch.compile</text>
+<rect x="158" y="1052" height="18" rx="3" width="579.65" fill="#ca551a"/>
+<text x="756" y="1067" font-size="16">0.86837</text>
+<text x="24" y="1119" font-size="18">lddt_inter_protein_protein · n=1 · higher is better</text>
+<text x="32" y="1149" font-size="16">Native</text>
+<rect x="158" y="1134" height="18" rx="3" width="577.70" fill="#425671"/>
+<text x="756" y="1149" font-size="16">0.94807</text>
+<text x="32" y="1179" font-size="16">Triton</text>
+<rect x="158" y="1164" height="18" rx="3" width="580.00" fill="#157b80"/>
+<text x="756" y="1179" font-size="16">0.95184</text>
+<text x="32" y="1209" font-size="16">cuEq</text>
+<rect x="158" y="1194" height="18" rx="3" width="576.76" fill="#7452aa"/>
+<text x="756" y="1209" font-size="16">0.94652</text>
+<text x="32" y="1239" font-size="16">TPF attention</text>
+<rect x="158" y="1224" height="18" rx="3" width="578.54" fill="#996b04"/>
+<text x="756" y="1239" font-size="16">0.94943</text>
+<text x="32" y="1269" font-size="16">TPF multiply</text>
+<rect x="158" y="1254" height="18" rx="3" width="577.41" fill="#416cd0"/>
+<text x="756" y="1269" font-size="16">0.94758</text>
+<text x="32" y="1299" font-size="16">TPF both</text>
+<rect x="158" y="1284" height="18" rx="3" width="578.12" fill="#ba235b"/>
+<text x="756" y="1299" font-size="16">0.94875</text>
+<text x="32" y="1329" font-size="16">torch.compile</text>
+<rect x="158" y="1314" height="18" rx="3" width="579.46" fill="#ca551a"/>
+<text x="756" y="1329" font-size="16">0.95095</text>
+<text x="24" y="1381" font-size="18">lddt_intra_complex · n=3 · higher is better</text>
+<text x="32" y="1411" font-size="16">Native</text>
+<rect x="158" y="1396" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="1411" font-size="16">0.94524</text>
+<text x="32" y="1441" font-size="16">Triton</text>
+<rect x="158" y="1426" height="18" rx="3" width="579.71" fill="#157b80"/>
+<text x="756" y="1441" font-size="16">0.94477</text>
+<text x="32" y="1471" font-size="16">cuEq</text>
+<rect x="158" y="1456" height="18" rx="3" width="579.65" fill="#7452aa"/>
+<text x="756" y="1471" font-size="16">0.94468</text>
+<text x="32" y="1501" font-size="16">TPF attention</text>
+<rect x="158" y="1486" height="18" rx="3" width="579.60" fill="#996b04"/>
+<text x="756" y="1501" font-size="16">0.9446</text>
+<text x="32" y="1531" font-size="16">TPF multiply</text>
+<rect x="158" y="1516" height="18" rx="3" width="579.92" fill="#416cd0"/>
+<text x="756" y="1531" font-size="16">0.94512</text>
+<text x="32" y="1561" font-size="16">TPF both</text>
+<rect x="158" y="1546" height="18" rx="3" width="579.64" fill="#ba235b"/>
+<text x="756" y="1561" font-size="16">0.94466</text>
+<text x="32" y="1591" font-size="16">torch.compile</text>
+<rect x="158" y="1576" height="18" rx="3" width="579.57" fill="#ca551a"/>
+<text x="756" y="1591" font-size="16">0.94454</text>
+<text x="24" y="1643" font-size="18">lddt_intra_dna · n=1 · higher is better</text>
+<text x="32" y="1673" font-size="16">Native</text>
+<rect x="158" y="1658" height="18" rx="3" width="579.77" fill="#425671"/>
+<text x="756" y="1673" font-size="16">0.76638</text>
+<text x="32" y="1703" font-size="16">Triton</text>
+<rect x="158" y="1688" height="18" rx="3" width="579.55" fill="#157b80"/>
+<text x="756" y="1703" font-size="16">0.76609</text>
+<text x="32" y="1733" font-size="16">cuEq</text>
+<rect x="158" y="1718" height="18" rx="3" width="579.08" fill="#7452aa"/>
+<text x="756" y="1733" font-size="16">0.76547</text>
+<text x="32" y="1763" font-size="16">TPF attention</text>
+<rect x="158" y="1748" height="18" rx="3" width="579.37" fill="#996b04"/>
+<text x="756" y="1763" font-size="16">0.76585</text>
+<text x="32" y="1793" font-size="16">TPF multiply</text>
+<rect x="158" y="1778" height="18" rx="3" width="580.00" fill="#416cd0"/>
+<text x="756" y="1793" font-size="16">0.76668</text>
+<text x="32" y="1823" font-size="16">TPF both</text>
+<rect x="158" y="1808" height="18" rx="3" width="579.90" fill="#ba235b"/>
+<text x="756" y="1823" font-size="16">0.76655</text>
+<text x="32" y="1853" font-size="16">torch.compile</text>
+<rect x="158" y="1838" height="18" rx="3" width="579.59" fill="#ca551a"/>
+<text x="756" y="1853" font-size="16">0.76614</text>
+<text x="24" y="1905" font-size="18">lddt_intra_protein · n=1 · higher is better</text>
+<text x="32" y="1935" font-size="16">Native</text>
+<rect x="158" y="1920" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="1935" font-size="16">0.98438</text>
+<text x="32" y="1965" font-size="16">Triton</text>
+<rect x="158" y="1950" height="18" rx="3" width="579.46" fill="#157b80"/>
+<text x="756" y="1965" font-size="16">0.98346</text>
+<text x="32" y="1995" font-size="16">cuEq</text>
+<rect x="158" y="1980" height="18" rx="3" width="579.42" fill="#7452aa"/>
+<text x="756" y="1995" font-size="16">0.98339</text>
+<text x="32" y="2025" font-size="16">TPF attention</text>
+<rect x="158" y="2010" height="18" rx="3" width="579.07" fill="#996b04"/>
+<text x="756" y="2025" font-size="16">0.9828</text>
+<text x="32" y="2055" font-size="16">TPF multiply</text>
+<rect x="158" y="2040" height="18" rx="3" width="579.56" fill="#416cd0"/>
+<text x="756" y="2055" font-size="16">0.98362</text>
+<text x="32" y="2085" font-size="16">TPF both</text>
+<rect x="158" y="2070" height="18" rx="3" width="579.43" fill="#ba235b"/>
+<text x="756" y="2085" font-size="16">0.98341</text>
+<text x="32" y="2115" font-size="16">torch.compile</text>
+<rect x="158" y="2100" height="18" rx="3" width="579.13" fill="#ca551a"/>
+<text x="756" y="2115" font-size="16">0.9829</text>
+<text x="24" y="2167" font-size="18">lddt_intra_rna · n=1 · higher is better</text>
+<text x="32" y="2197" font-size="16">Native</text>
+<rect x="158" y="2182" height="18" rx="3" width="579.34" fill="#425671"/>
+<text x="756" y="2197" font-size="16">0.95673</text>
+<text x="32" y="2227" font-size="16">Triton</text>
+<rect x="158" y="2212" height="18" rx="3" width="579.87" fill="#157b80"/>
+<text x="756" y="2227" font-size="16">0.95761</text>
+<text x="32" y="2257" font-size="16">cuEq</text>
+<rect x="158" y="2242" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="2257" font-size="16">0.95782</text>
+<text x="32" y="2287" font-size="16">TPF attention</text>
+<rect x="158" y="2272" height="18" rx="3" width="579.49" fill="#996b04"/>
+<text x="756" y="2287" font-size="16">0.95698</text>
+<text x="32" y="2317" font-size="16">TPF multiply</text>
+<rect x="158" y="2302" height="18" rx="3" width="579.14" fill="#416cd0"/>
+<text x="756" y="2317" font-size="16">0.9564</text>
+<text x="32" y="2347" font-size="16">TPF both</text>
+<rect x="158" y="2332" height="18" rx="3" width="578.97" fill="#ba235b"/>
+<text x="756" y="2347" font-size="16">0.95612</text>
+<text x="32" y="2377" font-size="16">torch.compile</text>
+<rect x="158" y="2362" height="18" rx="3" width="579.05" fill="#ca551a"/>
+<text x="756" y="2377" font-size="16">0.95626</text>
+<text x="24" y="2429" font-size="18">rasa · n=1 · higher is better</text>
+<text x="32" y="2459" font-size="16">Native</text>
+<rect x="158" y="2444" height="18" rx="3" width="579.16" fill="#425671"/>
+<text x="756" y="2459" font-size="16">0.54297</text>
+<text x="32" y="2489" font-size="16">Triton</text>
+<rect x="158" y="2474" height="18" rx="3" width="573.98" fill="#157b80"/>
+<text x="756" y="2489" font-size="16">0.53812</text>
+<text x="32" y="2519" font-size="16">cuEq</text>
+<rect x="158" y="2504" height="18" rx="3" width="577.95" fill="#7452aa"/>
+<text x="756" y="2519" font-size="16">0.54183</text>
+<text x="32" y="2549" font-size="16">TPF attention</text>
+<rect x="158" y="2534" height="18" rx="3" width="578.60" fill="#996b04"/>
+<text x="756" y="2549" font-size="16">0.54244</text>
+<text x="32" y="2579" font-size="16">TPF multiply</text>
+<rect x="158" y="2564" height="18" rx="3" width="574.82" fill="#416cd0"/>
+<text x="756" y="2579" font-size="16">0.5389</text>
+<text x="32" y="2609" font-size="16">TPF both</text>
+<rect x="158" y="2594" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="2609" font-size="16">0.54376</text>
+<text x="32" y="2639" font-size="16">torch.compile</text>
+<rect x="158" y="2624" height="18" rx="3" width="573.58" fill="#ca551a"/>
+<text x="756" y="2639" font-size="16">0.53774</text>
+<text x="24" y="2691" font-size="18">rmsd · n=4 · lower is better</text>
+<text x="32" y="2721" font-size="16">Native</text>
+<rect x="158" y="2706" height="18" rx="3" width="576.12" fill="#425671"/>
+<text x="756" y="2721" font-size="16">1.018</text>
+<text x="32" y="2751" font-size="16">Triton</text>
+<rect x="158" y="2736" height="18" rx="3" width="579.18" fill="#157b80"/>
+<text x="756" y="2751" font-size="16">1.0234</text>
+<text x="32" y="2781" font-size="16">cuEq</text>
+<rect x="158" y="2766" height="18" rx="3" width="573.76" fill="#7452aa"/>
+<text x="756" y="2781" font-size="16">1.0139</text>
+<text x="32" y="2811" font-size="16">TPF attention</text>
+<rect x="158" y="2796" height="18" rx="3" width="580.00" fill="#996b04"/>
+<text x="756" y="2811" font-size="16">1.0249</text>
+<text x="32" y="2841" font-size="16">TPF multiply</text>
+<rect x="158" y="2826" height="18" rx="3" width="575.77" fill="#416cd0"/>
+<text x="756" y="2841" font-size="16">1.0174</text>
+<text x="32" y="2871" font-size="16">TPF both</text>
+<rect x="158" y="2856" height="18" rx="3" width="577.76" fill="#ba235b"/>
+<text x="756" y="2871" font-size="16">1.0209</text>
+<text x="32" y="2901" font-size="16">torch.compile</text>
+<rect x="158" y="2886" height="18" rx="3" width="575.94" fill="#ca551a"/>
+<text x="756" y="2901" font-size="16">1.0177</text>
+</g></svg>

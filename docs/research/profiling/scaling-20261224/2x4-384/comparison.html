@@ -1,0 +1,460 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFold3 comparison</title><style>body{margin:3% auto;max-width:950px;font:16px/1.5 system-ui;color:#1a2e46;padding:0 1em}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.45em;text-align:right;border-bottom:1px solid #cbd5e1}td:first-child,th:first-child{text-align:left}th{background:#e7edf4}tr:nth-child(4n+1){background:#f5f7fb}div{overflow:auto}</style>
+<h1>OpenFold3 · 384 tokens · 2×4 H100 · 1 matched round(s)</h1>
+<p>Native reference 3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569. Candidate uses native dispatch. Updates 221–400 include input waits. Ratios use matched rounds. A single round is exploratory.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1118" width="920" height="1118">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">OpenFold3   /   384 tokens   /   1 round(s)   /   2 × 4 H100</text>
+<text x="24" y="71" font-size="18">Paired throughput relative to native · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="515.23" fill="#425671"/>
+<text x="756" y="101" font-size="16">1</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="553.51" fill="#157b80"/>
+<text x="756" y="131" font-size="16">1.0743</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">1.1257</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="560.12" fill="#996b04"/>
+<text x="756" y="191" font-size="16">1.0871</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="541.37" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">1.0507</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="577.89" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">1.1216</text>
+<text x="32" y="281" font-size="16">Native repeat</text>
+<rect x="158" y="266" height="18" rx="3" width="520.54" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">1.0103</text>
+<text x="24" y="333" font-size="18">Seconds per update · lower is better</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="363" font-size="16">7.6454</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="539.89" fill="#157b80"/>
+<text x="756" y="393" font-size="16">7.1167</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="515.23" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">6.7917</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="533.52" fill="#996b04"/>
+<text x="756" y="453" font-size="16">7.0328</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="552.00" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">7.2763</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="517.11" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">6.8164</text>
+<text x="32" y="543" font-size="16">Native repeat</text>
+<rect x="158" y="528" height="18" rx="3" width="574.08" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">7.5674</text>
+<text x="24" y="595" font-size="18">Valid tokens per second · higher is better</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="515.23" fill="#425671"/>
+<text x="756" y="625" font-size="16">359.17</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="553.51" fill="#157b80"/>
+<text x="756" y="655" font-size="16">385.86</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">404.32</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="560.12" fill="#996b04"/>
+<text x="756" y="715" font-size="16">390.46</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="541.37" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">377.39</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="577.89" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">402.85</text>
+<text x="32" y="805" font-size="16">Native repeat</text>
+<rect x="158" y="790" height="18" rx="3" width="520.54" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">362.87</text>
+<text x="24" y="857" font-size="18">Peak allocation per GPU in GiB · lower is better</text>
+<text x="32" y="887" font-size="16">Native</text>
+<rect x="158" y="872" height="18" rx="3" width="579.58" fill="#425671"/>
+<text x="756" y="887" font-size="16">24.179</text>
+<text x="32" y="917" font-size="16">Triton</text>
+<rect x="158" y="902" height="18" rx="3" width="579.58" fill="#157b80"/>
+<text x="756" y="917" font-size="16">24.179</text>
+<text x="32" y="947" font-size="16">cuEq</text>
+<rect x="158" y="932" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="947" font-size="16">24.197</text>
+<text x="32" y="977" font-size="16">TPF attention</text>
+<rect x="158" y="962" height="18" rx="3" width="579.58" fill="#996b04"/>
+<text x="756" y="977" font-size="16">24.179</text>
+<text x="32" y="1007" font-size="16">TPF multiply</text>
+<rect x="158" y="992" height="18" rx="3" width="579.58" fill="#416cd0"/>
+<text x="756" y="1007" font-size="16">24.179</text>
+<text x="32" y="1037" font-size="16">TPF both</text>
+<rect x="158" y="1022" height="18" rx="3" width="579.58" fill="#ba235b"/>
+<text x="756" y="1037" font-size="16">24.179</text>
+<text x="32" y="1067" font-size="16">Native repeat</text>
+<rect x="158" y="1052" height="18" rx="3" width="579.58" fill="#ca551a"/>
+<text x="756" y="1067" font-size="16">24.179</text>
+</g></svg>
+<div><table>
+<tr><th>Arm</th><th>Round</th><th>s/update</th><th>Speed vs native</th><th>Tokens/s</th><th>Peak GiB</th><th>Max loss gap</th><th>Mean gradient norm</th></tr>
+<tr><td>Native</td><td>1</td><td>7.6454</td><td>1.0000×</td><td>359.2</td><td>24.18</td><td>0</td><td>1.136</td></tr>
+<tr><td>Triton</td><td>1</td><td>7.1167</td><td>1.0743×</td><td>385.9</td><td>24.18</td><td>0.043717</td><td>1.167</td></tr>
+<tr><td>cuEq</td><td>1</td><td>6.7917</td><td>1.1257×</td><td>404.3</td><td>24.20</td><td>0.057565</td><td>1.108</td></tr>
+<tr><td>TPF attention</td><td>1</td><td>7.0328</td><td>1.0871×</td><td>390.5</td><td>24.18</td><td>0.071136</td><td>1.108</td></tr>
+<tr><td>TPF multiply</td><td>1</td><td>7.2763</td><td>1.0507×</td><td>377.4</td><td>24.18</td><td>0.048266</td><td>1.116</td></tr>
+<tr><td>TPF both</td><td>1</td><td>6.8164</td><td>1.1216×</td><td>402.9</td><td>24.18</td><td>0.10365</td><td>1.104</td></tr>
+<tr><td>Native repeat</td><td>1</td><td>7.5674</td><td>1.0103×</td><td>362.9</td><td>24.18</td><td>0.030392</td><td>1.093</td></tr>
+</table></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46">
+<text x="22" y="32" font-size="21">Training loss · ten-update means across rounds</text>
+<path d="M90 90H890" stroke="#d0d9e2"/><text x="16" y="95">1.3235</text>
+<path d="M90 150H890" stroke="#d0d9e2"/><text x="16" y="155">1.2924</text>
+<path d="M90 210H890" stroke="#d0d9e2"/><text x="16" y="215">1.2613</text>
+<path d="M90 270H890" stroke="#d0d9e2"/><text x="16" y="275">1.2302</text>
+<path d="M90 330H890" stroke="#d0d9e2"/><text x="16" y="335">1.1991</text>
+<text x="75" y="358">210</text>
+<text x="243" y="358">250</text>
+<text x="453" y="358">300</text>
+<text x="663" y="358">350</text>
+<text x="873" y="358">400</text>
+<text x="30" y="64" font-size="14" fill="#425671">Native</text><polyline fill="none" stroke="#425671" stroke-width="2.5" points="90,320.14 132,210.00 174,272.08 216,213.63 258,330.00 300,300.79 342,324.24 384,222.64 426,104.76 468,283.97 510,222.50 552,293.06 594,119.81 636,204.09 678,293.88 720,277.14 762,189.09 804,310.08 846,150.41 888,224.30"/>
+<text x="155" y="64" font-size="14" fill="#157b80">Triton</text><polyline fill="none" stroke="#157b80" stroke-width="2.5" points="90,320.17 132,208.71 174,272.42 216,211.75 258,324.65 300,294.64 342,320.37 384,222.69 426,118.77 468,286.20 510,219.82 552,289.94 594,123.21 636,204.99 678,292.10 720,281.29 762,187.58 804,312.98 846,154.45 888,229.57"/>
+<text x="280" y="64" font-size="14" fill="#7452aa">cuEq</text><polyline fill="none" stroke="#7452aa" stroke-width="2.5" points="90,319.33 132,211.17 174,271.81 216,209.15 258,329.64 300,301.39 342,322.96 384,223.29 426,109.62 468,281.87 510,218.18 552,292.39 594,110.23 636,199.57 678,289.77 720,279.95 762,188.90 804,307.75 846,155.35 888,222.87"/>
+<text x="405" y="64" font-size="14" fill="#996b04">TPF attention</text><polyline fill="none" stroke="#996b04" stroke-width="2.5" points="90,319.86 132,210.85 174,269.31 216,213.83 258,328.91 300,301.20 342,324.12 384,224.34 426,96.08 468,280.60 510,222.20 552,293.93 594,124.44 636,199.70 678,296.23 720,284.37 762,189.96 804,311.06 846,153.11 888,228.75"/>
+<text x="530" y="64" font-size="14" fill="#416cd0">TPF multiply</text><polyline fill="none" stroke="#416cd0" stroke-width="2.5" points="90,320.29 132,208.51 174,273.64 216,209.76 258,328.43 300,301.19 342,322.22 384,222.43 426,102.18 468,276.41 510,218.44 552,292.81 594,120.18 636,197.84 678,290.41 720,286.27 762,185.37 804,308.06 846,152.05 888,225.09"/>
+<text x="655" y="64" font-size="14" fill="#ba235b">TPF both</text><polyline fill="none" stroke="#ba235b" stroke-width="2.5" points="90,320.10 132,207.51 174,272.35 216,214.04 258,328.33 300,299.85 342,324.29 384,222.34 426,90.00 468,283.03 510,220.62 552,288.54 594,111.90 636,198.29 678,291.88 720,285.39 762,189.10 804,308.72 846,160.84 888,226.25"/>
+<text x="780" y="64" font-size="14" fill="#ca551a">Native repeat</text><polyline fill="none" stroke="#ca551a" stroke-width="2.5" points="90,317.92 132,209.30 174,273.14 216,211.59 258,329.32 300,301.07 342,322.86 384,226.00 426,109.56 468,282.70 510,220.47 552,291.54 594,120.03 636,200.27 678,288.73 720,284.70 762,185.91 804,311.84 846,150.67 888,227.26"/>
+</g></svg>
+<h2>TurboPairFormer dispatch</h2>
+<p>Runtime 8399 · Python 3.14 · TPF 0.1.3.post1. First training batch on rank zero, including recomputation. Counts show kernel calls / stock fallbacks.</p>
+<div><table>
+<tr><th>Arm</th><th>Round</th><th>Attention</th><th>Multiplication</th></tr>
+<tr><td>Native</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>Triton</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>cuEq</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>TPF attention</td><td>1</td><td>360 / 16</td><td>0 / 0</td></tr>
+<tr><td>TPF multiply</td><td>1</td><td>0 / 0</td><td>360 / 16</td></tr>
+<tr><td>TPF both</td><td>1</td><td>360 / 16</td><td>360 / 16</td></tr>
+<tr><td>Native repeat</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+</table></div>
+<h2>Checkpoint quality</h2>
+<p>Smoke check only. Round 1 EMA, 5 evaluation seed(s), five rollouts. Intervals resample eligible targets, excluding training variability. Four targets cannot establish equivalence.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 2952" width="920" height="2952">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">EMA validation   /   four-target smoke check</text>
+<text x="24" y="71" font-size="18">OF3 fine-tuning selection score · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="579.95" fill="#425671"/>
+<text x="756" y="101" font-size="16">0.88981</text>
+<text x="32" y="131" font-size="16">Triton</text>
+<rect x="158" y="116" height="18" rx="3" width="578.75" fill="#157b80"/>
+<text x="756" y="131" font-size="16">0.88797</text>
+<text x="32" y="161" font-size="16">cuEq</text>
+<rect x="158" y="146" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="161" font-size="16">0.88989</text>
+<text x="32" y="191" font-size="16">TPF attention</text>
+<rect x="158" y="176" height="18" rx="3" width="579.00" fill="#996b04"/>
+<text x="756" y="191" font-size="16">0.88836</text>
+<text x="32" y="221" font-size="16">TPF multiply</text>
+<rect x="158" y="206" height="18" rx="3" width="579.95" fill="#416cd0"/>
+<text x="756" y="221" font-size="16">0.8898</text>
+<text x="32" y="251" font-size="16">TPF both</text>
+<rect x="158" y="236" height="18" rx="3" width="579.56" fill="#ba235b"/>
+<text x="756" y="251" font-size="16">0.88922</text>
+<text x="32" y="281" font-size="16">Native repeat</text>
+<rect x="158" y="266" height="18" rx="3" width="579.47" fill="#ca551a"/>
+<text x="756" y="281" font-size="16">0.88907</text>
+<text x="24" y="333" font-size="18">dockq_protein_protein_w · n=1 · higher is better</text>
+<text x="32" y="363" font-size="16">Native</text>
+<rect x="158" y="348" height="18" rx="3" width="579.63" fill="#425671"/>
+<text x="756" y="363" font-size="16">0.94586</text>
+<text x="32" y="393" font-size="16">Triton</text>
+<rect x="158" y="378" height="18" rx="3" width="577.91" fill="#157b80"/>
+<text x="756" y="393" font-size="16">0.94306</text>
+<text x="32" y="423" font-size="16">cuEq</text>
+<rect x="158" y="408" height="18" rx="3" width="578.95" fill="#7452aa"/>
+<text x="756" y="423" font-size="16">0.94476</text>
+<text x="32" y="453" font-size="16">TPF attention</text>
+<rect x="158" y="438" height="18" rx="3" width="580.00" fill="#996b04"/>
+<text x="756" y="453" font-size="16">0.94647</text>
+<text x="32" y="483" font-size="16">TPF multiply</text>
+<rect x="158" y="468" height="18" rx="3" width="579.98" fill="#416cd0"/>
+<text x="756" y="483" font-size="16">0.94644</text>
+<text x="32" y="513" font-size="16">TPF both</text>
+<rect x="158" y="498" height="18" rx="3" width="579.18" fill="#ba235b"/>
+<text x="756" y="513" font-size="16">0.94513</text>
+<text x="32" y="543" font-size="16">Native repeat</text>
+<rect x="158" y="528" height="18" rx="3" width="579.26" fill="#ca551a"/>
+<text x="756" y="543" font-size="16">0.94526</text>
+<text x="24" y="595" font-size="18">gdt_ts · n=4 · higher is better</text>
+<text x="32" y="625" font-size="16">Native</text>
+<rect x="158" y="610" height="18" rx="3" width="579.66" fill="#425671"/>
+<text x="756" y="625" font-size="16">0.91462</text>
+<text x="32" y="655" font-size="16">Triton</text>
+<rect x="158" y="640" height="18" rx="3" width="579.44" fill="#157b80"/>
+<text x="756" y="655" font-size="16">0.91427</text>
+<text x="32" y="685" font-size="16">cuEq</text>
+<rect x="158" y="670" height="18" rx="3" width="579.01" fill="#7452aa"/>
+<text x="756" y="685" font-size="16">0.91358</text>
+<text x="32" y="715" font-size="16">TPF attention</text>
+<rect x="158" y="700" height="18" rx="3" width="580.00" fill="#996b04"/>
+<text x="756" y="715" font-size="16">0.91514</text>
+<text x="32" y="745" font-size="16">TPF multiply</text>
+<rect x="158" y="730" height="18" rx="3" width="579.81" fill="#416cd0"/>
+<text x="756" y="745" font-size="16">0.91485</text>
+<text x="32" y="775" font-size="16">TPF both</text>
+<rect x="158" y="760" height="18" rx="3" width="579.03" fill="#ba235b"/>
+<text x="756" y="775" font-size="16">0.91361</text>
+<text x="32" y="805" font-size="16">Native repeat</text>
+<rect x="158" y="790" height="18" rx="3" width="579.40" fill="#ca551a"/>
+<text x="756" y="805" font-size="16">0.9142</text>
+<text x="24" y="857" font-size="18">lddt_inter_protein_ligand · n=1 · higher is better</text>
+<text x="32" y="887" font-size="16">Native</text>
+<rect x="158" y="872" height="18" rx="3" width="577.11" fill="#425671"/>
+<text x="756" y="887" font-size="16">0.86555</text>
+<text x="32" y="917" font-size="16">Triton</text>
+<rect x="158" y="902" height="18" rx="3" width="576.39" fill="#157b80"/>
+<text x="756" y="917" font-size="16">0.86448</text>
+<text x="32" y="947" font-size="16">cuEq</text>
+<rect x="158" y="932" height="18" rx="3" width="574.90" fill="#7452aa"/>
+<text x="756" y="947" font-size="16">0.86225</text>
+<text x="32" y="977" font-size="16">TPF attention</text>
+<rect x="158" y="962" height="18" rx="3" width="574.83" fill="#996b04"/>
+<text x="756" y="977" font-size="16">0.86215</text>
+<text x="32" y="1007" font-size="16">TPF multiply</text>
+<rect x="158" y="992" height="18" rx="3" width="580.00" fill="#416cd0"/>
+<text x="756" y="1007" font-size="16">0.86989</text>
+<text x="32" y="1037" font-size="16">TPF both</text>
+<rect x="158" y="1022" height="18" rx="3" width="576.46" fill="#ba235b"/>
+<text x="756" y="1037" font-size="16">0.86458</text>
+<text x="32" y="1067" font-size="16">Native repeat</text>
+<rect x="158" y="1052" height="18" rx="3" width="573.57" fill="#ca551a"/>
+<text x="756" y="1067" font-size="16">0.86024</text>
+<text x="24" y="1119" font-size="18">lddt_inter_protein_protein · n=1 · higher is better</text>
+<text x="32" y="1149" font-size="16">Native</text>
+<rect x="158" y="1134" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="1149" font-size="16">0.95624</text>
+<text x="32" y="1179" font-size="16">Triton</text>
+<rect x="158" y="1164" height="18" rx="3" width="574.43" fill="#157b80"/>
+<text x="756" y="1179" font-size="16">0.94707</text>
+<text x="32" y="1209" font-size="16">cuEq</text>
+<rect x="158" y="1194" height="18" rx="3" width="576.75" fill="#7452aa"/>
+<text x="756" y="1209" font-size="16">0.95088</text>
+<text x="32" y="1239" font-size="16">TPF attention</text>
+<rect x="158" y="1224" height="18" rx="3" width="574.47" fill="#996b04"/>
+<text x="756" y="1239" font-size="16">0.94712</text>
+<text x="32" y="1269" font-size="16">TPF multiply</text>
+<rect x="158" y="1254" height="18" rx="3" width="577.72" fill="#416cd0"/>
+<text x="756" y="1269" font-size="16">0.95249</text>
+<text x="32" y="1299" font-size="16">TPF both</text>
+<rect x="158" y="1284" height="18" rx="3" width="576.68" fill="#ba235b"/>
+<text x="756" y="1299" font-size="16">0.95078</text>
+<text x="32" y="1329" font-size="16">Native repeat</text>
+<rect x="158" y="1314" height="18" rx="3" width="577.10" fill="#ca551a"/>
+<text x="756" y="1329" font-size="16">0.95146</text>
+<text x="24" y="1381" font-size="18">lddt_intra_complex · n=3 · higher is better</text>
+<text x="32" y="1411" font-size="16">Native</text>
+<rect x="158" y="1396" height="18" rx="3" width="579.37" fill="#425671"/>
+<text x="756" y="1411" font-size="16">0.94429</text>
+<text x="32" y="1441" font-size="16">Triton</text>
+<rect x="158" y="1426" height="18" rx="3" width="579.72" fill="#157b80"/>
+<text x="756" y="1441" font-size="16">0.94485</text>
+<text x="32" y="1471" font-size="16">cuEq</text>
+<rect x="158" y="1456" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="1471" font-size="16">0.94531</text>
+<text x="32" y="1501" font-size="16">TPF attention</text>
+<rect x="158" y="1486" height="18" rx="3" width="579.66" fill="#996b04"/>
+<text x="756" y="1501" font-size="16">0.94475</text>
+<text x="32" y="1531" font-size="16">TPF multiply</text>
+<rect x="158" y="1516" height="18" rx="3" width="579.81" fill="#416cd0"/>
+<text x="756" y="1531" font-size="16">0.945</text>
+<text x="32" y="1561" font-size="16">TPF both</text>
+<rect x="158" y="1546" height="18" rx="3" width="579.42" fill="#ba235b"/>
+<text x="756" y="1561" font-size="16">0.94437</text>
+<text x="32" y="1591" font-size="16">Native repeat</text>
+<rect x="158" y="1576" height="18" rx="3" width="579.75" fill="#ca551a"/>
+<text x="756" y="1591" font-size="16">0.9449</text>
+<text x="24" y="1643" font-size="18">lddt_intra_dna · n=1 · higher is better</text>
+<text x="32" y="1673" font-size="16">Native</text>
+<rect x="158" y="1658" height="18" rx="3" width="579.05" fill="#425671"/>
+<text x="756" y="1673" font-size="16">0.76725</text>
+<text x="32" y="1703" font-size="16">Triton</text>
+<rect x="158" y="1688" height="18" rx="3" width="577.56" fill="#157b80"/>
+<text x="756" y="1703" font-size="16">0.76527</text>
+<text x="32" y="1733" font-size="16">cuEq</text>
+<rect x="158" y="1718" height="18" rx="3" width="577.69" fill="#7452aa"/>
+<text x="756" y="1733" font-size="16">0.76544</text>
+<text x="32" y="1763" font-size="16">TPF attention</text>
+<rect x="158" y="1748" height="18" rx="3" width="577.81" fill="#996b04"/>
+<text x="756" y="1763" font-size="16">0.76561</text>
+<text x="32" y="1793" font-size="16">TPF multiply</text>
+<rect x="158" y="1778" height="18" rx="3" width="580.00" fill="#416cd0"/>
+<text x="756" y="1793" font-size="16">0.76851</text>
+<text x="32" y="1823" font-size="16">TPF both</text>
+<rect x="158" y="1808" height="18" rx="3" width="577.75" fill="#ba235b"/>
+<text x="756" y="1823" font-size="16">0.76553</text>
+<text x="32" y="1853" font-size="16">Native repeat</text>
+<rect x="158" y="1838" height="18" rx="3" width="577.60" fill="#ca551a"/>
+<text x="756" y="1853" font-size="16">0.76532</text>
+<text x="24" y="1905" font-size="18">lddt_intra_protein · n=1 · higher is better</text>
+<text x="32" y="1935" font-size="16">Native</text>
+<rect x="158" y="1920" height="18" rx="3" width="578.46" fill="#425671"/>
+<text x="756" y="1935" font-size="16">0.9819</text>
+<text x="32" y="1965" font-size="16">Triton</text>
+<rect x="158" y="1950" height="18" rx="3" width="579.60" fill="#157b80"/>
+<text x="756" y="1965" font-size="16">0.98382</text>
+<text x="32" y="1995" font-size="16">cuEq</text>
+<rect x="158" y="1980" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="1995" font-size="16">0.98451</text>
+<text x="32" y="2025" font-size="16">TPF attention</text>
+<rect x="158" y="2010" height="18" rx="3" width="579.29" fill="#996b04"/>
+<text x="756" y="2025" font-size="16">0.9833</text>
+<text x="32" y="2055" font-size="16">TPF multiply</text>
+<rect x="158" y="2040" height="18" rx="3" width="579.74" fill="#416cd0"/>
+<text x="756" y="2055" font-size="16">0.98406</text>
+<text x="32" y="2085" font-size="16">TPF both</text>
+<rect x="158" y="2070" height="18" rx="3" width="578.56" fill="#ba235b"/>
+<text x="756" y="2085" font-size="16">0.98207</text>
+<text x="32" y="2115" font-size="16">Native repeat</text>
+<rect x="158" y="2100" height="18" rx="3" width="579.55" fill="#ca551a"/>
+<text x="756" y="2115" font-size="16">0.98375</text>
+<text x="24" y="2167" font-size="18">lddt_intra_rna · n=1 · higher is better</text>
+<text x="32" y="2197" font-size="16">Native</text>
+<rect x="158" y="2182" height="18" rx="3" width="578.26" fill="#425671"/>
+<text x="756" y="2197" font-size="16">0.95651</text>
+<text x="32" y="2227" font-size="16">Triton</text>
+<rect x="158" y="2212" height="18" rx="3" width="578.26" fill="#157b80"/>
+<text x="756" y="2227" font-size="16">0.9565</text>
+<text x="32" y="2257" font-size="16">cuEq</text>
+<rect x="158" y="2242" height="18" rx="3" width="580.00" fill="#7452aa"/>
+<text x="756" y="2257" font-size="16">0.95938</text>
+<text x="32" y="2287" font-size="16">TPF attention</text>
+<rect x="158" y="2272" height="18" rx="3" width="579.45" fill="#996b04"/>
+<text x="756" y="2287" font-size="16">0.95846</text>
+<text x="32" y="2317" font-size="16">TPF multiply</text>
+<rect x="158" y="2302" height="18" rx="3" width="577.95" fill="#416cd0"/>
+<text x="756" y="2317" font-size="16">0.95599</text>
+<text x="32" y="2347" font-size="16">TPF both</text>
+<rect x="158" y="2332" height="18" rx="3" width="579.88" fill="#ba235b"/>
+<text x="756" y="2347" font-size="16">0.95918</text>
+<text x="32" y="2377" font-size="16">Native repeat</text>
+<rect x="158" y="2362" height="18" rx="3" width="578.31" fill="#ca551a"/>
+<text x="756" y="2377" font-size="16">0.95659</text>
+<text x="24" y="2429" font-size="18">rasa · n=1 · higher is better</text>
+<text x="32" y="2459" font-size="16">Native</text>
+<rect x="158" y="2444" height="18" rx="3" width="573.73" fill="#425671"/>
+<text x="756" y="2459" font-size="16">0.53932</text>
+<text x="32" y="2489" font-size="16">Triton</text>
+<rect x="158" y="2474" height="18" rx="3" width="575.52" fill="#157b80"/>
+<text x="756" y="2489" font-size="16">0.54101</text>
+<text x="32" y="2519" font-size="16">cuEq</text>
+<rect x="158" y="2504" height="18" rx="3" width="579.66" fill="#7452aa"/>
+<text x="756" y="2519" font-size="16">0.5449</text>
+<text x="32" y="2549" font-size="16">TPF attention</text>
+<rect x="158" y="2534" height="18" rx="3" width="578.80" fill="#996b04"/>
+<text x="756" y="2549" font-size="16">0.54409</text>
+<text x="32" y="2579" font-size="16">TPF multiply</text>
+<rect x="158" y="2564" height="18" rx="3" width="572.79" fill="#416cd0"/>
+<text x="756" y="2579" font-size="16">0.53845</text>
+<text x="32" y="2609" font-size="16">TPF both</text>
+<rect x="158" y="2594" height="18" rx="3" width="577.16" fill="#ba235b"/>
+<text x="756" y="2609" font-size="16">0.54255</text>
+<text x="32" y="2639" font-size="16">Native repeat</text>
+<rect x="158" y="2624" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="2639" font-size="16">0.54522</text>
+<text x="24" y="2691" font-size="18">rmsd · n=4 · lower is better</text>
+<text x="32" y="2721" font-size="16">Native</text>
+<rect x="158" y="2706" height="18" rx="3" width="573.87" fill="#425671"/>
+<text x="756" y="2721" font-size="16">1.0162</text>
+<text x="32" y="2751" font-size="16">Triton</text>
+<rect x="158" y="2736" height="18" rx="3" width="579.17" fill="#157b80"/>
+<text x="756" y="2751" font-size="16">1.0256</text>
+<text x="32" y="2781" font-size="16">cuEq</text>
+<rect x="158" y="2766" height="18" rx="3" width="579.92" fill="#7452aa"/>
+<text x="756" y="2781" font-size="16">1.0269</text>
+<text x="32" y="2811" font-size="16">TPF attention</text>
+<rect x="158" y="2796" height="18" rx="3" width="575.78" fill="#996b04"/>
+<text x="756" y="2811" font-size="16">1.0196</text>
+<text x="32" y="2841" font-size="16">TPF multiply</text>
+<rect x="158" y="2826" height="18" rx="3" width="573.56" fill="#416cd0"/>
+<text x="756" y="2841" font-size="16">1.0156</text>
+<text x="32" y="2871" font-size="16">TPF both</text>
+<rect x="158" y="2856" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="2871" font-size="16">1.0271</text>
+<text x="32" y="2901" font-size="16">Native repeat</text>
+<rect x="158" y="2886" height="18" rx="3" width="574.04" fill="#ca551a"/>
+<text x="756" y="2901" font-size="16">1.0165</text>
+</g></svg>
+<div><table>
+<tr><th>Metric</th><th>Targets</th><th>Arm</th><th>Mean</th><th>Δ vs native</th><th>Paired 95% interval</th></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Native</td><td>0.94586</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Triton</td><td>0.94306</td><td>-0.00280</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>cuEq</td><td>0.94476</td><td>-0.00110</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>TPF attention</td><td>0.94647</td><td>+0.00061</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>TPF multiply</td><td>0.94644</td><td>+0.00058</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>TPF both</td><td>0.94513</td><td>-0.00073</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Native repeat</td><td>0.94526</td><td>-0.00060</td><td>single target</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Native</td><td>0.91462</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Triton</td><td>0.91427</td><td>-0.00035</td><td>-0.00262, +0.00167</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>cuEq</td><td>0.91358</td><td>-0.00103</td><td>-0.00312, +0.00106</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>TPF attention</td><td>0.91514</td><td>+0.00053</td><td>-0.00137, +0.00186</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>TPF multiply</td><td>0.91485</td><td>+0.00023</td><td>-0.00021, +0.00067</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>TPF both</td><td>0.91361</td><td>-0.00101</td><td>-0.00170, +0.00009</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Native repeat</td><td>0.91420</td><td>-0.00042</td><td>-0.00224, +0.00102</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Native</td><td>0.86555</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Triton</td><td>0.86448</td><td>-0.00108</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>cuEq</td><td>0.86225</td><td>-0.00330</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>TPF attention</td><td>0.86215</td><td>-0.00341</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>TPF multiply</td><td>0.86989</td><td>+0.00434</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>TPF both</td><td>0.86458</td><td>-0.00097</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Native repeat</td><td>0.86024</td><td>-0.00531</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Native</td><td>0.95624</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Triton</td><td>0.94707</td><td>-0.00918</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>cuEq</td><td>0.95088</td><td>-0.00537</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>TPF attention</td><td>0.94712</td><td>-0.00912</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>TPF multiply</td><td>0.95249</td><td>-0.00375</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>TPF both</td><td>0.95078</td><td>-0.00547</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Native repeat</td><td>0.95146</td><td>-0.00478</td><td>single target</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Native</td><td>0.94429</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Triton</td><td>0.94485</td><td>+0.00056</td><td>-0.00009, +0.00181</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>cuEq</td><td>0.94531</td><td>+0.00102</td><td>+0.00025, +0.00244</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>TPF attention</td><td>0.94475</td><td>+0.00047</td><td>-0.00012, +0.00122</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>TPF multiply</td><td>0.94500</td><td>+0.00071</td><td>-0.00032, +0.00180</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>TPF both</td><td>0.94437</td><td>+0.00008</td><td>-0.00005, +0.00021</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Native repeat</td><td>0.94490</td><td>+0.00061</td><td>+0.00008, +0.00157</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Native</td><td>0.76725</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Triton</td><td>0.76527</td><td>-0.00198</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>cuEq</td><td>0.76544</td><td>-0.00181</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>TPF attention</td><td>0.76561</td><td>-0.00164</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>TPF multiply</td><td>0.76851</td><td>+0.00126</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>TPF both</td><td>0.76553</td><td>-0.00172</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Native repeat</td><td>0.76532</td><td>-0.00192</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Native</td><td>0.98190</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Triton</td><td>0.98382</td><td>+0.00193</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>cuEq</td><td>0.98451</td><td>+0.00261</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>TPF attention</td><td>0.98330</td><td>+0.00141</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>TPF multiply</td><td>0.98406</td><td>+0.00217</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>TPF both</td><td>0.98207</td><td>+0.00017</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Native repeat</td><td>0.98375</td><td>+0.00185</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Native</td><td>0.95651</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Triton</td><td>0.95650</td><td>-0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>cuEq</td><td>0.95938</td><td>+0.00288</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>TPF attention</td><td>0.95846</td><td>+0.00196</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>TPF multiply</td><td>0.95599</td><td>-0.00052</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>TPF both</td><td>0.95918</td><td>+0.00268</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Native repeat</td><td>0.95659</td><td>+0.00009</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Native</td><td>0.53932</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Triton</td><td>0.54101</td><td>+0.00169</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>cuEq</td><td>0.54490</td><td>+0.00557</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>TPF attention</td><td>0.54409</td><td>+0.00477</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>TPF multiply</td><td>0.53845</td><td>-0.00088</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>TPF both</td><td>0.54255</td><td>+0.00323</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Native repeat</td><td>0.54522</td><td>+0.00590</td><td>single target</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Native</td><td>1.01620</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Triton</td><td>1.02558</td><td>+0.00938</td><td>-0.00737, +0.03516</td></tr>
+<tr><td>rmsd</td><td>4</td><td>cuEq</td><td>1.02691</td><td>+0.01071</td><td>-0.01065, +0.03449</td></tr>
+<tr><td>rmsd</td><td>4</td><td>TPF attention</td><td>1.01957</td><td>+0.00337</td><td>-0.00839, +0.01513</td></tr>
+<tr><td>rmsd</td><td>4</td><td>TPF multiply</td><td>1.01564</td><td>-0.00056</td><td>-0.00779, +0.00883</td></tr>
+<tr><td>rmsd</td><td>4</td><td>TPF both</td><td>1.02705</td><td>+0.01085</td><td>-0.00178, +0.02129</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Native repeat</td><td>1.01649</td><td>+0.00029</td><td>-0.00343, +0.00323</td></tr>
+</table></div>

@@ -1,0 +1,5156 @@
+{
+  "job_id": 9598,
+  "manifest_sha256": "3fd3557c3c40974a2a0f4cb20837618fac181965d9048871e5e8aebf5cca9a26",
+  "experiment": "output-leaf",
+  "crop": 768,
+  "records": [
+    {
+      "version": 3,
+      "scope": "synthetic BF16 output gate",
+      "torch": "2.10.0+cu128",
+      "device": "NVIDIA H100 80GB HBM3",
+      "tokens": 768,
+      "shape": [
+        1,
+        768,
+        768,
+        128
+      ],
+      "seed": 42,
+      "finite_inputs_per_sweep": 65280,
+      "use_reentrant": false,
+      "checkpoint_early_stop": false,
+      "warmup": 4,
+      "pairs": 24,
+      "schedule_job": 9310,
+      "sites": 104,
+      "extra_recycles": 254,
+      "timed_updates": 180,
+      "reference_ms_per_update": 10160.810017813412,
+      "minimum_saved_ms": 50.0,
+      "trial_backward": "fused BF16 sigmoid and product",
+      "baseline_job": 9597,
+      "weight": "FP32 leaf, transient BF16 casts",
+      "sweeps": {
+        "unit": {
+          "y": 0,
+          "da": 0,
+          "do": 0
+        },
+        "varying": {
+          "y": 0,
+          "da": 0,
+          "do": 0
+        }
+      },
+      "kernels": {
+        "m64n64k128": {
+          "no_grad": {
+            "registers": 80,
+            "spills": 0,
+            "shared_bytes": 32768,
+            "ptx_wgmma": 8,
+            "sass_hgmma": 8,
+            "local_ops": 0
+          },
+          "plain": {
+            "registers": 80,
+            "spills": 0,
+            "shared_bytes": 32768,
+            "ptx_wgmma": 8,
+            "sass_hgmma": 8,
+            "local_ops": 0
+          }
+        },
+        "m64n128k128": {
+          "no_grad": {
+            "registers": 135,
+            "spills": 0,
+            "shared_bytes": 49152,
+            "ptx_wgmma": 8,
+            "sass_hgmma": 8,
+            "local_ops": 0
+          },
+          "plain": {
+            "registers": 128,
+            "spills": 0,
+            "shared_bytes": 49152,
+            "ptx_wgmma": 8,
+            "sass_hgmma": 8,
+            "local_ops": 0
+          }
+        }
+      },
+      "cases": [
+        {
+          "mode": "no_grad",
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": true,
+              "measurements": {
+                "native": {
+                  "forward_ms": 78.71817779541016,
+                  "backward_ms": 0.0,
+                  "total_ms": 78.71817779541016,
+                  "extra_peak_mib": 464.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 101.66777801513672,
+                  "backward_ms": 0.0,
+                  "total_ms": 101.66777801513672,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.42422398924827576,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.42422398924827576,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5815680027008057,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.5815680027008057,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": true,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.4673280119895935,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4673280119895935,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3123520016670227,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3123520016670227,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4795840084552765,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4795840084552765,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.33692800998687744,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.33692800998687744,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": true,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.32972800731658936,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.32972800731658936,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2764799892902374,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2764799892902374,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.36768001317977905,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.36768001317977905,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4609279930591583,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4609279930591583,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": true,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.3155840039253235,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3155840039253235,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4759039878845215,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4759039878845215,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.30857598781585693,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30857598781585693,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3606399893760681,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3606399893760681,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.48364800214767456,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.48364800214767456,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3489919900894165,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3489919900894165,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.28092798590660095,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.28092798590660095,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.28275200724601746,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.28275200724601746,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.37942400574684143,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.37942400574684143,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3092159926891327,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3092159926891327,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.47440001368522644,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.47440001368522644,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.27980801463127136,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.27980801463127136,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.30796799063682556,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30796799063682556,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2611840069293976,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2611840069293976,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.35366401076316833,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.35366401076316833,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4480319917201996,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4480319917201996,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.30108800530433655,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30108800530433655,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.46169599890708923,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.46169599890708923,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.2900480031967163,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2900480031967163,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3452480137348175,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3452480137348175,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5090559720993042,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.5090559720993042,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3720000088214874,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3720000088214874,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2853119969367981,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2853119969367981,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.29254400730133057,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.29254400730133057,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.38182398676872253,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.38182398676872253,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.32681599259376526,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.32681599259376526,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.46876800060272217,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.46876800060272217,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.28300800919532776,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.28300800919532776,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3067519962787628,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3067519962787628,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2645759880542755,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2645759880542755,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.35392001271247864,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.35392001271247864,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4540480077266693,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4540480077266693,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.29606398940086365,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.29606398940086365,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4682239890098572,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4682239890098572,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.29625600576400757,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.29625600576400757,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.34563198685646057,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.34563198685646057,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.47491198778152466,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.47491198778152466,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3436479866504669,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3436479866504669,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2826240062713623,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2826240062713623,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.28115200996398926,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.28115200996398926,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.4262720048427582,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4262720048427582,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.30476799607276917,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30476799607276917,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.47779199481010437,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.47779199481010437,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2916480004787445,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2916480004787445,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3192000091075897,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3192000091075897,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.27033600211143494,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.27033600211143494,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.35705599188804626,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.35705599188804626,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4742400050163269,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4742400050163269,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.30054399371147156,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30054399371147156,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.46169599890708923,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.46169599890708923,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.30608001351356506,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30608001351356506,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3585920035839081,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3585920035839081,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.4753600060939789,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4753600060939789,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.35315200686454773,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.35315200686454773,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2703680098056793,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2703680098056793,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.2762559950351715,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2762559950351715,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.4039680063724518,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4039680063724518,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3024959862232208,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3024959862232208,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4583039879798889,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4583039879798889,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.274399995803833,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.274399995803833,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3667199909687042,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3667199909687042,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.28355199098587036,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.28355199098587036,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.35974401235580444,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.35974401235580444,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.47494399547576904,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.47494399547576904,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.3165439963340759,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3165439963340759,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.47062399983406067,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.47062399983406067,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.320576012134552,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.320576012134552,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3667519986629486,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3667519986629486,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5007359981536865,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.5007359981536865,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3493439853191376,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3493439853191376,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2717120051383972,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2717120051383972,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.31014400720596313,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.31014400720596313,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.3903360068798065,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3903360068798065,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.2929919958114624,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2929919958114624,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.46592000126838684,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.46592000126838684,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.29721599817276,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.29721599817276,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3213759958744049,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3213759958744049,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.28489598631858826,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.28489598631858826,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.36137598752975464,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.36137598752975464,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.45072001218795776,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.45072001218795776,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.30316799879074097,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30316799879074097,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.46246400475502014,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.46246400475502014,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.2937600016593933,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2937600016593933,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.35526400804519653,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.35526400804519653,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.4833280146121979,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4833280146121979,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3663040101528168,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3663040101528168,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.2841919958591461,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.2841919958591461,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.32812801003456116,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.32812801003456116,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.38812801241874695,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.38812801241874695,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.30422401428222656,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.30422401428222656,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.46992000937461853,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.46992000937461853,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.28620800375938416,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.28620800375938416,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3199999928474426,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3199999928474426,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.270112007856369,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.270112007856369,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.3572799861431122,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3572799861431122,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4750719964504242,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.4750719964504242,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.3023360073566437,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.3023360073566437,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.46239998936653137,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.46239998936653137,
+                  "extra_peak_mib": 432.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.29606398940086365,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.29606398940086365,
+                  "extra_peak_mib": 144.03125,
+                  "mismatches": {
+                    "y": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.35199999809265137,
+                  "backward_ms": 0.0,
+                  "total_ms": 0.35199999809265137,
+                  "extra_peak_mib": 288.0,
+                  "mismatches": {
+                    "y": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            }
+          ]
+        },
+        {
+          "mode": "plain",
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": true,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5080959796905518,
+                  "backward_ms": 16.998207092285156,
+                  "total_ms": 17.506303787231445,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 103.0113296508789,
+                  "backward_ms": 56.532894134521484,
+                  "total_ms": 159.54421997070312,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.4997439980506897,
+                  "backward_ms": 0.5926079750061035,
+                  "total_ms": 1.092352032661438,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3935360014438629,
+                  "backward_ms": 0.5981119871139526,
+                  "total_ms": 0.9916480183601379,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": true,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.517632007598877,
+                  "backward_ms": 0.6158400177955627,
+                  "total_ms": 1.133471965789795,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3917439877986908,
+                  "backward_ms": 0.489439994096756,
+                  "total_ms": 0.8811839818954468,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5198720097541809,
+                  "backward_ms": 0.6795840263366699,
+                  "total_ms": 1.199455976486206,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3569599986076355,
+                  "backward_ms": 0.4887680113315582,
+                  "total_ms": 0.8457279801368713,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": true,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3912000060081482,
+                  "backward_ms": 0.4896000027656555,
+                  "total_ms": 0.8808000087738037,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.374783992767334,
+                  "backward_ms": 0.48902401328086853,
+                  "total_ms": 0.8638079762458801,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4573119878768921,
+                  "backward_ms": 0.4806399941444397,
+                  "total_ms": 0.9379519820213318,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4939199984073639,
+                  "backward_ms": 0.6774719953536987,
+                  "total_ms": 1.1713919639587402,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": true,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.36687999963760376,
+                  "backward_ms": 0.7117440104484558,
+                  "total_ms": 1.0786240100860596,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4963200092315674,
+                  "backward_ms": 0.6789119839668274,
+                  "total_ms": 1.1752320528030396,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.4204480051994324,
+                  "backward_ms": 0.48895999789237976,
+                  "total_ms": 0.9094079732894897,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.46134400367736816,
+                  "backward_ms": 0.47996801137924194,
+                  "total_ms": 0.9413120150566101,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5074880123138428,
+                  "backward_ms": 0.6782400012016296,
+                  "total_ms": 1.1857279539108276,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4607680141925812,
+                  "backward_ms": 0.517408013343811,
+                  "total_ms": 0.9781759977340698,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.371071994304657,
+                  "backward_ms": 0.4903680086135864,
+                  "total_ms": 0.8614400029182434,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.38310399651527405,
+                  "backward_ms": 0.48771199584007263,
+                  "total_ms": 0.8708159923553467,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.5144640207290649,
+                  "backward_ms": 0.6011199951171875,
+                  "total_ms": 1.1155840158462524,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3978239893913269,
+                  "backward_ms": 0.48902401328086853,
+                  "total_ms": 0.886847972869873,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5140479803085327,
+                  "backward_ms": 0.6763200163841248,
+                  "total_ms": 1.1903680562973022,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.37699198722839355,
+                  "backward_ms": 0.4874880015850067,
+                  "total_ms": 0.8644800186157227,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.4025599956512451,
+                  "backward_ms": 0.566208004951477,
+                  "total_ms": 0.9687680006027222,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.38233599066734314,
+                  "backward_ms": 0.5018560290336609,
+                  "total_ms": 0.8841919898986816,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.46540799736976624,
+                  "backward_ms": 0.48339200019836426,
+                  "total_ms": 0.9488000273704529,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5140799880027771,
+                  "backward_ms": 0.6769279837608337,
+                  "total_ms": 1.1910079717636108,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.36611199378967285,
+                  "backward_ms": 0.5732799768447876,
+                  "total_ms": 0.9393919706344604,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5173119902610779,
+                  "backward_ms": 0.6771199703216553,
+                  "total_ms": 1.194432020187378,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.403903990983963,
+                  "backward_ms": 0.48873600363731384,
+                  "total_ms": 0.8926399946212769,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.44230398535728455,
+                  "backward_ms": 0.48259198665618896,
+                  "total_ms": 0.9248960018157959,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5163519978523254,
+                  "backward_ms": 0.6789439916610718,
+                  "total_ms": 1.195296049118042,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.45657598972320557,
+                  "backward_ms": 0.4976319968700409,
+                  "total_ms": 0.9542080163955688,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.35625600814819336,
+                  "backward_ms": 0.4901440143585205,
+                  "total_ms": 0.8464000225067139,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3728959858417511,
+                  "backward_ms": 0.4886400103569031,
+                  "total_ms": 0.8615360260009766,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.46672001481056213,
+                  "backward_ms": 0.7032960057258606,
+                  "total_ms": 1.1700160503387451,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3951680064201355,
+                  "backward_ms": 0.4885439872741699,
+                  "total_ms": 0.8837119936943054,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.49136000871658325,
+                  "backward_ms": 0.6793280243873596,
+                  "total_ms": 1.1706880331039429,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3490239977836609,
+                  "backward_ms": 0.489439994096756,
+                  "total_ms": 0.8384640216827393,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3871360123157501,
+                  "backward_ms": 0.48713600635528564,
+                  "total_ms": 0.8742719888687134,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3633919954299927,
+                  "backward_ms": 0.4904960095882416,
+                  "total_ms": 0.8538879752159119,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4387199878692627,
+                  "backward_ms": 0.4806399941444397,
+                  "total_ms": 0.9193599820137024,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.49859198927879333,
+                  "backward_ms": 0.6787840127944946,
+                  "total_ms": 1.1773760318756104,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.3776639997959137,
+                  "backward_ms": 0.49027198553085327,
+                  "total_ms": 0.8679360151290894,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.506879985332489,
+                  "backward_ms": 0.6806399822235107,
+                  "total_ms": 1.1875200271606445,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.38710400462150574,
+                  "backward_ms": 0.4891839921474457,
+                  "total_ms": 0.8762879967689514,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4402880072593689,
+                  "backward_ms": 0.4830400049686432,
+                  "total_ms": 0.9233279824256897,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5132799744606018,
+                  "backward_ms": 0.6808639764785767,
+                  "total_ms": 1.1941440105438232,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4556800127029419,
+                  "backward_ms": 0.5339199900627136,
+                  "total_ms": 0.9896000027656555,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.35283198952674866,
+                  "backward_ms": 0.4918400049209595,
+                  "total_ms": 0.8446720242500305,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3630079925060272,
+                  "backward_ms": 0.48710399866104126,
+                  "total_ms": 0.8501120209693909,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.4583039879798889,
+                  "backward_ms": 0.7133439779281616,
+                  "total_ms": 1.1716480255126953,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3973439931869507,
+                  "backward_ms": 0.48812800645828247,
+                  "total_ms": 0.8854719996452332,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.49007999897003174,
+                  "backward_ms": 0.6794559955596924,
+                  "total_ms": 1.1695359945297241,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3510400056838989,
+                  "backward_ms": 0.4896320104598999,
+                  "total_ms": 0.8406720161437988,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3792000114917755,
+                  "backward_ms": 0.6816959977149963,
+                  "total_ms": 1.0608960390090942,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.34326401352882385,
+                  "backward_ms": 0.49091199040412903,
+                  "total_ms": 0.8341760039329529,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4527679979801178,
+                  "backward_ms": 0.4803520143032074,
+                  "total_ms": 0.9331200122833252,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5026559829711914,
+                  "backward_ms": 0.6761599779129028,
+                  "total_ms": 1.1788159608840942,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.3824639916419983,
+                  "backward_ms": 0.5188159942626953,
+                  "total_ms": 0.9012799859046936,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5648959875106812,
+                  "backward_ms": 0.677183985710144,
+                  "total_ms": 1.2420799732208252,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.38915199041366577,
+                  "backward_ms": 0.49088001251220703,
+                  "total_ms": 0.8800320029258728,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4570559859275818,
+                  "backward_ms": 0.4795520007610321,
+                  "total_ms": 0.9366080164909363,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.502623975276947,
+                  "backward_ms": 0.6794559955596924,
+                  "total_ms": 1.1820800304412842,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.43356800079345703,
+                  "backward_ms": 0.5070080161094666,
+                  "total_ms": 0.9405760169029236,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.34963199496269226,
+                  "backward_ms": 0.4899199903011322,
+                  "total_ms": 0.8395519852638245,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.38863998651504517,
+                  "backward_ms": 0.48950400948524475,
+                  "total_ms": 0.8781440258026123,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.46303999423980713,
+                  "backward_ms": 0.6702079772949219,
+                  "total_ms": 1.133247971534729,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3914240002632141,
+                  "backward_ms": 0.4890559911727905,
+                  "total_ms": 0.8804799914360046,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5083839893341064,
+                  "backward_ms": 0.6790080070495605,
+                  "total_ms": 1.187391996383667,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.35574400424957275,
+                  "backward_ms": 0.48812800645828247,
+                  "total_ms": 0.8438720107078552,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.4101119935512543,
+                  "backward_ms": 0.7206400036811829,
+                  "total_ms": 1.1307519674301147,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3553279936313629,
+                  "backward_ms": 0.49107199907302856,
+                  "total_ms": 0.8464000225067139,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4673919975757599,
+                  "backward_ms": 0.47993600368499756,
+                  "total_ms": 0.9473279714584351,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5013759732246399,
+                  "backward_ms": 0.6776639819145203,
+                  "total_ms": 1.1790399551391602,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.3579840064048767,
+                  "backward_ms": 0.489439994096756,
+                  "total_ms": 0.8474239706993103,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.535647988319397,
+                  "backward_ms": 0.6790720224380493,
+                  "total_ms": 1.2147200107574463,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3850879967212677,
+                  "backward_ms": 0.4883840084075928,
+                  "total_ms": 0.8734719753265381,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4434559941291809,
+                  "backward_ms": 0.47974398732185364,
+                  "total_ms": 0.9232000112533569,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5017279982566833,
+                  "backward_ms": 0.68367999792099,
+                  "total_ms": 1.1854079961776733,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.42825600504875183,
+                  "backward_ms": 0.5060480237007141,
+                  "total_ms": 0.9343039989471436,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3567360043525696,
+                  "backward_ms": 0.48998400568962097,
+                  "total_ms": 0.8467199802398682,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.38543999195098877,
+                  "backward_ms": 0.48659199476242065,
+                  "total_ms": 0.8720319867134094,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.45798400044441223,
+                  "backward_ms": 0.6821759939193726,
+                  "total_ms": 1.1401599645614624,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.373088002204895,
+                  "backward_ms": 0.4890879988670349,
+                  "total_ms": 0.8621760010719299,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4849280118942261,
+                  "backward_ms": 0.6785920262336731,
+                  "total_ms": 1.1635199785232544,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.365664005279541,
+                  "backward_ms": 0.4888319969177246,
+                  "total_ms": 0.8544960021972656,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.4219200015068054,
+                  "backward_ms": 0.5850239992141724,
+                  "total_ms": 1.006943941116333,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3929919898509979,
+                  "backward_ms": 0.5208640098571777,
+                  "total_ms": 0.913856029510498,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.5088000297546387,
+                  "backward_ms": 0.48684799671173096,
+                  "total_ms": 0.9956480264663696,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5614079833030701,
+                  "backward_ms": 0.6816959977149963,
+                  "total_ms": 1.2431039810180664,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.35552000999450684,
+                  "backward_ms": 0.5382080078125,
+                  "total_ms": 0.8937280178070068,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5024639964103699,
+                  "backward_ms": 0.6804479956626892,
+                  "total_ms": 1.182911992073059,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3731200098991394,
+                  "backward_ms": 0.48947200179100037,
+                  "total_ms": 0.8625919818878174,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4379520118236542,
+                  "backward_ms": 0.47865599393844604,
+                  "total_ms": 0.9166079759597778,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.5023679733276367,
+                  "backward_ms": 0.6789439916610718,
+                  "total_ms": 1.1813119649887085,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.4514879882335663,
+                  "backward_ms": 0.4800640046596527,
+                  "total_ms": 0.931551992893219,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3484160006046295,
+                  "backward_ms": 0.48931199312210083,
+                  "total_ms": 0.8377280235290527,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.3659839928150177,
+                  "backward_ms": 0.4885759949684143,
+                  "total_ms": 0.8545600175857544,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.4865280091762543,
+                  "backward_ms": 0.5044159889221191,
+                  "total_ms": 0.9909440279006958,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.40915200114250183,
+                  "backward_ms": 0.49001601338386536,
+                  "total_ms": 0.8991680145263672,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.4938879907131195,
+                  "backward_ms": 0.6806719899177551,
+                  "total_ms": 1.1745599508285522,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.37004798650741577,
+                  "backward_ms": 0.489439994096756,
+                  "total_ms": 0.8594880104064941,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.3896639943122864,
+                  "backward_ms": 0.4886400103569031,
+                  "total_ms": 0.8783040046691895,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.3479999899864197,
+                  "backward_ms": 0.49027198553085327,
+                  "total_ms": 0.838271975517273,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.43612799048423767,
+                  "backward_ms": 0.48070400953292847,
+                  "total_ms": 0.9168319702148438,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.495712012052536,
+                  "backward_ms": 0.6791359782218933,
+                  "total_ms": 1.174847960472107,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.35123199224472046,
+                  "backward_ms": 0.4912000000476837,
+                  "total_ms": 0.8424320220947266,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.5032320022583008,
+                  "backward_ms": 0.6769919991493225,
+                  "total_ms": 1.1802239418029785,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.37935999035835266,
+                  "backward_ms": 0.4874880015850067,
+                  "total_ms": 0.8668479919433594,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.43619200587272644,
+                  "backward_ms": 0.4795199930667877,
+                  "total_ms": 0.9157119989395142,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            }
+          ]
+        },
+        {
+          "mode": "checkpoint",
+          "pairs": [
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": true,
+              "measurements": {
+                "native": {
+                  "forward_ms": 1052.62158203125,
+                  "backward_ms": 1.5496000051498413,
+                  "total_ms": 1054.171142578125,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.7146559953689575,
+                  "backward_ms": 0.9975360035896301,
+                  "total_ms": 1.7121920585632324,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5150719881057739,
+                  "backward_ms": 0.9192960262298584,
+                  "total_ms": 1.4343680143356323,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.550495982170105,
+                  "backward_ms": 0.864192008972168,
+                  "total_ms": 1.414687991142273,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": true,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.6531839966773987,
+                  "backward_ms": 0.9111359715461731,
+                  "total_ms": 1.5643199682235718,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5518720149993896,
+                  "backward_ms": 0.8620479702949524,
+                  "total_ms": 1.4139200448989868,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.686303973197937,
+                  "backward_ms": 1.0483200550079346,
+                  "total_ms": 1.7346240282058716,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5103039741516113,
+                  "backward_ms": 0.8489279747009277,
+                  "total_ms": 1.359231948852539,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": true,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.6044800281524658,
+                  "backward_ms": 0.887328028678894,
+                  "total_ms": 1.4918080568313599,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5447360277175903,
+                  "backward_ms": 0.8358719944953918,
+                  "total_ms": 1.3806079626083374,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6277440190315247,
+                  "backward_ms": 0.9446399807929993,
+                  "total_ms": 1.572383999824524,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6952319741249084,
+                  "backward_ms": 1.0408639907836914,
+                  "total_ms": 1.7360960245132446,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": true,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.5181760191917419,
+                  "backward_ms": 1.0794559717178345,
+                  "total_ms": 1.5976320505142212,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.7083520293235779,
+                  "backward_ms": 1.0819200277328491,
+                  "total_ms": 1.7902719974517822,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5289279818534851,
+                  "backward_ms": 0.8410879969596863,
+                  "total_ms": 1.3700159788131714,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.617247998714447,
+                  "backward_ms": 0.9007359743118286,
+                  "total_ms": 1.5179840326309204,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.7014719843864441,
+                  "backward_ms": 1.0642880201339722,
+                  "total_ms": 1.7657599449157715,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6378560066223145,
+                  "backward_ms": 1.075584053993225,
+                  "total_ms": 1.71343994140625,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5006719827651978,
+                  "backward_ms": 0.875872015953064,
+                  "total_ms": 1.3765439987182617,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5321279764175415,
+                  "backward_ms": 0.849888026714325,
+                  "total_ms": 1.3820159435272217,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.6580479741096497,
+                  "backward_ms": 1.2154879570007324,
+                  "total_ms": 1.8735359907150269,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5484480261802673,
+                  "backward_ms": 0.8754879832267761,
+                  "total_ms": 1.4239360094070435,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.9253119826316833,
+                  "backward_ms": 1.052672028541565,
+                  "total_ms": 1.9779839515686035,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5343679785728455,
+                  "backward_ms": 0.8308799862861633,
+                  "total_ms": 1.3652479648590088,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.559552013874054,
+                  "backward_ms": 0.8279680013656616,
+                  "total_ms": 1.3875199556350708,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5337280035018921,
+                  "backward_ms": 0.8439040184020996,
+                  "total_ms": 1.3776320219039917,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6423680186271667,
+                  "backward_ms": 0.8979840278625488,
+                  "total_ms": 1.5403519868850708,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6655679941177368,
+                  "backward_ms": 1.0469119548797607,
+                  "total_ms": 1.7124799489974976,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.6365759968757629,
+                  "backward_ms": 1.0049599409103394,
+                  "total_ms": 1.641535997390747,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.7567359805107117,
+                  "backward_ms": 1.1048640012741089,
+                  "total_ms": 1.8616000413894653,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5591359734535217,
+                  "backward_ms": 0.8666239976882935,
+                  "total_ms": 1.42576003074646,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6701760292053223,
+                  "backward_ms": 0.9276480078697205,
+                  "total_ms": 1.597823977470398,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.6820480227470398,
+                  "backward_ms": 1.2096320390701294,
+                  "total_ms": 1.8916800022125244,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.616927981376648,
+                  "backward_ms": 0.8790720105171204,
+                  "total_ms": 1.496000051498413,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.536575973033905,
+                  "backward_ms": 0.8691520094871521,
+                  "total_ms": 1.4057279825210571,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5201280117034912,
+                  "backward_ms": 0.8098239898681641,
+                  "total_ms": 1.3299520015716553,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.6421120166778564,
+                  "backward_ms": 1.0967040061950684,
+                  "total_ms": 1.7388160228729248,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5831360220909119,
+                  "backward_ms": 0.8653119802474976,
+                  "total_ms": 1.4484479427337646,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6674240231513977,
+                  "backward_ms": 1.0603840351104736,
+                  "total_ms": 1.7278079986572266,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5038080215454102,
+                  "backward_ms": 0.8622080087661743,
+                  "total_ms": 1.3660160303115845,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.5431360006332397,
+                  "backward_ms": 1.0875519514083862,
+                  "total_ms": 1.630687952041626,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5218240022659302,
+                  "backward_ms": 0.868511974811554,
+                  "total_ms": 1.390336036682129,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6153280138969421,
+                  "backward_ms": 0.8990399837493896,
+                  "total_ms": 1.5143680572509766,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.7031360268592834,
+                  "backward_ms": 1.055232048034668,
+                  "total_ms": 1.7583680152893066,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.5111680030822754,
+                  "backward_ms": 1.0679999589920044,
+                  "total_ms": 1.5791679620742798,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.7040640115737915,
+                  "backward_ms": 1.049023985862732,
+                  "total_ms": 1.7530879974365234,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5729600191116333,
+                  "backward_ms": 0.8422399759292603,
+                  "total_ms": 1.4151999950408936,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6204479932785034,
+                  "backward_ms": 0.9092159867286682,
+                  "total_ms": 1.5296640396118164,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.6830080151557922,
+                  "backward_ms": 1.2890559434890747,
+                  "total_ms": 1.9720640182495117,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6444159746170044,
+                  "backward_ms": 0.9489920139312744,
+                  "total_ms": 1.5934079885482788,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5225279927253723,
+                  "backward_ms": 0.8646720051765442,
+                  "total_ms": 1.3871999979019165,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5186560153961182,
+                  "backward_ms": 3.505568027496338,
+                  "total_ms": 4.024223804473877,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.6342080235481262,
+                  "backward_ms": 1.2267199754714966,
+                  "total_ms": 1.8609280586242676,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5324479937553406,
+                  "backward_ms": 0.8276799917221069,
+                  "total_ms": 1.3601280450820923,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6878079771995544,
+                  "backward_ms": 1.0568640232086182,
+                  "total_ms": 1.7446719408035278,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5110080242156982,
+                  "backward_ms": 0.8786560297012329,
+                  "total_ms": 1.3896640539169312,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.5754240155220032,
+                  "backward_ms": 0.9182400107383728,
+                  "total_ms": 1.493664026260376,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.49958398938179016,
+                  "backward_ms": 0.8167679905891418,
+                  "total_ms": 1.3163520097732544,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6497600078582764,
+                  "backward_ms": 0.9807040095329285,
+                  "total_ms": 1.63046395778656,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6661760210990906,
+                  "backward_ms": 1.0415680408477783,
+                  "total_ms": 1.7077440023422241,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.5096960067749023,
+                  "backward_ms": 1.068511962890625,
+                  "total_ms": 1.5782079696655273,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6874240040779114,
+                  "backward_ms": 1.042464017868042,
+                  "total_ms": 1.7298879623413086,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5532799959182739,
+                  "backward_ms": 0.8717120289802551,
+                  "total_ms": 1.4249919652938843,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6240959763526917,
+                  "backward_ms": 0.8819519877433777,
+                  "total_ms": 1.5060479640960693,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.7024000287055969,
+                  "backward_ms": 1.049407958984375,
+                  "total_ms": 1.7518080472946167,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6376000046730042,
+                  "backward_ms": 0.9164479970932007,
+                  "total_ms": 1.55404794216156,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5408959984779358,
+                  "backward_ms": 0.8541120290756226,
+                  "total_ms": 1.3950079679489136,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5230720043182373,
+                  "backward_ms": 0.8327999711036682,
+                  "total_ms": 1.3558720350265503,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.6749759912490845,
+                  "backward_ms": 1.2030080556869507,
+                  "total_ms": 1.8779840469360352,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.573632001876831,
+                  "backward_ms": 0.8974720239639282,
+                  "total_ms": 1.4711040258407593,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6752640008926392,
+                  "backward_ms": 1.0394879579544067,
+                  "total_ms": 1.714751958847046,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5200639963150024,
+                  "backward_ms": 0.8405119776725769,
+                  "total_ms": 1.3605760335922241,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.553056001663208,
+                  "backward_ms": 1.063647985458374,
+                  "total_ms": 1.616703987121582,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5183039903640747,
+                  "backward_ms": 0.8708480000495911,
+                  "total_ms": 1.3891520500183105,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6165440082550049,
+                  "backward_ms": 0.887391984462738,
+                  "total_ms": 1.5039360523223877,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6650239825248718,
+                  "backward_ms": 1.053920030593872,
+                  "total_ms": 1.7189439535140991,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.5039680004119873,
+                  "backward_ms": 1.1432640552520752,
+                  "total_ms": 1.6472320556640625,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.7272639870643616,
+                  "backward_ms": 1.08896005153656,
+                  "total_ms": 1.8162239789962769,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5243200063705444,
+                  "backward_ms": 0.8599039912223816,
+                  "total_ms": 1.3842240571975708,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6359040141105652,
+                  "backward_ms": 0.91075199842453,
+                  "total_ms": 1.5466560125350952,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.68476802110672,
+                  "backward_ms": 1.345855951309204,
+                  "total_ms": 2.0306239128112793,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6445760130882263,
+                  "backward_ms": 0.948415994644165,
+                  "total_ms": 1.5929919481277466,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.521344006061554,
+                  "backward_ms": 0.8451840281486511,
+                  "total_ms": 1.366528034210205,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5257599949836731,
+                  "backward_ms": 0.8598399758338928,
+                  "total_ms": 1.385599970817566,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.6372159719467163,
+                  "backward_ms": 0.9297919869422913,
+                  "total_ms": 1.5670080184936523,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5353599786758423,
+                  "backward_ms": 1.1134719848632812,
+                  "total_ms": 1.6488319635391235,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6851840019226074,
+                  "backward_ms": 1.053920030593872,
+                  "total_ms": 1.7391040325164795,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.4991360008716583,
+                  "backward_ms": 0.8690239787101746,
+                  "total_ms": 1.3681600093841553,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.5506240129470825,
+                  "backward_ms": 1.1183680295944214,
+                  "total_ms": 1.668992042541504,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5033599734306335,
+                  "backward_ms": 0.8326719999313354,
+                  "total_ms": 1.3360320329666138,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6677759885787964,
+                  "backward_ms": 0.9256319999694824,
+                  "total_ms": 1.5934079885482788,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6835520267486572,
+                  "backward_ms": 1.0444480180740356,
+                  "total_ms": 1.7280000448226929,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.5406399965286255,
+                  "backward_ms": 0.9631680250167847,
+                  "total_ms": 1.5038080215454102,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6960960030555725,
+                  "backward_ms": 1.078752040863037,
+                  "total_ms": 1.7748479843139648,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.531391978263855,
+                  "backward_ms": 0.8335040211677551,
+                  "total_ms": 1.3648960590362549,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.8535040020942688,
+                  "backward_ms": 0.9205759763717651,
+                  "total_ms": 1.7740800380706787,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "native",
+                "pointwise",
+                "m64n128k128",
+                "m64n64k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "native": {
+                  "forward_ms": 0.6771519780158997,
+                  "backward_ms": 1.1589759588241577,
+                  "total_ms": 1.8361279964447021,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.650879979133606,
+                  "backward_ms": 0.9186879992485046,
+                  "total_ms": 1.5695680379867554,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.510528028011322,
+                  "backward_ms": 0.8592320084571838,
+                  "total_ms": 1.3697600364685059,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5899199843406677,
+                  "backward_ms": 0.8572480082511902,
+                  "total_ms": 1.447167992591858,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "pointwise",
+                "m64n64k128",
+                "native",
+                "m64n128k128"
+              ],
+              "warmup": false,
+              "measurements": {
+                "pointwise": {
+                  "forward_ms": 0.6674240231513977,
+                  "backward_ms": 1.078719973564148,
+                  "total_ms": 1.7461440563201904,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5879679918289185,
+                  "backward_ms": 0.8653759956359863,
+                  "total_ms": 1.4533439874649048,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6852800250053406,
+                  "backward_ms": 1.0584319829940796,
+                  "total_ms": 1.7437119483947754,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5445759892463684,
+                  "backward_ms": 0.8473280072212219,
+                  "total_ms": 1.3919039964675903,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n64k128",
+                "m64n128k128",
+                "pointwise",
+                "native"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n64k128": {
+                  "forward_ms": 0.5909759998321533,
+                  "backward_ms": 1.1150720119476318,
+                  "total_ms": 1.7060480117797852,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n128k128": {
+                  "forward_ms": 0.5492159724235535,
+                  "backward_ms": 0.8824959993362427,
+                  "total_ms": 1.431712031364441,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6347519755363464,
+                  "backward_ms": 0.940447986125946,
+                  "total_ms": 1.5751999616622925,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.660256028175354,
+                  "backward_ms": 1.0361599922180176,
+                  "total_ms": 1.6964160203933716,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            },
+            {
+              "order": [
+                "m64n128k128",
+                "native",
+                "m64n64k128",
+                "pointwise"
+              ],
+              "warmup": false,
+              "measurements": {
+                "m64n128k128": {
+                  "forward_ms": 0.5195199847221375,
+                  "backward_ms": 1.1604479551315308,
+                  "total_ms": 1.679967999458313,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "native": {
+                  "forward_ms": 0.6739199757575989,
+                  "backward_ms": 1.040287971496582,
+                  "total_ms": 1.7142080068588257,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "m64n64k128": {
+                  "forward_ms": 0.5765759944915771,
+                  "backward_ms": 0.8581119775772095,
+                  "total_ms": 1.4346879720687866,
+                  "extra_peak_mib": 720.03125,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                },
+                "pointwise": {
+                  "forward_ms": 0.6369600296020508,
+                  "backward_ms": 0.9035840034484863,
+                  "total_ms": 1.540544033050537,
+                  "extra_peak_mib": 576.0625,
+                  "mismatches": {
+                    "y": 0,
+                    "dx": 0,
+                    "do": 0,
+                    "dw": 0
+                  }
+                }
+              },
+              "rng_equal": true,
+              "inputs_unchanged": true
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "pointwise": {
+          "exact": true,
+          "peak_ok": true,
+          "kernel_ok": true,
+          "eligible": false,
+          "modes": {
+            "no_grad": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.4702720046043396,
+                  "pointwise": 0.35793599486351013
+                },
+                "backward_ms": {
+                  "native": 0.0,
+                  "pointwise": 0.0
+                },
+                "total_ms": {
+                  "native": 0.4702720046043396,
+                  "pointwise": 0.35793599486351013
+                }
+              },
+              "median_paired_saved_ms": 0.1087999939918518,
+              "wins": 24,
+              "max_extra_peak_mib": {
+                "native": 464.0,
+                "pointwise": 288.0
+              },
+              "mismatches": 0
+            },
+            "plain": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.5029439926147461,
+                  "pointwise": 0.45612800121307373
+                },
+                "backward_ms": {
+                  "native": 0.6789759993553162,
+                  "pointwise": 0.4851199984550476
+                },
+                "total_ms": {
+                  "native": 1.1841599941253662,
+                  "pointwise": 0.9439519941806793
+                }
+              },
+              "median_paired_saved_ms": 0.2439519464969635,
+              "wins": 23,
+              "max_extra_peak_mib": {
+                "native": 720.03125,
+                "pointwise": 576.0625
+              },
+              "mismatches": 0
+            },
+            "checkpoint": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.6849760115146637,
+                  "pointwise": 0.6399840116500854
+                },
+                "backward_ms": {
+                  "native": 1.05457603931427,
+                  "pointwise": 0.9266400039196014
+                },
+                "total_ms": {
+                  "native": 1.7482399940490723,
+                  "pointwise": 1.5840959548950195
+                }
+              },
+              "median_paired_saved_ms": 0.17289596796035767,
+              "wins": 20,
+              "max_extra_peak_mib": {
+                "native": 720.03125,
+                "pointwise": 576.0625
+              },
+              "mismatches": 0
+            }
+          },
+          "projected": {
+            "paired_rounds": 24,
+            "wins": 22,
+            "median_ms_saved": 33.00659943024317,
+            "p25_ms_saved": 25.102309852176244,
+            "p75_ms_saved": 41.74007718496853,
+            "projected_throughput_pct": 0.3259008697812229
+          }
+        },
+        "m64n64k128": {
+          "exact": true,
+          "peak_ok": true,
+          "kernel_ok": true,
+          "eligible": true,
+          "modes": {
+            "no_grad": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.4702720046043396,
+                  "m64n64k128": 0.3054240047931671
+                },
+                "backward_ms": {
+                  "native": 0.0,
+                  "m64n64k128": 0.0
+                },
+                "total_ms": {
+                  "native": 0.4702720046043396,
+                  "m64n64k128": 0.3054240047931671
+                }
+              },
+              "median_paired_saved_ms": 0.16544000804424286,
+              "wins": 24,
+              "max_extra_peak_mib": {
+                "native": 464.0,
+                "m64n64k128": 144.03125
+              },
+              "mismatches": 0
+            },
+            "plain": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.5029439926147461,
+                  "m64n64k128": 0.38788799941539764
+                },
+                "backward_ms": {
+                  "native": 0.6789759993553162,
+                  "m64n64k128": 0.4888800084590912
+                },
+                "total_ms": {
+                  "native": 1.1841599941253662,
+                  "m64n64k128": 0.8782240152359009
+                }
+              },
+              "median_paired_saved_ms": 0.30372804403305054,
+              "wins": 24,
+              "max_extra_peak_mib": {
+                "native": 720.03125,
+                "m64n64k128": 720.03125
+              },
+              "mismatches": 0
+            },
+            "checkpoint": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.6849760115146637,
+                  "m64n64k128": 0.5518400073051453
+                },
+                "backward_ms": {
+                  "native": 1.05457603931427,
+                  "m64n64k128": 0.8653439879417419
+                },
+                "total_ms": {
+                  "native": 1.7482399940490723,
+                  "m64n64k128": 1.4302240014076233
+                }
+              },
+              "median_paired_saved_ms": 0.31492799520492554,
+              "wins": 22,
+              "max_extra_peak_mib": {
+                "native": 720.03125,
+                "m64n64k128": 720.03125
+              },
+              "mismatches": 0
+            }
+          },
+          "projected": {
+            "paired_rounds": 24,
+            "wins": 23,
+            "median_ms_saved": 54.53088491625256,
+            "p25_ms_saved": 42.48678232630094,
+            "p75_ms_saved": 67.89293231699202,
+            "projected_throughput_pct": 0.5395743002857297
+          }
+        },
+        "m64n128k128": {
+          "exact": true,
+          "peak_ok": true,
+          "kernel_ok": true,
+          "eligible": true,
+          "modes": {
+            "no_grad": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.4702720046043396,
+                  "m64n128k128": 0.28387199342250824
+                },
+                "backward_ms": {
+                  "native": 0.0,
+                  "m64n128k128": 0.0
+                },
+                "total_ms": {
+                  "native": 0.4702720046043396,
+                  "m64n128k128": 0.28387199342250824
+                }
+              },
+              "median_paired_saved_ms": 0.18649598956108093,
+              "wins": 24,
+              "max_extra_peak_mib": {
+                "native": 464.0,
+                "m64n128k128": 144.03125
+              },
+              "mismatches": 0
+            },
+            "plain": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.5029439926147461,
+                  "m64n128k128": 0.35649600625038147
+                },
+                "backward_ms": {
+                  "native": 0.6789759993553162,
+                  "m64n128k128": 0.49027198553085327
+                },
+                "total_ms": {
+                  "native": 1.1841599941253662,
+                  "m64n128k128": 0.8470719754695892
+                }
+              },
+              "median_paired_saved_ms": 0.33243197202682495,
+              "wins": 24,
+              "max_extra_peak_mib": {
+                "native": 720.03125,
+                "m64n128k128": 720.03125
+              },
+              "mismatches": 0
+            },
+            "checkpoint": {
+              "median_ms": {
+                "forward_ms": {
+                  "native": 0.6849760115146637,
+                  "m64n128k128": 0.51979199051857
+                },
+                "backward_ms": {
+                  "native": 1.05457603931427,
+                  "m64n128k128": 0.8687679767608643
+                },
+                "total_ms": {
+                  "native": 1.7482399940490723,
+                  "m64n128k128": 1.3894080519676208
+                }
+              },
+              "median_paired_saved_ms": 0.3559039831161499,
+              "wins": 24,
+              "max_extra_peak_mib": {
+                "native": 720.03125,
+                "m64n128k128": 720.03125
+              },
+              "mismatches": 0
+            }
+          },
+          "projected": {
+            "paired_rounds": 24,
+            "wins": 24,
+            "median_ms_saved": 64.03085715240903,
+            "p25_ms_saved": 56.097606384091904,
+            "p75_ms_saved": 70.32876337104373,
+            "projected_throughput_pct": 0.6341711166852652
+          }
+        }
+      },
+      "vjp_kernel": {
+        "registers": 25,
+        "spills": 0,
+        "shared_bytes": 0,
+        "ptx_wgmma": 0,
+        "sass_hgmma": 0,
+        "local_ops": 0
+      }
+    }
+  ]
+}

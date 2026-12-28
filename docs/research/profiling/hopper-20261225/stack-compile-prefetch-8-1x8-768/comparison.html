@@ -1,0 +1,361 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFold3 comparison</title><style>body{margin:3% auto;max-width:950px;font:16px/1.5 system-ui;color:#1a2e46;overflow-wrap:anywhere;padding:0 1em}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.45em;text-align:right;border-bottom:1px solid #cbd5e1}td:first-child,th:first-child{text-align:left}th{background:#e7edf4}tr:nth-child(4n+1){background:#f5f7fb}div{overflow:auto}</style>
+<h1>OpenFold3 · 768 tokens · 1×8 H100 · 1 matched round(s)</h1>
+<p>Native reference 3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569. Candidate uses turbo dispatch. Updates 221–400 include input waits. Ratios use matched rounds. A single round is exploratory. All arms use ordered prefetch depth 8 verified on every rank.</p>
+<h2>Candidate versus each implementation</h2>
+<p>Higher throughput favors the candidate. Negative memory deltas mean it allocated less. Speed and memory use medians of paired rounds. Quality uses round 1 only. Four targets are a smoke check.</p>
+<div><table>
+<tr><th>Compared with</th><th>Throughput change</th><th>Peak GiB change</th><th>Selection score change</th></tr>
+<tr><td>Native</td><td>+200.49%</td><td>-20.036</td><td>-0.00072</td></tr>
+<tr><td>Hybrid + ordered BF16</td><td>+5.93%</td><td>-10.594</td><td>+0.00010</td></tr>
+</table></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 638" width="920" height="638">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">OpenFold3   /   768 tokens   /   1 round(s)   /   1 × 8 H100</text>
+<text x="24" y="71" font-size="18">Paired throughput relative to native · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="193.01" fill="#425671"/>
+<text x="756" y="101" font-size="16">1</text>
+<text x="32" y="131" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="116" height="18" rx="3" width="547.54" fill="#ba235b"/>
+<text x="756" y="131" font-size="16">2.8368</text>
+<text x="32" y="161" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="146" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="161" font-size="16">3.0049</text>
+<text x="24" y="213" font-size="18">Seconds per update · lower is better</text>
+<text x="32" y="243" font-size="16">Native</text>
+<rect x="158" y="228" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="243" font-size="16">30.533</text>
+<text x="32" y="273" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="258" height="18" rx="3" width="204.46" fill="#ba235b"/>
+<text x="756" y="273" font-size="16">10.763</text>
+<text x="32" y="303" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="288" height="18" rx="3" width="193.01" fill="#ca551a"/>
+<text x="756" y="303" font-size="16">10.161</text>
+<text x="24" y="355" font-size="18">Valid tokens per second · higher is better</text>
+<text x="32" y="385" font-size="16">Native</text>
+<rect x="158" y="370" height="18" rx="3" width="193.01" fill="#425671"/>
+<text x="756" y="385" font-size="16">147.55</text>
+<text x="32" y="415" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="400" height="18" rx="3" width="547.54" fill="#ba235b"/>
+<text x="756" y="415" font-size="16">418.57</text>
+<text x="32" y="445" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="430" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="445" font-size="16">443.39</text>
+<text x="24" y="497" font-size="18">Peak allocation per GPU in GiB · lower is better</text>
+<text x="32" y="527" font-size="16">Native</text>
+<rect x="158" y="512" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="527" font-size="16">69.119</text>
+<text x="32" y="557" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="542" height="18" rx="3" width="500.77" fill="#ba235b"/>
+<text x="756" y="557" font-size="16">59.677</text>
+<text x="32" y="587" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="572" height="18" rx="3" width="411.87" fill="#ca551a"/>
+<text x="756" y="587" font-size="16">49.083</text>
+</g></svg>
+<div><table>
+<tr><th>Arm</th><th>Round</th><th>s/update</th><th>Speed vs native</th><th>Tokens/s</th><th>Peak GiB</th><th>Max loss gap</th><th>Mean gradient norm</th></tr>
+<tr><td>Native</td><td>1</td><td>30.5327</td><td>1.0000×</td><td>147.6</td><td>69.12</td><td>0</td><td>0.9848</td></tr>
+<tr><td>Hybrid + ordered BF16</td><td>1</td><td>10.7633</td><td>2.8368×</td><td>418.6</td><td>59.68</td><td>0.047044</td><td>0.9908</td></tr>
+<tr><td>Hybrid + ordered BF16 + compiled loss</td><td>1</td><td>10.1608</td><td>3.0049×</td><td>443.4</td><td>49.08</td><td>0.039416</td><td>1.022</td></tr>
+</table></div>
+<h2>Candidate evidence</h2>
+<p>Candidate Hybrid + ordered BF16 + compiled loss · 1 changed files. The JSON plan contains before and after SHA-256 hashes.</p>
+<p>Changed file openfold3/core/loss/diffusion.py</p>
+<p>First-batch calls to openfold3.core.loss.diffusion:_prepare_lddt_reuse on rank zero by round were [1].</p>
+<p>First-batch calls to openfold3.core.loss.diffusion:_compiled_lddt_chunk on rank zero by round were [32].</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46">
+<text x="22" y="32" font-size="21">Training loss · ten-update means across rounds</text>
+<path d="M90 90H890" stroke="#d0d9e2"/><text x="16" y="95">1.3008</text>
+<path d="M90 150H890" stroke="#d0d9e2"/><text x="16" y="155">1.2627</text>
+<path d="M90 210H890" stroke="#d0d9e2"/><text x="16" y="215">1.2246</text>
+<path d="M90 270H890" stroke="#d0d9e2"/><text x="16" y="275">1.1865</text>
+<path d="M90 330H890" stroke="#d0d9e2"/><text x="16" y="335">1.1483</text>
+<text x="75" y="358">210</text>
+<text x="243" y="358">250</text>
+<text x="453" y="358">300</text>
+<text x="663" y="358">350</text>
+<text x="873" y="358">400</text>
+<text x="30" y="64" font-size="14" fill="#425671">Native</text><polyline fill="none" stroke="#425671" stroke-width="2.5" points="90,250.56 132,276.33 174,226.57 216,188.98 258,265.86 300,261.77 342,329.01 384,195.33 426,90.00 468,238.35 510,273.32 552,255.46 594,104.94 636,146.76 678,278.63 720,243.35 762,210.40 804,283.89 846,175.87 888,260.46"/>
+<text x="323" y="64" font-size="14" fill="#ba235b">Hybrid + ordered BF16</text><polyline fill="none" stroke="#ba235b" stroke-width="2.5" points="90,253.08 132,275.96 174,226.79 216,186.83 258,266.69 300,263.61 342,329.97 384,195.28 426,92.72 468,238.26 510,275.86 552,254.25 594,109.42 636,145.13 678,277.52 720,243.47 762,212.62 804,284.35 846,174.49 888,255.57"/>
+<text x="616" y="64" font-size="14" fill="#ca551a">Hybrid + ordered BF16 + compiled loss</text><polyline fill="none" stroke="#ca551a" stroke-width="2.5" points="90,250.27 132,276.40 174,225.97 216,188.33 258,267.11 300,264.37 342,330.00 384,195.82 426,92.67 468,237.01 510,272.70 552,251.96 594,108.65 636,148.64 678,276.60 720,243.46 762,212.82 804,283.26 846,180.36 888,256.59"/>
+</g></svg>
+<h2>TurboPairFormer dispatch</h2>
+<p>Runtime 8399 · Python 3.14 · TPF 0.1.3.post1. First training batch on rank zero, including recomputation. Counts show kernel calls / stock fallbacks.</p>
+<div><table>
+<tr><th>Arm</th><th>Round</th><th>Attention</th><th>Multiplication</th></tr>
+<tr><td>Native</td><td>1</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>Hybrid + ordered BF16</td><td>1</td><td>360 / 0</td><td>360 / 16</td></tr>
+<tr><td>Hybrid + ordered BF16 + compiled loss</td><td>1</td><td>360 / 0</td><td>360 / 16</td></tr>
+</table></div>
+<h2>Checkpoint quality</h2>
+<p>Smoke check only. Round 1 EMA, 5 evaluation seed(s), five rollouts. Intervals resample eligible targets, excluding training variability. Four targets cannot establish equivalence.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1632" width="920" height="1632">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">EMA validation   /   four-target smoke check</text>
+<text x="24" y="71" font-size="18">OF3 fine-tuning selection score · higher is better</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="101" font-size="16">0.88928</text>
+<text x="32" y="131" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="116" height="18" rx="3" width="579.46" fill="#ba235b"/>
+<text x="756" y="131" font-size="16">0.88845</text>
+<text x="32" y="161" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="146" height="18" rx="3" width="579.53" fill="#ca551a"/>
+<text x="756" y="161" font-size="16">0.88856</text>
+<text x="24" y="213" font-size="18">dockq_protein_protein_w · n=1 · higher is better</text>
+<text x="32" y="243" font-size="16">Native</text>
+<rect x="158" y="228" height="18" rx="3" width="562.72" fill="#425671"/>
+<text x="756" y="243" font-size="16">0.91682</text>
+<text x="32" y="273" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="258" height="18" rx="3" width="563.22" fill="#ba235b"/>
+<text x="756" y="273" font-size="16">0.91762</text>
+<text x="32" y="303" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="288" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="303" font-size="16">0.94497</text>
+<text x="24" y="355" font-size="18">gdt_ts · n=4 · higher is better</text>
+<text x="32" y="385" font-size="16">Native</text>
+<rect x="158" y="370" height="18" rx="3" width="579.46" fill="#425671"/>
+<text x="756" y="385" font-size="16">0.91446</text>
+<text x="32" y="415" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="400" height="18" rx="3" width="579.13" fill="#ba235b"/>
+<text x="756" y="415" font-size="16">0.91394</text>
+<text x="32" y="445" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="430" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="445" font-size="16">0.91532</text>
+<text x="24" y="497" font-size="18">lddt_inter_protein_ligand · n=1 · higher is better</text>
+<text x="32" y="527" font-size="16">Native</text>
+<rect x="158" y="512" height="18" rx="3" width="574.09" fill="#425671"/>
+<text x="756" y="527" font-size="16">0.86378</text>
+<text x="32" y="557" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="542" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="557" font-size="16">0.87267</text>
+<text x="32" y="587" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="572" height="18" rx="3" width="577.75" fill="#ca551a"/>
+<text x="756" y="587" font-size="16">0.86928</text>
+<text x="24" y="639" font-size="18">lddt_inter_protein_protein · n=1 · higher is better</text>
+<text x="32" y="669" font-size="16">Native</text>
+<rect x="158" y="654" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="669" font-size="16">0.95241</text>
+<text x="32" y="699" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="684" height="18" rx="3" width="575.71" fill="#ba235b"/>
+<text x="756" y="699" font-size="16">0.94537</text>
+<text x="32" y="729" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="714" height="18" rx="3" width="576.70" fill="#ca551a"/>
+<text x="756" y="729" font-size="16">0.947</text>
+<text x="24" y="781" font-size="18">lddt_intra_complex · n=3 · higher is better</text>
+<text x="32" y="811" font-size="16">Native</text>
+<rect x="158" y="796" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="811" font-size="16">0.94513</text>
+<text x="32" y="841" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="826" height="18" rx="3" width="579.51" fill="#ba235b"/>
+<text x="756" y="841" font-size="16">0.94433</text>
+<text x="32" y="871" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="856" height="18" rx="3" width="579.99" fill="#ca551a"/>
+<text x="756" y="871" font-size="16">0.94511</text>
+<text x="24" y="923" font-size="18">lddt_intra_dna · n=1 · higher is better</text>
+<text x="32" y="953" font-size="16">Native</text>
+<rect x="158" y="938" height="18" rx="3" width="579.89" fill="#425671"/>
+<text x="756" y="953" font-size="16">0.76833</text>
+<text x="32" y="983" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="968" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="983" font-size="16">0.76848</text>
+<text x="32" y="1013" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="998" height="18" rx="3" width="577.82" fill="#ca551a"/>
+<text x="756" y="1013" font-size="16">0.7656</text>
+<text x="24" y="1065" font-size="18">lddt_intra_protein · n=1 · higher is better</text>
+<text x="32" y="1095" font-size="16">Native</text>
+<rect x="158" y="1080" height="18" rx="3" width="579.16" fill="#425671"/>
+<text x="756" y="1095" font-size="16">0.98214</text>
+<text x="32" y="1125" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="1110" height="18" rx="3" width="578.69" fill="#ba235b"/>
+<text x="756" y="1125" font-size="16">0.98134</text>
+<text x="32" y="1155" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="1140" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="1155" font-size="16">0.98356</text>
+<text x="24" y="1207" font-size="18">lddt_intra_rna · n=1 · higher is better</text>
+<text x="32" y="1237" font-size="16">Native</text>
+<rect x="158" y="1222" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="1237" font-size="16">0.95733</text>
+<text x="32" y="1267" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="1252" height="18" rx="3" width="579.81" fill="#ba235b"/>
+<text x="756" y="1267" font-size="16">0.95702</text>
+<text x="32" y="1297" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="1282" height="18" rx="3" width="579.93" fill="#ca551a"/>
+<text x="756" y="1297" font-size="16">0.95722</text>
+<text x="24" y="1349" font-size="18">rasa · n=1 · higher is better</text>
+<text x="32" y="1379" font-size="16">Native</text>
+<rect x="158" y="1364" height="18" rx="3" width="579.32" fill="#425671"/>
+<text x="756" y="1379" font-size="16">0.5423</text>
+<text x="32" y="1409" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="1394" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="1409" font-size="16">0.54293</text>
+<text x="32" y="1439" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="1424" height="18" rx="3" width="577.17" fill="#ca551a"/>
+<text x="756" y="1439" font-size="16">0.54028</text>
+<text x="24" y="1491" font-size="18">rmsd · n=4 · lower is better</text>
+<text x="32" y="1521" font-size="16">Native</text>
+<rect x="158" y="1506" height="18" rx="3" width="578.03" fill="#425671"/>
+<text x="756" y="1521" font-size="16">1.0183</text>
+<text x="32" y="1551" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="1536" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="1551" font-size="16">1.0218</text>
+<text x="32" y="1581" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="1566" height="18" rx="3" width="575.16" fill="#ca551a"/>
+<text x="756" y="1581" font-size="16">1.0133</text>
+</g></svg>
+<div><table>
+<tr><th>Metric</th><th>Targets</th><th>Arm</th><th>Mean</th><th>Δ vs native</th><th>Paired 95% interval</th></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Native</td><td>0.91682</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Hybrid + ordered BF16</td><td>0.91762</td><td>+0.00081</td><td>single target</td></tr>
+<tr><td>dockq_protein_protein_w</td><td>1</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.94497</td><td>+0.02815</td><td>single target</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Native</td><td>0.91446</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Hybrid + ordered BF16</td><td>0.91394</td><td>-0.00053</td><td>-0.00215, +0.00055</td></tr>
+<tr><td>gdt_ts</td><td>4</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.91532</td><td>+0.00085</td><td>-0.00010, +0.00221</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Native</td><td>0.86378</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Hybrid + ordered BF16</td><td>0.87267</td><td>+0.00889</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_ligand</td><td>1</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.86928</td><td>+0.00550</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Native</td><td>0.95241</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Hybrid + ordered BF16</td><td>0.94537</td><td>-0.00705</td><td>single target</td></tr>
+<tr><td>lddt_inter_protein_protein</td><td>1</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.94700</td><td>-0.00541</td><td>single target</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Native</td><td>0.94513</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Hybrid + ordered BF16</td><td>0.94433</td><td>-0.00080</td><td>-0.00142, -0.00027</td></tr>
+<tr><td>lddt_intra_complex</td><td>3</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.94511</td><td>-0.00002</td><td>-0.00128, +0.00141</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Native</td><td>0.76833</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Hybrid + ordered BF16</td><td>0.76848</td><td>+0.00015</td><td>single target</td></tr>
+<tr><td>lddt_intra_dna</td><td>1</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.76560</td><td>-0.00273</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Native</td><td>0.98214</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Hybrid + ordered BF16</td><td>0.98134</td><td>-0.00080</td><td>single target</td></tr>
+<tr><td>lddt_intra_protein</td><td>1</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.98356</td><td>+0.00142</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Native</td><td>0.95733</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Hybrid + ordered BF16</td><td>0.95702</td><td>-0.00031</td><td>single target</td></tr>
+<tr><td>lddt_intra_rna</td><td>1</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.95722</td><td>-0.00011</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Native</td><td>0.54230</td><td>+0.00000</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Hybrid + ordered BF16</td><td>0.54293</td><td>+0.00063</td><td>single target</td></tr>
+<tr><td>rasa</td><td>1</td><td>Hybrid + ordered BF16 + compiled loss</td><td>0.54028</td><td>-0.00202</td><td>single target</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Native</td><td>1.01833</td><td>+0.00000</td><td>+0.00000, +0.00000</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Hybrid + ordered BF16</td><td>1.02180</td><td>+0.00347</td><td>-0.00198, +0.01192</td></tr>
+<tr><td>rmsd</td><td>4</td><td>Hybrid + ordered BF16 + compiled loss</td><td>1.01326</td><td>-0.00507</td><td>-0.01397, +0.00052</td></tr>
+</table></div>
+<h2>Energy and utilization</h2>
+<p>NVML cumulative board energy, excluding host power. Timed charts use paired-run medians. Memory activity measures time with reads or writes. It does not estimate bandwidth. Clock events exclude idle. Host CPU, RAM and local block I/O include other activity on each worker.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 922" width="920" height="922">
+<rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" fill="#1a2e46" font-size="16">
+<text x="24" y="36" font-size="23">Steady state   /   updates 221–400</text>
+<text x="24" y="71" font-size="18">GPU energy per update · joules, all ranks</text>
+<text x="32" y="101" font-size="16">Native</text>
+<rect x="158" y="86" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="101" font-size="16">1.2097e+05</text>
+<text x="32" y="131" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="116" height="18" rx="3" width="196.56" fill="#ba235b"/>
+<text x="756" y="131" font-size="16">40997</text>
+<text x="32" y="161" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="146" height="18" rx="3" width="190.15" fill="#ca551a"/>
+<text x="756" y="161" font-size="16">39660</text>
+<text x="24" y="213" font-size="18">Valid tokens per GPU joule · higher is better</text>
+<text x="32" y="243" font-size="16">Native</text>
+<rect x="158" y="228" height="18" rx="3" width="190.15" fill="#425671"/>
+<text x="756" y="243" font-size="16">0.037241</text>
+<text x="32" y="273" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="258" height="18" rx="3" width="561.09" fill="#ba235b"/>
+<text x="756" y="273" font-size="16">0.10989</text>
+<text x="32" y="303" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="288" height="18" rx="3" width="580.00" fill="#ca551a"/>
+<text x="756" y="303" font-size="16">0.11359</text>
+<text x="24" y="355" font-size="18">Average power per GPU · watts</text>
+<text x="32" y="385" font-size="16">Native</text>
+<rect x="158" y="370" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="385" font-size="16">495.35</text>
+<text x="32" y="415" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="400" height="18" rx="3" width="555.68" fill="#ba235b"/>
+<text x="756" y="415" font-size="16">474.57</text>
+<text x="32" y="445" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="430" height="18" rx="3" width="570.31" fill="#ca551a"/>
+<text x="756" y="445" font-size="16">487.07</text>
+<text x="24" y="497" font-size="18">GPU active time · %</text>
+<text x="32" y="527" font-size="16">Native</text>
+<rect x="158" y="512" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="527" font-size="16">96.861</text>
+<text x="32" y="557" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="542" height="18" rx="3" width="541.67" fill="#ba235b"/>
+<text x="756" y="557" font-size="16">90.46</text>
+<text x="32" y="587" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="572" height="18" rx="3" width="535.23" fill="#ca551a"/>
+<text x="756" y="587" font-size="16">89.384</text>
+<text x="24" y="639" font-size="18">Memory read/write activity · % of time</text>
+<text x="32" y="669" font-size="16">Native</text>
+<rect x="158" y="654" height="18" rx="3" width="580.00" fill="#425671"/>
+<text x="756" y="669" font-size="16">67.055</text>
+<text x="32" y="699" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="684" height="18" rx="3" width="462.26" fill="#ba235b"/>
+<text x="756" y="699" font-size="16">53.443</text>
+<text x="32" y="729" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="714" height="18" rx="3" width="461.80" fill="#ca551a"/>
+<text x="756" y="729" font-size="16">53.389</text>
+<text x="24" y="781" font-size="18">Peak sampled GPU temperature · °C</text>
+<text x="32" y="811" font-size="16">Native</text>
+<rect x="158" y="796" height="18" rx="3" width="563.89" fill="#425671"/>
+<text x="756" y="811" font-size="16">70</text>
+<text x="32" y="841" font-size="16">Hybrid + ordered BF16</text>
+<rect x="158" y="826" height="18" rx="3" width="580.00" fill="#ba235b"/>
+<text x="756" y="841" font-size="16">72</text>
+<text x="32" y="871" font-size="16">Hybrid + ordered BF16 + compiled loss</text>
+<rect x="158" y="856" height="18" rx="3" width="571.94" fill="#ca551a"/>
+<text x="756" y="871" font-size="16">71</text>
+</g></svg>
+<div><table>
+<tr><th>Arm and round</th><th>Phase</th><th>J/update</th><th>W/GPU</th><th>GPU %</th><th>Memory %</th><th>Used GiB</th><th>SM MHz</th><th>Mem MHz</th><th>Peak °C</th><th>Clock events %</th><th>GPU spread pp</th></tr>
+<tr><td>native-1</td><td>warmup</td><td>126472</td><td>489.3</td><td>95.9</td><td>65.0</td><td>76.84</td><td>1980</td><td>2619</td><td>69</td><td>0.0</td><td>1.5</td></tr>
+<tr><td>native-1</td><td>timed</td><td>120972</td><td>495.3</td><td>96.9</td><td>67.1</td><td>79.04</td><td>1980</td><td>2619</td><td>70</td><td>0.0</td><td>0.6</td></tr>
+<tr><td>turbo-1</td><td>warmup</td><td>42852</td><td>462.5</td><td>88.4</td><td>51.6</td><td>47.58</td><td>1980</td><td>2619</td><td>71</td><td>0.1</td><td>6.3</td></tr>
+<tr><td>turbo-1</td><td>timed</td><td>40997</td><td>474.6</td><td>90.5</td><td>53.4</td><td>56.28</td><td>1980</td><td>2619</td><td>72</td><td>0.0</td><td>1.4</td></tr>
+<tr><td>candidate-1</td><td>warmup</td><td>44075</td><td>399.4</td><td>66.6</td><td>39.4</td><td>44.45</td><td>1980</td><td>2619</td><td>69</td><td>0.0</td><td>2.1</td></tr>
+<tr><td>candidate-1</td><td>timed</td><td>39660</td><td>487.1</td><td>89.4</td><td>53.4</td><td>50.30</td><td>1980</td><td>2619</td><td>71</td><td>0.0</td><td>2.4</td></tr>
+</table></div>
+<div><table>
+<tr><th>Arm and round</th><th>Node</th><th>J/update</th><th>GPU %</th><th>CPU %</th><th>RAM GiB</th><th>Read MiB/s</th><th>Write MiB/s</th></tr>
+<tr><td>native-1</td><td>0</td><td>120972</td><td>96.9</td><td>7.7</td><td>151.4</td><td>0.05</td><td>0.20</td></tr>
+<tr><td>turbo-1</td><td>0</td><td>40997</td><td>90.5</td><td>9.8</td><td>154.4</td><td>0.13</td><td>0.21</td></tr>
+<tr><td>candidate-1</td><td>0</td><td>39660</td><td>89.4</td><td>10.1</td><td>158.0</td><td>0.01</td><td>0.14</td></tr>
+</table></div>
+<h2>Candidate energy comparison</h2>
+<p>GPU board energy includes every training rank. Comparisons use the median ratio across matched rounds.</p>
+<div><table>
+<tr><th>Compared with</th><th>J/update change</th><th>Tokens/J change</th></tr>
+<tr><td>Native</td><td>-67.22%</td><td>+205.02%</td></tr>
+<tr><td>Hybrid + ordered BF16</td><td>-3.26%</td><td>+3.37%</td></tr>
+</table></div>
+<h2>Changes over training</h2>
+<p>Each horizontal position represents one update. Shading marks the first 20 warmup updates. The node and rank tables use time-weighted means.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 795" width="920" height="795"><rect width="100%" height="100%" fill="#f5f7fb"/><g font-family="sans-serif" font-size="15" fill="#1a2e46">
+<text x="20" y="32" font-size="20">Round 1   /   GPU means per update</text>
+<text x="590" y="32" fill="#25496f">Native</text>
+<text x="735" y="32" fill="#bd4b19">Hybrid + ordered BF16 + compiled loss</text>
+<text x="70" y="72">Power · W per GPU</text><rect x="70" y="80" width="82" height="125" fill="#f1e2c9"/>
+<path d="M70 205h820" stroke="#cbd5df"/><text x="15" y="209">0</text>
+<path d="M70 142.5h820" stroke="#cbd5df"/><text x="15" y="146.5">350</text>
+<path d="M70 80h820" stroke="#cbd5df"/><text x="15" y="84">700</text>
+<polyline points="72.0,135.87 76.1,117.01 80.2,112.87 84.3,117.63 88.4,117.81 92.5,116.67 96.6,113.04 100.7,113.72 104.8,119.83 108.9,118.46 113.0,117.64 117.1,118.61 121.2,116.30 125.3,115.95 129.4,113.63 133.5,117.76 137.6,117.17 141.7,120.04 145.8,117.17 149.9,113.79 154.0,118.31 158.1,115.49 162.2,116.51 166.3,121.58 170.4,116.15 174.5,113.83 178.6,114.32 182.7,113.66 186.8,115.19 190.9,118.03 195.0,116.44 199.1,113.20 203.2,116.86 207.3,116.92 211.4,116.75 215.5,116.85 219.6,115.73 223.7,116.73 227.8,119.22 231.9,118.18 236.0,120.27 240.1,118.48 244.2,116.70 248.3,116.06 252.4,115.38 256.5,117.64 260.6,113.72 264.7,117.09 268.8,115.04 272.9,120.93 277.0,117.75 281.1,118.99 285.2,118.66 289.3,116.50 293.4,115.48 297.5,116.34 301.6,116.27 305.7,116.92 309.8,119.45 313.9,117.98 318.0,113.25 322.1,117.28 326.2,122.28 330.3,116.42 334.4,116.87 338.5,114.32 342.6,115.27 346.7,117.12 350.8,114.08 354.9,115.59 359.0,111.81 363.1,117.21 367.2,123.00 371.3,114.53 375.4,116.91 379.5,118.21 383.6,115.80 387.7,113.93 391.8,119.36 395.9,119.02 400.0,116.94 404.1,113.78 408.2,114.25 412.3,117.98 416.4,116.32 420.5,114.04 424.6,119.17 428.7,116.73 432.8,115.32 436.9,118.16 441.0,113.78 445.1,114.93 449.2,116.04 453.3,116.33 457.4,114.26 461.5,115.35 465.6,115.34 469.7,116.57 473.8,114.32 477.9,119.67 482.0,119.04 486.1,114.65 490.2,117.96 494.3,114.47 498.4,115.77 502.5,119.77 506.6,118.65 510.7,114.27 514.8,117.99 518.9,116.26 523.0,118.60 527.1,113.36 531.2,119.32 535.3,118.29 539.4,119.11 543.5,115.08 547.6,115.77 551.7,117.29 555.8,113.64 559.9,116.21 564.0,114.83 568.1,118.05 572.2,117.13 576.3,119.05 580.4,116.97 584.5,119.88 588.6,118.22 592.7,117.31 596.8,121.22 600.9,115.53 605.0,116.15 609.1,116.57 613.2,117.66 617.3,113.75 621.4,117.80 625.5,116.12 629.6,114.85 633.7,117.09 637.8,117.04 641.9,113.71 646.0,115.43 650.1,118.77 654.2,117.21 658.3,112.28 662.4,114.27 666.5,118.28 670.6,115.19 674.7,114.52 678.8,117.00 682.9,119.61 687.0,117.97 691.1,119.90 695.2,117.71 699.3,115.20 703.4,114.47 707.5,115.63 711.6,117.56 715.7,114.40 719.8,117.03 723.9,119.45 728.0,116.93 732.1,113.23 736.2,121.90 740.3,115.79 744.4,118.40 748.5,116.05 752.6,118.01 756.7,117.65 760.8,118.51 764.9,113.36 769.0,117.53 773.1,118.23 777.2,120.36 781.3,120.78 785.4,114.20 789.5,116.85 793.6,113.64 797.7,115.07 801.8,118.13 805.9,115.03 810.0,118.14 814.1,116.37 818.2,114.54 822.3,120.51 826.4,119.36 830.5,118.55 834.6,116.34 838.7,116.66 842.8,114.64 846.9,118.20 851.0,115.63 855.1,119.58 859.2,114.71 863.3,117.67 867.4,117.78 871.5,116.33 875.6,120.04 879.7,116.63 883.8,115.47 887.9,116.54" stroke="#25496f" fill="none" stroke-width="1.6"/>
+<polyline points="72.0,174.66 76.1,120.50 80.2,119.38 84.3,113.17 88.4,118.13 92.5,117.02 96.6,110.41 100.7,114.65 104.8,116.46 108.9,114.24 113.0,115.96 117.1,117.68 121.2,118.51 125.3,119.49 129.4,114.09 133.5,116.73 137.6,125.27 141.7,118.29 145.8,117.25 149.9,110.45 154.0,128.00 158.1,114.99 162.2,121.21 166.3,122.94 170.4,109.44 174.5,118.11 178.6,116.49 182.7,118.49 186.8,119.76 190.9,114.35 195.0,117.29 199.1,115.43 203.2,112.74 207.3,114.64 211.4,119.07 215.5,121.05 219.6,108.99 223.7,118.37 227.8,119.88 231.9,122.59 236.0,124.58 240.1,119.56 244.2,128.85 248.3,110.89 252.4,123.29 256.5,115.72 260.6,112.15 264.7,116.56 268.8,112.23 272.9,113.36 277.0,128.50 281.1,114.69 285.2,131.00 289.3,121.70 293.4,116.22 297.5,126.55 301.6,117.36 305.7,124.76 309.8,125.64 313.9,111.99 318.0,113.01 322.1,122.50 326.2,119.80 330.3,116.88 334.4,115.79 338.5,113.79 342.6,118.18 346.7,120.03 350.8,120.65 354.9,118.00 359.0,117.86 363.1,118.92 367.2,125.51 371.3,115.43 375.4,118.36 379.5,113.58 383.6,115.61 387.7,114.34 391.8,113.59 395.9,123.62 400.0,123.19 404.1,119.07 408.2,116.89 412.3,118.89 416.4,118.88 420.5,112.29 424.6,127.95 428.7,114.32 432.8,108.49 436.9,120.87 441.0,115.05 445.1,118.89 449.2,112.48 453.3,120.62 457.4,113.81 461.5,112.88 465.6,116.45 469.7,120.42 473.8,119.16 477.9,126.06 482.0,117.45 486.1,113.91 490.2,114.89 494.3,113.77 498.4,113.55 502.5,126.61 506.6,118.24 510.7,122.16 514.8,119.78 518.9,116.01 523.0,122.54 527.1,116.39 531.2,117.62 535.3,121.09 539.4,124.94 543.5,119.29 547.6,112.80 551.7,112.44 555.8,114.69 559.9,111.03 564.0,118.85 568.1,127.86 572.2,120.76 576.3,121.50 580.4,117.00 584.5,126.76 588.6,128.12 592.7,122.98 596.8,114.98 600.9,121.87 605.0,117.04 609.1,117.89 613.2,117.38 617.3,112.34 621.4,117.95 625.5,115.40 629.6,113.23 633.7,119.81 637.8,111.43 641.9,114.14 646.0,111.91 650.1,118.82 654.2,112.15 658.3,117.30 662.4,114.88 666.5,118.48 670.6,114.08 674.7,113.64 678.8,122.09 682.9,117.52 687.0,123.70 691.1,119.72 695.2,119.61 699.3,118.79 703.4,117.64 707.5,111.46 711.6,128.62 715.7,112.69 719.8,126.21 723.9,117.07 728.0,115.84 732.1,115.94 736.2,119.88 740.3,114.34 744.4,129.24 748.5,116.75 752.6,117.72 756.7,124.44 760.8,116.22 764.9,112.74 769.0,116.86 773.1,123.32 777.2,118.30 781.3,116.64 785.4,115.75 789.5,129.97 793.6,115.80 797.7,123.21 801.8,118.77 805.9,114.67 810.0,123.44 814.1,118.30 818.2,111.93 822.3,122.16 826.4,112.51 830.5,120.71 834.6,124.69 838.7,117.57 842.8,112.04 846.9,128.26 851.0,117.81 855.1,116.18 859.2,115.69 863.3,121.42 867.4,117.34 871.5,113.02 875.6,126.81 879.7,116.85 883.8,115.76 887.9,115.80" stroke="#bd4b19" fill="none" stroke-width="1.6"/>
+<text x="70" y="248">GPU active · %</text><rect x="70" y="256" width="82" height="125" fill="#f1e2c9"/>
+<path d="M70 381h820" stroke="#cbd5df"/><text x="15" y="385">0</text>
+<path d="M70 318.5h820" stroke="#cbd5df"/><text x="15" y="322.5">50</text>
+<path d="M70 256h820" stroke="#cbd5df"/><text x="15" y="260">100</text>
+<polyline points="72.0,277.47 76.1,257.02 80.2,257.37 84.3,259.87 88.4,258.93 92.5,261.66 96.6,259.51 100.7,260.42 104.8,262.91 108.9,257.71 113.0,261.12 117.1,261.04 121.2,261.99 125.3,259.17 129.4,262.68 133.5,262.94 137.6,261.94 141.7,260.73 145.8,258.97 149.9,257.86 154.0,259.96 158.1,257.16 162.2,257.72 166.3,259.10 170.4,258.64 174.5,257.66 178.6,258.58 182.7,260.39 186.8,258.95 190.9,258.26 195.0,258.11 199.1,260.06 203.2,259.88 207.3,258.14 211.4,264.07 215.5,261.44 219.6,259.47 223.7,259.80 227.8,260.88 231.9,260.96 236.0,263.28 240.1,259.25 244.2,263.02 248.3,260.31 252.4,260.68 256.5,261.42 260.6,257.82 264.7,258.49 268.8,258.10 272.9,262.03 277.0,262.30 281.1,262.00 285.2,260.52 289.3,259.21 293.4,259.89 297.5,260.90 301.6,258.84 305.7,261.13 309.8,260.18 313.9,258.17 318.0,256.65 322.1,260.17 326.2,262.18 330.3,260.53 334.4,257.61 338.5,256.77 342.6,258.37 346.7,257.69 350.8,260.58 354.9,261.24 359.0,258.10 363.1,257.97 367.2,261.61 371.3,259.26 375.4,264.48 379.5,260.62 383.6,260.02 387.7,259.30 391.8,263.52 395.9,264.63 400.0,258.67 404.1,256.74 408.2,258.33 412.3,258.39 416.4,261.72 420.5,259.55 424.6,263.34 428.7,258.98 432.8,258.79 436.9,258.55 441.0,256.41 445.1,257.63 449.2,256.59 453.3,258.54 457.4,260.50 461.5,260.50 465.6,262.33 469.7,262.42 473.8,258.16 477.9,263.14 482.0,262.29 486.1,259.39 490.2,263.23 494.3,258.33 498.4,259.36 502.5,261.02 506.6,259.72 510.7,258.41 514.8,262.61 518.9,262.55 523.0,260.02 527.1,261.48 531.2,261.52 535.3,261.64 539.4,262.20 543.5,259.76 547.6,258.97 551.7,260.14 555.8,259.33 559.9,258.75 564.0,257.08 568.1,258.65 572.2,258.71 576.3,259.20 580.4,259.14 584.5,259.90 588.6,260.99 592.7,262.36 596.8,259.30 600.9,259.39 605.0,259.41 609.1,258.63 613.2,260.06 617.3,258.99 621.4,262.26 625.5,258.55 629.6,257.87 633.7,259.61 637.8,263.62 641.9,261.45 646.0,258.78 650.1,261.72 654.2,259.36 658.3,257.96 662.4,257.43 666.5,258.25 670.6,257.90 674.7,259.40 678.8,266.20 682.9,261.39 687.0,258.87 691.1,262.35 695.2,259.85 699.3,260.80 703.4,258.39 707.5,258.64 711.6,259.40 715.7,258.43 719.8,261.13 723.9,261.51 728.0,260.43 732.1,259.52 736.2,259.75 740.3,258.09 744.4,259.47 748.5,259.62 752.6,261.73 756.7,258.32 760.8,261.50 764.9,259.63 769.0,259.59 773.1,260.68 777.2,261.94 781.3,262.57 785.4,256.97 789.5,260.48 793.6,259.68 797.7,260.32 801.8,262.25 805.9,261.01 810.0,261.82 814.1,258.20 818.2,260.99 822.3,263.56 826.4,263.98 830.5,265.21 834.6,260.79 838.7,260.60 842.8,258.42 846.9,261.15 851.0,260.59 855.1,263.74 859.2,258.04 863.3,259.47 867.4,258.94 871.5,259.92 875.6,261.85 879.7,261.34 883.8,259.72 887.9,262.25" stroke="#25496f" fill="none" stroke-width="1.6"/>
+<polyline points="72.0,364.21 76.1,263.80 80.2,269.68 84.3,267.54 88.4,267.47 92.5,268.18 96.6,268.89 100.7,264.64 104.8,269.99 108.9,271.88 113.0,276.91 117.1,263.06 121.2,278.62 125.3,277.37 129.4,269.38 133.5,272.85 137.6,280.46 141.7,270.86 145.8,267.23 149.9,262.03 154.0,270.75 158.1,269.00 162.2,265.31 166.3,273.52 170.4,264.24 174.5,266.73 178.6,276.34 182.7,276.33 186.8,272.68 190.9,265.72 195.0,274.53 199.1,262.92 203.2,269.09 207.3,262.47 211.4,268.09 215.5,272.20 219.6,264.19 223.7,262.41 227.8,263.32 231.9,259.46 236.0,275.57 240.1,275.04 244.2,266.78 248.3,268.03 252.4,277.87 256.5,269.77 260.6,270.38 264.7,275.13 268.8,270.78 272.9,257.91 277.0,280.68 281.1,267.94 285.2,268.81 289.3,268.21 293.4,268.51 297.5,264.28 301.6,265.27 305.7,272.06 309.8,274.66 313.9,265.17 318.0,273.72 322.1,267.21 326.2,281.60 330.3,277.98 334.4,271.75 338.5,262.19 342.6,278.67 346.7,270.08 350.8,261.23 354.9,266.09 359.0,268.04 363.1,267.42 367.2,277.96 371.3,264.78 375.4,274.38 379.5,266.36 383.6,266.12 387.7,263.44 391.8,265.38 395.9,264.33 400.0,268.92 404.1,266.27 408.2,270.00 412.3,269.09 416.4,265.28 420.5,267.19 424.6,277.36 428.7,269.75 432.8,259.58 436.9,268.13 441.0,264.65 445.1,267.17 449.2,265.25 453.3,275.03 457.4,271.99 461.5,262.23 465.6,266.23 469.7,266.45 473.8,270.24 477.9,272.92 482.0,269.01 486.1,270.89 490.2,263.38 494.3,271.79 498.4,261.21 502.5,273.73 506.6,274.39 510.7,269.85 514.8,267.15 518.9,270.62 523.0,274.58 527.1,267.65 531.2,260.80 535.3,270.19 539.4,266.58 543.5,269.47 547.6,263.62 551.7,264.86 555.8,267.74 559.9,268.34 564.0,280.84 568.1,280.80 572.2,279.27 576.3,265.50 580.4,268.50 584.5,266.60 588.6,277.62 592.7,277.60 596.8,264.51 600.9,273.16 605.0,265.48 609.1,267.19 613.2,274.49 617.3,271.72 621.4,269.24 625.5,261.83 629.6,264.88 633.7,264.64 637.8,264.70 641.9,262.67 646.0,268.05 650.1,273.60 654.2,259.64 658.3,262.85 662.4,267.62 666.5,267.67 670.6,259.17 674.7,265.91 678.8,277.98 682.9,271.04 687.0,272.84 691.1,269.57 695.2,266.90 699.3,269.31 703.4,266.55 707.5,261.69 711.6,280.41 715.7,271.18 719.8,284.60 723.9,268.87 728.0,262.88 732.1,265.82 736.2,264.25 740.3,267.75 744.4,279.04 748.5,266.32 752.6,279.42 756.7,278.54 760.8,270.53 764.9,269.55 769.0,271.34 773.1,279.98 777.2,271.00 781.3,270.60 785.4,275.38 789.5,273.94 793.6,269.92 797.7,274.31 801.8,274.07 805.9,274.82 810.0,266.46 814.1,274.10 818.2,269.77 822.3,264.24 826.4,267.81 830.5,266.06 834.6,272.81 838.7,260.55 842.8,265.43 846.9,284.49 851.0,270.38 855.1,270.32 859.2,272.27 863.3,270.99 867.4,262.90 871.5,265.17 875.6,276.82 879.7,272.60 883.8,264.33 887.9,268.15" stroke="#bd4b19" fill="none" stroke-width="1.6"/>
+<text x="70" y="424">Memory active · %</text><rect x="70" y="432" width="82" height="125" fill="#f1e2c9"/>
+<path d="M70 557h820" stroke="#cbd5df"/><text x="15" y="561">0</text>
+<path d="M70 494.5h820" stroke="#cbd5df"/><text x="15" y="498.5">50</text>
+<path d="M70 432h820" stroke="#cbd5df"/><text x="15" y="436">100</text>
+<polyline points="72.0,492.69 76.1,475.88 80.2,470.79 84.3,478.75 88.4,468.06 92.5,473.99 96.6,477.03 100.7,474.66 104.8,476.42 108.9,478.22 113.0,476.26 117.1,477.66 121.2,479.10 125.3,472.38 129.4,476.91 133.5,474.61 137.6,470.26 141.7,464.00 145.8,472.95 149.9,473.13 154.0,468.74 158.1,470.26 162.2,472.86 166.3,467.56 170.4,472.44 174.5,470.57 178.6,477.90 182.7,474.68 186.8,474.92 190.9,468.02 195.0,472.85 199.1,477.66 203.2,467.32 207.3,475.55 211.4,473.23 215.5,473.08 219.6,473.69 223.7,473.63 227.8,473.82 231.9,473.96 236.0,469.85 240.1,477.97 244.2,469.90 248.3,478.47 252.4,474.49 256.5,466.25 260.6,474.20 264.7,473.87 268.8,476.02 272.9,466.10 277.0,466.52 281.1,474.10 285.2,469.64 289.3,473.13 293.4,475.16 297.5,467.42 301.6,473.50 305.7,466.75 309.8,470.62 313.9,476.23 318.0,474.89 322.1,470.41 326.2,476.70 330.3,476.50 334.4,477.85 338.5,471.76 342.6,472.59 346.7,472.27 350.8,472.70 354.9,475.60 359.0,471.28 363.1,465.96 367.2,474.49 371.3,476.10 375.4,471.42 379.5,475.55 383.6,473.06 387.7,474.69 391.8,467.39 395.9,471.06 400.0,476.42 404.1,471.36 408.2,471.87 412.3,469.90 416.4,470.81 420.5,475.32 424.6,467.15 428.7,476.85 432.8,474.70 436.9,474.84 441.0,475.66 445.1,468.89 449.2,473.08 453.3,468.68 457.4,474.10 461.5,474.58 465.6,476.72 469.7,471.32 473.8,472.21 477.9,471.32 482.0,478.02 486.1,477.82 490.2,467.77 494.3,472.93 498.4,472.52 502.5,468.27 506.6,473.03 510.7,469.65 514.8,474.57 518.9,468.98 523.0,473.35 527.1,473.83 531.2,469.95 535.3,476.87 539.4,467.74 543.5,474.55 547.6,475.83 551.7,471.41 555.8,473.19 559.9,477.13 564.0,464.69 568.1,465.06 572.2,474.13 576.3,478.07 580.4,479.96 584.5,469.76 588.6,464.66 592.7,473.13 596.8,471.85 600.9,475.01 605.0,475.82 609.1,471.77 613.2,473.59 617.3,476.50 621.4,474.61 625.5,475.12 629.6,473.48 633.7,473.52 637.8,468.96 641.9,478.68 646.0,470.23 650.1,473.30 654.2,474.44 658.3,472.30 662.4,475.62 666.5,469.46 670.6,474.53 674.7,478.13 678.8,472.52 682.9,471.90 687.0,475.10 691.1,469.47 695.2,471.59 699.3,472.48 703.4,475.20 707.5,474.25 711.6,468.05 715.7,472.00 719.8,469.37 723.9,478.39 728.0,475.26 732.1,474.70 736.2,473.66 740.3,475.42 744.4,470.93 748.5,472.80 752.6,475.52 756.7,472.00 760.8,471.08 764.9,473.80 769.0,470.19 773.1,476.96 777.2,478.66 781.3,474.23 785.4,473.71 789.5,470.50 793.6,474.37 797.7,473.75 801.8,469.66 805.9,469.27 810.0,473.58 814.1,474.90 818.2,472.90 822.3,470.91 826.4,467.50 830.5,469.72 834.6,469.49 838.7,478.23 842.8,475.71 846.9,466.54 851.0,473.06 855.1,475.95 859.2,471.17 863.3,474.38 867.4,475.81 871.5,476.08 875.6,467.09 879.7,468.89 883.8,471.82 887.9,472.08" stroke="#25496f" fill="none" stroke-width="1.6"/>
+<polyline points="72.0,549.31 76.1,491.99 80.2,498.00 84.3,494.61 88.4,493.28 92.5,483.71 96.6,484.44 100.7,484.93 104.8,489.74 108.9,490.77 113.0,487.54 117.1,478.55 121.2,494.10 125.3,496.04 129.4,491.58 133.5,491.56 137.6,503.23 141.7,497.71 145.8,489.83 149.9,481.74 154.0,483.39 158.1,481.14 162.2,487.41 166.3,503.60 170.4,488.41 174.5,491.20 178.6,495.39 182.7,493.73 186.8,495.43 190.9,481.02 195.0,490.13 199.1,489.06 203.2,492.27 207.3,490.81 211.4,488.19 215.5,492.96 219.6,486.95 223.7,490.11 227.8,490.14 231.9,486.90 236.0,502.40 240.1,496.57 244.2,490.93 248.3,490.93 252.4,496.86 256.5,492.46 260.6,491.66 264.7,487.37 268.8,489.97 272.9,469.67 277.0,493.37 281.1,478.59 285.2,496.72 289.3,492.45 293.4,496.62 297.5,487.68 301.6,494.29 305.7,490.63 309.8,495.03 313.9,489.86 318.0,488.00 322.1,479.10 326.2,496.91 330.3,496.00 334.4,492.69 338.5,477.76 342.6,486.27 346.7,486.98 350.8,479.54 354.9,489.50 359.0,493.12 363.1,482.40 367.2,501.64 371.3,489.08 375.4,496.52 379.5,481.71 383.6,486.04 387.7,490.61 391.8,485.31 395.9,486.25 400.0,499.92 404.1,495.21 408.2,497.28 412.3,489.23 416.4,492.89 420.5,488.38 424.6,499.72 428.7,494.38 432.8,481.20 436.9,491.94 441.0,491.52 445.1,493.54 449.2,482.70 453.3,494.67 457.4,493.87 461.5,478.41 465.6,488.19 469.7,490.53 473.8,492.05 477.9,489.53 482.0,482.22 486.1,489.95 490.2,478.91 494.3,490.16 498.4,482.80 502.5,488.25 506.6,489.33 510.7,501.88 514.8,492.40 518.9,493.46 523.0,489.94 527.1,489.38 531.2,477.44 535.3,492.34 539.4,480.06 543.5,493.92 547.6,489.58 551.7,488.37 555.8,490.63 559.9,485.42 564.0,493.38 568.1,494.97 572.2,500.04 576.3,498.21 580.4,491.61 584.5,490.73 588.6,507.15 592.7,498.98 596.8,482.14 600.9,491.57 605.0,491.76 609.1,496.77 613.2,495.36 617.3,488.27 621.4,494.68 625.5,486.34 629.6,490.59 633.7,496.29 637.8,485.87 641.9,486.73 646.0,488.54 650.1,490.21 654.2,479.92 658.3,480.69 662.4,491.36 666.5,488.24 670.6,485.38 674.7,488.25 678.8,500.88 682.9,488.51 687.0,494.21 691.1,494.85 695.2,493.85 699.3,489.91 703.4,492.54 707.5,483.75 711.6,492.25 715.7,486.94 719.8,497.56 723.9,490.32 728.0,488.82 732.1,501.09 736.2,483.12 740.3,485.15 744.4,501.47 748.5,483.99 752.6,490.03 756.7,498.25 760.8,493.53 764.9,491.48 769.0,488.74 773.1,496.62 777.2,486.23 781.3,485.99 785.4,493.24 789.5,498.07 793.6,493.94 797.7,492.55 801.8,489.37 805.9,486.51 810.0,481.50 814.1,492.34 818.2,485.89 822.3,485.99 826.4,484.19 830.5,480.80 834.6,497.40 838.7,486.40 842.8,485.87 846.9,496.55 851.0,490.95 855.1,483.65 859.2,484.19 863.3,493.31 867.4,489.76 871.5,486.36 875.6,496.93 879.7,496.32 883.8,485.45 887.9,488.27" stroke="#bd4b19" fill="none" stroke-width="1.6"/>
+<text x="70" y="600">Temperature · °C</text><rect x="70" y="608" width="82" height="125" fill="#f1e2c9"/>
+<path d="M70 733h820" stroke="#cbd5df"/><text x="15" y="737">0</text>
+<path d="M70 670.5h820" stroke="#cbd5df"/><text x="15" y="674.5">50</text>
+<path d="M70 608h820" stroke="#cbd5df"/><text x="15" y="612">100</text>
+<polyline points="72.0,676.42 76.1,663.22 80.2,662.15 84.3,663.17 88.4,662.34 92.5,662.90 96.6,662.15 100.7,662.42 104.8,663.87 108.9,664.55 113.0,664.62 117.1,664.30 121.2,663.13 125.3,664.05 129.4,663.16 133.5,661.89 137.6,662.84 141.7,664.47 145.8,664.23 149.9,662.81 154.0,663.80 158.1,663.94 162.2,663.89 166.3,665.00 170.4,663.56 174.5,662.92 178.6,661.86 182.7,662.94 186.8,663.06 190.9,663.28 195.0,663.36 199.1,663.38 203.2,664.07 207.3,663.83 211.4,663.62 215.5,663.68 219.6,663.04 223.7,662.80 227.8,663.52 231.9,663.44 236.0,664.00 240.1,663.43 244.2,663.23 248.3,662.98 252.4,663.05 256.5,663.75 260.6,662.18 264.7,662.17 268.8,662.44 272.9,664.13 277.0,663.06 281.1,662.87 285.2,662.62 289.3,663.70 293.4,662.52 297.5,662.91 301.6,663.68 305.7,664.08 309.8,664.21 313.9,664.05 318.0,663.35 322.1,663.02 326.2,663.84 330.3,663.69 334.4,663.57 338.5,663.03 342.6,661.81 346.7,662.71 350.8,662.64 354.9,662.20 359.0,662.69 363.1,663.38 367.2,665.54 371.3,663.10 375.4,662.18 379.5,662.83 383.6,663.30 387.7,663.12 391.8,663.94 395.9,663.18 400.0,662.43 404.1,663.04 408.2,662.68 412.3,662.13 416.4,662.47 420.5,661.88 424.6,663.48 428.7,663.19 432.8,662.88 436.9,663.57 441.0,663.34 445.1,663.82 449.2,663.37 453.3,663.18 457.4,663.42 461.5,663.08 465.6,663.01 469.7,663.54 473.8,663.06 477.9,664.41 482.0,664.31 486.1,662.33 490.2,664.45 494.3,662.94 498.4,662.60 502.5,662.98 506.6,662.33 510.7,662.16 514.8,661.75 518.9,662.40 523.0,662.63 527.1,662.34 531.2,663.48 535.3,664.21 539.4,664.97 543.5,663.59 547.6,663.40 551.7,662.81 555.8,663.10 559.9,663.21 564.0,663.58 568.1,664.19 572.2,664.06 576.3,664.35 580.4,663.11 584.5,665.41 588.6,663.84 592.7,663.31 596.8,663.97 600.9,662.54 605.0,662.34 609.1,663.16 613.2,664.03 617.3,661.77 621.4,662.64 625.5,663.51 629.6,662.54 633.7,663.93 637.8,664.47 641.9,663.13 646.0,663.10 650.1,663.95 654.2,662.73 658.3,662.17 662.4,662.38 666.5,662.39 670.6,662.73 674.7,663.47 678.8,664.23 682.9,662.90 687.0,662.93 691.1,663.32 695.2,663.12 699.3,662.36 703.4,663.18 707.5,662.87 711.6,662.58 715.7,662.99 719.8,663.74 723.9,663.49 728.0,662.75 732.1,662.48 736.2,664.86 740.3,663.59 744.4,663.37 748.5,662.44 752.6,663.86 756.7,664.22 760.8,664.43 764.9,662.35 769.0,662.68 773.1,663.37 777.2,663.51 781.3,664.87 785.4,663.00 789.5,663.70 793.6,662.77 797.7,663.23 801.8,664.54 805.9,663.55 810.0,664.00 814.1,663.06 818.2,662.76 822.3,664.60 826.4,664.28 830.5,664.20 834.6,662.86 838.7,663.30 842.8,662.39 846.9,663.04 851.0,662.35 855.1,664.41 859.2,663.07 863.3,663.47 867.4,663.30 871.5,662.47 875.6,663.48 879.7,662.03 883.8,661.57 887.9,662.87" stroke="#25496f" fill="none" stroke-width="1.6"/>
+<polyline points="72.0,686.18 76.1,670.77 80.2,667.78 84.3,664.22 88.4,663.41 92.5,662.54 96.6,661.55 100.7,661.91 104.8,662.45 108.9,663.50 113.0,664.22 117.1,662.34 121.2,664.85 125.3,665.52 129.4,664.35 133.5,663.90 137.6,666.10 141.7,664.87 145.8,663.61 149.9,661.74 154.0,664.18 158.1,663.66 162.2,664.08 166.3,667.79 170.4,664.17 174.5,663.33 178.6,663.32 182.7,663.49 186.8,664.06 190.9,662.69 195.0,664.28 199.1,663.01 203.2,665.66 207.3,663.48 211.4,664.64 215.5,665.31 219.6,664.44 223.7,664.07 227.8,663.54 231.9,664.31 236.0,666.07 240.1,663.14 244.2,663.37 248.3,663.47 252.4,663.01 256.5,663.47 260.6,661.85 264.7,662.41 268.8,662.04 272.9,660.93 277.0,664.37 281.1,662.24 285.2,664.32 289.3,663.29 293.4,663.67 297.5,663.70 301.6,663.49 305.7,663.78 309.8,664.27 313.9,661.66 318.0,662.60 322.1,663.41 326.2,664.79 330.3,664.34 334.4,663.76 338.5,662.13 342.6,663.51 346.7,662.59 350.8,661.97 354.9,663.74 359.0,664.84 363.1,663.34 367.2,665.65 371.3,661.86 375.4,662.46 379.5,661.84 383.6,663.66 387.7,663.35 391.8,663.57 395.9,663.24 400.0,663.68 404.1,663.24 408.2,663.58 412.3,663.42 416.4,663.33 420.5,661.47 424.6,664.82 428.7,663.47 432.8,661.33 436.9,662.86 441.0,662.15 445.1,664.63 449.2,663.03 453.3,664.99 457.4,663.98 461.5,662.06 465.6,662.68 469.7,663.93 473.8,663.56 477.9,664.59 482.0,663.41 486.1,662.25 490.2,661.94 494.3,663.28 498.4,662.08 502.5,664.26 506.6,662.94 510.7,663.20 514.8,663.43 518.9,663.08 523.0,661.85 527.1,662.27 531.2,662.24 535.3,663.50 539.4,663.36 543.5,663.76 547.6,663.95 551.7,662.66 555.8,662.02 559.9,661.65 564.0,662.70 568.1,664.99 572.2,665.95 576.3,664.54 580.4,663.47 584.5,664.36 588.6,666.97 592.7,665.48 596.8,662.11 600.9,662.20 605.0,662.27 609.1,662.50 613.2,662.79 617.3,661.93 621.4,661.95 625.5,660.46 629.6,661.47 633.7,663.45 637.8,662.07 641.9,661.11 646.0,662.16 650.1,665.15 654.2,661.80 658.3,661.98 662.4,662.25 666.5,663.99 670.6,662.00 674.7,662.17 678.8,665.97 682.9,663.71 687.0,664.17 691.1,665.62 695.2,664.32 699.3,662.46 703.4,661.91 707.5,661.08 711.6,664.30 715.7,661.25 719.8,665.02 723.9,663.44 728.0,662.96 732.1,663.00 736.2,663.33 740.3,661.80 744.4,665.75 748.5,662.93 752.6,663.96 756.7,665.22 760.8,663.73 764.9,660.80 769.0,660.50 773.1,662.10 777.2,662.17 781.3,662.81 785.4,663.64 789.5,665.56 793.6,663.87 797.7,663.11 801.8,663.85 805.9,663.25 810.0,663.68 814.1,664.76 818.2,663.79 822.3,662.69 826.4,662.70 830.5,661.37 834.6,663.59 838.7,662.37 842.8,661.20 846.9,664.63 851.0,663.73 855.1,663.35 859.2,662.63 863.3,663.50 867.4,664.08 871.5,661.95 875.6,664.96 879.7,663.39 883.8,661.00 887.9,661.48" stroke="#bd4b19" fill="none" stroke-width="1.6"/>
+<text x="70" y="766">201</text><text x="143" y="766">221</text><text x="467" y="766">300</text><text x="862" y="766">400</text></g></svg>
+<p>turbo-1 · timed thermal slowdown ranks none · software power cap ranks 3, 4.</p>
+<p>candidate-1 · timed thermal slowdown ranks none · software power cap ranks 3.</p>

@@ -1,0 +1,42 @@
+{
+  "job_id": 8934,
+  "manifest_sha256": "e8292bd0ccce13bf3ca400c312d6fdd576ff0b197097141d81722fadd0fbc2ca",
+  "experiment": "packed-qkv",
+  "crop": 384,
+  "records": [
+    {
+      "tokens": 384,
+      "starting": true,
+      "bf16": true,
+      "relative_l2": {
+        "output": 0.0,
+        "input": 0.002035057172179222,
+        "layer_norm.weight": 0.0015277761267498136,
+        "layer_norm.bias": 0.00037688971497118473,
+        "linear_z.weight": 0.0,
+        "mha.linear_q.weight": 0.00026454325416125357,
+        "mha.linear_k.weight": 0.000168955244589597,
+        "mha.linear_v.weight": 0.00021733908215537667,
+        "mha.linear_o.weight": 0.0,
+        "mha.linear_g.weight": 0.0
+      }
+    },
+    {
+      "tokens": 384,
+      "starting": false,
+      "bf16": true,
+      "relative_l2": {
+        "output": 0.0,
+        "input": 0.0020109182223677635,
+        "layer_norm.weight": 0.0016611574683338404,
+        "layer_norm.bias": 0.000388421060051769,
+        "linear_z.weight": 0.0,
+        "mha.linear_q.weight": 0.00021164928330108523,
+        "mha.linear_k.weight": 0.0001450137497158721,
+        "mha.linear_v.weight": 0.00021674588788300753,
+        "mha.linear_o.weight": 0.0,
+        "mha.linear_g.weight": 0.0
+      }
+    }
+  ]
+}

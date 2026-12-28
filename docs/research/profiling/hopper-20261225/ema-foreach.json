@@ -1,0 +1,170 @@
+{
+  "job_id": 8968,
+  "manifest_sha256": "20ca5c72203ed95201a026adde06dbf111645ec0857cafe1ca5b24ca3f900f46",
+  "experiment": "ema-foreach",
+  "records": [
+    {
+      "scope": "EMA parity",
+      "device": "cuda",
+      "exact": true,
+      "mixed_buffers": true,
+      "subsets": true,
+      "restoration": true
+    },
+    {
+      "scope": "synthetic OpenFold3 EMA.update",
+      "state_fields": 4890,
+      "parameters": 4147,
+      "state_bytes": 2286125420,
+      "chunks": 77,
+      "max_chunk_bytes": 33550336,
+      "device": "NVIDIA H100 80GB HBM3",
+      "torch": "2.10.0+cu128"
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "warmup": true,
+      "wall_ms": {
+        "stock": 84.15257325395942,
+        "foreach": 28.86004000902176
+      },
+      "extra_peak_mib": {
+        "stock": 9.0,
+        "foreach": 32.75634765625
+      },
+      "exact": true,
+      "speedup": 2.915885536806359
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "warmup": true,
+      "wall_ms": {
+        "foreach": 29.18860036879778,
+        "stock": 82.1843957528472
+      },
+      "extra_peak_mib": {
+        "foreach": 32.75634765625,
+        "stock": 9.0
+      },
+      "exact": true,
+      "speedup": 2.8156333196675374
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "stock": 84.94966430589557,
+        "foreach": 30.416191089898348
+      },
+      "extra_peak_mib": {
+        "stock": 9.0,
+        "foreach": 32.75634765625
+      },
+      "exact": true,
+      "speedup": 2.7929093440667057
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "foreach": 32.4575980193913,
+        "stock": 84.51494108885527
+      },
+      "extra_peak_mib": {
+        "foreach": 32.75634765625,
+        "stock": 9.0
+      },
+      "exact": true,
+      "speedup": 2.603856916287
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "stock": 86.48463897407055,
+        "foreach": 33.9257400482893
+      },
+      "extra_peak_mib": {
+        "stock": 9.0,
+        "foreach": 32.75634765625
+      },
+      "exact": true,
+      "speedup": 2.5492336748135735
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "foreach": 32.21650514751673,
+        "stock": 84.76163819432259
+      },
+      "extra_peak_mib": {
+        "foreach": 32.75634765625,
+        "stock": 9.0
+      },
+      "exact": true,
+      "speedup": 2.631000408213306
+    },
+    {
+      "order": [
+        "stock",
+        "foreach"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "stock": 88.49374810233712,
+        "foreach": 31.468823086470366
+      },
+      "extra_peak_mib": {
+        "stock": 9.0,
+        "foreach": 32.75634765625
+      },
+      "exact": true,
+      "speedup": 2.8121086021924957
+    },
+    {
+      "order": [
+        "foreach",
+        "stock"
+      ],
+      "warmup": false,
+      "wall_ms": {
+        "foreach": 33.480631187558174,
+        "stock": 86.41849411651492
+      },
+      "extra_peak_mib": {
+        "foreach": 32.75634765625,
+        "stock": 9.0
+      },
+      "exact": true,
+      "speedup": 2.5811488926955812
+    },
+    {
+      "pairs": 6,
+      "median_wall_ms": {
+        "stock": 85.68407921120524,
+        "foreach": 32.33705158345401
+      },
+      "median_paired_speedup": 2.617428662250153,
+      "exact": true
+    }
+  ]
+}

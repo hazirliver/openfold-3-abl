@@ -1,0 +1,126 @@
+{
+  "quality_job": 9547,
+  "control_job": 9522,
+  "scheduled_job": 9523,
+  "evaluations": 10,
+  "targets": 4,
+  "selection": {
+    "control": 0.8887011423707009,
+    "scheduled": 0.8894917458295822,
+    "delta": 0.0007906034588813782
+  },
+  "rmsd": {
+    "control": 1.0156309738755227,
+    "scheduled": 1.0336754754185677,
+    "delta": 0.018044501543045044
+  },
+  "selection_median_delta": -0.0008747011423111406,
+  "selection_positive_seeds": 1,
+  "per_seed": [
+    {
+      "seed": 0,
+      "selection": {
+        "control": 0.8898679032921791,
+        "scheduled": 0.8898044168949127,
+        "delta": -6.348639726638794e-05
+      },
+      "rmsd": {
+        "control": 1.042944684624672,
+        "scheduled": 1.0423879772424698,
+        "delta": -0.0005567073822021484
+      },
+      "dominant_selection": -0.0001620650291442871,
+      "other_targets": 9.857863187789917e-05,
+      "same_target_rmsd_delta": 0.001924753189086914,
+      "max_rmsd_delta": 0.0025429725646972656,
+      "selection_at_max_rmsd_delta": 2.4877488613128662e-05,
+      "same_target": 0,
+      "selection_delta_without_seed": 0.0010041259229182087,
+      "rmsd_delta_without_seed": 0.022694803774356842
+    },
+    {
+      "seed": 1,
+      "selection": {
+        "control": 0.8869013041257858,
+        "scheduled": 0.8853199005126953,
+        "delta": -0.0015814036130905595
+      },
+      "rmsd": {
+        "control": 0.9780720174312592,
+        "scheduled": 0.985117994248867,
+        "delta": 0.00704597681760788
+      },
+      "dominant_selection": -0.0008530616760253906,
+      "other_targets": -0.0007283419370651245,
+      "same_target_rmsd_delta": 0.004623532295227051,
+      "max_rmsd_delta": 0.011351227760314941,
+      "selection_at_max_rmsd_delta": -4.448294639587402e-05,
+      "same_target": 0,
+      "selection_delta_without_seed": 0.001383605226874307,
+      "rmsd_delta_without_seed": 0.020794132724404335
+    },
+    {
+      "seed": 2,
+      "selection": {
+        "control": 0.8933607339859009,
+        "scheduled": 0.8924860328435897,
+        "delta": -0.0008747011423111406
+      },
+      "rmsd": {
+        "control": 1.0152525901794434,
+        "scheduled": 0.9963852912187576,
+        "delta": -0.01886729896068573
+      },
+      "dominant_selection": -0.0005818307399749756,
+      "other_targets": -0.0002928704023361206,
+      "same_target_rmsd_delta": 0.002722799777984619,
+      "max_rmsd_delta": 0.002722799777984619,
+      "selection_at_max_rmsd_delta": -0.0005818307399749756,
+      "same_target": 1,
+      "selection_delta_without_seed": 0.0012069296091794524,
+      "rmsd_delta_without_seed": 0.027272451668977737
+    },
+    {
+      "seed": 3,
+      "selection": {
+        "control": 0.8778428927063942,
+        "scheduled": 0.8879190802574157,
+        "delta": 0.010076187551021576
+      },
+      "rmsd": {
+        "control": 1.009062834084034,
+        "scheduled": 1.0794797837734222,
+        "delta": 0.07041694968938828
+      },
+      "dominant_selection": 0.008480936288833618,
+      "other_targets": 0.0015952512621879575,
+      "same_target_rmsd_delta": -0.015206515789031982,
+      "max_rmsd_delta": 0.18284976482391357,
+      "selection_at_max_rmsd_delta": -0.0005188658833503723,
+      "same_target": 0,
+      "selection_delta_without_seed": -0.0015307925641536713,
+      "rmsd_delta_without_seed": 0.004951389506459236
+    },
+    {
+      "seed": 4,
+      "selection": {
+        "control": 0.8955328777432442,
+        "scheduled": 0.8919292986392975,
+        "delta": -0.003603579103946708
+      },
+      "rmsd": {
+        "control": 1.0328227430582047,
+        "scheduled": 1.0650063306093216,
+        "delta": 0.03218358755111694
+      },
+      "dominant_selection": -0.0034407302737236023,
+      "other_targets": -0.0001628488302230835,
+      "same_target_rmsd_delta": 0.12435805797576904,
+      "max_rmsd_delta": 0.12435805797576904,
+      "selection_at_max_rmsd_delta": -0.0034407302737236023,
+      "same_target": 1,
+      "selection_delta_without_seed": 0.001889149099588372,
+      "rmsd_delta_without_seed": 0.014509730041027069
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+diff --git a/baseline/src/openfold3/core/model/structure/diffusion_module.py b/candidate/src/openfold3/core/model/structure/diffusion_module.py
+index 3b1d317..3ce8449 100644
+--- a/baseline/src/openfold3/core/model/structure/diffusion_module.py
++++ b/candidate/src/openfold3/core/model/structure/diffusion_module.py
+@@ -21,6 +21,8 @@ Supplementary Information.
+ 
+ import logging
+ from dataclasses import dataclass
++from itertools import chain
++from weakref import WeakKeyDictionary
+ 
+ import torch
+ import torch.nn as nn
+@@ -49,6 +51,65 @@ from openfold3.core.model.structure.pocket_constraints import (
+ logger = logging.getLogger(__name__)
+ 
+ 
++# Keep CUDA resources out of model copies, checkpoints and optimizer state.
++# One graph per live transformer. Each training rank uses one CUDA stream.
++_token_graphs = WeakKeyDictionary()
++
++
++def _rollout_amp_dtype():
++    # OpenFold3._rollout requests CUDA FP32 inside BF16 mixed precision.
++    # PyTorch can leave autocast enabled in that inner FP32 region.
++    if torch.is_autocast_enabled("cuda"):
++        return torch.get_autocast_dtype("cuda")
++    return None
++
++
++def _graph_key(transformer, inputs):
++    # Adam and the EMA swap normally copy into the same parameter addresses.
++    # Rebinding storage instead requires a new capture, even at the same shape.
++    return (
++        torch.cuda.current_stream().cuda_stream,
++        torch.get_float32_matmul_precision(),
++        _rollout_amp_dtype(),
++        tuple((t.shape, t.dtype, t.device) for t in inputs),
++        tuple(
++            (t.data_ptr(), t.shape, t.stride(), t.dtype)
++            for t in chain(transformer.parameters(), transformer.buffers())
++        ),
++    )
++
++
++class _TokenReplay:
++    def __init__(self, key, transformer, a, s, z, mask):
++        self.key = key
++        self.a, self.s, self.z, self.mask = (t.clone() for t in (a, s, z, mask))
++
++        def body():
++            return transformer(
++                a=self.a,
++                s=self.s,
++                z=self.z,
++                mask=self.mask,
++                use_high_precision_attention=True,
++            )
++
++        side = torch.cuda.Stream()
++        side.wait_stream(torch.cuda.current_stream())
++        with torch.cuda.stream(side):
++            for _ in range(3):
++                body()
++        side.synchronize()
++        self.graph = torch.cuda.CUDAGraph()
++        with torch.cuda.graph(self.graph, stream=side):
++            self.output = body()
++
++    def run(self, a, s):
++        self.a.copy_(a)
++        self.s.copy_(s)
++        self.graph.replay()
++        return self.output.clone()
++
++
+ @dataclass
+ class DiffusionRolloutCache:
+     """t-independent tensors reused across denoising steps.
+@@ -59,6 +120,8 @@ class DiffusionRolloutCache:
+     zij: torch.Tensor | None = None
+     atom_pair_term: torch.Tensor | None = None
+     pair_bias: list[torch.Tensor] | None = None
++    allow_graph: bool = False
++    replay: _TokenReplay | None = None
+ 
+ 
+ # Move this somewhere else?
+@@ -301,19 +364,46 @@ class DiffusionModule(nn.Module):
+ 
+         ai = ai + self.linear_s(self.layer_norm_s(si))
+ 
+-        ai = self.diffusion_transformer(
+-            a=ai,
+-            s=si,
+-            z=zij,
+-            mask=token_mask,
+-            use_deepspeed_evo_attention=use_deepspeed_evo_attention,
+-            use_cueq_triangle_kernels=use_cueq_triangle_kernels,
+-            use_triton_triangle_kernels=use_triton_triangle_kernels,
+-            use_lma=use_lma,
+-            use_high_precision_attention=use_high_precision_attention,
+-            _mask_trans=_mask_trans,
+-            pair_bias_cache=pair_bias,
+-        )
++        if (
++            cache is not None
++            and cache.allow_graph
++            and not torch.is_grad_enabled()
++            and self.training
++            and ai.dtype == si.dtype == torch.float32
++        ):
++            # The pair and token mask stay fixed within this sampler call.
++            # Refresh both for the first step of each new rollout.
++            if cache.replay is None:
++                transformer = self.diffusion_transformer
++                values = (ai, si, zij, token_mask)
++                key = _graph_key(transformer, values)
++                if (
++                    transformer in _token_graphs
++                    and _token_graphs[transformer].key != key
++                ):
++                    del _token_graphs[transformer]
++                if transformer not in _token_graphs:
++                    _token_graphs[transformer] = _TokenReplay(key, transformer, *values)
++                else:
++                    replay = _token_graphs[transformer]
++                    replay.z.copy_(zij)
++                    replay.mask.copy_(token_mask)
++                cache.replay = _token_graphs[transformer]
++            ai = cache.replay.run(ai, si)
++        else:
++            ai = self.diffusion_transformer(
++                a=ai,
++                s=si,
++                z=zij,
++                mask=token_mask,
++                use_deepspeed_evo_attention=use_deepspeed_evo_attention,
++                use_cueq_triangle_kernels=use_cueq_triangle_kernels,
++                use_triton_triangle_kernels=use_triton_triangle_kernels,
++                use_lma=use_lma,
++                use_high_precision_attention=use_high_precision_attention,
++                _mask_trans=_mask_trans,
++                pair_bias_cache=pair_bias,
++            )
+ 
+         ai = self.layer_norm_a(ai)
+ 
+@@ -533,6 +623,30 @@ class SampleDiffusion(nn.Module):
+                 "model batch"
+             )
+ 
++        # Only the standard FP32 no-grad training mini-rollout is eligible.
++        # Evaluation, stochastic augmentation, and training gradients stay eager.
++        if (
++            self.training
++            and not torch.is_grad_enabled()
++            and not pocket_sampling_enabled
++            and use_high_precision_attention
++            and _mask_trans
++            and not (
++                use_deepspeed_evo_attention
++                or use_cueq_triangle_kernels
++                or use_triton_triangle_kernels
++                or use_lma
++            )
++            and cache is not None
++            and cache.zij is not None
++            and cache.zij.is_cuda
++            and cache.zij.dtype == torch.float32
++            and cache.pair_bias is None
++            and _rollout_amp_dtype() in (None, torch.float32)
++            and not torch.cuda.is_current_stream_capturing()
++            and torch.cuda.current_device() == cache.zij.device.index
++        ):
++            cache.allow_graph = True
+         xl = self._sample_rollout(xl=xl, start_step=0, **rollout_kwargs)
+ 
+         if pocket_sampling_enabled:

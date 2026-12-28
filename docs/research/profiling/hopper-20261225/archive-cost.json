@@ -1,0 +1,102 @@
+{
+  "ranks": 8,
+  "depth": 8,
+  "first": 221,
+  "last": 244,
+  "audited_batches": 352,
+  "profile": {
+    "ranks": 8,
+    "first_update": 221,
+    "last_update": 244,
+    "samples": 192,
+    "libdeflate_ranks": 8,
+    "zero_member_samples": 4,
+    "multi_file_samples": 87,
+    "max_entries": 8,
+    "totals": {
+      "files": 462,
+      "members": 1784,
+      "compressed_bytes": 2103311994,
+      "inflated_bytes": 72495984047,
+      "read_ns": 126586083855,
+      "read_calls": 25179,
+      "readinto_calls": 4511,
+      "readinto_ns": 125459775288,
+      "seek_ns": 6717653,
+      "open_ns": 96445205,
+      "feature_ns": 337317426326
+    },
+    "layouts": {
+      "other": 1784
+    },
+    "compression": {
+      "deflated": 1784
+    },
+    "classes": {
+      "within_64": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "extra_128": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "extra_256": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "format": {
+        "members": 1784,
+        "compressed_bytes": 2103311994,
+        "inflated_bytes": 72495984047,
+        "read_ns": 126586083855
+      },
+      "archive_cap": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      "member_cap": {
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      }
+    },
+    "coverage": [
+      {
+        "member_mib": 64,
+        "archive_mib": 128,
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      {
+        "member_mib": 128,
+        "archive_mib": 256,
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      },
+      {
+        "member_mib": 256,
+        "archive_mib": 512,
+        "members": 0,
+        "compressed_bytes": 0,
+        "inflated_bytes": 0,
+        "read_ns": 0
+      }
+    ]
+  },
+  "job_id": 9210,
+  "manifest_sha256": "1d24d8faa417cb02bac9dbf6315cd28100f4fef369aea8e08132eb9590e1cc3a"
+}

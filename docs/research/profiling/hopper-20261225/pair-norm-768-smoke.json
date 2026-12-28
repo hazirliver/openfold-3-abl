@@ -1,0 +1,24 @@
+{
+  "job": 9185,
+  "crop": 768,
+  "reference_job": 8058,
+  "first": 201,
+  "last": 205,
+  "ranks": 8,
+  "matched": 40,
+  "calls": {
+    "_attention": 818,
+    "_combine_projections": 16,
+    "_cueq_triangle_attn": 16,
+    "openfold3.core.model.latent.base_blocks:_PairLayerNorm._fused": 492,
+    "turbo_attention": 360,
+    "turbo_trimul": 360,
+    "turbo_trimul_fallback": 16
+  },
+  "max_loss_gap": 0.00023384392261505127,
+  "mean_loss_gap": 8.359253406524658e-05,
+  "patch_sha256": "df1cc31915418059d4b7b122fdaecd508099f888945a02d5e87e224d41893fbd",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "norm_sha256": "90318dc7720bebb98a86ec56e4c425090e506ce16a83a672e2220610e704653a",
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981"
+}

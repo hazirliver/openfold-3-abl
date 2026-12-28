@@ -1,0 +1,107 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 384,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbomul-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turboatt-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "cueq-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "triton-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "changes": {
+    "openfold3/core/model/layers/triangular_attention.py": [
+      "7827662d7039453abc4085bf17d93107416edfd1d8a6a458664d7ae1fa052d19",
+      "817824f931a030342ede48b95c609a8789735e09e85f5a4bee5f9162fb3e4487"
+    ],
+    "openfold3/core/model/layers/triangular_multiplicative_update.py": [
+      "3bda22f9899f55fdf9e5a79ec4eb971b8980105a6f148e246f48d4e3c912e5a6",
+      "f0d1e184e3e66611be6fca2c194725a3c224d0199016e5937c644d123582c826"
+    ]
+  },
+  "patch_sha256": "b5bb41b4ce2f033079504d93f56c77d817c364aad8479feb9b6c124386417306",
+  "manifests": {
+    "baseline/core": "6e670e33e67bd37981101dee145319cfc7175c20361045def8b8ffb021c4782d",
+    "baseline/helpers": "c51c95e1f2bc05302820c9949fa042782a68060d34f07c11b508d845b86126b6",
+    "candidate/core": "0d4bc74a37bb0b655e8c5c686b237d84d033df50a73fc1ffccf8613d27f5133d",
+    "candidate/helpers": "c51c95e1f2bc05302820c9949fa042782a68060d34f07c11b508d845b86126b6"
+  },
+  "launcher_sha256": "85c265c97e3555c133387d6f5e14c648dd04fc19d8334df94b57615ff7f53a0f",
+  "name": "torch.compile",
+  "expected_calls": [
+    "openfold3.core.model.layers.triangular_attention:TriangleAttention.forward",
+    "openfold3.core.model.layers.triangular_multiplicative_update:TriangleMultiplicativeUpdate.forward"
+  ],
+  "compile_triangles": true,
+  "pairs": 1,
+  "candidate_backend": "native",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "triton",
+    "cueq",
+    "turboatt",
+    "turbomul",
+    "turbo",
+    "candidate"
+  ],
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "profiles": [
+    [
+      "baseline",
+      "native-profile",
+      "nsys"
+    ],
+    [
+      "candidate",
+      "candidate-profile",
+      "nsys"
+    ]
+  ]
+}

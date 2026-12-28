@@ -1,0 +1,42 @@
+{
+  "job": 9364,
+  "crop": 384,
+  "ranks": 8,
+  "first": 201,
+  "last": 205,
+  "rank_updates": 40,
+  "calls_per_rank_update": 156,
+  "compared": 6240,
+  "checked": {
+    "input": 6240,
+    "weight": 6240,
+    "bias": 6240
+  },
+  "relative_l2": {
+    "input": 0.0,
+    "weight": 2.8168897188152187e-06,
+    "bias": 5.295139544614358e-07
+  },
+  "max_abs": {
+    "input": 0.0,
+    "weight": 3.725290298461914e-08,
+    "bias": 1.30385160446167e-08
+  },
+  "first_batch": {
+    "norm_calls": 492,
+    "ordered_bf16": 468,
+    "fp32": 24,
+    "bf16_dense": 312,
+    "bf16_transposed": 156,
+    "graph_replays": 20,
+    "clip": 1,
+    "cueq_attention": 376,
+    "cueq_multiplication": 328
+  },
+  "layouts": {
+    "dense/dense": 4160,
+    "dense/transposed": 0,
+    "transposed/dense": 2080,
+    "transposed/transposed": 0
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "target": "sm90",
+  "pointer_alignment_bytes": 16,
+  "warps": 4,
+  "builds": [
+    {
+      "triton": "3.6.0",
+      "tokens": 384,
+      "transposed": false,
+      "cubin_bytes": 10544,
+      "shared_bytes": 0,
+      "cta_barriers": 0,
+      "warp_shuffles": 10,
+      "vector_loads": 3,
+      "vector_stores": 1,
+      "local_loads": 0,
+      "local_stores": 0
+    },
+    {
+      "triton": "3.6.0",
+      "tokens": 384,
+      "transposed": true,
+      "cubin_bytes": 10800,
+      "shared_bytes": 0,
+      "cta_barriers": 0,
+      "warp_shuffles": 10,
+      "vector_loads": 3,
+      "vector_stores": 1,
+      "local_loads": 0,
+      "local_stores": 0
+    },
+    {
+      "triton": "3.6.0",
+      "tokens": 640,
+      "transposed": false,
+      "cubin_bytes": 10544,
+      "shared_bytes": 0,
+      "cta_barriers": 0,
+      "warp_shuffles": 10,
+      "vector_loads": 3,
+      "vector_stores": 1,
+      "local_loads": 0,
+      "local_stores": 0
+    },
+    {
+      "triton": "3.6.0",
+      "tokens": 640,
+      "transposed": true,
+      "cubin_bytes": 10800,
+      "shared_bytes": 0,
+      "cta_barriers": 0,
+      "warp_shuffles": 10,
+      "vector_loads": 3,
+      "vector_stores": 1,
+      "local_loads": 0,
+      "local_stores": 0
+    },
+    {
+      "triton": "3.6.0",
+      "tokens": 768,
+      "transposed": false,
+      "cubin_bytes": 10544,
+      "shared_bytes": 0,
+      "cta_barriers": 0,
+      "warp_shuffles": 10,
+      "vector_loads": 3,
+      "vector_stores": 1,
+      "local_loads": 0,
+      "local_stores": 0
+    },
+    {
+      "triton": "3.6.0",
+      "tokens": 768,
+      "transposed": true,
+      "cubin_bytes": 10800,
+      "shared_bytes": 0,
+      "cta_barriers": 0,
+      "warp_shuffles": 10,
+      "vector_loads": 3,
+      "vector_stores": 1,
+      "local_loads": 0,
+      "local_stores": 0
+    }
+  ]
+}

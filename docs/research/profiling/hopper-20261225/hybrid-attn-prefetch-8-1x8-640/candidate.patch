@@ -1,0 +1,72 @@
+diff --git a/baseline/src/openfold3/core/model/heads/prediction_heads.py b/candidate/src/openfold3/core/model/heads/prediction_heads.py
+index 1d2bb37..5279ad4 100644
+--- a/baseline/src/openfold3/core/model/heads/prediction_heads.py
++++ b/candidate/src/openfold3/core/model/heads/prediction_heads.py
+@@ -15,6 +15,8 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
++import os
++
+ import torch
+ import torch.nn as nn
+ from ml_collections import ConfigDict
+@@ -26,6 +28,44 @@ from openfold3.core.model.primitives import LayerNorm, Linear
+ from openfold3.core.utils.atomize_utils import max_atom_per_token_masked_select
+ 
+ 
++def _confidence_fp32_route(layer, x, kwargs):
++    """Only the unchunked, FP32 confidence triangles in the TPF pilot."""
++    return (
++        layer.training
++        and x.is_cuda
++        and x.dtype == torch.float32
++        and x.ndim == 4
++        and x.shape[0] == 1
++        and x.shape[1] == x.shape[2]
++        and x.shape[1] in (128, 384, 640, 768)
++        and x.shape[3] == 128
++        and layer.c_hidden == 32
++        and layer.no_heads == 4
++        and (
++            not torch.is_autocast_enabled("cuda")
++            or torch.get_autocast_dtype("cuda") == torch.float32
++        )
++        and not any(
++            kwargs.get(name)
++            for name in (
++                "use_lma",
++                "use_deepspeed_evo_attention",
++                "use_cueq_triangle_kernels",
++                "use_triton_triangle_kernels",
++                "inplace_safe",
++                "chunk_size",
++            )
++        )
++    )
++
++
++def _confidence_attention(layer, args, kwargs):
++    # Select before the TPF wrapper would project Q/K/V, reject FP32 and
++    # project them a second time in the unfused fallback.
++    if len(args) == 1 and _confidence_fp32_route(layer, args[0], kwargs):
++        return args, dict(kwargs, use_cueq_triangle_kernels=True)
++
++
+ class PairformerEmbedding(nn.Module):
+     """
+     Implements AF3 Algorithm 31, line 1 - 6
+@@ -76,6 +116,13 @@ class PairformerEmbedding(nn.Module):
+             self.no_bin, c_z, **linear_init_params.linear_distance
+         )
+         self.pairformer_stack = PairFormerStack(**pairformer)
++        if os.getenv("OF3_TRIANGLE_BACKEND") in ("turbo", "turboatt"):
++            for block in self.pairformer_stack.blocks:
++                pair = block.pair_stack
++                for layer in (pair.tri_att_start, pair.tri_att_end):
++                    layer.register_forward_pre_hook(
++                        _confidence_attention, with_kwargs=True
++                    )
+ 
+     def embed_zij(
+         self,

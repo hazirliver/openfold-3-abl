@@ -1,0 +1,19 @@
+{
+  "job": 9034,
+  "experiment": "ckpt-suffix",
+  "shared_prefetch": 8,
+  "patch_sha256": "ac83414614ce1a3313b374cbf042ae9a23b61ab631b7036251117ecc6dfe2958",
+  "first": 201,
+  "last": 205,
+  "ranks": 8,
+  "matched": 40,
+  "peak_allocated_bytes": 54437865984,
+  "peak_reserved_bytes": 54974742528,
+  "calls": {
+    "turbo_attention": 0,
+    "turbo_trimul": 0,
+    "turbo_attention_fallback": 0,
+    "_cueq_triangle_attn": 344,
+    "_cueq_triangle_mult": 296
+  }
+}

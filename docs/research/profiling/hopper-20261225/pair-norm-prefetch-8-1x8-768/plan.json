@@ -1,0 +1,73 @@
+{
+  "case": "suite",
+  "backend": "native",
+  "crop": 768,
+  "rank": 0,
+  "first": 233,
+  "last": 237,
+  "stop": 244,
+  "reference": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "candidate_head": "3fa4cbbd4b1cb40a6ee65fc1d5a61d829d74e569",
+  "jobs": [
+    [
+      "candidate",
+      "candidate-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "turbo-1",
+      "off"
+    ],
+    [
+      "baseline",
+      "native-1",
+      "off"
+    ]
+  ],
+  "shared_prefetch": 8,
+  "loader_sha256": "96204dad38a73e7c0cd18be4b0256179034105ae756aac1eaa01665fc8486981",
+  "hybrid_sha256": "3f686302843264e2e94c40a69512db04bcc3c2e31a8e08aa9ebb59c77e52b572",
+  "norm_sha256": "90318dc7720bebb98a86ec56e4c425090e506ce16a83a672e2220610e704653a",
+  "experiment": "pair-norm",
+  "changes": {
+    "openfold3/core/model/latent/base_blocks.py": [
+      "2b65093dd223fe6f6f6d826790dbda92b104b90588137e7c59526ed3ad9b5aee",
+      "fdc1363653276186291accd6c95e1754466bc0497eeec93442553d7ebff8ee14"
+    ]
+  },
+  "patch_sha256": "df1cc31915418059d4b7b122fdaecd508099f888945a02d5e87e224d41893fbd",
+  "manifests": {
+    "baseline/core": "571c247798f8a1cdd954cc33fee3bb7a0562e5049e53d4fe8f3dd6f974496592",
+    "baseline/helpers": "48f6600c35611edb6985f8afcd61802ad69fd4c9613c8ac76aa6a04fd03a96cb",
+    "candidate/core": "6edfc26a1e851944a6fe5b782045e700b11a225ba7960ac881fddfc2c2b99b42",
+    "candidate/helpers": "48f6600c35611edb6985f8afcd61802ad69fd4c9613c8ac76aa6a04fd03a96cb"
+  },
+  "launcher_sha256": "84dcf2f730baa16fc2f54ea6b54272369dadd74f9c1e14998ed8533d0d8e7565",
+  "name": "pair-norm",
+  "expected_calls": [
+    "openfold3.core.model.latent.base_blocks:_PairLayerNorm._fused"
+  ],
+  "pairs": 1,
+  "candidate_backend": "turbo",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "turbo_runtime": 8399,
+  "arms": [
+    "native",
+    "turbo",
+    "candidate"
+  ],
+  "matched_screen": true,
+  "nodes": 1,
+  "per_node": 8,
+  "train_seed": 42,
+  "observe": 1,
+  "observation_hashes": true,
+  "curve_exports": true
+}

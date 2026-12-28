@@ -1,0 +1,75 @@
+{
+  "crop": 768,
+  "depth": 8,
+  "world_size": 8,
+  "reference_job": 9783,
+  "quality_job": 9798,
+  "train_seed": 43,
+  "checkpoint_step": 400,
+  "checkpoints": 2,
+  "evaluations": 10,
+  "targets": 4,
+  "rollouts": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pairs": [
+    {
+      "round": 1,
+      "selection": {
+        "delta": -8.884966373412517e-06,
+        "control": 0.8887533530592918,
+        "indexed": 0.8887444680929184
+      },
+      "rmsd": {
+        "delta": 0.014605657756328494,
+        "control": 0.9875881209969521,
+        "indexed": 1.0021937787532806
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "delta": -0.0007140368223189641,
+          "control": 0.8888494655489921,
+          "indexed": 0.8881354287266732
+        },
+        {
+          "seed": 1,
+          "delta": -0.0009849593043327332,
+          "control": 0.8830914616584777,
+          "indexed": 0.882106502354145
+        },
+        {
+          "seed": 2,
+          "delta": -0.0011969402432442378,
+          "control": 0.8938872173428536,
+          "indexed": 0.8926902770996094
+        },
+        {
+          "seed": 3,
+          "delta": -6.14181160927263e-05,
+          "control": 0.8879414454102517,
+          "indexed": 0.8878800272941589
+        },
+        {
+          "seed": 4,
+          "delta": 0.0029129296541213767,
+          "control": 0.8899971753358841,
+          "indexed": 0.8929101049900054
+        }
+      ],
+      "control_job": 9783,
+      "indexed_job": 9784
+    }
+  ],
+  "dispatch_reference": 9310,
+  "parent_job": 9662,
+  "audit_job": 9635,
+  "audit384_job": 9634,
+  "background_delivery": true,
+  "smoke_job": 9721
+}

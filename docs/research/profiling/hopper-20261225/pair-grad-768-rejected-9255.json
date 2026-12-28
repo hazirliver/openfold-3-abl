@@ -1,0 +1,93 @@
+{
+  "job": 9255,
+  "crop": 768,
+  "status": "rejected",
+  "slurm": "FAILED",
+  "audit_verified": false,
+  "patch_sha256": "e3820e7022177026f1d901ed79b6e323442d724e8d290babfddf4c6674fae620",
+  "grad_sha256": "0aa026fc66ce4baa4be891dd71b5cbc76b07280bd7b00552d92e048738aceeb5",
+  "comparisons": 6240,
+  "layouts": {
+    "dense/dense": 4160,
+    "dense/transposed": 0,
+    "transposed/dense": 2080,
+    "transposed/transposed": 0
+  },
+  "limits": {
+    "input": 0.0001,
+    "weight": 1e-05,
+    "bias": 1e-05
+  },
+  "failed": [
+    {
+      "rank": 4,
+      "step": 203,
+      "failed": [
+        "input"
+      ],
+      "errors": {
+        "input": 0.00015310884919017553,
+        "weight": 3.006582801390323e-06,
+        "bias": 9.445242881156446e-07
+      }
+    },
+    {
+      "rank": 4,
+      "step": 204,
+      "failed": [
+        "input"
+      ],
+      "errors": {
+        "input": 0.00014862848911434412,
+        "weight": 1.8163176491725608e-06,
+        "bias": 2.067917250769824e-07
+      }
+    },
+    {
+      "rank": 5,
+      "step": 203,
+      "failed": [
+        "input"
+      ],
+      "errors": {
+        "input": 0.00010453607683302835,
+        "weight": 1.2018022061965894e-06,
+        "bias": 2.2722375092598668e-07
+      }
+    },
+    {
+      "rank": 6,
+      "step": 201,
+      "failed": [
+        "input"
+      ],
+      "errors": {
+        "input": 0.0001152302575064823,
+        "weight": 2.5034937607415486e-06,
+        "bias": 5.04848458149354e-07
+      }
+    },
+    {
+      "rank": 7,
+      "step": 203,
+      "failed": [
+        "input"
+      ],
+      "errors": {
+        "input": 0.00016236757801380008,
+        "weight": 1.1284494121355237e-06,
+        "bias": 2.7706835226126714e-07
+      }
+    }
+  ],
+  "relative_l2": {
+    "input": 0.00016236757801380008,
+    "weight": 3.1271624720830005e-06,
+    "bias": 9.445242881156446e-07
+  },
+  "max_abs": {
+    "input": 5.960464477539063e-08,
+    "weight": 1.9371509552001953e-07,
+    "bias": 4.470348358154297e-08
+  }
+}
