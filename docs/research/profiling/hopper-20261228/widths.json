@@ -1,0 +1,530 @@
+{
+  "integrated": {
+    "job": 10716,
+    "rank_updates": 32,
+    "steady_recycles": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "widths": {
+      "16": {
+        "backward_ms": 100.17997493749999,
+        "forward_ms": 99.27056427976193,
+        "stages": {
+          "bias": {
+            "calls": 512,
+            "max_rank_update_us": 406.1685625,
+            "median_rank_update_us": 405.07975,
+            "min_rank_update_us": 404.261125,
+            "modeled_ms_per_update": 6.48050075,
+            "observed_ms": 207.376024,
+            "us_per_call": 405.031296875
+          },
+          "delta": {
+            "calls": 512,
+            "max_rank_update_us": 476.06675,
+            "median_rank_update_us": 471.00874999999996,
+            "min_rank_update_us": 455.7766875,
+            "modeled_ms_per_update": 7.4809921875,
+            "observed_ms": 239.39175,
+            "us_per_call": 467.56201171875
+          },
+          "dq": {
+            "calls": 512,
+            "max_rank_update_us": 320.6274375,
+            "median_rank_update_us": 320.22956250000004,
+            "min_rank_update_us": 319.9370625,
+            "modeled_ms_per_update": 5.1240801875,
+            "observed_ms": 163.970566,
+            "us_per_call": 320.25501171875
+          },
+          "forward": {
+            "calls": 1792,
+            "max_rank_update_us": 1666.7754625,
+            "median_rank_update_us": 1657.2925078125,
+            "min_rank_update_us": 1631.7499375,
+            "modeled_ms_per_update": 90.18781550565478,
+            "observed_ms": 2961.215571,
+            "us_per_call": 1652.4640463169644
+          },
+          "leaf": {
+            "calls": 512,
+            "max_rank_update_us": 5118.5136875,
+            "median_rank_update_us": 5084.326875,
+            "min_rank_update_us": 4991.0340625,
+            "modeled_ms_per_update": 81.0944018125,
+            "observed_ms": 2595.020858,
+            "us_per_call": 5068.40011328125
+          },
+          "pack": {
+            "calls": 1792,
+            "max_rank_update_us": 166.7269375,
+            "median_rank_update_us": 166.36273958333334,
+            "min_rank_update_us": 166.11023749999998,
+            "modeled_ms_per_update": 9.082748774107143,
+            "observed_ms": 298.221849,
+            "us_per_call": 166.4184425223214
+          }
+        }
+      },
+      "32": {
+        "backward_ms": 773.6712424374999,
+        "forward_ms": 813.1415188353175,
+        "stages": {
+          "bias": {
+            "calls": 3328,
+            "max_rank_update_us": 403.82913461538465,
+            "median_rank_update_us": 403.0481826923077,
+            "min_rank_update_us": 401.9184134615384,
+            "modeled_ms_per_update": 41.9058204375,
+            "observed_ms": 1340.986254,
+            "us_per_call": 402.9405811298077
+          },
+          "delta": {
+            "calls": 3328,
+            "max_rank_update_us": 482.8999615384616,
+            "median_rank_update_us": 476.63400961538457,
+            "min_rank_update_us": 459.357875,
+            "modeled_ms_per_update": 49.071008093749995,
+            "observed_ms": 1570.272259,
+            "us_per_call": 471.8366162860577
+          },
+          "dq": {
+            "calls": 3328,
+            "max_rank_update_us": 635.4418076923077,
+            "median_rank_update_us": 635.2241586538462,
+            "min_rank_update_us": 634.8925384615385,
+            "modeled_ms_per_update": 66.06374440625,
+            "observed_ms": 2114.039821,
+            "us_per_call": 635.2283115985578
+          },
+          "forward": {
+            "calls": 11648,
+            "max_rank_update_us": 1998.540625,
+            "median_rank_update_us": 1981.6288163461538,
+            "min_rank_update_us": 1943.4996129807691,
+            "modeled_ms_per_update": 701.1490791308531,
+            "observed_ms": 23021.442077,
+            "us_per_call": 1976.428749742445
+          },
+          "leaf": {
+            "calls": 3328,
+            "max_rank_update_us": 5992.419769230769,
+            "median_rank_update_us": 5955.9927644230775,
+            "min_rank_update_us": 5826.302721153846,
+            "modeled_ms_per_update": 616.6306695,
+            "observed_ms": 19732.181424,
+            "us_per_call": 5929.141052884615
+          },
+          "pack": {
+            "calls": 11648,
+            "max_rank_update_us": 316.13984375,
+            "median_rank_update_us": 315.66750721153846,
+            "min_rank_update_us": 315.30628269230766,
+            "modeled_ms_per_update": 111.9924397044643,
+            "observed_ms": 3677.145903,
+            "us_per_call": 315.68903700206045
+          }
+        }
+      }
+    }
+  },
+  "original": {
+    "job": 10325,
+    "rank_updates": 31,
+    "steady_recycles": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "widths": {
+      "16": {
+        "backward_ms": 100.12195358064515,
+        "forward_ms": 99.09997922252528,
+        "stages": {
+          "bias": {
+            "calls": 496,
+            "max_rank_update_us": 405.883875,
+            "median_rank_update_us": 405.252125,
+            "min_rank_update_us": 404.125875,
+            "modeled_ms_per_update": 6.483645967741936,
+            "observed_ms": 200.993025,
+            "us_per_call": 405.22787298387095
+          },
+          "delta": {
+            "calls": 496,
+            "max_rank_update_us": 478.819,
+            "median_rank_update_us": 470.2158125,
+            "min_rank_update_us": 454.8413125,
+            "modeled_ms_per_update": 7.474508838709678,
+            "observed_ms": 231.709774,
+            "us_per_call": 467.15680241935485
+          },
+          "dq": {
+            "calls": 496,
+            "max_rank_update_us": 320.475875,
+            "median_rank_update_us": 320.20225,
+            "min_rank_update_us": 319.9564375,
+            "modeled_ms_per_update": 5.123333870967742,
+            "observed_ms": 158.82335,
+            "us_per_call": 320.20836693548387
+          },
+          "forward": {
+            "calls": 1760,
+            "max_rank_update_us": 1674.0524375,
+            "median_rank_update_us": 1654.2892375000001,
+            "min_rank_update_us": 1626.2755625,
+            "modeled_ms_per_update": 90.02389522737376,
+            "observed_ms": 2903.050693,
+            "us_per_call": 1649.4606210227273
+          },
+          "leaf": {
+            "calls": 496,
+            "max_rank_update_us": 5123.13825,
+            "median_rank_update_us": 5080.074875,
+            "min_rank_update_us": 4978.57125,
+            "modeled_ms_per_update": 81.0404649032258,
+            "observed_ms": 2512.254412,
+            "us_per_call": 5065.029056451613
+          },
+          "pack": {
+            "calls": 1760,
+            "max_rank_update_us": 166.6501875,
+            "median_rank_update_us": 166.28703125,
+            "min_rank_update_us": 165.9007375,
+            "modeled_ms_per_update": 9.076083995151516,
+            "observed_ms": 292.681536,
+            "us_per_call": 166.29632727272727
+          }
+        }
+      },
+      "32": {
+        "backward_ms": 847.3133955161289,
+        "forward_ms": 842.1609643873737,
+        "stages": {
+          "bias": {
+            "calls": 3224,
+            "max_rank_update_us": 404.24571153846153,
+            "median_rank_update_us": 403.493375,
+            "min_rank_update_us": 402.81714423076926,
+            "modeled_ms_per_update": 41.95559451612903,
+            "observed_ms": 1300.62343,
+            "us_per_call": 403.4191780397022
+          },
+          "delta": {
+            "calls": 3224,
+            "max_rank_update_us": 480.7214519230769,
+            "median_rank_update_us": 469.2907307692308,
+            "min_rank_update_us": 458.72172115384615,
+            "modeled_ms_per_update": 48.727881258064514,
+            "observed_ms": 1510.564319,
+            "us_per_call": 468.5373197890819
+          },
+          "dq": {
+            "calls": 3224,
+            "max_rank_update_us": 635.3893461538461,
+            "median_rank_update_us": 635.1919038461539,
+            "min_rank_update_us": 634.9042884615385,
+            "modeled_ms_per_update": 66.06052151612903,
+            "observed_ms": 2047.876167,
+            "us_per_call": 635.1973222704714
+          },
+          "forward": {
+            "calls": 11440,
+            "max_rank_update_us": 2083.192730769231,
+            "median_rank_update_us": 2059.7527615384615,
+            "min_rank_update_us": 2021.22946875,
+            "modeled_ms_per_update": 730.2016049346464,
+            "observed_ms": 23547.217879,
+            "us_per_call": 2058.3232411713284
+          },
+          "leaf": {
+            "calls": 3224,
+            "max_rank_update_us": 6728.227548076923,
+            "median_rank_update_us": 6650.179067307692,
+            "min_rank_update_us": 6544.047653846154,
+            "modeled_ms_per_update": 690.5693982258064,
+            "observed_ms": 21407.651345,
+            "us_per_call": 6640.090367555831
+          },
+          "pack": {
+            "calls": 11440,
+            "max_rank_update_us": 316.17852692307696,
+            "median_rank_update_us": 315.6809576923077,
+            "min_rank_update_us": 315.06926153846155,
+            "modeled_ms_per_update": 111.95935945272728,
+            "observed_ms": 3610.415826,
+            "us_per_call": 315.595788986014
+          }
+        }
+      }
+    }
+  },
+  "shaped": {
+    "job": 10412,
+    "rank_updates": 32,
+    "steady_recycles": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "widths": {
+      "16": {
+        "backward_ms": 100.14187493749999,
+        "forward_ms": 99.36014468690477,
+        "stages": {
+          "bias": {
+            "calls": 512,
+            "max_rank_update_us": 405.944,
+            "median_rank_update_us": 404.94268750000003,
+            "min_rank_update_us": 404.155375,
+            "modeled_ms_per_update": 6.479515625,
+            "observed_ms": 207.3445,
+            "us_per_call": 404.9697265625
+          },
+          "delta": {
+            "calls": 512,
+            "max_rank_update_us": 478.4969375,
+            "median_rank_update_us": 469.42093750000004,
+            "min_rank_update_us": 455.4985,
+            "modeled_ms_per_update": 7.474478468749999,
+            "observed_ms": 239.183311,
+            "us_per_call": 467.154904296875
+          },
+          "dq": {
+            "calls": 512,
+            "max_rank_update_us": 320.591125,
+            "median_rank_update_us": 320.21353124999996,
+            "min_rank_update_us": 320.0103125,
+            "modeled_ms_per_update": 5.123532125,
+            "observed_ms": 163.953028,
+            "us_per_call": 320.2207578125
+          },
+          "forward": {
+            "calls": 1792,
+            "max_rank_update_us": 1672.93303125,
+            "median_rank_update_us": 1657.8098385416665,
+            "min_rank_update_us": 1635.247671875,
+            "modeled_ms_per_update": 90.28254565505954,
+            "observed_ms": 2964.325929,
+            "us_per_call": 1654.1997371651787
+          },
+          "leaf": {
+            "calls": 512,
+            "max_rank_update_us": 5107.325,
+            "median_rank_update_us": 5084.0783125,
+            "min_rank_update_us": 4987.931,
+            "modeled_ms_per_update": 81.06434871875,
+            "observed_ms": 2594.059159,
+            "us_per_call": 5066.521794921875
+          },
+          "pack": {
+            "calls": 1792,
+            "max_rank_update_us": 166.62053125,
+            "median_rank_update_us": 166.3392875,
+            "min_rank_update_us": 165.9041875,
+            "modeled_ms_per_update": 9.077599031845239,
+            "observed_ms": 298.052763,
+            "us_per_call": 166.3240864955357
+          }
+        }
+      },
+      "32": {
+        "backward_ms": 773.5806757499998,
+        "forward_ms": 811.9887626470239,
+        "stages": {
+          "bias": {
+            "calls": 3328,
+            "max_rank_update_us": 403.9137019230769,
+            "median_rank_update_us": 403.13694230769227,
+            "min_rank_update_us": 401.8641153846154,
+            "modeled_ms_per_update": 41.9173285,
+            "observed_ms": 1341.354512,
+            "us_per_call": 403.0512355769231
+          },
+          "delta": {
+            "calls": 3328,
+            "max_rank_update_us": 482.25075,
+            "median_rank_update_us": 476.70313942307695,
+            "min_rank_update_us": 459.59878846153845,
+            "modeled_ms_per_update": 49.10734390625,
+            "observed_ms": 1571.435005,
+            "us_per_call": 472.1859990985577
+          },
+          "dq": {
+            "calls": 3328,
+            "max_rank_update_us": 635.4437211538461,
+            "median_rank_update_us": 635.2411826923077,
+            "min_rank_update_us": 634.9311346153846,
+            "modeled_ms_per_update": 66.06452384375001,
+            "observed_ms": 2114.064763,
+            "us_per_call": 635.2358061899039
+          },
+          "forward": {
+            "calls": 11648,
+            "max_rank_update_us": 1994.888326923077,
+            "median_rank_update_us": 1976.4770536858973,
+            "min_rank_update_us": 1940.84803125,
+            "modeled_ms_per_update": 699.9962635526787,
+            "observed_ms": 22983.590673,
+            "us_per_call": 1973.179144316621
+          },
+          "leaf": {
+            "calls": 3328,
+            "max_rank_update_us": 5991.443461538462,
+            "median_rank_update_us": 5955.06579326923,
+            "min_rank_update_us": 5825.304740384615,
+            "modeled_ms_per_update": 616.4914794999999,
+            "observed_ms": 19727.727344,
+            "us_per_call": 5927.8026875
+          },
+          "pack": {
+            "calls": 11648,
+            "max_rank_update_us": 316.5652091346154,
+            "median_rank_update_us": 315.6688891025641,
+            "min_rank_update_us": 315.2054365384615,
+            "modeled_ms_per_update": 111.99249909434525,
+            "observed_ms": 3677.147853,
+            "us_per_call": 315.6892044127747
+          }
+        }
+      }
+    }
+  },
+  "tiles": {
+    "job": 10324,
+    "rank_updates": 31,
+    "steady_recycles": {
+      "0": 392,
+      "1": 384,
+      "2": 344,
+      "3": 320
+    },
+    "widths": {
+      "16": {
+        "backward_ms": 100.06013258064517,
+        "forward_ms": 99.15982366282829,
+        "stages": {
+          "bias": {
+            "calls": 496,
+            "max_rank_update_us": 405.6920625,
+            "median_rank_update_us": 405.0581875,
+            "min_rank_update_us": 404.369875,
+            "modeled_ms_per_update": 6.480047,
+            "observed_ms": 200.881457,
+            "us_per_call": 405.0029375
+          },
+          "delta": {
+            "calls": 496,
+            "max_rank_update_us": 481.2455,
+            "median_rank_update_us": 468.94975,
+            "min_rank_update_us": 454.8451875,
+            "modeled_ms_per_update": 7.465209967741935,
+            "observed_ms": 231.421509,
+            "us_per_call": 466.57562298387097
+          },
+          "dq": {
+            "calls": 496,
+            "max_rank_update_us": 320.45125,
+            "median_rank_update_us": 320.2825625,
+            "min_rank_update_us": 319.9544375,
+            "modeled_ms_per_update": 5.124197806451614,
+            "observed_ms": 158.850132,
+            "us_per_call": 320.26236290322583
+          },
+          "forward": {
+            "calls": 1760,
+            "max_rank_update_us": 1669.578625,
+            "median_rank_update_us": 1656.2499125000002,
+            "min_rank_update_us": 1627.356359375,
+            "modeled_ms_per_update": 90.08331879858586,
+            "observed_ms": 2904.966958,
+            "us_per_call": 1650.5494079545454
+          },
+          "leaf": {
+            "calls": 496,
+            "max_rank_update_us": 5125.9965,
+            "median_rank_update_us": 5073.521375,
+            "min_rank_update_us": 4977.5821875,
+            "modeled_ms_per_update": 80.99067780645163,
+            "observed_ms": 2510.711012,
+            "us_per_call": 5061.917362903227
+          },
+          "pack": {
+            "calls": 1760,
+            "max_rank_update_us": 166.53215625,
+            "median_rank_update_us": 166.35465625,
+            "min_rank_update_us": 165.9308875,
+            "modeled_ms_per_update": 9.076504864242425,
+            "observed_ms": 292.695108,
+            "us_per_call": 166.30403863636363
+          }
+        }
+      },
+      "32": {
+        "backward_ms": 772.1446007741936,
+        "forward_ms": 810.8792851923233,
+        "stages": {
+          "bias": {
+            "calls": 3224,
+            "max_rank_update_us": 403.972,
+            "median_rank_update_us": 403.1414903846154,
+            "min_rank_update_us": 402.10723076923074,
+            "modeled_ms_per_update": 41.90824567741936,
+            "observed_ms": 1299.155616,
+            "us_per_call": 402.9639007444169
+          },
+          "delta": {
+            "calls": 3224,
+            "max_rank_update_us": 482.2115096153846,
+            "median_rank_update_us": 472.84142307692304,
+            "min_rank_update_us": 458.7115,
+            "modeled_ms_per_update": 48.90372196774194,
+            "observed_ms": 1516.015381,
+            "us_per_call": 470.22809584367246
+          },
+          "dq": {
+            "calls": 3224,
+            "max_rank_update_us": 635.3695,
+            "median_rank_update_us": 635.1849134615385,
+            "min_rank_update_us": 635.0168461538461,
+            "modeled_ms_per_update": 66.05981554838709,
+            "observed_ms": 2047.854282,
+            "us_per_call": 635.1905341191067
+          },
+          "forward": {
+            "calls": 11440,
+            "max_rank_update_us": 1997.4540993589742,
+            "median_rank_update_us": 1975.4047467948717,
+            "min_rank_update_us": 1932.0218629807694,
+            "modeled_ms_per_update": 698.9201094434344,
+            "observed_ms": 22538.46607,
+            "us_per_call": 1970.1456354895106
+          },
+          "leaf": {
+            "calls": 3224,
+            "max_rank_update_us": 6022.794903846154,
+            "median_rank_update_us": 5940.906557692308,
+            "min_rank_update_us": 5810.824711538462,
+            "modeled_ms_per_update": 615.2728175806452,
+            "observed_ms": 19073.457345,
+            "us_per_call": 5916.08478442928
+          },
+          "pack": {
+            "calls": 11440,
+            "max_rank_update_us": 316.2049519230769,
+            "median_rank_update_us": 315.68595769230774,
+            "min_rank_update_us": 315.0150653846154,
+            "modeled_ms_per_update": 111.9591757488889,
+            "observed_ms": 3610.409902,
+            "us_per_call": 315.59527115384617
+          }
+        }
+      }
+    }
+  }
+}

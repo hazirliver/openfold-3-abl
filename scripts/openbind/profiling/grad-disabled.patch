@@ -1,0 +1,13 @@
+--- a/openfold3/core/utils/grad_manager.py
++++ b/openfold3/core/utils/grad_manager.py
+@@ -150,6 +150,10 @@
+             for name, param in self._params_to_update.items()
+             if name not in disabled_params
+         ]
++        # An entirely disabled sample has no norm or local contributions.
++        # The caller still increments the microbatch count for synchronization.
++        if not params_enabled:
++            return
+         global_norm, params_with_grad = compute_global_norm(parameters=params_enabled)
+ 
+         if not params_with_grad:

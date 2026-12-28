@@ -1,0 +1,71 @@
+{
+  "crop": 768,
+  "depth": 8,
+  "world_size": 8,
+  "reference_job": 9310,
+  "quality_job": 10395,
+  "train_seed": 42,
+  "checkpoint_step": 400,
+  "checkpoints": 2,
+  "evaluations": 10,
+  "targets": 4,
+  "rollouts": 5,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pairs": [
+    {
+      "round": 1,
+      "selection": {
+        "delta": -8.38935375213623e-05,
+        "original": 0.888647345006466,
+        "tiles": 0.8885634514689447
+      },
+      "rmsd": {
+        "delta": -0.002256904542446092,
+        "original": 1.0097961470484733,
+        "tiles": 1.0075392425060272
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "delta": -7.848739624027878e-05,
+          "original": 0.8867852613329887,
+          "tiles": 0.8867067739367485
+        },
+        {
+          "seed": 1,
+          "delta": 0.0006428942084313327,
+          "original": 0.885262307524681,
+          "tiles": 0.8859052017331124
+        },
+        {
+          "seed": 2,
+          "delta": -1.809597015378639e-05,
+          "original": 0.892870619893074,
+          "tiles": 0.8928525239229202
+        },
+        {
+          "seed": 3,
+          "delta": -0.001126538217067652,
+          "original": 0.8865194529294967,
+          "tiles": 0.8853929147124291
+        },
+        {
+          "seed": 4,
+          "delta": 0.00016075968742368385,
+          "original": 0.8917990833520889,
+          "tiles": 0.8919598430395126
+        }
+      ],
+      "original_job": 10321,
+      "tiles_job": 10320
+    }
+  ],
+  "background_delivery": true,
+  "smoke_job": 9799
+}

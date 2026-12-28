@@ -1,5 +1,7 @@
 # Run and trace OpenFold3 training
 
+For the December 28 follow-up, see the [matched measurements](../../../docs/research/hopper-execution.md), [offline checks](../../../docs/research/hopper-execution.md#offline-checks) and [pinned replay setup](../../../docs/research/hopper-execution.md#reproduction). The historical ZIP alone predates the new experiments.
+
 [Campaign review](../../../docs/research/hopper-review-20261228.md) · [Results and figures](../../../docs/research/) · [Full run guide](RERUN.md) · [Historical S02 walkthrough](RERUN.md#optional-paired-nsight-traces)
 
 ## Verify the scorecard

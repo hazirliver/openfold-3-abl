@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H100 training and rank timings</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#192e38,#ecf4f5);
+  --subtle: light-dark(#45606d,#adc3cc);
+  --paper: light-dark(#fcfcf9,#121a21);
+  --rule: color-mix(in srgb,var(--ink) 16%,transparent);
+  --quiet: color-mix(in srgb,var(--ink) 6%,transparent);
+  --work: light-dark(#057a70,#5bccb8);
+  --nccl: light-dark(#6862bd,#aaa2ff);
+  --gap: light-dark(#d88d1a,#ffd38b);
+  --both: light-dark(#365264,#afc9de);
+}
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:60rem; background:var(--paper); color:var(--ink);
+  padding:clamp(12px,3vw,32px); font:16px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(1.7rem,4vw,2.45rem); letter-spacing:-.04em }
+h2 { font-size:1.3rem; letter-spacing:-.02em }
+h3 { font-size:1rem; font-weight:600 }
+header, section { display:grid; gap:.85rem; padding:1.25rem 0; border-bottom:1px solid var(--rule); min-width:0 }
+header { gap:.2rem }
+.meta { font-size:.85rem; font-weight:600; letter-spacing:.025em; color:var(--subtle) }
+.line { display:flex; gap:.65rem 1rem; align-items:center; flex-wrap:wrap }
+.line h2 { margin-right:auto }
+label { display:flex; align-items:center; gap:.45rem }
+select { font:inherit; padding:.4rem; color:inherit; background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--ink) 32%,transparent); border-radius:.4rem; max-width:100%; min-height:44px }
+.hint,small { font-size:.88rem; color:var(--subtle) }
+table { width:100%; border-spacing:0; font-size:.94rem }
+th,td { text-align:right; padding:.5rem .2rem; font-weight:400; border-bottom:1px solid var(--rule) }
+th:first-child { text-align:left }
+thead th { font-weight:600 }
+td:last-child { color:var(--work); font-weight:600 }
+#blocks { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:end; gap:.4rem }
+.block { display:grid; gap:.2rem; text-align:center; font-size:.79rem; color:var(--subtle) }
+.block div { height:6rem; display:flex; align-items:end; background:var(--quiet) }
+.block span { width:100%; background:var(--work) }
+.key { font-size:.88rem }
+.key span { display:flex; gap:.35rem; align-items:center }
+.key i { width:.8rem; height:.8rem; display:inline-block; border-radius:2px }
+.key span:nth-child(1) i,.strip i:nth-child(1) { background:var(--work) }
+.key span:nth-child(2) i,.strip i:nth-child(2) { background:var(--nccl) }
+.key span:nth-child(3) i,.strip i:nth-child(3) { background:var(--gap) }
+.key span:nth-child(4) i,.strip i:nth-child(4) { background:var(--both) }
+#ranks { display:grid; gap:.17rem }
+button { font:inherit; color:inherit; text-align:left; background:transparent; border:0;
+  padding:.3rem .5rem; min-height:44px; border-radius:.3rem; display:grid; gap:.4rem;
+  align-items:center; grid-template-columns:3.5rem minmax(0,1fr) 4.6rem }
+button span:last-child { text-align:right }
+button[aria-pressed=true],button:hover { background:var(--quiet) }
+button[aria-pressed=true] span:first-child { font-weight:700; text-decoration:underline }
+.strip { display:flex; height:1.25rem }
+#detail { display:grid; grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); gap:.6rem }
+#detail span { display:flex; flex-direction:column }
+#detail b { font-size:1.1rem; font-weight:600 }
+.note { padding:.7rem 0; color:var(--subtle); font-size:.91rem }
+#gap { overflow-wrap:anywhere }
+@media (max-width:540px) {
+  #blocks { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .block div { height:4rem }
+  table,button { font-size:.82rem }
+  .line label { flex-wrap:wrap }
+  button { grid-template-columns:3rem minmax(0,1fr) 3.85rem; padding-inline:.2rem }
+}
+</style>
+</head>
+<body>
+<header>
+  <p class="meta">OPENFOLD3 &nbsp; / &nbsp; 8 × H100 &nbsp; / &nbsp; 768 tokens &nbsp; / &nbsp; 28 Dec 2026</p>
+  <h1>Training throughput and device time</h1>
+  <p class="hint">Matched controls, experimental kernels and instrumented replays</p>
+</header>
+<main>
+<section>
+  <div class="line"><h2>Training comparisons</h2>
+    <label>Trial <select id="seed">
+      <option value="full">42 · All changes</option>
+      <option value="42">42 · Kernels</option>
+      <option value="43">43 · Kernels</option>
+      <option value="graph">42 · With graph</option>
+      <option value="gate">42 · Gate alone</option>
+    </select></label>
+  </div>
+  <p class="hint" id="design"></p>
+  <p aria-live="polite" id="summary"></p>
+  <table>
+    <thead><tr><th scope="col">Measure</th><th scope="col" id="original"></th><th scope="col" id="tiles"></th></tr></thead>
+    <tbody id="speed"></tbody>
+  </table>
+  <h3>Milliseconds saved per update in each 15-update block</h3>
+  <div id="blocks"></div>
+  <small>Labels below bars give the first update. Steady rates use 221–400. Allocation rates include all 200 updates plus startup and shutdown.</small>
+</section>
+<section>
+  <h2>Instrumented device intervals</h2>
+  <div class="line">
+    <label>Run <select id="run"></select></label>
+    <label>Update <select id="step"></select></label>
+  </div>
+  <p class="hint" id="coverage"></p>
+  <div class="line key"><span><i></i>Other work only</span><span><i></i>NCCL only</span><span><i></i>No activity recorded</span><span><i></i>Overlap</span></div>
+  <div id="ranks" aria-label="Rank totals in seconds"></div>
+  <h3 id="selection"></h3>
+  <div id="detail" aria-live="polite"></div>
+  <p class="hint" id="gap"></p>
+  <p class="hint">Each bar adds disjoint time across streams. Segment order groups categories. It does not reconstruct their sequence. Missing ranks were outside their recorded windows. Shape tracing and stopping the profiler can delay peers.</p>
+</section>
+</main>
+<footer class="note">Each device interval spans consecutive EMA entries. Activity includes kernels, copies and fills. NCCL alone can include time spent waiting on peers. These traces are excluded from the throughput estimates.</footer>
+<script id="measurements" type="application/json">{"training":{"42":{"arms":[[10321,491.46,419.51,92.85,516.1],[10320,508.03,429.1,93.11,515.35]],"blocks":[283.1,201.7,275.5,315.2,381.5,293.5,335.5,331.5,318.2,262.5,297.8,338.4],"allocation":2.28,"clips":6},"43":{"arms":[[10326,493.59,420.02,92.62,523.29],[10327,505.52,424.71,91.54,516.23]],"blocks":[235.9,71.4,243.5,217.6,228.9,374.3,174.3,248.2,161.4,121.8,246.2,253.6],"allocation":1.12,"clips":7}},"additional":{"full":{"arms":[[10321,491.46,419.51,92.85,516.1],[10615,524.33,439.56,94.0,523.13]],"blocks":[620.1,623.6,568.0,682.7,695.1,546.1,603.6,471.5,646.3,440.1,492.3,560.6],"allocation":4.78,"clips":7},"graph":{"arms":[[10321,491.46,419.51,92.85,516.1],[10397,517.83,436.15,93.78,518.0]],"blocks":[442.7,382.4,528.3,644.8,565.5,421.6,494.2,433.7,493.3,364.2,414.5,416.7],"allocation":3.97,"clips":6},"gate":{"arms":[[10397,517.83,436.15,93.78,518.0],[10615,524.33,439.56,94.0,523.13]],"blocks":[177.4,241.2,39.7,37.9,129.6,124.5,109.4,37.7,153.0,75.9,77.8,143.9],"allocation":0.78,"clips":7}},"captures":{"10324":{"gaps":[[3,239,27561,686.9,"checkpoint/forward",686.5],[3,233,9549,240.3,"unmarked",0],[3,233,9955,230.6,"unmarked",0],[3,233,9121,182.8,"unmarked",0],[3,233,9273,150.0,"adam",0],[3,233,8733,113.2,"unmarked",0],[3,233,9633,82.0,"unmarked",0],[3,233,8924,72.0,"_flatten_dense_tensors",0],[3,233,8574,62.6,"clip_and_accumulate",0],[3,235,29,55.9,"ema",0]],"steps":[[0,232,1310.783,96.84,9111.139,0.0],[0,233,1426.984,1562.393,6066.445,0.0],[0,234,1231.515,2075.708,8725.165,0.0],[0,235,1366.665,14239.35,7323.124,0.0],[0,236,1163.824,12.283,8811.395,0.0],[0,237,1299.172,44.852,7981.181,0.0],[1,232,1239.366,289.785,9006.684,0.0],[1,233,1403.908,1256.366,6406.963,0.0],[2,232,1392.201,122.416,9022.561,0.0],[2,233,1312.291,1415.371,6325.17,0.0],[3,232,1262.508,63.075,9203.333,0.0],[3,233,3671.079,9.679,6361.807,0.0],[3,234,1186.372,754.063,9110.412,0.0],[3,235,1277.142,14293.523,7335.709,0.0],[3,236,1315.756,570.07,8095.584,0.0],[3,237,1331.41,313.924,7689.162,0.0],[3,238,1270.228,656.013,6953.487,0.0],[3,239,2035.393,25296.423,7200.843,0.0],[3,240,1255.819,1177.163,7782.23,0.0],[3,241,1288.651,831.112,6311.419,0.0],[3,242,1251.939,966.526,7881.258,0.0],[3,243,1253.159,108.652,6401.399,0.0],[3,244,1220.64,1179.974,7801.66,0.0],[4,232,1241.444,672.2,8607.543,0.0],[4,233,1160.249,1734.891,6167.879,0.0],[5,232,1175.487,760.944,8638.312,0.0],[5,233,1247.017,1484.853,6338.283,0.0],[6,232,1130.845,200.445,9256.344,0.0],[6,233,1253.432,1576.744,6228.575,0.0],[7,232,1165.801,1442.674,8744.241,0.0],[7,233,1214.751,1769.198,6074.856,0.0]],"direct":59.32},"10325":{"gaps":[[3,241,1939,821.7,"checkpoint/forward",821.4],[3,233,10417,273.8,"unmarked",0],[3,233,9964,258.8,"unmarked",0],[3,233,9473,226.0,"unmarked",0],[3,233,9670,194.3,"adam",0],[3,233,9020,119.8,"unmarked",0],[3,233,8853,86.7,"clip_and_accumulate",0],[3,233,10053,86.4,"unmarked",0],[3,233,9233,83.4,"_flatten_dense_tensors",0],[0,236,32,53.0,"ema",0]],"steps":[[0,232,1276.811,211.274,9462.511,0.0],[0,233,1284.619,1851.337,6255.011,0.0],[0,234,1335.96,2182.801,9092.162,0.0],[0,235,1454.13,19079.786,7564.295,0.0],[0,236,1259.953,8.156,9098.701,0.0],[0,237,1531.544,7.366,8273.061,0.0],[1,232,1310.185,294.829,9364.236,0.0],[1,233,1671.237,1123.706,6593.424,0.0],[2,232,1510.248,120.904,9372.641,0.0],[2,233,1311.194,1586.44,6504.515,0.0],[3,232,1314.79,196.751,9548.867,0.0],[3,233,3959.366,9.028,6543.447,0.0],[3,234,1322.991,706.526,9455.178,0.0],[3,235,1386.447,19130.792,7561.58,0.0],[3,236,1363.122,602.104,8388.268,0.0],[3,237,1361.197,467.237,7988.602,0.0],[3,238,1402.798,751.311,7197.209,0.0],[3,239,1528.74,28528.18,7439.213,0.0],[3,240,1428.43,1204.433,8080.579,0.0],[3,241,2225.882,59.285,6487.53,0.0],[3,242,1411.917,1181.578,8179.608,0.0],[3,243,1423.044,64.038,6583.722,0.0],[3,244,1415.118,1203.801,8101.285,0.0],[4,232,1420.585,1159.628,8972.909,0.0],[4,233,1261.052,1770.921,6351.092,0.0],[5,232,1357.823,663.826,9003.535,0.0],[5,233,1463.188,1415.282,6521.572,0.0],[6,232,1351.02,19.763,9607.52,0.0],[6,233,1402.47,1550.982,6415.294,0.0],[7,232,1252.114,677.758,9101.236,0.0],[7,233,1309.84,1798.892,6269.778,0.0]],"direct":59.81},"10412":{"gaps":[[2,307,2442,828.4,"checkpoint/forward",827.9],[3,307,2690,805.6,"checkpoint/forward",805.0],[4,305,3537,677.6,"checkpoint/forward",677.4],[6,307,2626,656.1,"checkpoint/forward",655.8],[1,305,12110,301.2,"unmarked",0],[2,304,12679,298.5,"unmarked",0],[1,305,12575,294.8,"unmarked",0],[1,304,13056,284.5,"unmarked",0],[6,304,12669,280.5,"unmarked",0],[4,305,12250,278.4,"unmarked",0]],"steps":[[0,304,3689.787,611.575,8791.498,0.0],[0,305,3601.975,1221.007,7788.285,0.0],[0,306,3833.973,700.155,6109.219,0.0],[0,307,3855.013,1165.014,6960.431,0.0],[1,304,3653.994,592.9,8940.758,0.0],[1,305,3895.654,1270.78,7510.619,0.0],[1,306,3968.414,227.035,6351.212,0.0],[1,307,3731.962,1079.775,7110.516,0.0],[2,304,3831.175,269.542,9081.061,0.0],[2,305,3591.991,764.965,8215.945,0.0],[2,306,3927.437,104.581,6612.616,0.0],[2,307,4593.863,440.388,6918.595,0.0],[3,304,3768.25,179.235,9127.231,0.0],[3,305,3675.661,1078.075,7943.395,0.0],[3,306,3822.506,849.387,5930.818,0.0],[3,307,4600.808,206.766,7220.88,0.0],[4,304,3552.637,448.977,9012.994,0.0],[4,305,4391.494,164.992,8193.564,0.0],[4,306,3660.041,733.302,6057.288,0.0],[4,307,3493.96,1472.006,7058.86,0.0],[5,304,3620.209,52.791,9399.121,0.0],[5,305,3785.527,730.156,8159.566,0.0],[5,306,3680.183,906.362,5932.632,0.0],[5,307,3921.859,176.02,8008.414,0.0],[6,304,3818.624,718.351,8651.196,0.0],[6,305,3685.169,407.395,8486.516,0.0],[6,306,3940.891,201.455,6444.271,0.0],[6,307,4171.498,428.161,7325.304,0.0],[7,304,3667.901,879.06,8543.659,0.0],[7,305,3881.299,763.618,8031.804,0.0],[7,306,3719.463,487.107,6324.866,0.0],[7,307,3565.071,971.575,7431.707,0.0]],"direct":99.51},"10716":{"gaps":[[5,305,10276,262.4,"unmarked",0],[5,307,10593,258.4,"unmarked",0],[5,304,11627,258.3,"unmarked",0],[1,306,8975,257.2,"unmarked",0],[5,305,10722,255.7,"unmarked",0],[0,304,11529,244.5,"unmarked",0],[4,306,8890,239.3,"unmarked",0],[3,304,11512,232.2,"unmarked",0],[2,304,11503,230.8,"unmarked",0],[7,305,10824,227.4,"unmarked",0]],"steps":[[0,304,2342.102,673.483,8660.979,1.742],[0,305,2197.829,961.31,7659.078,1.742],[0,306,2311.6,659.478,6019.729,1.748],[0,307,2305.397,1444.75,6846.702,1.744],[1,304,2195.382,615.039,8795.462,1.742],[1,305,2208.764,1254.141,7385.689,1.741],[1,306,2501.063,479.307,6252.529,1.741],[1,307,2218.786,1166.392,7004.052,1.742],[2,304,2374.832,320.712,8938.415,1.745],[2,305,2227.035,574.353,8089.459,1.745],[2,306,2414.283,92.105,6517.682,0.004],[2,307,2312.565,1391.98,6804.942,1.743],[3,304,2305.823,314.705,8993.384,1.745],[3,305,2253.832,820.296,7818.445,1.749],[3,306,2191.144,938.853,5844.353,1.743],[3,307,2186.637,1299.049,7117.093,1.746],[4,304,2268.043,457.437,8860.769,1.745],[4,305,2439.425,417.085,8071.111,1.739],[4,306,2266.001,752.818,5963.087,1.744],[4,307,2257.019,1333.155,6962.588,1.74],[5,304,2507.218,9.917,9247.395,0.008],[5,305,2400.775,421.623,8020.609,1.744],[5,306,2215.723,809.888,5844.315,1.744],[5,307,2655.981,210.103,7890.046,0.011],[6,304,2411.712,642.931,8510.995,1.747],[6,305,2473.466,216.265,8362.814,0.014],[6,306,2671.974,13.77,6357.258,0.012],[6,307,2171.241,1021.124,7211.726,1.748],[7,304,2151.095,1020.5,8390.807,1.743],[7,305,2434.195,583.851,7899.694,1.743],[7,306,2256.636,524.804,6238.401,1.742],[7,307,2205.758,1037.949,7324.58,1.743]],"direct":99.54}}}</script>
+<script>
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("measurements").textContent);
+function add(parent,tag,text) {
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function training() {
+  const choice=el("seed").value;
+  const record=data.training[choice] || data.additional[choice];
+  const [left,right]=record.arms;
+  const names={10321:"Installed",10326:"Installed",10320:"Tuned",10327:"Tuned",10397:"Graph",10615:"Full"};
+  const labels={
+    full:"Seed 42. Tuned kernels, transformer graph, post-clip buffer and fused BF16 gate. One timing run. The pre-clip norm reached 359.38.",
+    graph:"Seed 42. Tuned kernels, transformer graph and post-clip buffer. One timing run.",
+    gate:"Seed 42. Both runs use tuned kernels, graph and post-clip buffer. Only the second uses the fused BF16 gate."
+  };
+  el("design").textContent=labels[choice] || "Seed "+choice+". Tuned attention and multiplication compared with installed kernels.";
+  el("summary").textContent="Allocation throughput rose "+record.allocation.toFixed(2)+
+    "%. Clipping decisions differed on "+record.clips+" of 1,600 draws.";
+  el("original").textContent=names[left[0]]+" "+left[0];
+  el("tiles").textContent=names[right[0]]+" "+right[0];
+  el("speed").replaceChildren();
+  ["Steady tokens/s","Allocation tokens/s","GPU active (%)","Power per GPU (W)"].forEach((label,i)=>{
+    const row=add(el("speed"),"tr");
+    add(row,"th",label).scope="row";
+    for(const arm of record.arms) add(row,"td",arm[i+1].toFixed(2));
+  });
+  el("blocks").replaceChildren();
+  const scale=Math.ceil(Math.max(...record.blocks)/100)*100;
+  record.blocks.forEach((ms,i)=>{
+    const group=add(el("blocks"),"div");
+    group.className="block";
+    const first=221+15*i;
+    group.setAttribute("aria-label","Updates "+first+" to "+(first+14)+" saved "+ms+" ms per update");
+    add(group,"strong",ms.toFixed(0));
+    add(add(group,"div"),"span").style.height=(100*ms/scale)+"%";
+    add(group,"small",first);
+  });
+}
+const runs={"10325":"Installed · 10325","10324":"Tuned · 10324","10412":"Tuned shapes · 10412","10716":"Full shapes · 10716"};
+for(const job of [10716,10412,10324,10325]) {
+  if(data.captures[job]) el("run").add(new Option(runs[job],String(job)));
+}
+let rank=3;
+const current=()=>data.captures[el("run").value];
+const total=r=>r.slice(2).reduce((a,b)=>a+b,0);
+function selectRank(row) {
+  rank=row[0];
+  for(const b of el("ranks").children) b.setAttribute("aria-pressed",String(Number(b.dataset.rank)===rank));
+  el("selection").textContent="Rank "+rank+" · update "+row[1];
+  el("detail").replaceChildren();
+  ["Other work","NCCL","No activity","Overlap"].forEach((name,i)=>{
+    const metric=add(el("detail"),"span");
+    add(metric,"small",name);
+    add(metric,"b",row[[4,3,2,5][i]].toFixed(1)+" ms");
+  });
+  const gap=current().gaps.find(g=>g[0]===rank && g[1]===row[1]);
+  el("gap").textContent=gap
+    ? "Largest listed gap here lasted "+gap[3]+" ms, ending at "+gap[2]+" ms. Next phase was "+gap[4]+". Full collection overlapped "+gap[5]+" ms."
+    : "This rank and update contain none of the ten longest internal gaps for this run.";
+}
+function update() {
+  const n=Number(el("step").value);
+  const rows=current().steps.filter(r=>r[1]===n);
+  const max=Math.max(...rows.map(total));
+  el("ranks").replaceChildren();
+  for(const row of rows) {
+    const b=add(el("ranks"),"button");
+    b.type="button";
+    b.dataset.rank=row[0];
+    add(b,"span","Rank "+row[0]);
+    const bar=add(b,"span");
+    bar.className="strip";
+    for(const idx of [4,3,2,5]) add(bar,"i").style.width=(100*row[idx]/max)+"%";
+    add(b,"span",(total(row)/1000).toFixed(2)+" s");
+    b.onclick=()=>selectRank(row);
+  }
+  selectRank(rows.find(r=>r[0]===rank) || rows[0]);
+}
+function capture() {
+  const record=current();
+  const steps=Array.from(new Set(record.steps.map(r=>r[1]))).sort((a,b)=>a-b);
+  const previous=Number(el("step").value);
+  el("step").replaceChildren();
+  for(const step of steps) el("step").add(new Option(step,step));
+  el("step").value=steps.includes(previous)?previous:(steps.includes(233)?233:steps[0]);
+  el("coverage").textContent=record.direct.toFixed(2)+"% of non-NCCL kernel duration directly attributed across "+
+      record.steps.length+" recorded rank-updates. "+(steps[0]===304?
+      "All ranks had shape tracing for updates 304–307.":"Only rank 3 had shape tracing at update 233.");
+  update();
+}
+el("seed").onchange=training;
+el("run").onchange=capture;
+el("step").onchange=update;
+training();
+capture();
+</script>
+</body>
+</html>

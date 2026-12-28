@@ -1,0 +1,38 @@
+{
+  "quality_job": 10540,
+  "training_job": 10397,
+  "checkpoint_step": 400,
+  "train_seed": 42,
+  "targets": 4,
+  "rollouts": 5,
+  "evaluations": 5,
+  "per_seed": [
+    {
+      "seed": 0,
+      "selection": 0.8850838989019394,
+      "rmsd": 1.054968535900116
+    },
+    {
+      "seed": 1,
+      "selection": 0.8870285466313362,
+      "rmsd": 0.9793195128440857
+    },
+    {
+      "seed": 2,
+      "selection": 0.8928856685757637,
+      "rmsd": 0.9931771978735924
+    },
+    {
+      "seed": 3,
+      "selection": 0.8792201027274131,
+      "rmsd": 0.992843896150589
+    },
+    {
+      "seed": 4,
+      "selection": 0.8914115741848946,
+      "rmsd": 1.005098894238472
+    }
+  ],
+  "selection": 0.8871259582042693,
+  "rmsd": 1.0050816074013709
+}

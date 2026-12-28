@@ -1,0 +1,992 @@
+{
+  "timing": {
+    "crop": 384,
+    "depth": 12,
+    "world_size": 8,
+    "matched_samples": 1600,
+    "timed_updates": 180,
+    "cpu_job": 9330,
+    "baseline": {
+      "job": 10322,
+      "retained_blocks": 16,
+      "first_index_calls": 0,
+      "first_batch_checks": 0,
+      "first_batch_attention": 418,
+      "first_batch_cueq_attention": 344,
+      "first_batch_cueq_multiply": 296,
+      "resources": {
+        "max_open_fds": 4788,
+        "min_fd_limit": 1048576,
+        "min_free_shm_gib": 1434.1775245666504,
+        "peak_trainer_gib": 13.809703826904297
+      },
+      "receiver": {
+        "warmup": {
+          "deliveries": 160,
+          "unpinned": 60822,
+          "ready": 152,
+          "wait_ms": 111.7001692625,
+          "median_wait_ms": 0.055921,
+          "p95_wait_ms": 37.232663450000004,
+          "median_ready_minus_request_ms": -21983.0775455,
+          "max_wait_ms": 4406.507482
+        },
+        "timed": {
+          "deliveries": 1440,
+          "unpinned": 548134,
+          "ready": 1435,
+          "wait_ms": 9.140455252083333,
+          "median_wait_ms": 0.054918499999999995,
+          "p95_wait_ms": 0.1471136,
+          "median_ready_minus_request_ms": -34279.730444,
+          "max_wait_ms": 5336.522795
+        }
+      },
+      "loss": {
+        "mean": 1.2444627923518419,
+        "first20": 1.2339655961841345,
+        "last20": 1.270763174816966,
+        "p95": 1.4602526854723692,
+        "maximum": 1.884761855006218
+      },
+      "preclip": {
+        "count": 1600,
+        "mean": 1.1739738192595541,
+        "median": 0.835594892501831,
+        "p95": 2.833858048915863,
+        "maximum": 68.65904998779297,
+        "threshold": 10,
+        "above_threshold": 3,
+        "mean_capped": 1.1241965832747518
+      },
+      "first_update_seconds": 23.327358243986964,
+      "warmup_seconds": 100.69784185802564,
+      "all_updates_seconds": 803.5205261590891,
+      "timed_seconds": 702.9639147147536,
+      "seconds_per_update": 3.905355081748631,
+      "p50_max_rank_seconds": 3.8568777584005147,
+      "p95_max_rank_seconds": 4.815817485097796,
+      "crops_per_second": 2.048469302416922,
+      "peak_allocated_bytes": 57558253056,
+      "peak_reserved_bytes": 58317602816,
+      "worker_peak_kib": 7588440,
+      "archive_elapsed_s": 2111.592087534,
+      "archive_cpu_s": 2099.966726341,
+      "median_worker_elapsed_s": 267.84849745500003,
+      "max_worker_elapsed_s": 299.989545297,
+      "hardware": {
+        "timed": {
+          "watts": 392.0945453477691,
+          "temp": 54.24962448366562,
+          "gpu": 81.74692277453117,
+          "memory": 40.63150674403697,
+          "used_gib": 55.43541969740865,
+          "sm_mhz": 1980.0,
+          "mem_mhz": 2619.0,
+          "limited": 0.0,
+          "cpu": 12.090427871478592,
+          "ram_gib": 154.84879478335657,
+          "read_mib_s": 0.008113761779140728,
+          "write_mib_s": 0.1442231395331409,
+          "peak_temp": 68,
+          "joules": 2187509.2455558702,
+          "j_update": 12152.829141977058,
+          "gpu_spread": 2.9524932653494886,
+          "tokens_j": 0.22595607355908462
+        },
+        "tokens_s": 703.1385106027351,
+        "limit_w": 700.0,
+        "samples": 2800,
+        "full_activity": 1228,
+        "full_and_90pct": 0,
+        "intervals": 2792,
+        "intervals_90pct": 0,
+        "max_rank_update_w": 460.44959677333276
+      },
+      "mean_capped_norm": 1.1241965832747518,
+      "peak_preclip_norm": 68.65904998779297,
+      "clip_count": 3,
+      "gen2": {
+        "explicit": 128,
+        "total": 128,
+        "residual": 0
+      }
+    },
+    "candidate": {
+      "job": 10323,
+      "retained_blocks": 16,
+      "first_index_calls": 8,
+      "first_batch_checks": 4,
+      "first_batch_attention": 418,
+      "first_batch_cueq_attention": 344,
+      "first_batch_cueq_multiply": 296,
+      "resources": {
+        "max_open_fds": 4788,
+        "min_fd_limit": 1048576,
+        "min_free_shm_gib": 1434.3248138427734,
+        "peak_trainer_gib": 13.810920715332031
+      },
+      "receiver": {
+        "warmup": {
+          "deliveries": 160,
+          "unpinned": 60822,
+          "ready": 152,
+          "wait_ms": 106.55230875625,
+          "median_wait_ms": 0.055386000000000005,
+          "p95_wait_ms": 38.3143487,
+          "median_ready_minus_request_ms": -20978.619818,
+          "max_wait_ms": 4109.266016
+        },
+        "timed": {
+          "deliveries": 1440,
+          "unpinned": 548134,
+          "ready": 1434,
+          "wait_ms": 13.341191491666667,
+          "median_wait_ms": 0.054453,
+          "p95_wait_ms": 0.08741895,
+          "median_ready_minus_request_ms": -31022.962736499998,
+          "max_wait_ms": 6278.918914
+        }
+      },
+      "loss": {
+        "mean": 1.2445313644781708,
+        "first20": 1.2328289613127708,
+        "last20": 1.2694256864488125,
+        "p95": 1.4620355941355228,
+        "maximum": 1.8858087956905365
+      },
+      "preclip": {
+        "count": 1600,
+        "mean": 1.1541237257234753,
+        "median": 0.8358920216560364,
+        "p95": 2.6867099046707152,
+        "maximum": 60.29689025878906,
+        "threshold": 10,
+        "above_threshold": 4,
+        "mean_capped": 1.103026841711253
+      },
+      "first_update_seconds": 23.015433548018336,
+      "warmup_seconds": 98.22470330027863,
+      "all_updates_seconds": 789.1155282342806,
+      "timed_seconds": 690.9162543751299,
+      "seconds_per_update": 3.8384236354173886,
+      "p50_max_rank_seconds": 3.751745587680489,
+      "p95_max_rank_seconds": 4.733728643972427,
+      "crops_per_second": 2.0841889170813435,
+      "peak_allocated_bytes": 57558253056,
+      "peak_reserved_bytes": 58315505664,
+      "worker_peak_kib": 7583428,
+      "archive_elapsed_s": 2114.4208543620002,
+      "archive_cpu_s": 2102.950241735,
+      "median_worker_elapsed_s": 269.01044311550004,
+      "max_worker_elapsed_s": 297.345482788,
+      "hardware": {
+        "timed": {
+          "watts": 405.9494163541922,
+          "temp": 54.55849117861273,
+          "gpu": 83.51797626078555,
+          "memory": 40.54804332224213,
+          "used_gib": 55.436923200568806,
+          "sm_mhz": 1980.0,
+          "mem_mhz": 2619.0,
+          "limited": 0.0,
+          "cpu": 12.18893497958604,
+          "ram_gib": 153.86370913693656,
+          "read_mib_s": 0.010221933490893741,
+          "write_mib_s": 0.13489091277678353,
+          "peak_temp": 68,
+          "joules": 2176563.70533716,
+          "j_update": 12092.020585206443,
+          "gpu_spread": 3.0353847088027663,
+          "tokens_j": 0.22709236526731186
+        },
+        "tokens_s": 715.3992931415858,
+        "limit_w": 700.0,
+        "samples": 2759,
+        "full_activity": 1258,
+        "full_and_90pct": 0,
+        "intervals": 2751,
+        "intervals_90pct": 0,
+        "max_rank_update_w": 476.5717475360267
+      },
+      "mean_capped_norm": 1.103026841711253,
+      "peak_preclip_norm": 60.29689025878906,
+      "clip_count": 4,
+      "gen2": {
+        "explicit": 128,
+        "total": 128,
+        "residual": 0
+      }
+    },
+    "comparison": {
+      "baseline": 3.905355081748631,
+      "candidate": 3.8384236354173886,
+      "throughput_pct": 1.743722233097511,
+      "max_loss_delta": 0.028691962361335754,
+      "seconds_saved_per_update": 0.06693144633124248,
+      "p95_saved_s": 0.08208884112536907,
+      "all_updates_saved_s": 14.404997924808413,
+      "mean_abs_mean_loss_delta": 0.0034552224352955817,
+      "mean_capped_norm_delta": -0.021169741563498823
+    },
+    "suffix_smoke_job": 9034,
+    "retained_index_384": true,
+    "suffix_gc": true,
+    "suffix_receiver_384": true
+  },
+  "delivery": {
+    "baseline": {
+      "timed": {
+        "draws": 1440,
+        "median_service_ms": 2420.1490785,
+        "mean_cpu_ms": 3564.599558725,
+        "mean_stages_ms": {
+          "structure": 1972.3496510541665,
+          "msa": 1466.4723795277778,
+          "template": 112.04066043263889,
+          "loss": 0.060783935416666664
+        },
+        "mean_handoff_ms": 237.9894543298611,
+        "mean_transfer_host_ms": 13.288871119444444,
+        "mean_transfer_stream_ms": 13.304049545692074,
+        "max_peak_kib": 7588440,
+        "min_shm_free": 1539004456960
+      },
+      "late": [
+        {
+          "rank": 2,
+          "step": 260,
+          "queue": 0,
+          "lead_ns": -4569292202,
+          "wait_ns": 4569434380,
+          "late_ns": {
+            "backlog": 0,
+            "features": 4398361730,
+            "collation": 14740422,
+            "handoff": 156190050
+          },
+          "stages_ns": {
+            "structure": 11263351785,
+            "msa": 1745098054,
+            "template": 127300243,
+            "loss": 58289
+          },
+          "service_ns": 13150901513,
+          "cpu_ns": 13131759779,
+          "gc_ns": 326050996,
+          "other_ns": 352720,
+          "collation_ns": 14736759,
+          "handoff_ns": 156190050,
+          "archive": {
+            "native_members": 20,
+            "native_input_bytes": 12306788,
+            "native_output_bytes": 468460904,
+            "native_ns": 419518576,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 11915228,
+          "transfer_stream_ms": 11.931136131286621,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 6533632,
+          "shm_free": 1540097097728,
+          "faults": {
+            "minor": 185192,
+            "major": 0,
+            "involuntary": 71,
+            "voluntary": 9600
+          },
+          "wait_1_ns": 4569292202,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 2,
+          "step": 261,
+          "queue": 0,
+          "lead_ns": -314648987,
+          "wait_ns": 314785366,
+          "late_ns": {
+            "backlog": 0,
+            "features": 90237281,
+            "collation": 25686593,
+            "handoff": 198725113
+          },
+          "stages_ns": {
+            "structure": 1829666349,
+            "msa": 1896201324,
+            "template": 89018975,
+            "loss": 53814
+          },
+          "service_ns": 3840945330,
+          "cpu_ns": 3840455534,
+          "gc_ns": 1673149,
+          "other_ns": 318275,
+          "collation_ns": 25682765,
+          "handoff_ns": 198725113,
+          "archive": {
+            "native_members": 4,
+            "native_input_bytes": 13233548,
+            "native_output_bytes": 663729550,
+            "native_ns": 628671319,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 20936396,
+          "transfer_stream_ms": 20.956832885742188,
+          "cpu_migrated": 0,
+          "affinity": 8,
+          "peak_kib": 6533632,
+          "shm_free": 1540382629888,
+          "faults": {
+            "minor": 187761,
+            "major": 0,
+            "involuntary": 54,
+            "voluntary": 4919
+          },
+          "wait_1_ns": 314648987,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 2,
+          "step": 264,
+          "queue": 0,
+          "lead_ns": -5336387645,
+          "wait_ns": 5336522795,
+          "late_ns": {
+            "backlog": 0,
+            "features": 5184227596,
+            "collation": 19880828,
+            "handoff": 132279221
+          },
+          "stages_ns": {
+            "structure": 9265740236,
+            "msa": 1369792380,
+            "template": 167706274,
+            "loss": 65950
+          },
+          "service_ns": 10823558375,
+          "cpu_ns": 10810686018,
+          "gc_ns": 17332590,
+          "other_ns": 372707,
+          "collation_ns": 19875629,
+          "handoff_ns": 132279221,
+          "archive": {
+            "native_members": 20,
+            "native_input_bytes": 18890691,
+            "native_output_bytes": 402161988,
+            "native_ns": 391134734,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 12539884,
+          "transfer_stream_ms": 12.55504035949707,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 6533632,
+          "shm_free": 1540034478080,
+          "faults": {
+            "minor": 128174,
+            "major": 0,
+            "involuntary": 41,
+            "voluntary": 12791
+          },
+          "wait_1_ns": 5336387645,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 3,
+          "step": 385,
+          "queue": 0,
+          "lead_ns": -658730518,
+          "wait_ns": 658860587,
+          "late_ns": {
+            "backlog": 0,
+            "features": 365945298,
+            "collation": 26170372,
+            "handoff": 266614848
+          },
+          "stages_ns": {
+            "structure": 2774588176,
+            "msa": 7829648242,
+            "template": 353784652,
+            "loss": 70347
+          },
+          "service_ns": 10984715637,
+          "cpu_ns": 10902726320,
+          "gc_ns": 376019096,
+          "other_ns": 453848,
+          "collation_ns": 26162676,
+          "handoff_ns": 266614848,
+          "archive": {
+            "native_members": 39,
+            "native_input_bytes": 48448582,
+            "native_output_bytes": 1702775394,
+            "native_ns": 1326846250,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 19169848,
+          "transfer_stream_ms": 19.186431884765625,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 7475640,
+          "shm_free": 1540231376896,
+          "faults": {
+            "minor": 315951,
+            "major": 0,
+            "involuntary": 70,
+            "voluntary": 6098
+          },
+          "wait_1_ns": 658730518,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 3,
+          "step": 386,
+          "queue": 0,
+          "lead_ns": -2184649459,
+          "wait_ns": 2184813430,
+          "late_ns": {
+            "backlog": 0,
+            "features": 1996180759,
+            "collation": 14604536,
+            "handoff": 173864164
+          },
+          "stages_ns": {
+            "structure": 4514899375,
+            "msa": 833656329,
+            "template": 90000732,
+            "loss": 57459
+          },
+          "service_ns": 5453701155,
+          "cpu_ns": 5511120431,
+          "gc_ns": 2520224,
+          "other_ns": 482724,
+          "collation_ns": 14600884,
+          "handoff_ns": 173864164,
+          "archive": {
+            "native_members": 4,
+            "native_input_bytes": 13843518,
+            "native_output_bytes": 485853538,
+            "native_ns": 351057472,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 11737222,
+          "transfer_stream_ms": 11.754176139831543,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 7475640,
+          "shm_free": 1540208115712,
+          "faults": {
+            "minor": 83308,
+            "major": 0,
+            "involuntary": 56,
+            "voluntary": 9236
+          },
+          "wait_1_ns": 2184649459,
+          "wait_2_ns": 0
+        }
+      ],
+      "late_updates": 5,
+      "fixed_request_max_lateness_s": {
+        "1": 13.063708811,
+        "2": 0.0
+      },
+      "late_rank_seconds": {
+        "backlog": 0.0,
+        "features": 12.034952664,
+        "collation": 0.101082751,
+        "handoff": 0.927673396
+      },
+      "ready": {
+        "draws": 1435,
+        "median_service_ms": 2414.739228,
+        "mean_cpu_ms": 3546.2206386634143,
+        "mean_stages_ms": {
+          "structure": 1958.5611509386758,
+          "msa": 1462.052843338676,
+          "template": 111.8541743184669,
+          "loss": 0.06078258397212544
+        },
+        "mean_handoff_ms": 238.17222358118465,
+        "mean_transfer_host_ms": 13.282004065505227,
+        "mean_transfer_stream_ms": 13.297176117348753,
+        "max_peak_kib": 7588440,
+        "min_shm_free": 1539004456960
+      },
+      "ready_draws": 1435,
+      "queue_empty": 5,
+      "targeted_lead_s": [
+        [
+          2,
+          260,
+          -4.569292202
+        ],
+        [
+          2,
+          261,
+          -0.314648987
+        ],
+        [
+          2,
+          264,
+          -5.336387645
+        ],
+        [
+          3,
+          373,
+          3.815173107
+        ],
+        [
+          3,
+          377,
+          4.193021977
+        ],
+        [
+          3,
+          385,
+          -0.658730518
+        ],
+        [
+          3,
+          386,
+          -2.184649459
+        ]
+      ]
+    },
+    "candidate": {
+      "timed": {
+        "draws": 1440,
+        "median_service_ms": 2420.191859,
+        "mean_cpu_ms": 3565.255279247917,
+        "mean_stages_ms": {
+          "structure": 1969.628668542361,
+          "msa": 1468.440572351389,
+          "template": 112.41456075,
+          "loss": 0.060869081250000005
+        },
+        "mean_handoff_ms": 242.59319366319446,
+        "mean_transfer_host_ms": 13.289019782638889,
+        "mean_transfer_stream_ms": 13.304763613144557,
+        "max_peak_kib": 7583428,
+        "min_shm_free": 1539117498368
+      },
+      "late": [
+        {
+          "rank": 2,
+          "step": 260,
+          "queue": 0,
+          "lead_ns": -6278784612,
+          "wait_ns": 6278918914,
+          "late_ns": {
+            "backlog": 0,
+            "features": 6121242130,
+            "collation": 14503011,
+            "handoff": 143039471
+          },
+          "stages_ns": {
+            "structure": 11426321402,
+            "msa": 1666342534,
+            "template": 122688099,
+            "loss": 81373
+          },
+          "service_ns": 13230318120,
+          "cpu_ns": 13204081730,
+          "gc_ns": 358776689,
+          "other_ns": 381701,
+          "collation_ns": 14499397,
+          "handoff_ns": 143039471,
+          "archive": {
+            "native_members": 20,
+            "native_input_bytes": 12306788,
+            "native_output_bytes": 468460904,
+            "native_ns": 356591438,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 11132657,
+          "transfer_stream_ms": 11.151968002319336,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 6539348,
+          "shm_free": 1540097097728,
+          "faults": {
+            "minor": 159967,
+            "major": 0,
+            "involuntary": 84,
+            "voluntary": 9285
+          },
+          "wait_1_ns": 6278784612,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 2,
+          "step": 261,
+          "queue": 0,
+          "lead_ns": -236903663,
+          "wait_ns": 237027517,
+          "late_ns": {
+            "backlog": 0,
+            "features": 11285722,
+            "collation": 26717032,
+            "handoff": 198900909
+          },
+          "stages_ns": {
+            "structure": 1714360214,
+            "msa": 1794736779,
+            "template": 83306338,
+            "loss": 60401
+          },
+          "service_ns": 3619525326,
+          "cpu_ns": 3613273693,
+          "gc_ns": 1715014,
+          "other_ns": 344562,
+          "collation_ns": 26712872,
+          "handoff_ns": 198900909,
+          "archive": {
+            "native_members": 4,
+            "native_input_bytes": 13233548,
+            "native_output_bytes": 663729550,
+            "native_ns": 569987600,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 19030831,
+          "transfer_stream_ms": 19.05027198791504,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 6539348,
+          "shm_free": 1540382629888,
+          "faults": {
+            "minor": 158069,
+            "major": 0,
+            "involuntary": 47,
+            "voluntary": 4993
+          },
+          "wait_1_ns": 236903663,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 2,
+          "step": 264,
+          "queue": 0,
+          "lead_ns": -5967408100,
+          "wait_ns": 5967528529,
+          "late_ns": {
+            "backlog": 0,
+            "features": 5833434758,
+            "collation": 17696693,
+            "handoff": 116276649
+          },
+          "stages_ns": {
+            "structure": 9925374671,
+            "msa": 1243806829,
+            "template": 159574072,
+            "loss": 58557
+          },
+          "service_ns": 11346863687,
+          "cpu_ns": 11336563444,
+          "gc_ns": 17504657,
+          "other_ns": 352865,
+          "collation_ns": 17693297,
+          "handoff_ns": 116276649,
+          "archive": {
+            "native_members": 20,
+            "native_input_bytes": 18890691,
+            "native_output_bytes": 402161988,
+            "native_ns": 344485696,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 12725802,
+          "transfer_stream_ms": 12.744223594665527,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 6539348,
+          "shm_free": 1539945127936,
+          "faults": {
+            "minor": 103495,
+            "major": 0,
+            "involuntary": 43,
+            "voluntary": 12234
+          },
+          "wait_1_ns": 5967408100,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 3,
+          "step": 377,
+          "queue": 0,
+          "lead_ns": -22044476,
+          "wait_ns": 22152537,
+          "late_ns": {
+            "backlog": 0,
+            "features": 0,
+            "collation": 0,
+            "handoff": 22044476
+          },
+          "stages_ns": {
+            "structure": 3849003458,
+            "msa": 5498841916,
+            "template": 343483533,
+            "loss": 59364
+          },
+          "service_ns": 9717631114,
+          "cpu_ns": 9595570933,
+          "gc_ns": 38585570,
+          "other_ns": 385838,
+          "collation_ns": 25852182,
+          "handoff_ns": 850135342,
+          "archive": {
+            "native_members": 49,
+            "native_input_bytes": 39394289,
+            "native_output_bytes": 1332570141,
+            "native_ns": 992951259,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 19872075,
+          "transfer_stream_ms": 19.889408111572266,
+          "cpu_migrated": 0,
+          "affinity": 8,
+          "peak_kib": 7480712,
+          "shm_free": 1540389834752,
+          "faults": {
+            "minor": 253357,
+            "major": 0,
+            "involuntary": 122,
+            "voluntary": 6194
+          },
+          "wait_1_ns": 22044476,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 3,
+          "step": 385,
+          "queue": 0,
+          "lead_ns": -4420389491,
+          "wait_ns": 4420531926,
+          "late_ns": {
+            "backlog": 0,
+            "features": 4145750215,
+            "collation": 25759789,
+            "handoff": 248879487
+          },
+          "stages_ns": {
+            "structure": 2768604837,
+            "msa": 7550818243,
+            "template": 332369000,
+            "loss": 59505
+          },
+          "service_ns": 10677999818,
+          "cpu_ns": 10578802774,
+          "gc_ns": 364291491,
+          "other_ns": 388444,
+          "collation_ns": 25754888,
+          "handoff_ns": 248879487,
+          "archive": {
+            "native_members": 39,
+            "native_input_bytes": 48448582,
+            "native_output_bytes": 1702775394,
+            "native_ns": 1314547807,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 19018167,
+          "transfer_stream_ms": 19.038496017456055,
+          "cpu_migrated": 0,
+          "affinity": 8,
+          "peak_kib": 7480712,
+          "shm_free": 1540038549504,
+          "faults": {
+            "minor": 350452,
+            "major": 0,
+            "involuntary": 73,
+            "voluntary": 6370
+          },
+          "wait_1_ns": 4420389491,
+          "wait_2_ns": 0
+        },
+        {
+          "rank": 3,
+          "step": 386,
+          "queue": 0,
+          "lead_ns": -2194550366,
+          "wait_ns": 2194705060,
+          "late_ns": {
+            "backlog": 0,
+            "features": 2008851430,
+            "collation": 14949482,
+            "handoff": 170749454
+          },
+          "stages_ns": {
+            "structure": 4329428528,
+            "msa": 866580460,
+            "template": 87018464,
+            "loss": 52819
+          },
+          "service_ns": 5298483033,
+          "cpu_ns": 5349427727,
+          "gc_ns": 2318791,
+          "other_ns": 453280,
+          "collation_ns": 14944833,
+          "handoff_ns": 170749454,
+          "archive": {
+            "native_members": 4,
+            "native_input_bytes": 13843518,
+            "native_output_bytes": 485853538,
+            "native_ns": 376226748,
+            "fallback_members": 0,
+            "fallback_input_bytes": 0,
+            "fallback_output_bytes": 0,
+            "fallback_ns": 0
+          },
+          "transfer_host_ns": 12160172,
+          "transfer_stream_ms": 12.177375793457031,
+          "cpu_migrated": 1,
+          "affinity": 8,
+          "peak_kib": 7480712,
+          "shm_free": 1540075692032,
+          "faults": {
+            "minor": 105340,
+            "major": 0,
+            "involuntary": 46,
+            "voluntary": 9220
+          },
+          "wait_1_ns": 2194550366,
+          "wait_2_ns": 0
+        }
+      ],
+      "late_updates": 6,
+      "fixed_request_max_lateness_s": {
+        "1": 19.120080708,
+        "2": 0.0
+      },
+      "late_rank_seconds": {
+        "backlog": 0.0,
+        "features": 18.120564255,
+        "collation": 0.099626007,
+        "handoff": 0.899890446
+      },
+      "ready": {
+        "draws": 1434,
+        "median_service_ms": 2417.640517,
+        "mean_cpu_ms": 3542.740503358438,
+        "mean_stages_ms": {
+          "structure": 1954.1507598263597,
+          "msa": 1461.599231119247,
+          "template": 112.09799719246861,
+          "loss": 0.06086433612273361
+        },
+        "mean_handoff_ms": 242.40322005788005,
+        "mean_transfer_host_ms": 13.279113516736402,
+        "mean_transfer_stream_ms": 13.294845090251588,
+        "max_peak_kib": 7583428,
+        "min_shm_free": 1539117498368
+      },
+      "ready_draws": 1434,
+      "queue_empty": 6,
+      "targeted_lead_s": [
+        [
+          2,
+          260,
+          -6.278784612
+        ],
+        [
+          2,
+          261,
+          -0.236903663
+        ],
+        [
+          2,
+          264,
+          -5.9674081
+        ],
+        [
+          3,
+          373,
+          0.581169425
+        ],
+        [
+          3,
+          377,
+          -0.022044476
+        ],
+        [
+          3,
+          385,
+          -4.420389491
+        ],
+        [
+          3,
+          386,
+          -2.194550366
+        ]
+      ]
+    }
+  },
+  "cpu": {
+    "job": 10331,
+    "manifest": "3dfde2a7720ef73e6ea83094ad37fceb41ee0d355ccacca2287d501de7d54443",
+    "results": [
+      {
+        "rank": 2,
+        "workers": 1,
+        "draws": 200,
+        "elapsed_s": 717.44600039,
+        "sum_service_s": 706.102085853,
+        "sum_peak_rss_gib": 6.930885314941406,
+        "min_shm_free_gib": 1437.195701599121
+      },
+      {
+        "rank": 2,
+        "workers": 2,
+        "draws": 200,
+        "elapsed_s": 435.388339608,
+        "sum_service_s": 733.921959027,
+        "sum_peak_rss_gib": 13.411666870117188,
+        "min_shm_free_gib": 1436.7143630981445
+      },
+      {
+        "rank": 3,
+        "workers": 1,
+        "draws": 200,
+        "elapsed_s": 735.707328541,
+        "sum_service_s": 724.383643732,
+        "sum_peak_rss_gib": 7.078746795654297,
+        "min_shm_free_gib": 1437.2172927856445
+      },
+      {
+        "rank": 3,
+        "workers": 2,
+        "draws": 200,
+        "elapsed_s": 407.529560362,
+        "sum_service_s": 746.396437451,
+        "sum_peak_rss_gib": 13.89401626586914,
+        "min_shm_free_gib": 1436.7323455810547
+      }
+    ]
+  }
+}

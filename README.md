@@ -1,8 +1,10 @@
 # OpenFold3 training on H100
 
-**[Read the campaign review](docs/research/hopper-review-20261228.md)** · [Results and figures](docs/research/) · [43 matched comparisons](docs/research/profiling/hopper-20261225/scorecard.html) · [Experiment guide](scripts/openbind/profiling/) · [Original 51-run study](docs/research/profiling/h100-20261223/)
+**[December 28 results](docs/research/hopper-execution.md)** · [Interactive timings](docs/research/hopper-timing.html) · [Earlier campaign review](docs/research/hopper-review-20261228.md) · [43 matched comparisons](docs/research/profiling/hopper-20261225/scorecard.html) · [Experiment guide](scripts/openbind/profiling/) · [Original 51-run study](docs/research/profiling/h100-20261223/)
 
-Eight H100s reached **3.883 seconds per update** at 384 tokens and **9.149 seconds** at 768. Preparing inputs earlier delivered the largest early gain at 384. At 768, fusing two additions in diffusion attention saved 403 ms per update on sixteen GPUs.
+Eight H100s reached **8.592 seconds per update at 768 tokens** in the [fastest experimental run](docs/research/hopper-execution.md#did-the-bf16-gate-transfer-to-training). Throughput rose 6.69% in steady training and 4.78% over the allocation against a matched installed-kernel control. The full combination has one timing seed. A gradient spike and [checkpoint quality results](docs/research/hopper-execution.md#checkpoint-regression-screen) warrant further testing. Production defaults remain unchanged.
+
+The earlier study below reached **3.883 seconds per update** at 384 tokens and **9.149 seconds** at 768. Preparing inputs earlier delivered the largest early gain at 384. At 768, fusing two additions in diffusion attention saved 403 ms per update on sixteen GPUs.
 
 ![Eight H100s, seconds per training update. At 384 tokens, native took 8.0115 and the fastest run took 3.883. At 768 tokens, native took 30.5588 and the fastest run took 9.149.](docs/research/figures/hopper-throughput.svg)
 

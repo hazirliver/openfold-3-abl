@@ -1,0 +1,5701 @@
+{
+  "seed": 42,
+  "instrumented": true,
+  "plan_sha256": "f2eec7eb11422efffc8c79d3ba252c3e451c027ae5c0bcfcae65b878966c3fd7",
+  "comparison": {
+    "matched_samples": 1600,
+    "matched_rank_heights": 1600,
+    "compiled_calls_per_run": 51200,
+    "graphs_per_rank": 1,
+    "matched_replay_ranks": 8,
+    "lr_updates": 200,
+    "speedup": 1.0456652500895678,
+    "throughput_pct": 4.566525008956779,
+    "seconds_saved_per_update": 0.44566180017104173,
+    "p95_saved_s": 0.27328586345538497,
+    "all_updates_saved_s": 86.947180416435,
+    "mean_abs_mean_loss_delta": 0.0030386143550276755,
+    "max_abs_mean_loss_delta": 0.0661003515124321,
+    "worst_step": 324,
+    "worst_mean_loss_delta": 0.0661003515124321,
+    "worst_step_largest_rank_delta": 0.5204739570617676,
+    "max_abs_rank_preclip_delta": 28.822125017642975,
+    "mean_abs_rank_preclip_delta": 0.2292627121321857,
+    "mean_capped_norm_delta": -0.03827240535989407
+  },
+  "result": {
+    "original": {
+      "seconds": 1836.8967700186186,
+      "step_s": 10.204982055658991,
+      "tokens_s": 441.4673776097829,
+      "peak_gib": 49.0827202796936,
+      "clipped": [
+        [
+          217,
+          0
+        ],
+        [
+          314,
+          0
+        ],
+        [
+          326,
+          2
+        ],
+        [
+          306,
+          3
+        ],
+        [
+          310,
+          3
+        ],
+        [
+          381,
+          6
+        ]
+      ],
+      "ready": 1440,
+      "wait_max_ms": 0.949727,
+      "last_arrivals": {
+        "1": 25,
+        "7": 23,
+        "2": 29,
+        "4": 22,
+        "6": 16,
+        "5": 22,
+        "3": 19,
+        "0": 24
+      },
+      "mean_spread_ms": 1392.767514188889,
+      "median_sync_tail_ms": 35.7180805,
+      "mean_finish_tail_ms": 843.7272876833333,
+      "job": 10325,
+      "allocation_s": 2357,
+      "allocation_tokens_s": 382.49045396690707,
+      "timed_tokens_per_j": 0.11796117861576262,
+      "telemetry": {
+        "watts": 473.29003102908354,
+        "temp": 51.3837168539269,
+        "gpu": 89.22401522776691,
+        "memory": 50.96667815453989,
+        "used_gib": 50.245545303305214,
+        "sm_mhz": 1979.993844376731,
+        "mem_mhz": 2618.9999999999986,
+        "limited": 0.027336556122171788,
+        "cpu": 23.981425869676176,
+        "ram_gib": 202.28887935451047,
+        "read_mib_s": 2.402132056045782,
+        "write_mib_s": 2.1148354169494477,
+        "peak_temp": 64,
+        "joules": 6874549.826612525,
+        "j_update": 38191.94348118069,
+        "gpu_spread": 3.7500150013946723
+      },
+      "boards": [
+        {
+          "watts": 488.4264178725404,
+          "gpu": 87.39056331998842,
+          "sm_mhz": 1979.9671961326535,
+          "limited": 0.2186924489773743,
+          "peak_temp": 64
+        },
+        {
+          "watts": 462.57510011582684,
+          "gpu": 89.76000446467012,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 56
+        },
+        {
+          "watts": 482.6061137766638,
+          "gpu": 89.96741872204286,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 62
+        },
+        {
+          "watts": 462.0313843635741,
+          "gpu": 86.59203207986573,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 52
+        },
+        {
+          "watts": 494.0293895448144,
+          "gpu": 90.3420470812604,
+          "sm_mhz": 1979.983558881194,
+          "limited": 0.0,
+          "peak_temp": 63
+        },
+        {
+          "watts": 456.01595137385505,
+          "gpu": 89.83377880370206,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 51
+        },
+        {
+          "watts": 469.23264231616406,
+          "gpu": 90.22730375594064,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 64
+        },
+        {
+          "watts": 471.4032488692296,
+          "gpu": 89.67897359466507,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 54
+        }
+      ],
+      "by_recycles": {
+        "0": {
+          "updates": 49,
+          "mean_rank_ms": 9513.992356111496,
+          "gpu_pct": 89.20119700310329,
+          "watts": 436.9908880135943,
+          "tokens_per_j": 0.13872195154405456
+        },
+        "1": {
+          "updates": 48,
+          "mean_rank_ms": 10222.698139325075,
+          "gpu_pct": 87.54849103149212,
+          "watts": 452.87724709580533,
+          "tokens_per_j": 0.12608814571153235
+        },
+        "2": {
+          "updates": 43,
+          "mean_rank_ms": 10055.55161324649,
+          "gpu_pct": 90.45111077214231,
+          "watts": 504.43472627289214,
+          "tokens_per_j": 0.10948090819399071
+        },
+        "3": {
+          "updates": 40,
+          "mean_rank_ms": 11190.665229673323,
+          "gpu_pct": 89.89918644531252,
+          "watts": 503.38626984079247,
+          "tokens_per_j": 0.09993518752466146
+        }
+      },
+      "samples": {
+        "total": 7319,
+        "active_100": 5481,
+        "watts_630": 402,
+        "both": 369,
+        "watts_700": 0,
+        "both_700": 0
+      },
+      "mean_loss": 1.2124182520434261,
+      "mean_preclip": 1.045097555052489
+    },
+    "tiles": {
+      "seconds": 1756.677645987831,
+      "step_s": 9.75932025548795,
+      "tokens_s": 461.62709581471927,
+      "peak_gib": 49.0827202796936,
+      "clipped": [
+        [
+          221,
+          0
+        ],
+        [
+          349,
+          0
+        ],
+        [
+          306,
+          3
+        ]
+      ],
+      "ready": 1440,
+      "wait_max_ms": 0.823394,
+      "last_arrivals": {
+        "1": 18,
+        "7": 20,
+        "3": 23,
+        "4": 20,
+        "6": 16,
+        "0": 42,
+        "2": 25,
+        "5": 16
+      },
+      "mean_spread_ms": 1316.7339566833334,
+      "median_sync_tail_ms": 33.8242015,
+      "mean_finish_tail_ms": 719.1529549666667,
+      "job": 10324,
+      "allocation_s": 2268,
+      "allocation_tokens_s": 397.5,
+      "timed_tokens_per_j": 0.12280757240843722,
+      "telemetry": {
+        "watts": 466.9225454373887,
+        "temp": 51.24570950090536,
+        "gpu": 88.70133016038176,
+        "memory": 51.66783756559753,
+        "used_gib": 50.25101437392775,
+        "sm_mhz": 1980.0,
+        "mem_mhz": 2618.999999999999,
+        "limited": 0.0,
+        "cpu": 10.253616475306881,
+        "ram_gib": 168.8238427551577,
+        "read_mib_s": 0.003266612017508588,
+        "write_mib_s": 1.811034572292294,
+        "peak_temp": 64,
+        "joules": 6603257.308132303,
+        "j_update": 36684.76282295724,
+        "gpu_spread": 3.832387877545756
+      },
+      "boards": [
+        {
+          "watts": 492.32937544210273,
+          "gpu": 88.13967411253122,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 63
+        },
+        {
+          "watts": 456.12922985223213,
+          "gpu": 88.90209601797049,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 55
+        },
+        {
+          "watts": 478.0226832011381,
+          "gpu": 87.78305862698241,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 61
+        },
+        {
+          "watts": 452.9495322901321,
+          "gpu": 86.35749269994959,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 52
+        },
+        {
+          "watts": 483.67643929534006,
+          "gpu": 90.18988057749534,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 63
+        },
+        {
+          "watts": 449.80674144473375,
+          "gpu": 89.31750552360784,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 50
+        },
+        {
+          "watts": 460.96374713910694,
+          "gpu": 89.77778344784971,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 64
+        },
+        {
+          "watts": 461.5026148343239,
+          "gpu": 89.14315027666743,
+          "sm_mhz": 1980.0,
+          "limited": 0.0,
+          "peak_temp": 54
+        }
+      ],
+      "by_recycles": {
+        "0": {
+          "updates": 49,
+          "mean_rank_ms": 9066.901114436665,
+          "gpu_pct": 87.70723495381937,
+          "watts": 420.46892959364834,
+          "tokens_per_j": 0.14390158771823688
+        },
+        "1": {
+          "updates": 48,
+          "mean_rank_ms": 9699.423807652542,
+          "gpu_pct": 86.55441411367491,
+          "watts": 454.69243040108677,
+          "tokens_per_j": 0.13083106584014362
+        },
+        "2": {
+          "updates": 43,
+          "mean_rank_ms": 9609.13796774599,
+          "gpu_pct": 90.42821425235016,
+          "watts": 492.6383588240373,
+          "tokens_per_j": 0.11439845694869673
+        },
+        "3": {
+          "updates": 40,
+          "mean_rank_ms": 10840.380299351818,
+          "gpu_pct": 90.37948230456595,
+          "watts": 503.1451789437674,
+          "tokens_per_j": 0.10434683793604868
+        }
+      },
+      "samples": {
+        "total": 6999,
+        "active_100": 5116,
+        "watts_630": 282,
+        "both": 261,
+        "watts_700": 0,
+        "both_700": 0
+      },
+      "mean_loss": 1.213087281882763,
+      "mean_preclip": 0.998730045594275,
+      "startup": {
+        "wrapper_s": 0.720138685,
+        "cold_to_release_s": 120.246265665,
+        "builder_ready_s": 119.466327842,
+        "srun_start_s": 0.001959397,
+        "rank_setup_s": 115.198139122,
+        "exposed_build_s": 4.266229323,
+        "gate_s": 0.059799138,
+        "release_s": 119.52612698,
+        "from_srun_s": 119.524167583,
+        "installed_s": 126.333516046,
+        "slowest_install_s": 2.806577159,
+        "step_exit_s": 2181.586282892
+      }
+    },
+    "throughput_gain_pct": 4.566525008956779,
+    "saved_ms": 445.66180017104165,
+    "faster_blocks": 12,
+    "block_saved_ms": [
+      704.4379531095425,
+      1427.7897491740684,
+      265.3041324888666,
+      322.74832058077055,
+      491.56601559370756,
+      354.3583773697416,
+      397.1828375943005,
+      366.45614467561245,
+      388.39663766945404,
+      320.6520891437928,
+      159.58630861714482,
+      212.04104448358217
+    ],
+    "clip_mismatches": [
+      [
+        217,
+        0
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        314,
+        0
+      ],
+      [
+        349,
+        0
+      ],
+      [
+        326,
+        2
+      ],
+      [
+        310,
+        3
+      ],
+      [
+        381,
+        6
+      ]
+    ],
+    "allocation_gain_pct": 3.9241622574955892,
+    "energy_efficiency_gain_pct": 4.10846504718374
+  },
+  "original": {
+    "timeline": {
+      "job": 10325,
+      "steps": 164,
+      "last_arrivals": {
+        "1": 24,
+        "7": 21,
+        "2": 25,
+        "4": 21,
+        "6": 15,
+        "5": 20,
+        "3": 16,
+        "0": 22
+      },
+      "host_ms": {
+        "spread_ms": {
+          "mean": 884.4006735182927,
+          "median": 845.223166,
+          "p95": 1420.313599,
+          "maximum": 1868.210979
+        },
+        "sync_tail_ms": {
+          "mean": 41.736831451219516,
+          "median": 35.470766499999996,
+          "p95": 47.425775,
+          "maximum": 787.432793
+        },
+        "finish_tail_ms": {
+          "mean": 189.58269875,
+          "median": 169.6096035,
+          "p95": 247.317765,
+          "maximum": 938.907453
+        }
+      },
+      "phases_columns": [
+        "calls",
+        "host_ms",
+        "thread_cpu_ms",
+        "stream_ms"
+      ],
+      "phases_all": {
+        "_flatten_dense_tensors": [
+          1.0,
+          5.238502157012195,
+          5.289485944359757,
+          9.273508955792684
+        ],
+        "_rollout": [
+          1.0,
+          1297.520004801067,
+          1292.794006972561,
+          1193.3111661585365
+        ],
+        "_sync_and_average_grads": [
+          1.0,
+          534.1751909557927,
+          534.1099911402439,
+          534.2713652820122
+        ],
+        "_train_diffusion": [
+          1.0,
+          144.7348287660061,
+          144.4119256722561,
+          224.5907488567073
+        ],
+        "_unflatten_dense_tensors": [
+          1.0,
+          8.114138631097562,
+          8.123546792682927,
+          6.762766768292683
+        ],
+        "adam": [
+          1.0,
+          61.821817545731705,
+          61.927046476371956,
+          62.081745426829265
+        ],
+        "aux_heads": [
+          1.0,
+          192.3531511554878,
+          192.1659372324695,
+          194.1951219512195
+        ],
+        "backward": [
+          1.0,
+          4662.331204336128,
+          16.43438931021341,
+          4663.090010480183
+        ],
+        "clip_and_accumulate": [
+          1.0,
+          75.05279919969512,
+          74.74516175000001,
+          76.14541253810975
+        ],
+        "loss": [
+          1.0,
+          135.20027864557926,
+          134.9602942820122,
+          55.671279535060975
+        ],
+        "metrics": [
+          1.0,
+          6.946272253810975,
+          6.460822024390244,
+          6.934689405487805
+        ],
+        "msa_module": [
+          2.4146341463414633,
+          66.34638619893292,
+          66.09492466920732,
+          235.462295160061
+        ],
+        "pairformer_stack": [
+          2.4146341463414633,
+          1702.6126884314024,
+          1698.3718276722564,
+          1791.0534489329268
+        ],
+        "previous_ema": [
+          1.0,
+          63.76967232012195,
+          63.70494960518293,
+          63.87719131097561
+        ],
+        "reduce/1": [
+          1.0,
+          499.53026187499995,
+          499.39583804496954,
+          500.6284060594512
+        ],
+        "reduce/368293788": [
+          1.0,
+          4.916079259908536,
+          4.916104860518293,
+          6.380930830792683
+        ],
+        "reduce/4147": [
+          1.0,
+          1.218989993902439,
+          1.2109611730182925,
+          1.3005430640243902
+        ],
+        "reset_accumulator": [
+          1.0,
+          1.7194797271341464,
+          1.7123957477134144,
+          1.765458269817073
+        ],
+        "run_trunk": [
+          1.0,
+          2216.6872950068596,
+          2210.319557598323,
+          2322.874761814024
+        ],
+        "sample_diffusion": [
+          1.0,
+          1104.6967805762195,
+          1100.1908989390245,
+          998.981016577744
+        ],
+        "template_embedder": [
+          2.4146341463414633,
+          247.14962628353658,
+          246.1771765137195,
+          247.3819073932927
+        ],
+        "transfer": [
+          1.0,
+          28.329500566310976,
+          28.27522466920732,
+          28.328005907012194
+        ],
+        "wait": [
+          1.0,
+          0.09394053582317073,
+          0.08876153429878049,
+          0.08781916920731707
+        ]
+      },
+      "phases_last": {
+        "_flatten_dense_tensors": [
+          1.0,
+          5.077476445121952,
+          5.120579628048781,
+          9.145579268292684
+        ],
+        "_rollout": [
+          1.0,
+          1337.33597825,
+          1326.7807795487804,
+          1234.5800304878048
+        ],
+        "_sync_and_average_grads": [
+          1.0,
+          35.459360097560975,
+          35.555097152439025,
+          35.568216463414636
+        ],
+        "_train_diffusion": [
+          1.0,
+          183.3150273414634,
+          183.07572704268293,
+          275.9203506097561
+        ],
+        "_unflatten_dense_tensors": [
+          1.0,
+          7.639675347560975,
+          7.649846524390244,
+          6.293064024390244
+        ],
+        "adam": [
+          1.0,
+          65.44456362195122,
+          65.60215286585367,
+          65.69874237804878
+        ],
+        "aux_heads": [
+          1.0,
+          203.57706484146343,
+          203.32772237804878,
+          205.42282774390245
+        ],
+        "backward": [
+          1.0,
+          4828.634790146341,
+          16.221143695121953,
+          4829.388338414634
+        ],
+        "clip_and_accumulate": [
+          1.0,
+          80.61970628658537,
+          80.06674090853659,
+          81.6983612804878
+        ],
+        "loss": [
+          1.0,
+          189.9485785182927,
+          189.89907934146342,
+          97.65396341463415
+        ],
+        "metrics": [
+          1.0,
+          7.173898615853659,
+          6.677137969512196,
+          7.161775914634147
+        ],
+        "msa_module": [
+          2.4146341463414633,
+          82.26764753658536,
+          81.98655472560976,
+          255.46360518292684
+        ],
+        "pairformer_stack": [
+          2.4146341463414633,
+          1785.7875607439023,
+          1780.2540392378048,
+          1869.1591082317073
+        ],
+        "previous_ema": [
+          1.0,
+          66.08907367073171,
+          66.00370112804879,
+          66.20236280487805
+        ],
+        "reduce/1": [
+          1.0,
+          1.0657167012195121,
+          1.0668275243902439,
+          2.3725228658536586
+        ],
+        "reduce/368293788": [
+          1.0,
+          5.090193390243902,
+          5.091354634146342,
+          6.5114329268292686
+        ],
+        "reduce/4147": [
+          1.0,
+          1.770092475609756,
+          1.7636948170731708,
+          1.853658536585366
+        ],
+        "reset_accumulator": [
+          1.0,
+          1.7402783536585364,
+          1.7318268475609757,
+          1.7799161585365855
+        ],
+        "run_trunk": [
+          1.0,
+          2331.493702018293,
+          2324.3675159817076,
+          2436.21875
+        ],
+        "sample_diffusion": [
+          1.0,
+          1133.287035542683,
+          1123.0122764999999,
+          1029.0184832317073
+        ],
+        "template_embedder": [
+          2.4146341463414633,
+          247.30840285365855,
+          247.00154190853658,
+          247.3246951219512
+        ],
+        "transfer": [
+          1.0,
+          39.6007481402439,
+          39.5314060304878,
+          39.601181402439025
+        ],
+        "wait": [
+          1.0,
+          0.09623831097560975,
+          0.09091565853658537,
+          0.0939405487804878
+        ]
+      },
+      "drift_ms": [
+        -10.688194499816746,
+        -0.30654550017789006,
+        -11.281398999970406,
+        -11.080200999975204,
+        8.470470500178635,
+        15.365470000077039,
+        -1.9978289999999106,
+        -4.981930499896407
+      ],
+      "calibration_ms": [
+        0.028713,
+        0.038878,
+        0.036057,
+        0.030151,
+        0.033655,
+        0.0289565,
+        0.0321665,
+        0.0400595
+      ],
+      "checkpoints": [
+        819,
+        351,
+        351,
+        1638,
+        351,
+        351,
+        351,
+        351
+      ],
+      "full_collections": 97,
+      "full_pause_ms": {
+        "mean": 807.0388692474227,
+        "median": 792.683144,
+        "p95": 930.803439,
+        "maximum": 986.916705
+      },
+      "gc_model": {
+        "steps": 48,
+        "ms": {
+          "mean": 133.86020908536585,
+          "median": 0.0,
+          "p95": 768.233913,
+          "maximum": 840.666004
+        },
+        "without_max_ms": 129.52397721472394
+      },
+      "arrivals": {
+        "by_rank": [
+          {
+            "rank": 0,
+            "mean_early_ms": 496.4190693292683,
+            "tied_or_last": 22,
+            "first_or_tied": 16,
+            "last_without_full_gc": 18,
+            "average_gain_if_rank_never_last_ms": 28.84939143292683
+          },
+          {
+            "rank": 1,
+            "mean_early_ms": 550.2782890731708,
+            "tied_or_last": 24,
+            "first_or_tied": 38,
+            "last_without_full_gc": 17,
+            "average_gain_if_rank_never_last_ms": 29.34646418902439
+          },
+          {
+            "rank": 2,
+            "mean_early_ms": 459.3308420182927,
+            "tied_or_last": 25,
+            "first_or_tied": 14,
+            "last_without_full_gc": 18,
+            "average_gain_if_rank_never_last_ms": 36.42764773780488
+          },
+          {
+            "rank": 3,
+            "mean_early_ms": 497.2057741402439,
+            "tied_or_last": 16,
+            "first_or_tied": 25,
+            "last_without_full_gc": 14,
+            "average_gain_if_rank_never_last_ms": 29.636282524390243
+          },
+          {
+            "rank": 4,
+            "mean_early_ms": 512.1498990426829,
+            "tied_or_last": 21,
+            "first_or_tied": 18,
+            "last_without_full_gc": 12,
+            "average_gain_if_rank_never_last_ms": 32.40848779268293
+          },
+          {
+            "rank": 5,
+            "mean_early_ms": 489.4921996829268,
+            "tied_or_last": 20,
+            "first_or_tied": 20,
+            "last_without_full_gc": 13,
+            "average_gain_if_rank_never_last_ms": 30.0467431402439
+          },
+          {
+            "rank": 6,
+            "mean_early_ms": 501.5484266341463,
+            "tied_or_last": 15,
+            "first_or_tied": 20,
+            "last_without_full_gc": 10,
+            "average_gain_if_rank_never_last_ms": 17.83321006097561
+          },
+          {
+            "rank": 7,
+            "mean_early_ms": 479.5561847987805,
+            "tied_or_last": 21,
+            "first_or_tied": 13,
+            "last_without_full_gc": 14,
+            "average_gain_if_rank_never_last_ms": 36.09676870121951
+          }
+        ],
+        "mean_rank_wait_for_last_ms": 498.24758558993904,
+        "last_to_penultimate_ms": {
+          "mean": 240.6449955792683,
+          "median": 188.437266,
+          "p95": 688.15482,
+          "maximum": 1014.620654
+        }
+      },
+      "max_retries": 0,
+      "sampled_allocated_gib": {
+        "mean": 10.525914113332586,
+        "median": 10.534998416900635,
+        "p95": 10.594583511352539,
+        "maximum": 10.600061416625977
+      }
+    },
+    "gaps_at_least_100ms": [
+      {
+        "rank": 3,
+        "step": 241,
+        "ms": 821.679803,
+        "end_ms": 1938.748654,
+        "before_api_ms": 821.642185,
+        "prior": "vectorized_elementwise_kernel",
+        "next": "nvjet_tst_64x64_64x13_2x4_v_bz_TNT",
+        "phase": "checkpoint/forward",
+        "status": "api_entered_in_gap",
+        "api": "cuLaunchKernelEx",
+        "enclosure": "checkpoint/forward",
+        "host_ms": {
+          "run_trunk": 821.679803,
+          "pairformer_stack": 821.679803
+        },
+        "gen2_ms": 821.3974539999999,
+        "after_callback_ms": 0,
+        "before_last_ms": 32.399596,
+        "before_sync_ms": 821.679803,
+        "isolated_advance_ms": -0.0,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 0.0,
+        "before_next_last_ms": 1155.83421,
+        "next_advance_ms": 0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 273.803354,
+        "end_ms": 10416.644616,
+        "before_api_ms": 273.763771,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "adam": 273.8033539999997
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 273.8033539999997,
+        "before_next_last_ms": 690.762076,
+        "next_advance_ms": -0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 258.827266,
+        "end_ms": 9964.052651,
+        "before_api_ms": 258.79806,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "adam": 258.82726600000024
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 258.82726600000024,
+        "before_next_last_ms": 690.762076,
+        "next_advance_ms": -0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 226.037376,
+        "end_ms": 9473.480804,
+        "before_api_ms": 226.000647,
+        "prior": "elementwise_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "_sync_and_average_grads": 226.03737600000022,
+          "_unflatten_dense_tensors": 90.0655229999993
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 226.03737600000022,
+        "after_return_ms": 0.0,
+        "before_next_last_ms": 690.762076,
+        "next_advance_ms": 0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 194.296601,
+        "end_ms": 9669.63954,
+        "before_api_ms": 194.261861,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "adam",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "adam",
+        "host_ms": {
+          "_sync_and_average_grads": 1.572755999999572,
+          "adam": 192.61692199999925
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 1.572755999999572,
+        "after_return_ms": 192.72384500000044,
+        "before_next_last_ms": 690.762076,
+        "next_advance_ms": -0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 119.808075,
+        "end_ms": 9019.542446,
+        "before_api_ms": 119.756518,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "clip_and_accumulate": 119.80807499999901
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 119.80807499999901,
+        "isolated_advance_ms": 119.80807499999901,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 0.0,
+        "before_next_last_ms": 690.762076,
+        "next_advance_ms": 0.0,
+        "crosses_ema": false
+      }
+    ],
+    "traces": {
+      "entire": {
+        "rank_updates": 31,
+        "activities": {
+          "kernel": 3449042,
+          "copy": 233899,
+          "memset": 268569
+        },
+        "wall_ms": {
+          "no_activity": 46307.816208,
+          "nccl_only": 89628.716413,
+          "other_only": 245378.582251,
+          "overlap": 0.0
+        },
+        "device_sum_ms": {
+          "kernel": 333243.797857,
+          "copy": 1538.006583,
+          "memset": 255.595292
+        },
+        "kernel_phase_ms": {
+          "ema": 278.293102,
+          "untagged": 144852.801098,
+          "checkpoint/forward": 40632.59359,
+          "run_trunk": 677.688964,
+          "template_embedder": 5247.743026,
+          "msa_module": 4655.212908,
+          "pairformer_stack": 34735.661318,
+          "_rollout": 0.245088,
+          "sample_diffusion": 13522.309315,
+          "aux_heads": 127.418856,
+          "_train_diffusion": 604.519818,
+          "loss": 402.735881,
+          "backward": 0.031424,
+          "checkpoint/recompute": 40142.797462,
+          "clip_and_accumulate": 697.916468,
+          "reduce/1": 41891.090293,
+          "reduce/4147": 42.292787,
+          "_flatten_dense_tensors": 173.199495,
+          "reduce/368293788": 749.767329,
+          "_sync_and_average_grads": 96.394287,
+          "adam": 424.023902,
+          "reset_accumulator": 20.783907,
+          "autograd": 3268.277539
+        },
+        "untagged_host_phase_ms": {
+          "unmarked": 47532.723865,
+          "backward": 97320.077233
+        },
+        "compute_ms": {
+          "launch_thread": 142439.662186,
+          "unmarked": 587.064486,
+          "host_enclosure": 97320.077233,
+          "autograd_node": 3268.277539
+        },
+        "compute_launch_or_node_pct": 59.81072225140298,
+        "compute_with_host_pct": 99.7590196458609,
+        "additional_engine_ms": {
+          "ViewBackward0": 134.857177,
+          "MmBackward0": 60.215367,
+          "BmmBackward0": 37.835338,
+          "_PairNormGradBackward": 26.974435,
+          "AddmmBackward0": 16.377081,
+          "ToCopyBackward0": 11.056553,
+          "NativeLayerNormBackward0": 10.389165,
+          "OrderedBackward": 9.95624,
+          "torch::autograd::CopySlices": 6.424613,
+          "_PairNormBackward": 3.608013,
+          "AddBackward0": 2.042202,
+          "MulBackward0": 1.773145,
+          "ConstantPadNdBackward0": 0.549536,
+          "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 0.498975,
+          "SumBackward1": 0.404542,
+          "TransposeBackward0": 0.313823,
+          "AliasBackward0": 0.295839,
+          "ReluBackward0": 0.090399,
+          "SliceBackward0": 0.03584,
+          "CloneBackward0": 0.003136,
+          "SubBackward0": 0.001856
+        },
+        "extra_backward_ops_ms": {},
+        "compute_unmarked_ms": {
+          "vectorized_elementwise_kernel": 116.815782,
+          "reduce_kernel": 107.376634,
+          "unrolled_elementwise_kernel": 99.686708,
+          "index_elementwise_kernel": 63.479832,
+          "elementwise_kernel": 48.882943,
+          "DeviceSelectSweepKernel": 33.920283,
+          "DeviceReduceSingleTileKernel": 18.038504,
+          "multi_tensor_apply_kernel": 15.744336,
+          "DeviceRadixSortSingleTileKernel": 14.396219,
+          "DeviceCompactInitKernel": 14.031497,
+          "write_indices": 10.169221,
+          "radixSortKVInPlace": 8.504523,
+          "indexSelectSmallIndex": 6.593352,
+          "DeviceReduceKernel": 4.970067,
+          "CatArrayBatchedCopy_contig": 4.076114,
+          "batched_svd_parallel_jacobi_32x16": 3.502583,
+          "_scatter_gather_elementwise_kernel": 2.222779,
+          "CatArrayBatchedCopy_alignedK_contig": 1.889731,
+          "DeviceScanKernel": 1.758882,
+          "elementwise_kernel_with_index": 1.215775,
+          "DeviceReduceByKeyKernel": 1.03859,
+          "DeviceMergeSortBlockSortKernel": 1.031771,
+          "DeviceScanInitKernel": 0.919841,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.904095,
+          "kernel": 0.769855,
+          "adjacent_difference_kernel": 0.72963,
+          "scatter_kernel": 0.726465,
+          "compute_cuda_kernel": 0.59616,
+          "DeviceRadixSortOnesweepKernel": 0.412383,
+          "getrf_pivot": 0.403836,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.33488,
+          "svd_music_kernel": 0.265248,
+          "Kernel2": 0.25373,
+          "CatArrayBatchedCopy_vectorized": 0.211712,
+          "reduction_prod_kernel": 0.182688,
+          "ipiv_lower_small": 0.162462,
+          "_kernel_agent": 0.135392,
+          "splitKreduce_kernel": 0.125024,
+          "create_pivot_v2": 0.115743,
+          "ipiv_64_to_32_ker": 0.092128,
+          "ipiv_lower_diag": 0.080896,
+          "copy_info_kernel": 0.080864,
+          "xxtrf4_set_info_ker": 0.080768,
+          "DeviceRadixSortHistogramKernel": 0.048,
+          "sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas": 0.035648,
+          "DeviceRadixSortExclusiveSumKernel": 0.022656,
+          "CatArrayBatchedCopy": 0.02112,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.007136
+        },
+        "ambiguous_correlations": 0,
+        "direct_or_node_pct": 56.53248401635413,
+        "with_host_enclosure_pct": 85.73635153282072,
+        "gaps_ms": {
+          "api_entered_in_gap": 41178.642964,
+          "api_returned_before_gap": 3886.347831,
+          "api_in_flight": 896.635397,
+          "end_boundary": 346.190016
+        },
+        "nccl_kernel_ms": {
+          "ncclDevKernel_Broadcast_RING_LL": 46945.659379,
+          "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 42657.13379,
+          "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 25.923244
+        },
+        "leading_gap_sources": [
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 931026,
+            "ms": 12977.137284,
+            "before_api_ms": 7743.335109
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernelExC_v11060",
+            "gaps": 262877,
+            "ms": 5409.654185,
+            "before_api_ms": 4013.608904
+          },
+          {
+            "phase": "unmarked",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 190713,
+            "ms": 4264.708508,
+            "before_api_ms": 3020.701355
+          },
+          {
+            "phase": "unmarked",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 166077,
+            "ms": 3419.353671,
+            "before_api_ms": 2135.430356
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cuLaunchKernel",
+            "gaps": 77991,
+            "ms": 2884.745288,
+            "before_api_ms": 2355.228467
+          },
+          {
+            "phase": "ema",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 10912,
+            "ms": 2027.808469,
+            "before_api_ms": 1985.69386
+          },
+          {
+            "phase": "backward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 583995,
+            "ms": 1810.3848,
+            "before_api_ms": 733.906837
+          },
+          {
+            "phase": "adam",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 13431,
+            "ms": 1757.950828,
+            "before_api_ms": 1732.154872
+          },
+          {
+            "phase": "clip_and_accumulate",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 132748,
+            "ms": 1713.846013,
+            "before_api_ms": 912.789182
+          },
+          {
+            "phase": "backward",
+            "api": "cuLaunchKernelEx",
+            "gaps": 166925,
+            "ms": 1063.09704,
+            "before_api_ms": 744.658126
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 241019,
+            "ms": 945.317649,
+            "before_api_ms": 449.939973
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cuLaunchKernelEx",
+            "gaps": 48887,
+            "ms": 915.015916,
+            "before_api_ms": 821.818925
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemsetAsync_v3020",
+            "gaps": 21737,
+            "ms": 733.108338,
+            "before_api_ms": 509.453663
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cuLaunchKernel",
+            "gaps": 12217,
+            "ms": 712.990084,
+            "before_api_ms": 680.676655
+          },
+          {
+            "phase": "checkpoint/recompute",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 234307,
+            "ms": 601.374766,
+            "before_api_ms": 154.384841
+          },
+          {
+            "phase": "loss",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 42753,
+            "ms": 599.521413,
+            "before_api_ms": 353.616693
+          },
+          {
+            "phase": "transfer",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 18773,
+            "ms": 469.756811,
+            "before_api_ms": 278.795215
+          },
+          {
+            "phase": "pairformer_stack",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 218880,
+            "ms": 365.298366,
+            "before_api_ms": 0.0
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 21793,
+            "ms": 338.085413,
+            "before_api_ms": 70.213111
+          },
+          {
+            "phase": "_sync_and_average_grads",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 2064,
+            "ms": 264.547935,
+            "before_api_ms": 259.813409
+          }
+        ]
+      },
+      "common": {
+        "232": {
+          "rank_updates": 8,
+          "activities": {
+            "kernel": 968491,
+            "copy": 58199,
+            "memset": 80471
+          },
+          "wall_ms": {
+            "no_activity": 10793.576338,
+            "nccl_only": 3344.733885,
+            "other_only": 74433.455217,
+            "overlap": 0.0
+          },
+          "device_sum_ms": {
+            "kernel": 77268.157995,
+            "copy": 440.882339,
+            "memset": 76.913087
+          },
+          "kernel_phase_ms": {
+            "ema": 71.848301,
+            "untagged": 27064.862085,
+            "checkpoint/forward": 10527.740879,
+            "run_trunk": 288.044075,
+            "template_embedder": 2533.113339,
+            "msa_module": 2313.965979,
+            "pairformer_stack": 17415.671642,
+            "_rollout": 0.063712,
+            "sample_diffusion": 3523.951806,
+            "aux_heads": 32.982822,
+            "_train_diffusion": 156.694724,
+            "loss": 108.307422,
+            "backward": 0.008064,
+            "checkpoint/recompute": 10405.381473,
+            "clip_and_accumulate": 181.408848,
+            "reduce/1": 2397.311251,
+            "reduce/4147": 7.955931,
+            "_flatten_dense_tensors": 44.697736,
+            "reduce/368293788": 50.940521,
+            "_sync_and_average_grads": 25.71858,
+            "adam": 112.090247,
+            "reset_accumulator": 5.398558
+          },
+          "untagged_host_phase_ms": {
+            "unmarked": 1023.273356,
+            "backward": 26041.588729
+          },
+          "compute_ms": {
+            "launch_thread": 47747.112399,
+            "unmarked": 134.722982,
+            "host_enclosure": 26041.588729
+          },
+          "compute_launch_or_node_pct": 64.58996315964889,
+          "compute_with_host_pct": 99.81775332565827,
+          "additional_engine_ms": {},
+          "extra_backward_ops_ms": {},
+          "compute_unmarked_ms": {
+            "vectorized_elementwise_kernel": 29.341775,
+            "reduce_kernel": 25.888365,
+            "unrolled_elementwise_kernel": 25.599976,
+            "index_elementwise_kernel": 14.342345,
+            "elementwise_kernel": 11.591683,
+            "DeviceSelectSweepKernel": 6.932307,
+            "DeviceReduceSingleTileKernel": 3.118842,
+            "write_indices": 2.830335,
+            "DeviceRadixSortSingleTileKernel": 2.76592,
+            "DeviceCompactInitKernel": 2.454361,
+            "indexSelectSmallIndex": 1.76745,
+            "DeviceReduceKernel": 1.424319,
+            "radixSortKVInPlace": 1.391037,
+            "CatArrayBatchedCopy_contig": 1.065503,
+            "batched_svd_parallel_jacobi_32x16": 0.654174,
+            "_scatter_gather_elementwise_kernel": 0.567264,
+            "CatArrayBatchedCopy_alignedK_contig": 0.386881,
+            "DeviceScanKernel": 0.346912,
+            "DeviceMergeSortBlockSortKernel": 0.263165,
+            "DeviceReduceByKeyKernel": 0.240576,
+            "elementwise_kernel_with_index": 0.202496,
+            "kernel": 0.182848,
+            "DeviceScanInitKernel": 0.182016,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.158304,
+            "compute_cuda_kernel": 0.153152,
+            "scatter_kernel": 0.116768,
+            "adjacent_difference_kernel": 0.116736,
+            "DeviceRadixSortOnesweepKernel": 0.099136,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.074592,
+            "getrf_pivot": 0.072191,
+            "Kernel2": 0.065504,
+            "svd_music_kernel": 0.04768,
+            "CatArrayBatchedCopy_vectorized": 0.0432,
+            "splitKreduce_kernel": 0.036352,
+            "_kernel_agent": 0.035457,
+            "reduction_prod_kernel": 0.033088,
+            "ipiv_lower_small": 0.029248,
+            "create_pivot_v2": 0.020704,
+            "ipiv_64_to_32_ker": 0.016672,
+            "copy_info_kernel": 0.014528,
+            "ipiv_lower_diag": 0.014496,
+            "xxtrf4_set_info_ker": 0.014368,
+            "DeviceRadixSortHistogramKernel": 0.011232,
+            "DeviceRadixSortExclusiveSumKernel": 0.00544,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.003584
+          },
+          "ambiguous_correlations": 0,
+          "direct_or_node_pct": 64.97281313894999,
+          "with_host_enclosure_pct": 98.6756855831011,
+          "gaps_ms": {
+            "api_entered_in_gap": 9223.958982,
+            "api_returned_before_gap": 1190.301492,
+            "api_in_flight": 238.209305,
+            "end_boundary": 141.106559
+          },
+          "nccl_kernel_ms": {
+            "ncclDevKernel_Broadcast_RING_LL": 888.550374,
+            "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 2450.395775,
+            "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 5.787736
+          },
+          "leading_gap_sources": [
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 240228,
+              "ms": 3143.877078,
+              "before_api_ms": 1826.624358
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernelExC_v11060",
+              "gaps": 68036,
+              "ms": 1303.784917,
+              "before_api_ms": 953.985387
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 40281,
+              "ms": 814.334139,
+              "before_api_ms": 507.028032
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 40719,
+              "ms": 739.427372,
+              "before_api_ms": 467.432199
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cuLaunchKernel",
+              "gaps": 19868,
+              "ms": 674.921921,
+              "before_api_ms": 544.098909
+            },
+            {
+              "phase": "backward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 150740,
+              "ms": 459.73321,
+              "before_api_ms": 178.58561
+            },
+            {
+              "phase": "ema",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 2816,
+              "ms": 429.561831,
+              "before_api_ms": 418.991159
+            },
+            {
+              "phase": "clip_and_accumulate",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 34352,
+              "ms": 372.69598,
+              "before_api_ms": 173.85045
+            },
+            {
+              "phase": "adam",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 3552,
+              "ms": 371.435899,
+              "before_api_ms": 364.697916
+            },
+            {
+              "phase": "backward",
+              "api": "cuLaunchKernelEx",
+              "gaps": 43075,
+              "ms": 270.879022,
+              "before_api_ms": 188.050622
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 62198,
+              "ms": 224.927343,
+              "before_api_ms": 96.374374
+            },
+            {
+              "phase": "pairformer_stack",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 109440,
+              "ms": 185.154338,
+              "before_api_ms": 0.0
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemsetAsync_v3020",
+              "gaps": 5196,
+              "ms": 173.112452,
+              "before_api_ms": 119.680269
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cuLaunchKernel",
+              "gaps": 3125,
+              "ms": 167.413625,
+              "before_api_ms": 159.436578
+            },
+            {
+              "phase": "checkpoint/recompute",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 60466,
+              "ms": 154.452584,
+              "before_api_ms": 37.975147
+            },
+            {
+              "phase": "loss",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 11060,
+              "ms": 143.894282,
+              "before_api_ms": 82.058104
+            },
+            {
+              "phase": "transfer",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 5078,
+              "ms": 119.768378,
+              "before_api_ms": 69.667156
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 5624,
+              "ms": 81.270718,
+              "before_api_ms": 14.970128
+            },
+            {
+              "phase": "_sync_and_average_grads",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 544,
+              "ms": 59.925622,
+              "before_api_ms": 58.743841
+            },
+            {
+              "phase": "pairformer_stack",
+              "api": "cuLaunchKernelEx",
+              "gaps": 31104,
+              "ms": 58.420229,
+              "before_api_ms": 0.0
+            }
+          ]
+        },
+        "233": {
+          "rank_updates": 8,
+          "activities": {
+            "kernel": 813326,
+            "copy": 64613,
+            "memset": 56388
+          },
+          "wall_ms": {
+            "no_activity": 13662.965764,
+            "nccl_only": 11106.588175,
+            "other_only": 51454.133669,
+            "overlap": 0.0
+          },
+          "device_sum_ms": {
+            "kernel": 62137.579379,
+            "copy": 378.072499,
+            "memset": 52.833869
+          },
+          "kernel_phase_ms": {
+            "ema": 71.816231,
+            "untagged": 23270.778506,
+            "checkpoint/forward": 10415.537344,
+            "run_trunk": 86.620986,
+            "template_embedder": 101.022473,
+            "_rollout": 0.06336,
+            "sample_diffusion": 3407.77926,
+            "aux_heads": 32.990576,
+            "_train_diffusion": 153.780717,
+            "loss": 89.805764,
+            "backward": 0.008064,
+            "checkpoint/recompute": 10284.601725,
+            "clip_and_accumulate": 178.249866,
+            "reduce/1": 9987.381253,
+            "reduce/4147": 7.75958,
+            "_flatten_dense_tensors": 44.699525,
+            "reduce/368293788": 606.951503,
+            "_sync_and_average_grads": 22.513886,
+            "adam": 101.591307,
+            "reset_accumulator": 5.349914,
+            "autograd": 3268.277539
+          },
+          "untagged_host_phase_ms": {
+            "unmarked": 681.821407,
+            "backward": 22588.957099
+          },
+          "compute_ms": {
+            "launch_thread": 24996.455094,
+            "unmarked": 177.301472,
+            "host_enclosure": 22588.957099,
+            "autograd_node": 3268.277539
+          },
+          "compute_launch_or_node_pct": 55.38738708799469,
+          "compute_with_host_pct": 99.65256118327935,
+          "additional_engine_ms": {
+            "ViewBackward0": 134.857177,
+            "MmBackward0": 60.215367,
+            "BmmBackward0": 37.835338,
+            "_PairNormGradBackward": 26.974435,
+            "AddmmBackward0": 16.377081,
+            "ToCopyBackward0": 11.056553,
+            "NativeLayerNormBackward0": 10.389165,
+            "OrderedBackward": 9.95624,
+            "torch::autograd::CopySlices": 6.424613,
+            "_PairNormBackward": 3.608013,
+            "AddBackward0": 2.042202,
+            "MulBackward0": 1.773145,
+            "ConstantPadNdBackward0": 0.549536,
+            "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 0.498975,
+            "SumBackward1": 0.404542,
+            "TransposeBackward0": 0.313823,
+            "AliasBackward0": 0.295839,
+            "ReluBackward0": 0.090399,
+            "SliceBackward0": 0.03584,
+            "CloneBackward0": 0.003136,
+            "SubBackward0": 0.001856
+          },
+          "extra_backward_ops_ms": {},
+          "compute_unmarked_ms": {
+            "reduce_kernel": 28.89725,
+            "vectorized_elementwise_kernel": 28.110039,
+            "unrolled_elementwise_kernel": 23.919037,
+            "index_elementwise_kernel": 19.693433,
+            "multi_tensor_apply_kernel": 15.744336,
+            "elementwise_kernel": 13.607638,
+            "DeviceSelectSweepKernel": 12.383836,
+            "DeviceReduceSingleTileKernel": 7.365447,
+            "DeviceCompactInitKernel": 5.813997,
+            "DeviceRadixSortSingleTileKernel": 5.716838,
+            "radixSortKVInPlace": 3.205607,
+            "write_indices": 2.189696,
+            "indexSelectSmallIndex": 1.672767,
+            "DeviceReduceKernel": 1.297054,
+            "batched_svd_parallel_jacobi_32x16": 1.115776,
+            "CatArrayBatchedCopy_contig": 1.03088,
+            "CatArrayBatchedCopy_alignedK_contig": 0.644995,
+            "DeviceScanKernel": 0.631075,
+            "_scatter_gather_elementwise_kernel": 0.581697,
+            "elementwise_kernel_with_index": 0.489025,
+            "DeviceReduceByKeyKernel": 0.384864,
+            "DeviceScanInitKernel": 0.32685,
+            "adjacent_difference_kernel": 0.306144,
+            "scatter_kernel": 0.30317,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.281889,
+            "DeviceMergeSortBlockSortKernel": 0.273824,
+            "kernel": 0.210753,
+            "compute_cuda_kernel": 0.153153,
+            "getrf_pivot": 0.126624,
+            "DeviceRadixSortOnesweepKernel": 0.119872,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.091456,
+            "CatArrayBatchedCopy_vectorized": 0.088608,
+            "svd_music_kernel": 0.083232,
+            "Kernel2": 0.070274,
+            "reduction_prod_kernel": 0.05728,
+            "ipiv_lower_small": 0.05104,
+            "create_pivot_v2": 0.036416,
+            "_kernel_agent": 0.03536,
+            "splitKreduce_kernel": 0.034496,
+            "ipiv_64_to_32_ker": 0.028864,
+            "ipiv_lower_diag": 0.025408,
+            "xxtrf4_set_info_ker": 0.025312,
+            "copy_info_kernel": 0.02528,
+            "sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas": 0.019136,
+            "DeviceRadixSortHistogramKernel": 0.01408,
+            "CatArrayBatchedCopy": 0.010944,
+            "DeviceRadixSortExclusiveSumKernel": 0.00672
+          },
+          "ambiguous_correlations": 0,
+          "direct_or_node_pct": 62.549589574349284,
+          "with_host_enclosure_pct": 98.90272293543764,
+          "gaps_ms": {
+            "api_entered_in_gap": 12429.798267,
+            "api_returned_before_gap": 820.61778,
+            "api_in_flight": 252.840639,
+            "end_boundary": 159.709078
+          },
+          "nccl_kernel_ms": {
+            "ncclDevKernel_Broadcast_RING_LL": 504.519935,
+            "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 10594.855797,
+            "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 7.212443
+          },
+          "leading_gap_sources": [
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 240368,
+              "ms": 3664.615818,
+              "before_api_ms": 2283.808221
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 65415,
+              "ms": 2167.604404,
+              "before_api_ms": 1744.733984
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernelExC_v11060",
+              "gaps": 66916,
+              "ms": 1563.810674,
+              "before_api_ms": 1197.534423
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 47605,
+              "ms": 971.566617,
+              "before_api_ms": 612.999778
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cuLaunchKernel",
+              "gaps": 20988,
+              "ms": 838.016158,
+              "before_api_ms": 691.958694
+            },
+            {
+              "phase": "adam",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 3219,
+              "ms": 547.175429,
+              "before_api_ms": 540.999347
+            },
+            {
+              "phase": "clip_and_accumulate",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 34238,
+              "ms": 546.677934,
+              "before_api_ms": 338.371283
+            },
+            {
+              "phase": "ema",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 2816,
+              "ms": 509.468952,
+              "before_api_ms": 498.207753
+            },
+            {
+              "phase": "backward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 150653,
+              "ms": 483.184496,
+              "before_api_ms": 202.971133
+            },
+            {
+              "phase": "backward",
+              "api": "cuLaunchKernelEx",
+              "gaps": 43066,
+              "ms": 268.807391,
+              "before_api_ms": 186.367884
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 62200,
+              "ms": 252.479171,
+              "before_api_ms": 123.783632
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cuLaunchKernel",
+              "gaps": 3199,
+              "ms": 193.338166,
+              "before_api_ms": 185.100961
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemsetAsync_v3020",
+              "gaps": 5156,
+              "ms": 189.715987,
+              "before_api_ms": 134.911309
+            },
+            {
+              "phase": "loss",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 11024,
+              "ms": 172.263811,
+              "before_api_ms": 108.466115
+            },
+            {
+              "phase": "checkpoint/recompute",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 60463,
+              "ms": 158.563835,
+              "before_api_ms": 42.319308
+            },
+            {
+              "phase": "transfer",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 4546,
+              "ms": 128.124734,
+              "before_api_ms": 80.741826
+            },
+            {
+              "phase": "_flatten_dense_tensors",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 264,
+              "ms": 111.762439,
+              "before_api_ms": 111.086163
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 5624,
+              "ms": 94.899697,
+              "before_api_ms": 23.956983
+            },
+            {
+              "phase": "clip_and_accumulate",
+              "api": "cudaMemsetAsync_v3020",
+              "gaps": 6136,
+              "ms": 73.433742,
+              "before_api_ms": 44.851832
+            },
+            {
+              "phase": "_sync_and_average_grads",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 476,
+              "ms": 68.47871,
+              "before_api_ms": 67.405874
+            }
+          ]
+        }
+      },
+      "step_columns": [
+        "rank",
+        "step",
+        "no_activity",
+        "nccl_only",
+        "other_only",
+        "overlap"
+      ],
+      "step_ms": [
+        [
+          0,
+          232,
+          1276.810886,
+          211.273969,
+          9462.511026,
+          0.0
+        ],
+        [
+          0,
+          233,
+          1284.619038,
+          1851.337082,
+          6255.010908,
+          0.0
+        ],
+        [
+          0,
+          234,
+          1335.960386,
+          2182.800548,
+          9092.161947,
+          0.0
+        ],
+        [
+          0,
+          235,
+          1454.130427,
+          19079.786357,
+          7564.294552,
+          0.0
+        ],
+        [
+          0,
+          236,
+          1259.953017,
+          8.155926,
+          9098.700706,
+          0.0
+        ],
+        [
+          0,
+          237,
+          1531.543897,
+          7.366491,
+          8273.061149,
+          0.0
+        ],
+        [
+          1,
+          232,
+          1310.185351,
+          294.828961,
+          9364.236485,
+          0.0
+        ],
+        [
+          1,
+          233,
+          1671.236843,
+          1123.705658,
+          6593.424147,
+          0.0
+        ],
+        [
+          2,
+          232,
+          1510.247657,
+          120.904323,
+          9372.641322,
+          0.0
+        ],
+        [
+          2,
+          233,
+          1311.193861,
+          1586.439924,
+          6504.514639,
+          0.0
+        ],
+        [
+          3,
+          232,
+          1314.790343,
+          196.751442,
+          9548.86691,
+          0.0
+        ],
+        [
+          3,
+          233,
+          3959.36554,
+          9.027987,
+          6543.447391,
+          0.0
+        ],
+        [
+          3,
+          234,
+          1322.991217,
+          706.525737,
+          9455.178276,
+          0.0
+        ],
+        [
+          3,
+          235,
+          1386.446602,
+          19130.791844,
+          7561.579693,
+          0.0
+        ],
+        [
+          3,
+          236,
+          1363.121694,
+          602.104162,
+          8388.267916,
+          0.0
+        ],
+        [
+          3,
+          237,
+          1361.196935,
+          467.237264,
+          7988.601887,
+          0.0
+        ],
+        [
+          3,
+          238,
+          1402.79811,
+          751.310894,
+          7197.209477,
+          0.0
+        ],
+        [
+          3,
+          239,
+          1528.740061,
+          28528.179584,
+          7439.213159,
+          0.0
+        ],
+        [
+          3,
+          240,
+          1428.430167,
+          1204.433109,
+          8080.579147,
+          0.0
+        ],
+        [
+          3,
+          241,
+          2225.882113,
+          59.285271,
+          6487.530299,
+          0.0
+        ],
+        [
+          3,
+          242,
+          1411.917411,
+          1181.577521,
+          8179.608428,
+          0.0
+        ],
+        [
+          3,
+          243,
+          1423.044386,
+          64.038448,
+          6583.722049,
+          0.0
+        ],
+        [
+          3,
+          244,
+          1415.117683,
+          1203.801197,
+          8101.28468,
+          0.0
+        ],
+        [
+          4,
+          232,
+          1420.584554,
+          1159.627652,
+          8972.908714,
+          0.0
+        ],
+        [
+          4,
+          233,
+          1261.05249,
+          1770.921324,
+          6351.092213,
+          0.0
+        ],
+        [
+          5,
+          232,
+          1357.82308,
+          663.826195,
+          9003.534535,
+          0.0
+        ],
+        [
+          5,
+          233,
+          1463.187653,
+          1415.28247,
+          6521.572011,
+          0.0
+        ],
+        [
+          6,
+          232,
+          1351.020458,
+          19.763252,
+          9607.520308,
+          0.0
+        ],
+        [
+          6,
+          233,
+          1402.469853,
+          1550.982031,
+          6415.29439,
+          0.0
+        ],
+        [
+          7,
+          232,
+          1252.114009,
+          677.758091,
+          9101.235917,
+          0.0
+        ],
+        [
+          7,
+          233,
+          1309.840486,
+          1798.891699,
+          6269.77797,
+          0.0
+        ]
+      ],
+      "gap_columns": [
+        "ms",
+        "rank",
+        "next_step",
+        "end_ms",
+        "prior",
+        "next",
+        "phase",
+        "status",
+        "api",
+        "before_api_ms",
+        "next_enclosure"
+      ],
+      "longest": [
+        [
+          821.679803,
+          3,
+          241,
+          1938.748654,
+          "vectorized_elementwise_kernel",
+          "nvjet_tst_64x64_64x13_2x4_v_bz_TNT",
+          "checkpoint/forward",
+          "api_entered_in_gap",
+          "cuLaunchKernelEx",
+          821.642185,
+          "checkpoint/forward"
+        ],
+        [
+          273.803354,
+          3,
+          233,
+          10416.644616,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          273.763771,
+          ""
+        ],
+        [
+          258.827266,
+          3,
+          233,
+          9964.052651,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          258.79806,
+          ""
+        ],
+        [
+          226.037376,
+          3,
+          233,
+          9473.480804,
+          "elementwise_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          226.000647,
+          ""
+        ],
+        [
+          194.296601,
+          3,
+          233,
+          9669.63954,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "adam",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          194.261861,
+          "adam"
+        ],
+        [
+          119.808075,
+          3,
+          233,
+          9019.542446,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          119.756518,
+          ""
+        ],
+        [
+          86.736714,
+          3,
+          233,
+          8852.67024,
+          "reduce_kernel",
+          "CatArrayBatchedCopy_alignedK_contig",
+          "clip_and_accumulate",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          86.677532,
+          "clip_and_accumulate"
+        ],
+        [
+          86.379264,
+          3,
+          233,
+          10053.033566,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          86.34181,
+          ""
+        ],
+        [
+          83.402415,
+          3,
+          233,
+          9232.631532,
+          "ncclDevKernel_AllReduce_Sum_u64_RING_LL",
+          "CatArrayBatchedCopy_vectorized",
+          "_flatten_dense_tensors",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          83.352324,
+          "_flatten_dense_tensors"
+        ],
+        [
+          52.998081,
+          0,
+          236,
+          32.192895,
+          "DtoD",
+          "multi_tensor_apply_kernel",
+          "ema",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          52.960788,
+          "ema"
+        ]
+      ],
+      "longest_context": [
+        {
+          "host_ms": {
+            "run_trunk": 821.679803,
+            "pairformer_stack": 821.679803
+          },
+          "gen2_ms": 821.3974539999999,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "adam": 273.8033539999997
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "adam": 258.82726600000024
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "_sync_and_average_grads": 226.03737600000022,
+            "_unflatten_dense_tensors": 90.0655229999993
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "_sync_and_average_grads": 1.572755999999572,
+            "adam": 192.61692199999925
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "clip_and_accumulate": 119.80807500000083
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "clip_and_accumulate": 86.73671400000057
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "adam": 86.37926399999924
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "_sync_and_average_grads": 83.40241500000047,
+            "_flatten_dense_tensors": 83.40241500000047
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "ema": 32.192895
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        }
+      ],
+      "shaped_step": {
+        "rank_updates": 1,
+        "activities": {
+          "kernel": 98471,
+          "copy": 7008,
+          "memset": 7080
+        },
+        "wall_ms": {
+          "no_activity": 3959.36554,
+          "nccl_only": 9.027987,
+          "other_only": 6543.447391,
+          "overlap": 0.0
+        },
+        "device_sum_ms": {
+          "kernel": 6498.155946,
+          "copy": 48.549293,
+          "memset": 6.755288
+        },
+        "kernel_phase_ms": {
+          "ema": 8.954456,
+          "untagged": 34.413689,
+          "checkpoint/forward": 1324.293123,
+          "run_trunk": 11.23246,
+          "template_embedder": 12.6489,
+          "_rollout": 0.007936,
+          "sample_diffusion": 452.875841,
+          "aux_heads": 4.071214,
+          "_train_diffusion": 20.265057,
+          "loss": 14.293147,
+          "backward": 0.001024,
+          "autograd": 3268.277539,
+          "checkpoint/recompute": 1308.868713,
+          "clip_and_accumulate": 19.23985,
+          "reduce/1": 1.568408,
+          "reduce/4147": 0.882939,
+          "_flatten_dense_tensors": 5.585222,
+          "reduce/368293788": 6.466945,
+          "adam": 3.533967,
+          "reset_accumulator": 0.675516
+        },
+        "untagged_host_phase_ms": {
+          "unmarked": 34.413689
+        },
+        "compute_ms": {
+          "launch_thread": 3186.549498,
+          "unmarked": 34.300922,
+          "autograd_node": 3268.277539
+        },
+        "compute_launch_or_node_pct": 99.4714093755475,
+        "compute_with_host_pct": 99.4714093755475,
+        "additional_engine_ms": {
+          "ViewBackward0": 134.857177,
+          "MmBackward0": 60.215367,
+          "BmmBackward0": 37.835338,
+          "_PairNormGradBackward": 26.974435,
+          "AddmmBackward0": 16.377081,
+          "ToCopyBackward0": 11.056553,
+          "NativeLayerNormBackward0": 10.389165,
+          "OrderedBackward": 9.95624,
+          "torch::autograd::CopySlices": 6.424613,
+          "_PairNormBackward": 3.608013,
+          "AddBackward0": 2.042202,
+          "MulBackward0": 1.773145,
+          "ConstantPadNdBackward0": 0.549536,
+          "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 0.498975,
+          "SumBackward1": 0.404542,
+          "TransposeBackward0": 0.313823,
+          "AliasBackward0": 0.295839,
+          "ReluBackward0": 0.090399,
+          "SliceBackward0": 0.03584,
+          "CloneBackward0": 0.003136,
+          "SubBackward0": 0.001856
+        },
+        "extra_backward_ops_ms": {},
+        "compute_unmarked_ms": {
+          "multi_tensor_apply_kernel": 15.744336,
+          "unrolled_elementwise_kernel": 3.923274,
+          "vectorized_elementwise_kernel": 3.746862,
+          "reduce_kernel": 3.689553,
+          "elementwise_kernel": 2.803316,
+          "index_elementwise_kernel": 1.846744,
+          "DeviceSelectSweepKernel": 0.452574,
+          "write_indices": 0.345535,
+          "indexSelectSmallIndex": 0.321533,
+          "DeviceReduceSingleTileKernel": 0.196608,
+          "DeviceRadixSortSingleTileKernel": 0.193823,
+          "DeviceCompactInitKernel": 0.16096,
+          "CatArrayBatchedCopy_contig": 0.160127,
+          "radixSortKVInPlace": 0.129663,
+          "DeviceReduceKernel": 0.080192,
+          "batched_svd_parallel_jacobi_32x16": 0.077087,
+          "_scatter_gather_elementwise_kernel": 0.072288,
+          "CatArrayBatchedCopy_alignedK_contig": 0.052544,
+          "DeviceScanKernel": 0.037824,
+          "DeviceMergeSortBlockSortKernel": 0.034016,
+          "DeviceRadixSortOnesweepKernel": 0.026464,
+          "kernel": 0.023807,
+          "DeviceScanInitKernel": 0.019872,
+          "elementwise_kernel_with_index": 0.019744,
+          "compute_cuda_kernel": 0.019168,
+          "DeviceReduceByKeyKernel": 0.013728,
+          "Kernel2": 0.013536,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.01232,
+          "scatter_kernel": 0.010944,
+          "adjacent_difference_kernel": 0.010432,
+          "splitKreduce_kernel": 0.009792,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.009472,
+          "getrf_pivot": 0.009056,
+          "svd_music_kernel": 0.005952,
+          "_kernel_agent": 0.004544,
+          "reduction_prod_kernel": 0.004064,
+          "ipiv_lower_small": 0.003616,
+          "DeviceRadixSortHistogramKernel": 0.002848,
+          "create_pivot_v2": 0.002592,
+          "ipiv_64_to_32_ker": 0.002048,
+          "copy_info_kernel": 0.001824,
+          "ipiv_lower_diag": 0.001824,
+          "xxtrf4_set_info_ker": 0.001792,
+          "DeviceRadixSortExclusiveSumKernel": 0.001344,
+          "CatArrayBatchedCopy_vectorized": 0.00128
+        },
+        "ambiguous_correlations": 0,
+        "direct_or_node_pct": 99.47040838530224,
+        "with_host_enclosure_pct": 99.47040838530224,
+        "gaps_ms": {
+          "api_entered_in_gap": 3827.842832,
+          "api_returned_before_gap": 92.559067,
+          "api_in_flight": 9.787853,
+          "end_boundary": 29.175788
+        },
+        "nccl_kernel_ms": {
+          "ncclDevKernel_Broadcast_RING_LL": 0.112767,
+          "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 7.902809,
+          "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 1.012411
+        },
+        "leading_gap_sources": [
+          {
+            "phase": "unmarked",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 5406,
+            "ms": 1231.537623,
+            "before_api_ms": 1197.540001
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 30046,
+            "ms": 840.662883,
+            "before_api_ms": 638.884781
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernelExC_v11060",
+            "gaps": 8667,
+            "ms": 412.46564,
+            "before_api_ms": 350.391926
+          },
+          {
+            "phase": "adam",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 111,
+            "ms": 226.348479,
+            "before_api_ms": 226.100714
+          },
+          {
+            "phase": "clip_and_accumulate",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 4180,
+            "ms": 171.539868,
+            "before_api_ms": 144.190725
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cuLaunchKernel",
+            "gaps": 2321,
+            "ms": 164.765885,
+            "before_api_ms": 146.840058
+          },
+          {
+            "phase": "unmarked",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 4691,
+            "ms": 160.519487,
+            "before_api_ms": 122.620862
+          },
+          {
+            "phase": "ema",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 352,
+            "ms": 160.115841,
+            "before_api_ms": 157.505146
+          },
+          {
+            "phase": "_flatten_dense_tensors",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 33,
+            "ms": 83.459182,
+            "before_api_ms": 83.352324
+          },
+          {
+            "phase": "backward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 18855,
+            "ms": 83.285901,
+            "before_api_ms": 46.503852
+          },
+          {
+            "phase": "backward",
+            "api": "cuLaunchKernelEx",
+            "gaps": 5382,
+            "ms": 45.259246,
+            "before_api_ms": 34.579718
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemsetAsync_v3020",
+            "gaps": 667,
+            "ms": 43.120875,
+            "before_api_ms": 35.027774
+          },
+          {
+            "phase": "loss",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 1387,
+            "ms": 41.039808,
+            "before_api_ms": 32.378444
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 7775,
+            "ms": 38.878349,
+            "before_api_ms": 22.924794
+          },
+          {
+            "phase": "transfer",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 767,
+            "ms": 32.52932,
+            "before_api_ms": 25.293887
+          },
+          {
+            "phase": "reset_accumulator",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 44,
+            "ms": 32.07991,
+            "before_api_ms": 31.958212
+          },
+          {
+            "phase": "checkpoint/recompute",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 7558,
+            "ms": 27.935307,
+            "before_api_ms": 12.890556
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cuLaunchKernel",
+            "gaps": 376,
+            "ms": 26.728317,
+            "before_api_ms": 25.87203
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 703,
+            "ms": 21.389475,
+            "before_api_ms": 10.803235
+          },
+          {
+            "phase": "clip_and_accumulate",
+            "api": "cudaMemsetAsync_v3020",
+            "gaps": 767,
+            "ms": 17.000653,
+            "before_api_ms": 13.557097
+          }
+        ]
+      },
+      "checkpoints": {
+        "modules": {
+          "run_trunk": {
+            "count": 155,
+            "replayed": 155,
+            "forward_ms": 84.83362400000001,
+            "replay_ms": 81.85175700000002
+          },
+          "template_embedder": {
+            "count": 62,
+            "replayed": 62,
+            "forward_ms": 2740.1339089999997,
+            "replay_ms": 2735.5980880000006
+          },
+          "msa_module": {
+            "count": 217,
+            "replayed": 217,
+            "forward_ms": 3001.1896400000005,
+            "replay_ms": 2958.3575880000003
+          },
+          "pairformer_stack": {
+            "count": 1488,
+            "replayed": 1488,
+            "forward_ms": 22441.177610999985,
+            "replay_ms": 22398.046802999983
+          },
+          "aux_heads": {
+            "count": 124,
+            "replayed": 124,
+            "forward_ms": 5668.467884000002,
+            "replay_ms": 5648.288091000002
+          },
+          "_train_diffusion": {
+            "count": 992,
+            "replayed": 992,
+            "forward_ms": 5874.9007710000005,
+            "replay_ms": 5749.545201999997
+          },
+          "loss": {
+            "count": 496,
+            "replayed": 496,
+            "forward_ms": 571.570516,
+            "replay_ms": 571.1099330000001
+          },
+          "unknown": {
+            "count": 93,
+            "replayed": 0,
+            "forward_ms": 250.319635,
+            "replay_ms": 0.0
+          }
+        },
+        "pairformer_columns": [
+          "block",
+          "forward_median_ms",
+          "replay_median_ms"
+        ],
+        "pairformer": [
+          [
+            0,
+            15.070625,
+            15.006033
+          ],
+          [
+            1,
+            15.089666,
+            15.020321
+          ],
+          [
+            2,
+            15.132256,
+            15.046273
+          ],
+          [
+            3,
+            15.148734,
+            15.045595
+          ],
+          [
+            4,
+            15.202498,
+            15.036354
+          ],
+          [
+            5,
+            15.193723,
+            15.017222
+          ],
+          [
+            6,
+            15.145085,
+            15.002623
+          ],
+          [
+            7,
+            15.107155,
+            15.002305
+          ],
+          [
+            8,
+            15.134226,
+            15.072644
+          ],
+          [
+            9,
+            15.11549,
+            15.031393
+          ],
+          [
+            10,
+            15.096293,
+            15.061007
+          ],
+          [
+            11,
+            15.095086,
+            15.085337
+          ],
+          [
+            12,
+            15.108595,
+            15.03256
+          ],
+          [
+            13,
+            15.099043,
+            15.033376
+          ],
+          [
+            14,
+            15.109176,
+            15.023617
+          ],
+          [
+            15,
+            15.070327,
+            15.025529
+          ],
+          [
+            16,
+            15.050976,
+            15.018113
+          ],
+          [
+            17,
+            15.03928,
+            15.011597
+          ],
+          [
+            18,
+            15.032399,
+            15.011063
+          ],
+          [
+            19,
+            15.036994,
+            15.031292
+          ],
+          [
+            20,
+            15.033421,
+            15.039948
+          ],
+          [
+            21,
+            15.032976,
+            15.027682
+          ],
+          [
+            22,
+            15.037767,
+            15.04077
+          ],
+          [
+            23,
+            15.03436,
+            15.052353
+          ],
+          [
+            24,
+            15.04008,
+            15.030522
+          ],
+          [
+            25,
+            15.073308,
+            15.022401
+          ],
+          [
+            26,
+            15.082363,
+            15.017857
+          ],
+          [
+            27,
+            15.096952,
+            15.030972
+          ],
+          [
+            28,
+            15.10652,
+            15.024001
+          ],
+          [
+            29,
+            15.100791,
+            15.017082
+          ],
+          [
+            30,
+            15.109178,
+            15.024759
+          ],
+          [
+            31,
+            15.102488,
+            15.021344
+          ],
+          [
+            32,
+            15.081189,
+            15.023577
+          ],
+          [
+            33,
+            15.073838,
+            15.033985
+          ],
+          [
+            34,
+            15.064915,
+            15.034784
+          ],
+          [
+            35,
+            15.058287,
+            15.020754
+          ],
+          [
+            36,
+            15.060271,
+            15.005962
+          ],
+          [
+            37,
+            15.068968,
+            15.002444
+          ],
+          [
+            38,
+            15.090241,
+            15.009601
+          ],
+          [
+            39,
+            15.089512,
+            15.012544
+          ],
+          [
+            40,
+            15.094887,
+            15.011425
+          ],
+          [
+            41,
+            15.090719,
+            15.013759
+          ],
+          [
+            42,
+            15.113147,
+            15.022529
+          ],
+          [
+            43,
+            15.100569,
+            15.040856
+          ],
+          [
+            44,
+            15.100183,
+            15.058528
+          ],
+          [
+            45,
+            15.077368,
+            15.047018
+          ],
+          [
+            46,
+            15.061092,
+            15.06101
+          ],
+          [
+            47,
+            15.065252,
+            15.052829
+          ]
+        ]
+      },
+      "backward_outside_replay_ms": {
+        "_TurboPairFormerTriangleAttentionBackward": 951.054648,
+        "MmBackward0": 479.095237,
+        "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 363.613125,
+        "MulBackward0": 323.85341,
+        "ViewBackward0": 226.784429,
+        "BmmBackward0": 213.411333,
+        "GeneratedBackwardFor_cuequivariance_triangle_attention_defaultBackward": 154.538496,
+        "NativeLayerNormBackward0": 120.828895,
+        "SigmoidBackward0": 72.020467,
+        "SoftmaxBackward0": 64.496081,
+        "_PairNormGradBackward": 55.060704,
+        "ToCopyBackward0": 44.589433,
+        "AddmmBackward0": 43.470694,
+        "SiluBackward0": 43.35016,
+        "CompiledFunctionBackward": 36.97304,
+        "UnsafeViewBackward0": 33.47514,
+        "_PairNormBackward": 13.422719,
+        "OrderedBackward": 9.95624,
+        "torch::autograd::CopySlices": 6.424613,
+        "AsStridedBackward0": 4.419566
+      },
+      "copy_context_ms": [
+        [
+          "backward",
+          "BmmBackward0",
+          "copy_[[128, 768, 768], [128, 768, 768], []]",
+          80.16647
+        ],
+        [
+          "backward",
+          "ViewBackward0",
+          "copy_[[1, 768, 768, 4, 32], [1, 768, 768, 4, 32], []]",
+          72.699504
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[589824, 128], [589824, 128], []]",
+          66.676277
+        ],
+        [
+          "backward",
+          "BmmBackward0",
+          "copy_[[512, 768, 768], [512, 768, 768], []]",
+          64.295437
+        ],
+        [
+          "checkpoint/forward",
+          "none",
+          "copy_[[128, 768, 768], [128, 768, 768], []]",
+          39.057702
+        ],
+        [
+          "checkpoint/recompute",
+          "MulBackward0",
+          "copy_[[128, 768, 768], [128, 768, 768], []]",
+          39.027715
+        ],
+        [
+          "checkpoint/forward",
+          "none",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          24.532397
+        ],
+        [
+          "checkpoint/recompute",
+          "MulBackward0",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          24.4412
+        ],
+        [
+          "backward",
+          "UnsafeViewBackward0",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          23.099223
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[24576, 768], [24576, 768], []]",
+          20.479385
+        ],
+        [
+          "backward",
+          "ToCopyBackward0",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          19.858917
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[128, 589824], [128, 589824], []]",
+          14.190053
+        ],
+        [
+          "transfer",
+          "none",
+          "copy_[[1, 8142, 768], [1, 8142, 768], []]",
+          12.002472
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[589824, 512], [589824, 512], []]",
+          10.666893
+        ],
+        [
+          "backward",
+          "GeneratedBackwardFor_cuequivariance_triangle_attention_defaultBackward",
+          "copy_[[1, 768, 4, 768, 32], [1, 768, 4, 768, 32], []]",
+          8.386776
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[24576, 1536], [24576, 1536], []]",
+          8.138174
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[700416, 128], [700416, 128], []]",
+          7.445757
+        ],
+        [
+          "backward",
+          "AddmmBackward0",
+          "copy_[[24576, 768], [24576, 768], []]",
+          6.935448
+        ],
+        [
+          "backward",
+          "ViewBackward0",
+          "copy_[[768, 32, 1, 1, 768, 32], [768, 32, 1, 1, 768, 32], []]",
+          6.871968
+        ],
+        [
+          "checkpoint/recompute",
+          "MulBackward0",
+          "copy_[[1, 768, 768, 32, 32], [1, 768, 768, 32, 32], []]",
+          6.86864
+        ]
+      ]
+    }
+  },
+  "tiles": {
+    "timeline": {
+      "job": 10324,
+      "steps": 164,
+      "last_arrivals": {
+        "1": 17,
+        "7": 20,
+        "3": 19,
+        "4": 19,
+        "6": 16,
+        "0": 38,
+        "2": 21,
+        "5": 14
+      },
+      "host_ms": {
+        "spread_ms": {
+          "mean": 914.3434143353659,
+          "median": 900.231523,
+          "p95": 1648.120075,
+          "maximum": 1957.668955
+        },
+        "sync_tail_ms": {
+          "mean": 39.15885976829268,
+          "median": 33.682120499999996,
+          "p95": 38.397148,
+          "maximum": 839.883358
+        },
+        "finish_tail_ms": {
+          "mean": 173.03826092073172,
+          "median": 159.2846705,
+          "p95": 208.701489,
+          "maximum": 949.698141
+        }
+      },
+      "phases_columns": [
+        "calls",
+        "host_ms",
+        "thread_cpu_ms",
+        "stream_ms"
+      ],
+      "phases_all": {
+        "_flatten_dense_tensors": [
+          1.0,
+          4.9648193795731705,
+          5.013102089176829,
+          9.060880335365853
+        ],
+        "_rollout": [
+          1.0,
+          1238.614983800305,
+          1234.507751989329,
+          1142.4068216463415
+        ],
+        "_sync_and_average_grads": [
+          1.0,
+          552.9029438346037,
+          552.9101391783537,
+          553.0037157012196
+        ],
+        "_train_diffusion": [
+          1.0,
+          142.10709900304877,
+          141.80565370807926,
+          222.29587461890245
+        ],
+        "_unflatten_dense_tensors": [
+          1.0,
+          7.39982859375,
+          7.407322426067073,
+          6.0412538109756095
+        ],
+        "adam": [
+          1.0,
+          55.853051640243905,
+          55.96383161128049,
+          56.073075457317074
+        ],
+        "aux_heads": [
+          1.0,
+          190.06378713109757,
+          189.89174585289635,
+          191.92399485518294
+        ],
+        "backward": [
+          1.0,
+          4529.408073621189,
+          15.893500457317073,
+          4530.147246570122
+        ],
+        "clip_and_accumulate": [
+          1.0,
+          70.02307405106707,
+          69.80801655716463,
+          71.16399104420732
+        ],
+        "loss": [
+          1.0,
+          131.33366863948171,
+          131.06779608917682,
+          51.47437118902439
+        ],
+        "metrics": [
+          1.0,
+          6.113864838414634,
+          5.655767929115854,
+          6.103634717987805
+        ],
+        "msa_module": [
+          2.4146341463414633,
+          66.88183404496951,
+          66.61327663338415,
+          224.26731612042684
+        ],
+        "pairformer_stack": [
+          2.4146341463414633,
+          1588.5562707057927,
+          1584.2429375,
+          1669.785275342988
+        ],
+        "previous_ema": [
+          1.0,
+          60.89755449161586,
+          60.82353886204268,
+          60.9853515625
+        ],
+        "reduce/1": [
+          1.0,
+          520.4288026158537,
+          520.3580397515244,
+          520.970155297256
+        ],
+        "reduce/368293788": [
+          1.0,
+          4.989747620426829,
+          4.990372019817073,
+          6.380859375
+        ],
+        "reduce/4147": [
+          1.0,
+          1.351225198932927,
+          1.3438035815548781,
+          1.4369998094512195
+        ],
+        "reset_accumulator": [
+          1.0,
+          1.6676768658536585,
+          1.6597910914634146,
+          1.7227277057926829
+        ],
+        "run_trunk": [
+          1.0,
+          2090.6222627881098,
+          2084.934555854421,
+          2188.820431592988
+        ],
+        "sample_diffusion": [
+          1.0,
+          1048.1086588528963,
+          1044.2010174314025,
+          950.3537061737804
+        ],
+        "template_embedder": [
+          2.4146341463414633,
+          239.08497706249997,
+          238.70888187195123,
+          248.0858184070122
+        ],
+        "transfer": [
+          1.0,
+          25.94308403582317,
+          25.873904866615852,
+          25.938667111280488
+        ],
+        "wait": [
+          1.0,
+          0.08639386585365855,
+          0.08218477057926829,
+          0.08098323170731707
+        ]
+      },
+      "phases_last": {
+        "_flatten_dense_tensors": [
+          1.0,
+          4.19585468902439,
+          4.235098115853659,
+          8.441501524390244
+        ],
+        "_rollout": [
+          1.0,
+          1272.84346275,
+          1269.0144427439025,
+          1177.603086890244
+        ],
+        "_sync_and_average_grads": [
+          1.0,
+          32.74928768902439,
+          32.83700401829268,
+          32.85613567073171
+        ],
+        "_train_diffusion": [
+          1.0,
+          199.442842597561,
+          199.0811522195122,
+          292.5672637195122
+        ],
+        "_unflatten_dense_tensors": [
+          1.0,
+          6.651566884146341,
+          6.6615039878048785,
+          5.307736280487805
+        ],
+        "adam": [
+          1.0,
+          55.77630966463415,
+          55.956602652439024,
+          56.015625
+        ],
+        "aux_heads": [
+          1.0,
+          200.2911356585366,
+          200.11351406097563,
+          202.15262957317074
+        ],
+        "backward": [
+          1.0,
+          4715.6833432987805,
+          15.90000611585366,
+          4716.464557926829
+        ],
+        "clip_and_accumulate": [
+          1.0,
+          70.48787661585365,
+          70.28664440853659,
+          71.63414634146342
+        ],
+        "loss": [
+          1.0,
+          184.21763545731707,
+          183.99937497560975,
+          91.40072408536585
+        ],
+        "metrics": [
+          1.0,
+          6.448983713414634,
+          5.9868834451219515,
+          6.439405487804878
+        ],
+        "msa_module": [
+          2.4146341463414633,
+          69.5040481097561,
+          69.26621986585366,
+          231.79782774390245
+        ],
+        "pairformer_stack": [
+          2.4146341463414633,
+          1678.809701945122,
+          1673.3446309085366,
+          1754.8113567073171
+        ],
+        "previous_ema": [
+          1.0,
+          72.37356414634147,
+          72.17423052439024,
+          72.47217987804878
+        ],
+        "reduce/1": [
+          1.0,
+          0.93077125,
+          0.9314722378048781,
+          1.6297637195121952
+        ],
+        "reduce/368293788": [
+          1.0,
+          5.774011146341463,
+          5.773878536585365,
+          6.9973323170731705
+        ],
+        "reduce/4147": [
+          1.0,
+          2.5019923048780486,
+          2.4970924085365853,
+          2.5907012195121952
+        ],
+        "reset_accumulator": [
+          1.0,
+          1.6590041768292683,
+          1.6584837012195122,
+          1.7191310975609757
+        ],
+        "run_trunk": [
+          1.0,
+          2200.433920871951,
+          2193.390283695122,
+          2297.6711128048782
+        ],
+        "sample_diffusion": [
+          1.0,
+          1072.1107492865854,
+          1068.4857538109754,
+          975.3163109756098
+        ],
+        "template_embedder": [
+          2.4146341463414633,
+          244.43398492682925,
+          243.96616322560976,
+          252.1972179878049
+        ],
+        "transfer": [
+          1.0,
+          37.51470629878049,
+          37.3131339695122,
+          37.51009908536585
+        ],
+        "wait": [
+          1.0,
+          0.08680145731707317,
+          0.08484064634146342,
+          0.08441310975609756
+        ]
+      },
+      "drift_ms": [
+        -10.1681900001131,
+        -0.23889899998903275,
+        -10.971790499985218,
+        -10.654800500022247,
+        8.186690999893472,
+        15.000491499900818,
+        -1.9662440000101924,
+        -4.920788000104949
+      ],
+      "calibration_ms": [
+        0.0303525,
+        0.043561,
+        0.0288385,
+        0.0306515,
+        0.041092,
+        0.0391465,
+        0.0298655,
+        0.030083
+      ],
+      "checkpoints": [
+        819,
+        351,
+        351,
+        1638,
+        351,
+        351,
+        351,
+        351
+      ],
+      "full_collections": 97,
+      "full_pause_ms": {
+        "mean": 779.7795580927834,
+        "median": 759.334908,
+        "p95": 894.730721,
+        "maximum": 917.095601
+      },
+      "gc_model": {
+        "steps": 48,
+        "ms": {
+          "mean": 146.77147894512194,
+          "median": 0.0,
+          "p95": 737.652361,
+          "maximum": 917.095601
+        },
+        "without_max_ms": 142.04556408588957
+      },
+      "arrivals": {
+        "by_rank": [
+          {
+            "rank": 0,
+            "mean_early_ms": 445.94918735975614,
+            "tied_or_last": 38,
+            "first_or_tied": 13,
+            "last_without_full_gc": 33,
+            "average_gain_if_rank_never_last_ms": 52.81826844512196
+          },
+          {
+            "rank": 1,
+            "mean_early_ms": 564.0104466219512,
+            "tied_or_last": 17,
+            "first_or_tied": 27,
+            "last_without_full_gc": 13,
+            "average_gain_if_rank_never_last_ms": 30.676188695121954
+          },
+          {
+            "rank": 2,
+            "mean_early_ms": 473.2031672560976,
+            "tied_or_last": 21,
+            "first_or_tied": 17,
+            "last_without_full_gc": 12,
+            "average_gain_if_rank_never_last_ms": 31.73836844512195
+          },
+          {
+            "rank": 3,
+            "mean_early_ms": 494.33214490243904,
+            "tied_or_last": 19,
+            "first_or_tied": 20,
+            "last_without_full_gc": 15,
+            "average_gain_if_rank_never_last_ms": 42.17447237804878
+          },
+          {
+            "rank": 4,
+            "mean_early_ms": 546.2762066829268,
+            "tied_or_last": 19,
+            "first_or_tied": 20,
+            "last_without_full_gc": 14,
+            "average_gain_if_rank_never_last_ms": 25.756665707317076
+          },
+          {
+            "rank": 5,
+            "mean_early_ms": 548.8479695243902,
+            "tied_or_last": 14,
+            "first_or_tied": 21,
+            "last_without_full_gc": 9,
+            "average_gain_if_rank_never_last_ms": 21.607660798780486
+          },
+          {
+            "rank": 6,
+            "mean_early_ms": 562.0185834268293,
+            "tied_or_last": 16,
+            "first_or_tied": 24,
+            "last_without_full_gc": 8,
+            "average_gain_if_rank_never_last_ms": 21.388126713414632
+          },
+          {
+            "rank": 7,
+            "mean_early_ms": 520.0488221707317,
+            "tied_or_last": 20,
+            "first_or_tied": 22,
+            "last_without_full_gc": 12,
+            "average_gain_if_rank_never_last_ms": 28.13959528658537
+          }
+        ],
+        "mean_rank_wait_for_last_ms": 519.3358159931403,
+        "last_to_penultimate_ms": {
+          "mean": 254.2993464695122,
+          "median": 179.30145649999997,
+          "p95": 730.794055,
+          "maximum": 1346.768708
+        }
+      },
+      "max_retries": 0,
+      "sampled_allocated_gib": {
+        "mean": 10.525914113332586,
+        "median": 10.534998416900635,
+        "p95": 10.594583511352539,
+        "maximum": 10.600061416625977
+      }
+    },
+    "gaps_at_least_100ms": [
+      {
+        "rank": 3,
+        "step": 239,
+        "ms": 686.851428,
+        "end_ms": 27561.104306,
+        "before_api_ms": 686.814365,
+        "prior": "vectorized_elementwise_kernel",
+        "next": "nvjet_tst_64x64_64x13_2x4_v_bz_TNT",
+        "phase": "checkpoint/forward",
+        "status": "api_entered_in_gap",
+        "api": "cuLaunchKernelEx",
+        "enclosure": "checkpoint/forward",
+        "host_ms": {
+          "run_trunk": 686.8514280000018,
+          "pairformer_stack": 686.8514280000018
+        },
+        "gen2_ms": 686.459304,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 686.8514280000018,
+        "isolated_advance_ms": 175.72258,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 0.0,
+        "before_next_last_ms": 382.699846,
+        "next_advance_ms": 0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 240.294137,
+        "end_ms": 9548.828574,
+        "before_api_ms": 240.262738,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "adam": 240.29413699999895
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 240.29413699999895,
+        "before_next_last_ms": 739.529767,
+        "next_advance_ms": -0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 230.602707,
+        "end_ms": 9954.850802,
+        "before_api_ms": 230.570693,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "adam": 230.602707
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 230.602707,
+        "before_next_last_ms": 739.529767,
+        "next_advance_ms": -0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 182.839762,
+        "end_ms": 9121.33748,
+        "before_api_ms": 182.805885,
+        "prior": "elementwise_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "_sync_and_average_grads": 182.8397619999996,
+          "_unflatten_dense_tensors": 70.65621800000008
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 182.8397619999996,
+        "after_return_ms": 0.0,
+        "before_next_last_ms": 739.529767,
+        "next_advance_ms": 0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 149.987664,
+        "end_ms": 9273.186031,
+        "before_api_ms": 149.942719,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "adam",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "adam",
+        "host_ms": {
+          "_sync_and_average_grads": 1.379903999999442,
+          "adam": 148.50323199999912
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 0.0,
+        "isolated_advance_ms": 0.0,
+        "in_sync_ms": 1.379903999999442,
+        "after_return_ms": 148.60775999999896,
+        "before_next_last_ms": 739.529767,
+        "next_advance_ms": -0.0,
+        "crosses_ema": false
+      },
+      {
+        "rank": 3,
+        "step": 233,
+        "ms": 113.157312,
+        "end_ms": 8732.905009,
+        "before_api_ms": 113.09698,
+        "prior": "multi_tensor_apply_kernel",
+        "next": "multi_tensor_apply_kernel",
+        "phase": "",
+        "status": "api_entered_in_gap",
+        "api": "cudaLaunchKernel_v7000",
+        "enclosure": "",
+        "host_ms": {
+          "clip_and_accumulate": 113.15731199999937
+        },
+        "gen2_ms": 0,
+        "after_callback_ms": 0,
+        "before_last_ms": -0.0,
+        "before_sync_ms": 113.15731199999937,
+        "isolated_advance_ms": 113.15731199999937,
+        "in_sync_ms": 0.0,
+        "after_return_ms": 0.0,
+        "before_next_last_ms": 739.529767,
+        "next_advance_ms": 0.0,
+        "crosses_ema": false
+      }
+    ],
+    "traces": {
+      "entire": {
+        "rank_updates": 31,
+        "activities": {
+          "kernel": 3449042,
+          "copy": 233899,
+          "memset": 268569
+        },
+        "wall_ms": {
+          "no_activity": 42355.833024,
+          "nccl_only": 76977.507902,
+          "other_only": 236964.162454,
+          "overlap": 0.0
+        },
+        "device_sum_ms": {
+          "kernel": 312194.602826,
+          "copy": 1521.695505,
+          "memset": 255.543177
+        },
+        "kernel_phase_ms": {
+          "ema": 278.285157,
+          "untagged": 137979.463831,
+          "checkpoint/forward": 38916.511421,
+          "run_trunk": 677.861933,
+          "template_embedder": 5253.267333,
+          "msa_module": 4448.936769,
+          "pairformer_stack": 32265.038371,
+          "_rollout": 0.246079,
+          "sample_diffusion": 13525.322835,
+          "aux_heads": 127.390947,
+          "_train_diffusion": 604.423249,
+          "loss": 402.831107,
+          "backward": 0.031168,
+          "checkpoint/recompute": 38432.545133,
+          "clip_and_accumulate": 696.898299,
+          "reduce/1": 33947.77849,
+          "reduce/4147": 48.189966,
+          "_flatten_dense_tensors": 173.219873,
+          "reduce/368293788": 679.987683,
+          "_sync_and_average_grads": 96.527089,
+          "adam": 423.885056,
+          "reset_accumulator": 20.801634,
+          "autograd": 3195.159403
+        },
+        "untagged_host_phase_ms": {
+          "unmarked": 42888.541568,
+          "backward": 95090.922263
+        },
+        "compute_ms": {
+          "launch_thread": 136344.117213,
+          "unmarked": 586.896045,
+          "host_enclosure": 95090.922263,
+          "autograd_node": 3195.159403
+        },
+        "compute_launch_or_node_pct": 59.32361194286748,
+        "compute_with_host_pct": 99.75048750381445,
+        "additional_engine_ms": {
+          "ViewBackward0": 134.851365,
+          "MmBackward0": 60.237727,
+          "BmmBackward0": 37.846953,
+          "_PairNormGradBackward": 27.008417,
+          "AddmmBackward0": 16.456021,
+          "ToCopyBackward0": 11.070988,
+          "NativeLayerNormBackward0": 10.395189,
+          "OrderedBackward": 9.954736,
+          "torch::autograd::CopySlices": 6.43171,
+          "_PairNormBackward": 3.603982,
+          "AddBackward0": 2.045078,
+          "MulBackward0": 1.769204,
+          "ConstantPadNdBackward0": 0.551518,
+          "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 0.523358,
+          "SumBackward1": 0.404478,
+          "TransposeBackward0": 0.313246,
+          "AliasBackward0": 0.295967,
+          "ReluBackward0": 0.088416,
+          "SliceBackward0": 0.035487,
+          "CloneBackward0": 0.002912,
+          "SubBackward0": 0.001856
+        },
+        "extra_backward_ops_ms": {},
+        "compute_unmarked_ms": {
+          "vectorized_elementwise_kernel": 116.816022,
+          "reduce_kernel": 107.442083,
+          "unrolled_elementwise_kernel": 99.478665,
+          "index_elementwise_kernel": 63.516482,
+          "elementwise_kernel": 48.847371,
+          "DeviceSelectSweepKernel": 33.886674,
+          "DeviceReduceSingleTileKernel": 18.020701,
+          "multi_tensor_apply_kernel": 15.740976,
+          "DeviceRadixSortSingleTileKernel": 14.401925,
+          "DeviceCompactInitKernel": 14.035222,
+          "write_indices": 10.151168,
+          "radixSortKVInPlace": 8.508584,
+          "indexSelectSmallIndex": 6.596874,
+          "DeviceReduceKernel": 4.948661,
+          "CatArrayBatchedCopy_contig": 4.080817,
+          "batched_svd_parallel_jacobi_32x16": 3.544213,
+          "_scatter_gather_elementwise_kernel": 2.227216,
+          "CatArrayBatchedCopy_alignedK_contig": 1.886783,
+          "DeviceScanKernel": 1.762971,
+          "elementwise_kernel_with_index": 1.218686,
+          "DeviceReduceByKeyKernel": 1.040319,
+          "DeviceMergeSortBlockSortKernel": 1.032445,
+          "DeviceScanInitKernel": 0.917724,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.903295,
+          "kernel": 0.770845,
+          "adjacent_difference_kernel": 0.728256,
+          "scatter_kernel": 0.723327,
+          "compute_cuda_kernel": 0.595548,
+          "DeviceRadixSortOnesweepKernel": 0.411296,
+          "getrf_pivot": 0.404928,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.336767,
+          "svd_music_kernel": 0.265121,
+          "Kernel2": 0.253536,
+          "CatArrayBatchedCopy_vectorized": 0.211519,
+          "reduction_prod_kernel": 0.182497,
+          "ipiv_lower_small": 0.162304,
+          "_kernel_agent": 0.134272,
+          "splitKreduce_kernel": 0.12608,
+          "create_pivot_v2": 0.115104,
+          "ipiv_64_to_32_ker": 0.092,
+          "xxtrf4_set_info_ker": 0.080736,
+          "ipiv_lower_diag": 0.080736,
+          "copy_info_kernel": 0.080608,
+          "DeviceRadixSortHistogramKernel": 0.047712,
+          "sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas": 0.036032,
+          "DeviceRadixSortExclusiveSumKernel": 0.022624,
+          "CatArrayBatchedCopy": 0.021152,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.007168
+        },
+        "ambiguous_correlations": 0,
+        "direct_or_node_pct": 55.803379500477114,
+        "with_host_enclosure_pct": 86.2622411855391,
+        "gaps_ms": {
+          "api_entered_in_gap": 36888.106124,
+          "api_returned_before_gap": 4112.881819,
+          "api_in_flight": 1033.532716,
+          "end_boundary": 321.312365
+        },
+        "nccl_kernel_ms": {
+          "ncclDevKernel_Broadcast_RING_LL": 42301.645523,
+          "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 34650.964336,
+          "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 24.898043
+        },
+        "leading_gap_sources": [
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 931026,
+            "ms": 11687.779015,
+            "before_api_ms": 6772.804268
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernelExC_v11060",
+            "gaps": 262877,
+            "ms": 4873.257235,
+            "before_api_ms": 3552.386612
+          },
+          {
+            "phase": "unmarked",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 190713,
+            "ms": 3887.68243,
+            "before_api_ms": 2692.027318
+          },
+          {
+            "phase": "unmarked",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 166077,
+            "ms": 3221.386947,
+            "before_api_ms": 1984.112201
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cuLaunchKernel",
+            "gaps": 77991,
+            "ms": 2600.584948,
+            "before_api_ms": 2093.907297
+          },
+          {
+            "phase": "ema",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 10912,
+            "ms": 1952.214064,
+            "before_api_ms": 1912.480948
+          },
+          {
+            "phase": "backward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 584020,
+            "ms": 1766.684653,
+            "before_api_ms": 654.330493
+          },
+          {
+            "phase": "clip_and_accumulate",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 132748,
+            "ms": 1512.391449,
+            "before_api_ms": 760.654395
+          },
+          {
+            "phase": "adam",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 13431,
+            "ms": 1424.605274,
+            "before_api_ms": 1398.658379
+          },
+          {
+            "phase": "backward",
+            "api": "cuLaunchKernelEx",
+            "gaps": 166941,
+            "ms": 999.53315,
+            "before_api_ms": 673.742171
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 241019,
+            "ms": 926.497888,
+            "before_api_ms": 416.708321
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cuLaunchKernelEx",
+            "gaps": 48887,
+            "ms": 780.921263,
+            "before_api_ms": 687.104064
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cuLaunchKernel",
+            "gaps": 12217,
+            "ms": 696.46895,
+            "before_api_ms": 664.74592
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemsetAsync_v3020",
+            "gaps": 21737,
+            "ms": 659.623485,
+            "before_api_ms": 453.542577
+          },
+          {
+            "phase": "checkpoint/recompute",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 234310,
+            "ms": 586.60947,
+            "before_api_ms": 128.624219
+          },
+          {
+            "phase": "loss",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 42753,
+            "ms": 576.42431,
+            "before_api_ms": 334.555883
+          },
+          {
+            "phase": "transfer",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 18773,
+            "ms": 481.79507,
+            "before_api_ms": 294.916843
+          },
+          {
+            "phase": "pairformer_stack",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 218880,
+            "ms": 383.990519,
+            "before_api_ms": 0.0
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 21793,
+            "ms": 302.674047,
+            "before_api_ms": 57.855487
+          },
+          {
+            "phase": "_sync_and_average_grads",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 2064,
+            "ms": 225.417793,
+            "before_api_ms": 220.763561
+          }
+        ]
+      },
+      "common": {
+        "232": {
+          "rank_updates": 8,
+          "activities": {
+            "kernel": 968491,
+            "copy": 58199,
+            "memset": 80471
+          },
+          "wall_ms": {
+            "no_activity": 9918.435055,
+            "nccl_only": 3648.378201,
+            "other_only": 71590.156804,
+            "overlap": 0.0
+          },
+          "device_sum_ms": {
+            "kernel": 74729.67024,
+            "copy": 440.150424,
+            "memset": 76.416423
+          },
+          "kernel_phase_ms": {
+            "ema": 71.855985,
+            "untagged": 26820.698166,
+            "checkpoint/forward": 10077.746454,
+            "run_trunk": 288.080466,
+            "template_embedder": 2533.906558,
+            "msa_module": 2211.169876,
+            "pairformer_stack": 16166.757043,
+            "_rollout": 0.06256,
+            "sample_diffusion": 3524.548899,
+            "aux_heads": 33.008839,
+            "_train_diffusion": 156.956568,
+            "loss": 108.314887,
+            "backward": 0.008,
+            "checkpoint/recompute": 9960.898441,
+            "clip_and_accumulate": 181.272026,
+            "reduce/1": 2344.966173,
+            "reduce/4147": 13.310652,
+            "_flatten_dense_tensors": 44.702722,
+            "reduce/368293788": 48.257703,
+            "_sync_and_average_grads": 25.714318,
+            "adam": 112.054132,
+            "reset_accumulator": 5.379772
+          },
+          "untagged_host_phase_ms": {
+            "unmarked": 1376.694744,
+            "backward": 25444.003422
+          },
+          "compute_ms": {
+            "launch_thread": 45502.461706,
+            "unmarked": 134.826911,
+            "host_enclosure": 25444.003422
+          },
+          "compute_launch_or_node_pct": 64.01468009477693,
+          "compute_with_host_pct": 99.81032011780819,
+          "additional_engine_ms": {},
+          "extra_backward_ops_ms": {},
+          "compute_unmarked_ms": {
+            "vectorized_elementwise_kernel": 29.33393,
+            "reduce_kernel": 25.917894,
+            "unrolled_elementwise_kernel": 25.567374,
+            "index_elementwise_kernel": 14.385601,
+            "elementwise_kernel": 11.579629,
+            "DeviceSelectSweepKernel": 6.933364,
+            "DeviceReduceSingleTileKernel": 3.13078,
+            "write_indices": 2.825149,
+            "DeviceRadixSortSingleTileKernel": 2.781595,
+            "DeviceCompactInitKernel": 2.460252,
+            "indexSelectSmallIndex": 1.773113,
+            "DeviceReduceKernel": 1.419229,
+            "radixSortKVInPlace": 1.398334,
+            "CatArrayBatchedCopy_contig": 1.07136,
+            "batched_svd_parallel_jacobi_32x16": 0.679774,
+            "_scatter_gather_elementwise_kernel": 0.573022,
+            "CatArrayBatchedCopy_alignedK_contig": 0.388224,
+            "DeviceScanKernel": 0.34691,
+            "DeviceMergeSortBlockSortKernel": 0.264607,
+            "DeviceReduceByKeyKernel": 0.243137,
+            "elementwise_kernel_with_index": 0.204448,
+            "kernel": 0.183008,
+            "DeviceScanInitKernel": 0.181727,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.158655,
+            "compute_cuda_kernel": 0.154656,
+            "scatter_kernel": 0.116543,
+            "adjacent_difference_kernel": 0.116161,
+            "DeviceRadixSortOnesweepKernel": 0.099264,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.075233,
+            "getrf_pivot": 0.07296,
+            "Kernel2": 0.065441,
+            "svd_music_kernel": 0.04784,
+            "CatArrayBatchedCopy_vectorized": 0.042432,
+            "splitKreduce_kernel": 0.036544,
+            "_kernel_agent": 0.035008,
+            "reduction_prod_kernel": 0.033184,
+            "ipiv_lower_small": 0.02928,
+            "create_pivot_v2": 0.0208,
+            "ipiv_64_to_32_ker": 0.016608,
+            "ipiv_lower_diag": 0.014592,
+            "xxtrf4_set_info_ker": 0.014528,
+            "copy_info_kernel": 0.014465,
+            "DeviceRadixSortHistogramKernel": 0.011264,
+            "DeviceRadixSortExclusiveSumKernel": 0.005376,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.003616
+          },
+          "ambiguous_correlations": 0,
+          "direct_or_node_pct": 64.10970625206389,
+          "with_host_enclosure_pct": 98.15776686879704,
+          "gaps_ms": {
+            "api_entered_in_gap": 8293.819176,
+            "api_returned_before_gap": 1225.03763,
+            "api_in_flight": 270.216572,
+            "end_boundary": 129.361677
+          },
+          "nccl_kernel_ms": {
+            "ncclDevKernel_Broadcast_RING_LL": 1241.867833,
+            "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 2400.195876,
+            "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 6.314492
+          },
+          "leading_gap_sources": [
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 240228,
+              "ms": 2735.420065,
+              "before_api_ms": 1523.32127
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernelExC_v11060",
+              "gaps": 68036,
+              "ms": 1152.632989,
+              "before_api_ms": 822.477004
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 40281,
+              "ms": 769.003703,
+              "before_api_ms": 474.704638
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 40719,
+              "ms": 657.500987,
+              "before_api_ms": 401.657743
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cuLaunchKernel",
+              "gaps": 19868,
+              "ms": 584.105411,
+              "before_api_ms": 461.651051
+            },
+            {
+              "phase": "ema",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 2816,
+              "ms": 500.96446,
+              "before_api_ms": 490.25832
+            },
+            {
+              "phase": "backward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 150725,
+              "ms": 443.367022,
+              "before_api_ms": 159.741568
+            },
+            {
+              "phase": "clip_and_accumulate",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 34352,
+              "ms": 334.034865,
+              "before_api_ms": 146.768545
+            },
+            {
+              "phase": "adam",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 3552,
+              "ms": 333.884366,
+              "before_api_ms": 327.08647
+            },
+            {
+              "phase": "backward",
+              "api": "cuLaunchKernelEx",
+              "gaps": 43079,
+              "ms": 257.480198,
+              "before_api_ms": 174.07408
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 62198,
+              "ms": 227.939257,
+              "before_api_ms": 97.845527
+            },
+            {
+              "phase": "pairformer_stack",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 109440,
+              "ms": 187.974111,
+              "before_api_ms": 0.0
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cuLaunchKernel",
+              "gaps": 3125,
+              "ms": 181.919375,
+              "before_api_ms": 173.882247
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemsetAsync_v3020",
+              "gaps": 5196,
+              "ms": 154.532997,
+              "before_api_ms": 104.5763
+            },
+            {
+              "phase": "transfer",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 5078,
+              "ms": 152.037479,
+              "before_api_ms": 102.007408
+            },
+            {
+              "phase": "checkpoint/recompute",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 60469,
+              "ms": 147.422178,
+              "before_api_ms": 31.049632
+            },
+            {
+              "phase": "loss",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 11060,
+              "ms": 134.090887,
+              "before_api_ms": 72.543989
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 5624,
+              "ms": 73.143818,
+              "before_api_ms": 11.920141
+            },
+            {
+              "phase": "pairformer_stack",
+              "api": "cuLaunchKernelEx",
+              "gaps": 31104,
+              "ms": 58.916236,
+              "before_api_ms": 0.0
+            },
+            {
+              "phase": "_sync_and_average_grads",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 544,
+              "ms": 53.455635,
+              "before_api_ms": 52.283249
+            }
+          ]
+        },
+        "233": {
+          "rank_updates": 8,
+          "activities": {
+            "kernel": 813326,
+            "copy": 64613,
+            "memset": 56388
+          },
+          "wall_ms": {
+            "no_activity": 12689.713113,
+            "nccl_only": 10809.494449,
+            "other_only": 49969.978298,
+            "overlap": 0.0
+          },
+          "device_sum_ms": {
+            "kernel": 60358.530709,
+            "copy": 375.846783,
+            "memset": 52.882903
+          },
+          "kernel_phase_ms": {
+            "ema": 71.751442,
+            "untagged": 22704.578122,
+            "checkpoint/forward": 9970.405228,
+            "run_trunk": 86.60846,
+            "template_embedder": 100.964121,
+            "_rollout": 0.06336,
+            "sample_diffusion": 3405.286748,
+            "aux_heads": 32.971887,
+            "_train_diffusion": 153.644802,
+            "loss": 89.840194,
+            "backward": 0.008064,
+            "checkpoint/recompute": 9842.186868,
+            "clip_and_accumulate": 177.869199,
+            "reduce/1": 9814.680407,
+            "reduce/4147": 8.892184,
+            "_flatten_dense_tensors": 44.709151,
+            "reduce/368293788": 529.478367,
+            "_sync_and_average_grads": 22.494464,
+            "adam": 101.587587,
+            "reset_accumulator": 5.350651,
+            "autograd": 3195.159403
+          },
+          "untagged_host_phase_ms": {
+            "unmarked": 633.831456,
+            "backward": 22070.746666
+          },
+          "compute_ms": {
+            "launch_thread": 24105.766322,
+            "unmarked": 177.363869,
+            "host_enclosure": 22070.746666,
+            "autograd_node": 3195.159403
+          },
+          "compute_launch_or_node_pct": 55.098802692635864,
+          "compute_with_host_pct": 99.64204375627143,
+          "additional_engine_ms": {
+            "ViewBackward0": 134.851365,
+            "MmBackward0": 60.237727,
+            "BmmBackward0": 37.846953,
+            "_PairNormGradBackward": 27.008417,
+            "AddmmBackward0": 16.456021,
+            "ToCopyBackward0": 11.070988,
+            "NativeLayerNormBackward0": 10.395189,
+            "OrderedBackward": 9.954736,
+            "torch::autograd::CopySlices": 6.43171,
+            "_PairNormBackward": 3.603982,
+            "AddBackward0": 2.045078,
+            "MulBackward0": 1.769204,
+            "ConstantPadNdBackward0": 0.551518,
+            "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 0.523358,
+            "SumBackward1": 0.404478,
+            "TransposeBackward0": 0.313246,
+            "AliasBackward0": 0.295967,
+            "ReluBackward0": 0.088416,
+            "SliceBackward0": 0.035487,
+            "CloneBackward0": 0.002912,
+            "SubBackward0": 0.001856
+          },
+          "extra_backward_ops_ms": {},
+          "compute_unmarked_ms": {
+            "reduce_kernel": 28.960997,
+            "vectorized_elementwise_kernel": 28.128427,
+            "unrolled_elementwise_kernel": 23.882166,
+            "index_elementwise_kernel": 19.682856,
+            "multi_tensor_apply_kernel": 15.740976,
+            "elementwise_kernel": 13.628278,
+            "DeviceSelectSweepKernel": 12.380518,
+            "DeviceReduceSingleTileKernel": 7.375617,
+            "DeviceCompactInitKernel": 5.818589,
+            "DeviceRadixSortSingleTileKernel": 5.723428,
+            "radixSortKVInPlace": 3.206147,
+            "write_indices": 2.184926,
+            "indexSelectSmallIndex": 1.674431,
+            "DeviceReduceKernel": 1.291936,
+            "batched_svd_parallel_jacobi_32x16": 1.115774,
+            "CatArrayBatchedCopy_contig": 1.031742,
+            "CatArrayBatchedCopy_alignedK_contig": 0.642434,
+            "DeviceScanKernel": 0.631168,
+            "_scatter_gather_elementwise_kernel": 0.583649,
+            "elementwise_kernel_with_index": 0.490464,
+            "DeviceReduceByKeyKernel": 0.385472,
+            "DeviceScanInitKernel": 0.327007,
+            "adjacent_difference_kernel": 0.305984,
+            "scatter_kernel": 0.303264,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.282209,
+            "DeviceMergeSortBlockSortKernel": 0.273599,
+            "kernel": 0.208864,
+            "compute_cuda_kernel": 0.152672,
+            "getrf_pivot": 0.126656,
+            "DeviceRadixSortOnesweepKernel": 0.120161,
+            "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.09184,
+            "CatArrayBatchedCopy_vectorized": 0.088224,
+            "svd_music_kernel": 0.083361,
+            "Kernel2": 0.070624,
+            "reduction_prod_kernel": 0.057185,
+            "ipiv_lower_small": 0.051104,
+            "create_pivot_v2": 0.036064,
+            "_kernel_agent": 0.03456,
+            "splitKreduce_kernel": 0.034464,
+            "ipiv_64_to_32_ker": 0.028864,
+            "xxtrf4_set_info_ker": 0.025408,
+            "ipiv_lower_diag": 0.025344,
+            "copy_info_kernel": 0.02528,
+            "sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4_execute_kernel__5x_cublas": 0.019488,
+            "DeviceRadixSortHistogramKernel": 0.014112,
+            "CatArrayBatchedCopy": 0.01088,
+            "DeviceRadixSortExclusiveSumKernel": 0.006656
+          },
+          "ambiguous_correlations": 0,
+          "direct_or_node_pct": 62.38381243661628,
+          "with_host_enclosure_pct": 98.94988918955661,
+          "gaps_ms": {
+            "api_entered_in_gap": 11416.424593,
+            "api_returned_before_gap": 842.88601,
+            "api_in_flight": 276.426076,
+            "end_boundary": 153.976434
+          },
+          "nccl_kernel_ms": {
+            "ncclDevKernel_Broadcast_RING_LL": 456.467587,
+            "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 10346.525138,
+            "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 6.501724
+          },
+          "leading_gap_sources": [
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 240368,
+              "ms": 3494.360135,
+              "before_api_ms": 2159.673739
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 65415,
+              "ms": 1979.909194,
+              "before_api_ms": 1571.028551
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaLaunchKernelExC_v11060",
+              "gaps": 66916,
+              "ms": 1455.703457,
+              "before_api_ms": 1102.866822
+            },
+            {
+              "phase": "unmarked",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 47605,
+              "ms": 879.998021,
+              "before_api_ms": 542.379404
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cuLaunchKernel",
+              "gaps": 20988,
+              "ms": 791.16176,
+              "before_api_ms": 645.92504
+            },
+            {
+              "phase": "backward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 150636,
+              "ms": 474.552718,
+              "before_api_ms": 191.178228
+            },
+            {
+              "phase": "ema",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 2816,
+              "ms": 473.261081,
+              "before_api_ms": 462.573731
+            },
+            {
+              "phase": "adam",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 3219,
+              "ms": 472.478432,
+              "before_api_ms": 466.388265
+            },
+            {
+              "phase": "clip_and_accumulate",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 34238,
+              "ms": 448.929959,
+              "before_api_ms": 255.934854
+            },
+            {
+              "phase": "backward",
+              "api": "cuLaunchKernelEx",
+              "gaps": 43075,
+              "ms": 260.543549,
+              "before_api_ms": 177.307971
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 62200,
+              "ms": 239.67696,
+              "before_api_ms": 109.76595
+            },
+            {
+              "phase": "checkpoint/forward",
+              "api": "cuLaunchKernel",
+              "gaps": 3199,
+              "ms": 186.176688,
+              "before_api_ms": 177.930965
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemsetAsync_v3020",
+              "gaps": 5156,
+              "ms": 173.768798,
+              "before_api_ms": 123.509163
+            },
+            {
+              "phase": "loss",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 11024,
+              "ms": 162.66295,
+              "before_api_ms": 99.707005
+            },
+            {
+              "phase": "checkpoint/recompute",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 60468,
+              "ms": 152.641997,
+              "before_api_ms": 36.044883
+            },
+            {
+              "phase": "transfer",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 4546,
+              "ms": 121.735689,
+              "before_api_ms": 74.625097
+            },
+            {
+              "phase": "_flatten_dense_tensors",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 264,
+              "ms": 97.742591,
+              "before_api_ms": 97.065651
+            },
+            {
+              "phase": "sample_diffusion",
+              "api": "cudaMemcpyAsync_v3020",
+              "gaps": 5624,
+              "ms": 88.155894,
+              "before_api_ms": 21.838058
+            },
+            {
+              "phase": "_sync_and_average_grads",
+              "api": "cudaLaunchKernel_v7000",
+              "gaps": 476,
+              "ms": 64.423598,
+              "before_api_ms": 63.364651
+            },
+            {
+              "phase": "clip_and_accumulate",
+              "api": "cudaMemsetAsync_v3020",
+              "gaps": 6136,
+              "ms": 55.534632,
+              "before_api_ms": 29.41549
+            }
+          ]
+        }
+      },
+      "step_columns": [
+        "rank",
+        "step",
+        "no_activity",
+        "nccl_only",
+        "other_only",
+        "overlap"
+      ],
+      "step_ms": [
+        [
+          0,
+          232,
+          1310.782606,
+          96.840102,
+          9111.139221,
+          0.0
+        ],
+        [
+          0,
+          233,
+          1426.984314,
+          1562.393293,
+          6066.44499,
+          0.0
+        ],
+        [
+          0,
+          234,
+          1231.514976,
+          2075.707777,
+          8725.165449,
+          0.0
+        ],
+        [
+          0,
+          235,
+          1366.665418,
+          14239.349795,
+          7323.124244,
+          0.0
+        ],
+        [
+          0,
+          236,
+          1163.823888,
+          12.282531,
+          8811.395476,
+          0.0
+        ],
+        [
+          0,
+          237,
+          1299.17155,
+          44.851527,
+          7981.180601,
+          0.0
+        ],
+        [
+          1,
+          232,
+          1239.36635,
+          289.785343,
+          9006.684443,
+          0.0
+        ],
+        [
+          1,
+          233,
+          1403.90837,
+          1256.365578,
+          6406.96281,
+          0.0
+        ],
+        [
+          2,
+          232,
+          1392.200703,
+          122.415691,
+          9022.560742,
+          0.0
+        ],
+        [
+          2,
+          233,
+          1312.291415,
+          1415.37104,
+          6325.169899,
+          0.0
+        ],
+        [
+          3,
+          232,
+          1262.508224,
+          63.074855,
+          9203.332728,
+          0.0
+        ],
+        [
+          3,
+          233,
+          3671.079451,
+          9.678675,
+          6361.807241,
+          0.0
+        ],
+        [
+          3,
+          234,
+          1186.37215,
+          754.063421,
+          9110.411685,
+          0.0
+        ],
+        [
+          3,
+          235,
+          1277.141625,
+          14293.522796,
+          7335.708943,
+          0.0
+        ],
+        [
+          3,
+          236,
+          1315.755874,
+          570.070297,
+          8095.583676,
+          0.0
+        ],
+        [
+          3,
+          237,
+          1331.409893,
+          313.92355,
+          7689.161749,
+          0.0
+        ],
+        [
+          3,
+          238,
+          1270.227507,
+          656.013329,
+          6953.487245,
+          0.0
+        ],
+        [
+          3,
+          239,
+          2035.393484,
+          25296.423295,
+          7200.842923,
+          0.0
+        ],
+        [
+          3,
+          240,
+          1255.819266,
+          1177.163345,
+          7782.229875,
+          0.0
+        ],
+        [
+          3,
+          241,
+          1288.651326,
+          831.111748,
+          6311.419247,
+          0.0
+        ],
+        [
+          3,
+          242,
+          1251.938783,
+          966.526305,
+          7881.257613,
+          0.0
+        ],
+        [
+          3,
+          243,
+          1253.159222,
+          108.651532,
+          6401.398587,
+          0.0
+        ],
+        [
+          3,
+          244,
+          1220.639894,
+          1179.974004,
+          7801.660039,
+          0.0
+        ],
+        [
+          4,
+          232,
+          1241.443791,
+          672.199844,
+          8607.543389,
+          0.0
+        ],
+        [
+          4,
+          233,
+          1160.249296,
+          1734.89085,
+          6167.879255,
+          0.0
+        ],
+        [
+          5,
+          232,
+          1175.4873,
+          760.943667,
+          8638.311575,
+          0.0
+        ],
+        [
+          5,
+          233,
+          1247.017395,
+          1484.8528,
+          6338.283291,
+          0.0
+        ],
+        [
+          6,
+          232,
+          1130.845317,
+          200.444528,
+          9256.343756,
+          0.0
+        ],
+        [
+          6,
+          233,
+          1253.432041,
+          1576.743787,
+          6228.574544,
+          0.0
+        ],
+        [
+          7,
+          232,
+          1165.800764,
+          1442.674171,
+          8744.24095,
+          0.0
+        ],
+        [
+          7,
+          233,
+          1214.750831,
+          1769.198426,
+          6074.856268,
+          0.0
+        ]
+      ],
+      "gap_columns": [
+        "ms",
+        "rank",
+        "next_step",
+        "end_ms",
+        "prior",
+        "next",
+        "phase",
+        "status",
+        "api",
+        "before_api_ms",
+        "next_enclosure"
+      ],
+      "longest": [
+        [
+          686.851428,
+          3,
+          239,
+          27561.104306,
+          "vectorized_elementwise_kernel",
+          "nvjet_tst_64x64_64x13_2x4_v_bz_TNT",
+          "checkpoint/forward",
+          "api_entered_in_gap",
+          "cuLaunchKernelEx",
+          686.814365,
+          "checkpoint/forward"
+        ],
+        [
+          240.294137,
+          3,
+          233,
+          9548.828574,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          240.262738,
+          ""
+        ],
+        [
+          230.602707,
+          3,
+          233,
+          9954.850802,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          230.570693,
+          ""
+        ],
+        [
+          182.839762,
+          3,
+          233,
+          9121.33748,
+          "elementwise_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          182.805885,
+          ""
+        ],
+        [
+          149.987664,
+          3,
+          233,
+          9273.186031,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "adam",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          149.942719,
+          "adam"
+        ],
+        [
+          113.157312,
+          3,
+          233,
+          8732.905009,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          113.09698,
+          ""
+        ],
+        [
+          81.969485,
+          3,
+          233,
+          9633.419774,
+          "multi_tensor_apply_kernel",
+          "multi_tensor_apply_kernel",
+          "",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          81.939496,
+          ""
+        ],
+        [
+          71.99815,
+          3,
+          233,
+          8923.707645,
+          "ncclDevKernel_AllReduce_Sum_u64_RING_LL",
+          "CatArrayBatchedCopy_vectorized",
+          "_flatten_dense_tensors",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          71.940861,
+          "_flatten_dense_tensors"
+        ],
+        [
+          62.580179,
+          3,
+          233,
+          8573.61227,
+          "reduce_kernel",
+          "CatArrayBatchedCopy_alignedK_contig",
+          "clip_and_accumulate",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          62.529921,
+          "clip_and_accumulate"
+        ],
+        [
+          55.937396,
+          3,
+          235,
+          29.222093,
+          "DtoD",
+          "multi_tensor_apply_kernel",
+          "ema",
+          "api_entered_in_gap",
+          "cudaLaunchKernel_v7000",
+          55.899794,
+          "ema"
+        ]
+      ],
+      "longest_context": [
+        {
+          "host_ms": {
+            "run_trunk": 686.8514280000018,
+            "pairformer_stack": 686.8514280000018
+          },
+          "gen2_ms": 686.459304,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "adam": 240.29413700000077
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "adam": 230.602707
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "_sync_and_average_grads": 182.8397619999996,
+            "_unflatten_dense_tensors": 70.65621800000008
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "_sync_and_average_grads": 1.379904000001261,
+            "adam": 148.50323199999912
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "clip_and_accumulate": 113.15731199999937
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "adam": 81.96948499999962
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "_sync_and_average_grads": 71.99814999999944,
+            "_flatten_dense_tensors": 71.99814999999944
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "clip_and_accumulate": 62.5801790000005
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        },
+        {
+          "host_ms": {
+            "ema": 29.222093
+          },
+          "gen2_ms": 0,
+          "after_callback_ms": 0
+        }
+      ],
+      "shaped_step": {
+        "rank_updates": 1,
+        "activities": {
+          "kernel": 98471,
+          "copy": 7008,
+          "memset": 7080
+        },
+        "wall_ms": {
+          "no_activity": 3671.079451,
+          "nccl_only": 9.678675,
+          "other_only": 6361.807241,
+          "overlap": 0.0
+        },
+        "device_sum_ms": {
+          "kernel": 6317.891966,
+          "copy": 47.875959,
+          "memset": 6.733669
+        },
+        "kernel_phase_ms": {
+          "ema": 8.947988,
+          "untagged": 34.420947,
+          "checkpoint/forward": 1271.88485,
+          "run_trunk": 11.259532,
+          "template_embedder": 12.626818,
+          "_rollout": 0.007808,
+          "sample_diffusion": 451.912652,
+          "aux_heads": 4.062668,
+          "_train_diffusion": 20.227103,
+          "loss": 14.287128,
+          "backward": 0.000992,
+          "autograd": 3195.159403,
+          "checkpoint/recompute": 1254.476145,
+          "clip_and_accumulate": 19.255079,
+          "reduce/1": 1.643577,
+          "reduce/4147": 1.522585,
+          "_flatten_dense_tensors": 5.585542,
+          "reduce/368293788": 6.403105,
+          "adam": 3.531503,
+          "reset_accumulator": 0.676541
+        },
+        "untagged_host_phase_ms": {
+          "unmarked": 34.420947
+        },
+        "compute_ms": {
+          "launch_thread": 3078.745389,
+          "unmarked": 34.308499,
+          "autograd_node": 3195.159403
+        },
+        "compute_launch_or_node_pct": 99.4561296928728,
+        "compute_with_host_pct": 99.4561296928728,
+        "additional_engine_ms": {
+          "ViewBackward0": 134.851365,
+          "MmBackward0": 60.237727,
+          "BmmBackward0": 37.846953,
+          "_PairNormGradBackward": 27.008417,
+          "AddmmBackward0": 16.456021,
+          "ToCopyBackward0": 11.070988,
+          "NativeLayerNormBackward0": 10.395189,
+          "OrderedBackward": 9.954736,
+          "torch::autograd::CopySlices": 6.43171,
+          "_PairNormBackward": 3.603982,
+          "AddBackward0": 2.045078,
+          "MulBackward0": 1.769204,
+          "ConstantPadNdBackward0": 0.551518,
+          "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 0.523358,
+          "SumBackward1": 0.404478,
+          "TransposeBackward0": 0.313246,
+          "AliasBackward0": 0.295967,
+          "ReluBackward0": 0.088416,
+          "SliceBackward0": 0.035487,
+          "CloneBackward0": 0.002912,
+          "SubBackward0": 0.001856
+        },
+        "extra_backward_ops_ms": {},
+        "compute_unmarked_ms": {
+          "multi_tensor_apply_kernel": 15.740976,
+          "unrolled_elementwise_kernel": 3.918285,
+          "vectorized_elementwise_kernel": 3.752269,
+          "reduce_kernel": 3.700465,
+          "elementwise_kernel": 2.810803,
+          "index_elementwise_kernel": 1.85269,
+          "DeviceSelectSweepKernel": 0.441087,
+          "write_indices": 0.343646,
+          "indexSelectSmallIndex": 0.322143,
+          "DeviceReduceSingleTileKernel": 0.194208,
+          "DeviceRadixSortSingleTileKernel": 0.193822,
+          "DeviceCompactInitKernel": 0.161312,
+          "CatArrayBatchedCopy_contig": 0.161183,
+          "radixSortKVInPlace": 0.130719,
+          "DeviceReduceKernel": 0.078911,
+          "batched_svd_parallel_jacobi_32x16": 0.07731,
+          "_scatter_gather_elementwise_kernel": 0.073728,
+          "CatArrayBatchedCopy_alignedK_contig": 0.052608,
+          "DeviceScanKernel": 0.037472,
+          "DeviceMergeSortBlockSortKernel": 0.034048,
+          "DeviceRadixSortOnesweepKernel": 0.026464,
+          "kernel": 0.022976,
+          "elementwise_kernel_with_index": 0.020032,
+          "DeviceScanInitKernel": 0.019807,
+          "compute_cuda_kernel": 0.019168,
+          "DeviceReduceByKeyKernel": 0.013568,
+          "Kernel2": 0.01344,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nt_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.01232,
+          "scatter_kernel": 0.010688,
+          "adjacent_difference_kernel": 0.010656,
+          "splitKreduce_kernel": 0.009696,
+          "sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x2x1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cublas": 0.009407,
+          "getrf_pivot": 0.008992,
+          "svd_music_kernel": 0.005952,
+          "_kernel_agent": 0.004352,
+          "reduction_prod_kernel": 0.004064,
+          "ipiv_lower_small": 0.00368,
+          "DeviceRadixSortHistogramKernel": 0.002848,
+          "create_pivot_v2": 0.00256,
+          "ipiv_64_to_32_ker": 0.00208,
+          "copy_info_kernel": 0.001824,
+          "xxtrf4_set_info_ker": 0.001824,
+          "ipiv_lower_diag": 0.001824,
+          "DeviceRadixSortExclusiveSumKernel": 0.001312,
+          "CatArrayBatchedCopy_vectorized": 0.00128
+        },
+        "ambiguous_correlations": 0,
+        "direct_or_node_pct": 99.45518303913335,
+        "with_host_enclosure_pct": 99.45518303913335,
+        "gaps_ms": {
+          "api_entered_in_gap": 3537.072892,
+          "api_in_flight": 9.571214,
+          "api_returned_before_gap": 97.861343,
+          "end_boundary": 26.574002
+        },
+        "nccl_kernel_ms": {
+          "ncclDevKernel_Broadcast_RING_LL": 0.112448,
+          "ncclDevKernel_AllReduce_Sum_f32_RING_LL": 8.637206,
+          "ncclDevKernel_AllReduce_Sum_u64_RING_LL": 0.929021
+        },
+        "leading_gap_sources": [
+          {
+            "phase": "unmarked",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 5406,
+            "ms": 1118.701327,
+            "before_api_ms": 1084.837046
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 30046,
+            "ms": 804.713914,
+            "before_api_ms": 608.631505
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaLaunchKernelExC_v11060",
+            "gaps": 8667,
+            "ms": 394.10636,
+            "before_api_ms": 333.972096
+          },
+          {
+            "phase": "adam",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 111,
+            "ms": 181.804567,
+            "before_api_ms": 181.534299
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cuLaunchKernel",
+            "gaps": 2321,
+            "ms": 163.631211,
+            "before_api_ms": 146.481039
+          },
+          {
+            "phase": "unmarked",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 4691,
+            "ms": 151.787913,
+            "before_api_ms": 116.239341
+          },
+          {
+            "phase": "ema",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 352,
+            "ms": 147.945348,
+            "before_api_ms": 145.404329
+          },
+          {
+            "phase": "clip_and_accumulate",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 4180,
+            "ms": 139.993247,
+            "before_api_ms": 114.408023
+          },
+          {
+            "phase": "backward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 18852,
+            "ms": 87.280977,
+            "before_api_ms": 48.395797
+          },
+          {
+            "phase": "_flatten_dense_tensors",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 33,
+            "ms": 72.060357,
+            "before_api_ms": 71.940861
+          },
+          {
+            "phase": "backward",
+            "api": "cuLaunchKernelEx",
+            "gaps": 5386,
+            "ms": 55.690349,
+            "before_api_ms": 44.488646
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemsetAsync_v3020",
+            "gaps": 667,
+            "ms": 41.941649,
+            "before_api_ms": 34.101658
+          },
+          {
+            "phase": "loss",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 1387,
+            "ms": 36.595121,
+            "before_api_ms": 28.6226
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 7775,
+            "ms": 34.595511,
+            "before_api_ms": 17.55106
+          },
+          {
+            "phase": "transfer",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 767,
+            "ms": 30.114256,
+            "before_api_ms": 23.03874
+          },
+          {
+            "phase": "checkpoint/recompute",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 7559,
+            "ms": 28.647911,
+            "before_api_ms": 12.852286
+          },
+          {
+            "phase": "reset_accumulator",
+            "api": "cudaLaunchKernel_v7000",
+            "gaps": 44,
+            "ms": 28.56562,
+            "before_api_ms": 28.454106
+          },
+          {
+            "phase": "checkpoint/forward",
+            "api": "cuLaunchKernel",
+            "gaps": 376,
+            "ms": 25.008388,
+            "before_api_ms": 24.101151
+          },
+          {
+            "phase": "sample_diffusion",
+            "api": "cudaMemcpyAsync_v3020",
+            "gaps": 703,
+            "ms": 20.145561,
+            "before_api_ms": 10.109554
+          },
+          {
+            "phase": "clip_and_accumulate",
+            "api": "cudaMemsetAsync_v3020",
+            "gaps": 767,
+            "ms": 15.322514,
+            "before_api_ms": 11.96714
+          }
+        ]
+      },
+      "checkpoints": {
+        "modules": {
+          "run_trunk": {
+            "count": 155,
+            "replayed": 155,
+            "forward_ms": 84.85313699999999,
+            "replay_ms": 81.70608799999995
+          },
+          "template_embedder": {
+            "count": 62,
+            "replayed": 62,
+            "forward_ms": 2744.833253999999,
+            "replay_ms": 2734.142234
+          },
+          "msa_module": {
+            "count": 217,
+            "replayed": 217,
+            "forward_ms": 2869.9096349999995,
+            "replay_ms": 2826.915280000002
+          },
+          "pairformer_stack": {
+            "count": 1488,
+            "replayed": 1488,
+            "forward_ms": 20848.509807000006,
+            "replay_ms": 20818.92417900001
+          },
+          "aux_heads": {
+            "count": 124,
+            "replayed": 124,
+            "forward_ms": 5669.677708999999,
+            "replay_ms": 5649.184685
+          },
+          "_train_diffusion": {
+            "count": 992,
+            "replayed": 992,
+            "forward_ms": 5876.535153000003,
+            "replay_ms": 5749.990878999997
+          },
+          "loss": {
+            "count": 496,
+            "replayed": 496,
+            "forward_ms": 571.7165589999992,
+            "replay_ms": 571.6817880000004
+          },
+          "unknown": {
+            "count": 93,
+            "replayed": 0,
+            "forward_ms": 250.47616699999995,
+            "replay_ms": 0.0
+          }
+        },
+        "pairformer_columns": [
+          "block",
+          "forward_median_ms",
+          "replay_median_ms"
+        ],
+        "pairformer": [
+          [
+            0,
+            13.963566,
+            13.945353
+          ],
+          [
+            1,
+            13.986411,
+            13.968567
+          ],
+          [
+            2,
+            14.050239,
+            13.949663
+          ],
+          [
+            3,
+            14.08512,
+            14.008861
+          ],
+          [
+            4,
+            14.081407,
+            13.985764
+          ],
+          [
+            5,
+            14.088154,
+            13.982276
+          ],
+          [
+            6,
+            14.072449,
+            13.971399
+          ],
+          [
+            7,
+            14.079075,
+            13.970368
+          ],
+          [
+            8,
+            14.083232,
+            13.992652
+          ],
+          [
+            9,
+            14.015709,
+            13.997339
+          ],
+          [
+            10,
+            14.021144,
+            13.993812
+          ],
+          [
+            11,
+            14.017084,
+            13.954717
+          ],
+          [
+            12,
+            14.015951,
+            13.952478
+          ],
+          [
+            13,
+            14.014208,
+            14.008381
+          ],
+          [
+            14,
+            14.025923,
+            14.002512
+          ],
+          [
+            15,
+            14.032608,
+            13.99304
+          ],
+          [
+            16,
+            14.0486,
+            13.987356
+          ],
+          [
+            17,
+            14.040318,
+            13.981635
+          ],
+          [
+            18,
+            14.034523,
+            13.948263
+          ],
+          [
+            19,
+            14.042744,
+            13.981075
+          ],
+          [
+            20,
+            14.008066,
+            14.007752
+          ],
+          [
+            21,
+            14.010473,
+            14.006164
+          ],
+          [
+            22,
+            14.009692,
+            14.045145
+          ],
+          [
+            23,
+            14.006236,
+            14.023958
+          ],
+          [
+            24,
+            14.004757,
+            13.949692
+          ],
+          [
+            25,
+            14.006184,
+            13.945021
+          ],
+          [
+            26,
+            14.005438,
+            14.002206
+          ],
+          [
+            27,
+            14.008156,
+            14.015669
+          ],
+          [
+            28,
+            14.022492,
+            14.000655
+          ],
+          [
+            29,
+            14.012387,
+            13.997264
+          ],
+          [
+            30,
+            14.009379,
+            13.948103
+          ],
+          [
+            31,
+            14.039997,
+            13.984147
+          ],
+          [
+            32,
+            14.048824,
+            14.002193
+          ],
+          [
+            33,
+            14.049495,
+            14.005716
+          ],
+          [
+            34,
+            14.033144,
+            14.006292
+          ],
+          [
+            35,
+            14.029783,
+            14.007069
+          ],
+          [
+            36,
+            14.015964,
+            13.961062
+          ],
+          [
+            37,
+            14.008977,
+            13.993021
+          ],
+          [
+            38,
+            14.004625,
+            13.994181
+          ],
+          [
+            39,
+            14.002365,
+            13.978403
+          ],
+          [
+            40,
+            14.000219,
+            13.991177
+          ],
+          [
+            41,
+            14.010711,
+            13.990674
+          ],
+          [
+            42,
+            13.994208,
+            13.94391
+          ],
+          [
+            43,
+            14.00198,
+            13.946385
+          ],
+          [
+            44,
+            14.003804,
+            13.990589
+          ],
+          [
+            45,
+            14.003801,
+            13.980977
+          ],
+          [
+            46,
+            14.011447,
+            13.983145
+          ],
+          [
+            47,
+            14.009402,
+            13.96918
+          ]
+        ]
+      },
+      "backward_outside_replay_ms": {
+        "_TurboPairFormerTriangleAttentionBackward": 876.950948,
+        "MmBackward0": 479.249437,
+        "GeneratedBackwardFor_turbopairformer__trimul_fwd_v1_defaultBackward": 363.88014,
+        "MulBackward0": 323.954216,
+        "ViewBackward0": 226.947148,
+        "BmmBackward0": 213.436083,
+        "GeneratedBackwardFor_cuequivariance_triangle_attention_defaultBackward": 154.42741,
+        "NativeLayerNormBackward0": 120.798973,
+        "SigmoidBackward0": 72.003659,
+        "SoftmaxBackward0": 64.483014,
+        "_PairNormGradBackward": 55.142809,
+        "ToCopyBackward0": 44.662589,
+        "AddmmBackward0": 43.537198,
+        "SiluBackward0": 43.334899,
+        "CompiledFunctionBackward": 37.194506,
+        "UnsafeViewBackward0": 33.485853,
+        "_PairNormBackward": 13.384704,
+        "OrderedBackward": 9.954736,
+        "torch::autograd::CopySlices": 6.43171,
+        "AsStridedBackward0": 4.417483
+      },
+      "copy_context_ms": [
+        [
+          "backward",
+          "BmmBackward0",
+          "copy_[[128, 768, 768], [128, 768, 768], []]",
+          80.166074
+        ],
+        [
+          "backward",
+          "ViewBackward0",
+          "copy_[[1, 768, 768, 4, 32], [1, 768, 768, 4, 32], []]",
+          72.914275
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[589824, 128], [589824, 128], []]",
+          66.660863
+        ],
+        [
+          "backward",
+          "BmmBackward0",
+          "copy_[[512, 768, 768], [512, 768, 768], []]",
+          64.288839
+        ],
+        [
+          "checkpoint/forward",
+          "none",
+          "copy_[[128, 768, 768], [128, 768, 768], []]",
+          39.041857
+        ],
+        [
+          "checkpoint/recompute",
+          "MulBackward0",
+          "copy_[[128, 768, 768], [128, 768, 768], []]",
+          39.008098
+        ],
+        [
+          "checkpoint/forward",
+          "none",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          24.620362
+        ],
+        [
+          "checkpoint/recompute",
+          "MulBackward0",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          24.488342
+        ],
+        [
+          "backward",
+          "UnsafeViewBackward0",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          23.098801
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[24576, 768], [24576, 768], []]",
+          20.508827
+        ],
+        [
+          "backward",
+          "ToCopyBackward0",
+          "copy_[[1, 768, 768, 128], [1, 768, 768, 128], []]",
+          19.882619
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[128, 589824], [128, 589824], []]",
+          14.190934
+        ],
+        [
+          "transfer",
+          "none",
+          "copy_[[1, 8142, 768], [1, 8142, 768], []]",
+          11.479593
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[589824, 512], [589824, 512], []]",
+          10.671535
+        ],
+        [
+          "backward",
+          "GeneratedBackwardFor_cuequivariance_triangle_attention_defaultBackward",
+          "copy_[[1, 768, 4, 768, 32], [1, 768, 4, 768, 32], []]",
+          8.381366
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[24576, 1536], [24576, 1536], []]",
+          8.135434
+        ],
+        [
+          "backward",
+          "MmBackward0",
+          "copy_[[700416, 128], [700416, 128], []]",
+          7.454298
+        ],
+        [
+          "backward",
+          "AddmmBackward0",
+          "copy_[[24576, 768], [24576, 768], []]",
+          6.91523
+        ],
+        [
+          "checkpoint/forward",
+          "none",
+          "copy_[[1, 768, 768, 32, 32], [1, 768, 768, 32, 32], []]",
+          6.852543
+        ],
+        [
+          "backward",
+          "ViewBackward0",
+          "copy_[[768, 32, 1, 1, 768, 32], [768, 32, 1, 1, 768, 32], []]",
+          6.836223
+        ]
+      ]
+    }
+  }
+}

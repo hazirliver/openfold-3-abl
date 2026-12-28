@@ -2,7 +2,9 @@
 
 **[Campaign review](hopper-review-20261228.md)** · [Optimization ladder](hopper-plan.md#ladder-status) · [Detailed log](hopper-plan.md#run-log) · [Runner and replay checks](../../scripts/openbind/profiling/)
 
-The December 2026 study measured training throughput, GPU activity and checkpoint quality on H100s. The campaign is paused after 43 matched comparisons. The trials use a fixed step-200 parent for each seed, BF16 mixed precision and 32 diffusion training samples per crop. Training continued through update 400. Steady throughput includes input waits over updates 221–400. Full-job measurements also charge startup, warmup and verification.
+The [December 28 experiments](hopper-execution.md) extend the first 43 matched comparisons with two-seed kernel timings, live graph and reduction trials, a fused gate and new [device timelines](hopper-timing.html). The fastest combination used one timing seed. Read the [numerical and quality checks](hopper-execution.md#checkpoint-regression-screen) before using the result.
+
+The trials use a fixed step-200 parent for each seed, BF16 mixed precision and 32 diffusion training samples per crop. Training continued through update 400. Steady throughput includes input waits over updates 221–400. Full-job measurements also charge startup, warmup and verification.
 
 ## Fastest recorded configurations
 
@@ -10,7 +12,7 @@ The December 2026 study measured training throughput, GPU activity and checkpoin
 |---|---:|---:|---:|---:|---:|
 | [384 tokens](profiling/hopper-20261225/zip-index-384-retained.json) | 8 | 3.883 | 707.2 | 83.1% | 383 |
 | [384 tokens](profiling/hopper-20261225/zip16-wide-12-reverse.json) | 16 | 4.260 | 1,290.1 | 79.3% | 375 |
-| [768 tokens](profiling/hopper-20261225/index-optimizer-768-pair.json) | 8 | 9.149 | 492.4 | 92.8% | 514 |
+| [768 tokens, experimental](profiling/hopper-20261228/live.json) | 8 | 8.592 | 524.3 | 94.0% | 523 |
 | [768 tokens](profiling/hopper-20261225/stack16-adds-768-pair.json) | 16 | 9.702 | 922.9 | 91.4% | 489 |
 
 Each node has eight GPUs. Doubling the nodes also doubled the global batch and changed the data schedule. Use the [matched scaling analysis](profiling/hopper-20261225/stack16-adds-768-transfer.md#eight-to-sixteen-h100s-on-seed-42) to evaluate scaling. The H100 power limit stayed at 700 W. Activity includes collective waits and recomputation. [Power and activity](profiling/hopper-20261225/power-activity.md) shows which measurements track useful work.

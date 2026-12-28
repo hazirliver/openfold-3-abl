@@ -1,0 +1,2069 @@
+{
+  "job_id": 10348,
+  "manifest_sha256": "80ee3ef9464b4e5e8e0be21f308cdac661ee1375fed57a6c7f76b9541930f17f",
+  "experiment": "tpf-retain",
+  "crop": 768,
+  "blocks": 48,
+  "dropout": 0.25,
+  "warmup": 2,
+  "projections": {
+    "input": "702421ec70ce5674798e28ed4257ca18c549e22851f5acdb36ece24fe5790ce7",
+    "output": "45ceaaf5a1b03b878c4fe7d1c571a45c6600b4484e00e9f855897dd83414dc94"
+  },
+  "attention": {
+    "forward": "303f7585d66b8cac37f076e978adc3dfec61c4ef3e61a7410e72063489075ff6",
+    "backward": "9ddec9c1a5e04feaef85344060de03155969e632e0be06fdae561d405d25cfaa"
+  },
+  "parameter_gradients": 2736,
+  "max_mib": 61440,
+  "checks": [
+    {
+      "seed": 101,
+      "repeat": {
+        "outputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "inputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "parameters": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        }
+      },
+      "1": {
+        "outputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "inputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "parameters": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        }
+      },
+      "3": {
+        "outputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "inputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "parameters": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        }
+      },
+      "rng_equal": true,
+      "replay_verified": true,
+      "inputs_unchanged": true
+    },
+    {
+      "seed": 102,
+      "repeat": {
+        "outputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "inputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "parameters": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        }
+      },
+      "1": {
+        "outputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "inputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "parameters": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        }
+      },
+      "3": {
+        "outputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "inputs": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        },
+        "parameters": {
+          "different": 0,
+          "max_relative_l2": 0.0
+        }
+      },
+      "rng_equal": true,
+      "replay_verified": true,
+      "inputs_unchanged": true
+    }
+  ],
+  "samples": [
+    {
+      "order": [
+        "0",
+        "1",
+        "3"
+      ],
+      "seed": 201,
+      "valid_tokens": 767,
+      "0": {
+        "wall_ms": 3925.411995,
+        "forward_ms": 923.434326171875,
+        "backward_ms": 3001.941162109375,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3931.263192,
+        "energy_mj": 2486303,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 72,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3903.692146,
+        "forward_ms": 922.3709106445312,
+        "backward_ms": 2981.2607421875,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3906.404893,
+        "energy_mj": 2509451,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3865.707814,
+        "forward_ms": 922.3821411132812,
+        "backward_ms": 2943.278076171875,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3868.430079,
+        "energy_mj": 2513595,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "3",
+        "1",
+        "0"
+      ],
+      "seed": 202,
+      "valid_tokens": 766,
+      "3": {
+        "wall_ms": 3866.695798,
+        "forward_ms": 921.9270629882812,
+        "backward_ms": 2944.7294921875,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3869.584647,
+        "energy_mj": 2505088,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 71,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3906.022454,
+        "forward_ms": 923.0165405273438,
+        "backward_ms": 2982.9580078125,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3910.448478,
+        "energy_mj": 2495929,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 72,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3923.154258,
+        "forward_ms": 921.6036376953125,
+        "backward_ms": 3001.4970703125,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3925.933548,
+        "energy_mj": 2575143,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 72,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "0",
+        "1",
+        "3"
+      ],
+      "seed": 203,
+      "valid_tokens": 765,
+      "0": {
+        "wall_ms": 3929.751203,
+        "forward_ms": 926.2638549804688,
+        "backward_ms": 3003.44775390625,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3932.578168,
+        "energy_mj": 2482528,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 71,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3904.657909,
+        "forward_ms": 922.135498046875,
+        "backward_ms": 2982.479736328125,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3907.487516,
+        "energy_mj": 2503363,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 4377.004833,
+        "forward_ms": 1431.9647216796875,
+        "backward_ms": 2944.994384765625,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 4381.648346,
+        "energy_mj": 2495281,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "0",
+        "3",
+        "1"
+      ],
+      "seed": 204,
+      "valid_tokens": 764,
+      "0": {
+        "wall_ms": 3924.918986,
+        "forward_ms": 922.8240356445312,
+        "backward_ms": 3002.0517578125,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3931.381084,
+        "energy_mj": 2507970,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3868.231724,
+        "forward_ms": 922.5964965820312,
+        "backward_ms": 2945.594482421875,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3872.579423,
+        "energy_mj": 2504419,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 71,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3906.457041,
+        "forward_ms": 923.4349975585938,
+        "backward_ms": 2982.977294921875,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3910.226021,
+        "energy_mj": 2508246,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "1",
+        "0",
+        "3"
+      ],
+      "seed": 205,
+      "valid_tokens": 763,
+      "1": {
+        "wall_ms": 3904.928942,
+        "forward_ms": 922.306884765625,
+        "backward_ms": 2982.579345703125,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3909.448009,
+        "energy_mj": 2515367,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3924.852447,
+        "forward_ms": 923.0043334960938,
+        "backward_ms": 3001.7939453125,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3931.709649,
+        "energy_mj": 2508906,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 72,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3868.155436,
+        "forward_ms": 923.766845703125,
+        "backward_ms": 2944.319580078125,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3872.351999,
+        "energy_mj": 2510217,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "1",
+        "3",
+        "0"
+      ],
+      "seed": 206,
+      "valid_tokens": 762,
+      "1": {
+        "wall_ms": 3908.230893,
+        "forward_ms": 923.6854858398438,
+        "backward_ms": 2984.496826171875,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3911.112552,
+        "energy_mj": 2492656,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3867.518387,
+        "forward_ms": 922.2843627929688,
+        "backward_ms": 2945.192626953125,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3871.886242,
+        "energy_mj": 2498089,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3926.160127,
+        "forward_ms": 922.3877563476562,
+        "backward_ms": 3003.735107421875,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3935.683906,
+        "energy_mj": 2553171,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 72,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "3",
+        "0",
+        "1"
+      ],
+      "seed": 207,
+      "valid_tokens": 761,
+      "3": {
+        "wall_ms": 3866.435083,
+        "forward_ms": 921.8887329101562,
+        "backward_ms": 2944.506103515625,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3869.394519,
+        "energy_mj": 2510935,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3925.780451,
+        "forward_ms": 922.8695068359375,
+        "backward_ms": 3002.873779296875,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3929.875487,
+        "energy_mj": 2498937,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3905.410945,
+        "forward_ms": 922.3931274414062,
+        "backward_ms": 2982.964599609375,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3908.131806,
+        "energy_mj": 2503106,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "3",
+        "1",
+        "0"
+      ],
+      "seed": 208,
+      "valid_tokens": 760,
+      "3": {
+        "wall_ms": 3867.301249,
+        "forward_ms": 922.1085815429688,
+        "backward_ms": 2945.14794921875,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3870.037259,
+        "energy_mj": 2501109,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3910.640388,
+        "forward_ms": 925.816162109375,
+        "backward_ms": 2984.7509765625,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3913.389323,
+        "energy_mj": 2480600,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 71,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3926.264798,
+        "forward_ms": 923.81787109375,
+        "backward_ms": 3002.392333984375,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3931.658389,
+        "energy_mj": 2497858,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "3",
+        "1",
+        "0"
+      ],
+      "seed": 209,
+      "valid_tokens": 759,
+      "3": {
+        "wall_ms": 3866.228269,
+        "forward_ms": 922.2079467773438,
+        "backward_ms": 2943.9765625,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3870.199029,
+        "energy_mj": 2508024,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 71,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3911.06082,
+        "forward_ms": 926.3971557617188,
+        "backward_ms": 2984.614990234375,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3916.328575,
+        "energy_mj": 2472055,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3924.415178,
+        "forward_ms": 922.2627563476562,
+        "backward_ms": 3002.083984375,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3939.924011,
+        "energy_mj": 2509864,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "3",
+        "0",
+        "1"
+      ],
+      "seed": 210,
+      "valid_tokens": 758,
+      "3": {
+        "wall_ms": 3868.82018,
+        "forward_ms": 922.5926513671875,
+        "backward_ms": 2946.1923828125,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3873.199924,
+        "energy_mj": 2493169,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3923.411371,
+        "forward_ms": 921.735595703125,
+        "backward_ms": 3001.639404296875,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3926.69194,
+        "energy_mj": 2512348,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 73,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3906.492072,
+        "forward_ms": 923.1712646484375,
+        "backward_ms": 2983.28271484375,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3913.86975,
+        "energy_mj": 2561459,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "1",
+        "3",
+        "0"
+      ],
+      "seed": 211,
+      "valid_tokens": 757,
+      "1": {
+        "wall_ms": 3904.723223,
+        "forward_ms": 921.8900756835938,
+        "backward_ms": 2982.794189453125,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3907.560135,
+        "energy_mj": 2499865,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 73,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3867.597585,
+        "forward_ms": 923.7337036132812,
+        "backward_ms": 2943.82568359375,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3870.3614,
+        "energy_mj": 2497349,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 3929.272026,
+        "forward_ms": 926.3087158203125,
+        "backward_ms": 3002.923095703125,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3933.800998,
+        "energy_mj": 2473285,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "1",
+        "0",
+        "3"
+      ],
+      "seed": 212,
+      "valid_tokens": 756,
+      "1": {
+        "wall_ms": 3903.277525,
+        "forward_ms": 921.4522094726562,
+        "backward_ms": 2981.787109375,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3912.04578,
+        "energy_mj": 2566732,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "0": {
+        "wall_ms": 4335.669483,
+        "forward_ms": 1331.7442626953125,
+        "backward_ms": 3003.887451171875,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 4338.376473,
+        "energy_mj": 2536082,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3865.686099,
+        "forward_ms": 922.1216430664062,
+        "backward_ms": 2943.524169921875,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3868.447483,
+        "energy_mj": 2511387,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "0",
+        "3",
+        "1"
+      ],
+      "seed": 213,
+      "valid_tokens": 755,
+      "0": {
+        "wall_ms": 3925.051133,
+        "forward_ms": 922.1419067382812,
+        "backward_ms": 3002.8671875,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3928.172843,
+        "energy_mj": 2555285,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3867.878516,
+        "forward_ms": 923.1859130859375,
+        "backward_ms": 2944.641357421875,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3870.601341,
+        "energy_mj": 2442175,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3907.129429,
+        "forward_ms": 923.2631225585938,
+        "backward_ms": 2983.8056640625,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3915.250422,
+        "energy_mj": 2503683,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      }
+    },
+    {
+      "order": [
+        "0",
+        "1",
+        "3"
+      ],
+      "seed": 214,
+      "valid_tokens": 754,
+      "0": {
+        "wall_ms": 3925.355164,
+        "forward_ms": 923.6818237304688,
+        "backward_ms": 3001.62255859375,
+        "peak_mib": 25818.06005859375,
+        "energy_ms": 3929.389657,
+        "energy_mj": 2510761,
+        "dispatch": {
+          "turbo_trimul": 192,
+          "turbo_attention": 192
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "1": {
+        "wall_ms": 3904.896591,
+        "forward_ms": 922.6484985351562,
+        "backward_ms": 2982.201416015625,
+        "peak_mib": 25540.6494140625,
+        "energy_ms": 3907.578094,
+        "energy_mj": 2575110,
+        "dispatch": {
+          "turbo_trimul": 190,
+          "turbo_attention": 190
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 69,
+        "limit_w": 700.0
+      },
+      "3": {
+        "wall_ms": 3868.692977,
+        "forward_ms": 923.1324462890625,
+        "backward_ms": 2945.5068359375,
+        "peak_mib": 44505.53271484375,
+        "energy_ms": 3871.727603,
+        "energy_mj": 2431327,
+        "dispatch": {
+          "turbo_trimul": 186,
+          "turbo_attention": 186
+        },
+        "sm_mhz": 1980,
+        "activity_pct": 100,
+        "memory_activity_pct": 70,
+        "limit_w": 700.0
+      }
+    }
+  ],
+  "layout": {
+    "saved_bytes": 10253554688,
+    "distinct_storages": 125,
+    "saved_columns": [
+      "layout",
+      "storage_bytes",
+      "first",
+      "count"
+    ],
+    "saved": [
+      [
+        [
+          [
+            589824,
+            128
+          ],
+          [
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        150994944,
+        true,
+        19
+      ],
+      [
+        [
+          [
+            128,
+            128
+          ],
+          [
+            1,
+            128
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        32768,
+        true,
+        10
+      ],
+      [
+        [
+          [
+            589824
+          ],
+          [
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        2359296,
+        true,
+        8
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            1
+          ],
+          [
+            589824,
+            768,
+            1,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        2359296,
+        true,
+        8
+      ],
+      [
+        [
+          [
+            768,
+            384
+          ],
+          [
+            384,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        589824,
+        true,
+        7
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        150994944,
+        true,
+        6
+      ],
+      [
+        [
+          [
+            128,
+            589824
+          ],
+          [
+            589824,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        150994944,
+        true,
+        6
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            4,
+            768,
+            32
+          ],
+          [
+            75497472,
+            98304,
+            24576,
+            32,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        150994944,
+        true,
+        6
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            1
+          ],
+          [
+            768,
+            1,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        3072,
+        true,
+        5
+      ],
+      [
+        [
+          [
+            384,
+            384
+          ],
+          [
+            1,
+            384
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        294912,
+        true,
+        5
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            768,
+            128
+          ],
+          [
+            98304,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        196608,
+        true,
+        4
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            4,
+            32
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            32,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        150994944,
+        true,
+        4
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            4,
+            32
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            32,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        150994944,
+        false,
+        4
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        301989888,
+        true,
+        3
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            512
+          ],
+          [
+            301989888,
+            393216,
+            512,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        603979776,
+        true,
+        3
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            1536
+          ],
+          [
+            1179648,
+            1536,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        2359296,
+        true,
+        3
+      ],
+      [
+        [
+          [
+            128,
+            768,
+            768
+          ],
+          [
+            589824,
+            768,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        150994944,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            128,
+            4
+          ],
+          [
+            1,
+            128
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        1024,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            1,
+            1,
+            768
+          ],
+          [
+            589824,
+            768,
+            768,
+            768,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        2359296,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            4,
+            768,
+            768
+          ],
+          [
+            2359296,
+            2359296,
+            589824,
+            768,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        4718592,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            4,
+            768
+          ],
+          [
+            2359296,
+            3072,
+            768,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        9437184,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            128,
+            512
+          ],
+          [
+            1,
+            128
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        131072,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            16,
+            768,
+            24
+          ],
+          [
+            24,
+            384,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        1179648,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            384,
+            1536
+          ],
+          [
+            1,
+            384
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        1179648,
+        true,
+        2
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768
+          ],
+          [
+            589824,
+            768,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        2359296,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768
+          ],
+          [
+            589824,
+            768,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        2359296,
+        false,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        301989888,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            512,
+            128
+          ],
+          [
+            1,
+            512
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        131072,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            589824,
+            512
+          ],
+          [
+            512,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        603979776,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            768,
+            1
+          ],
+          [
+            589824,
+            768,
+            1,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        2359296,
+        false,
+        1
+      ],
+      [
+        [
+          [
+            128,
+            16
+          ],
+          [
+            1,
+            128
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        4096,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            16,
+            24,
+            768
+          ],
+          [
+            24,
+            1,
+            384
+          ],
+          "torch.float32",
+          0
+        ],
+        1179648,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            16,
+            768,
+            768
+          ],
+          [
+            9437184,
+            589824,
+            768,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        37748736,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            16,
+            768,
+            768
+          ],
+          [
+            589824,
+            768,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        37748736,
+        false,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            384
+          ],
+          [
+            294912,
+            384,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        589824,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            16,
+            24
+          ],
+          [
+            294912,
+            384,
+            24,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        589824,
+        false,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            16,
+            24
+          ],
+          [
+            294912,
+            24,
+            18432,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        589824,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            1,
+            768,
+            384
+          ],
+          [
+            294912,
+            384,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        1179648,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            1536,
+            384
+          ],
+          [
+            1,
+            1536
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        1179648,
+        true,
+        1
+      ],
+      [
+        [
+          [
+            768,
+            1536
+          ],
+          [
+            1536,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        2359296,
+        true,
+        1
+      ]
+    ],
+    "copy_columns": [
+      "phase",
+      "node",
+      "op",
+      "source",
+      "destination",
+      "same_storage",
+      "destination_bytes",
+      "count"
+    ],
+    "copies": [
+      [
+        "forward",
+        "",
+        "aten._to_copy.default",
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        false,
+        150994944,
+        720
+      ],
+      [
+        "backward",
+        "ToCopyBackward0",
+        "aten._to_copy.default",
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        false,
+        301989888,
+        720
+      ],
+      [
+        "replay",
+        "MulBackward0",
+        "aten._to_copy.default",
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        false,
+        150994944,
+        705
+      ],
+      [
+        "backward",
+        "ViewBackward0",
+        "aten.clone.default",
+        [
+          [
+            1,
+            768,
+            768,
+            4,
+            32
+          ],
+          [
+            75497472,
+            98304,
+            32,
+            24576,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            4,
+            32
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            32,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        false,
+        150994944,
+        288
+      ],
+      [
+        "backward",
+        "AddBackward0",
+        "aten._to_copy.default",
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        false,
+        150994944,
+        144
+      ],
+      [
+        "backward",
+        "MulBackward0",
+        "aten._to_copy.default",
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        false,
+        150994944,
+        48
+      ],
+      [
+        "backward",
+        "AddBackward0",
+        "aten._to_copy.default",
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "torch.float32",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        false,
+        150994944,
+        48
+      ],
+      [
+        "backward",
+        "UnsafeViewBackward0",
+        "aten.clone.default",
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            128,
+            98304,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        [
+          [
+            1,
+            768,
+            768,
+            128
+          ],
+          [
+            75497472,
+            98304,
+            128,
+            1
+          ],
+          "torch.bfloat16",
+          0
+        ],
+        false,
+        150994944,
+        48
+      ]
+    ]
+  },
+  "summary": {
+    "0": {
+      "wall_ms": 3925.5678075,
+      "forward_ms": 922.9369201660156,
+      "backward_ms": 3002.6297607421875,
+      "peak_mib": 25818.06005859375,
+      "extra_gib": 0.0,
+      "saved_ms": 0.0,
+      "faster_pairs": 0,
+      "ms_per_gib": null
+    },
+    "1": {
+      "wall_ms": 3905.933993,
+      "forward_ms": 922.9098815917969,
+      "backward_ms": 2982.970947265625,
+      "peak_mib": 25540.6494140625,
+      "extra_gib": -0.27090883255004883,
+      "saved_ms": 19.19272500000011,
+      "faster_pairs": 12,
+      "ms_per_gib": null
+    },
+    "3": {
+      "wall_ms": 3867.7380505,
+      "forward_ms": 922.5945739746094,
+      "backward_ms": 2944.81787109375,
+      "peak_mib": 44505.53271484375,
+      "extra_gib": 18.24948501586914,
+      "saved_ms": 57.679762999999866,
+      "faster_pairs": 11,
+      "ms_per_gib": 3.160624146371444
+    }
+  }
+}
